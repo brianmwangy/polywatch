@@ -78,9 +78,15 @@ export default function InsightsPage() {
         </span>
         <span className="text-(--text-secondary)">
           {run
-            ? `Last run ${ago(run.finishedAt, now)} (${new Date(run.finishedAt).toLocaleString()}) · ${run.estimates.length} estimates · ${run.model} · ~$${run.usage.estCostUsd.toFixed(2)} · ${run.usage.webSearches} searches`
+            ? `Last run ${ago(run.finishedAt, now)} (${new Date(run.finishedAt).toLocaleString()}) · ${run.estimates.length} estimates · ${run.model} · ${run.model.startsWith('ollama/') ? 'local, free' : `~$${run.usage.estCostUsd.toFixed(2)}`} · ${run.usage.webSearches} searches`
             : 'No run yet.'}
         </span>
+        {ins.data?.engine && (
+          <span className="text-(--text-secondary)">
+            Engine: {ins.data.engine.provider === 'ollama' ? `Ollama ${ins.data.engine.model} (local)` : ins.data.engine.model}
+            {ins.data.engine.webSearch ? ' · web search on' : ' · no web search'}
+          </span>
+        )}
         {ins.data?.schedule && (
           <span className="text-(--text-secondary)">
             Schedule: {ins.data.schedule.enabled ? `${ins.data.schedule.times.join(' & ')} ${ins.data.schedule.timeZone}` : 'off'}

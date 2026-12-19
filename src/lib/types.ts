@@ -160,8 +160,10 @@ export interface InsightsRun {
 export interface InsightsResponse {
   run: InsightsRun | null;
   running: boolean;
-  /** Why runs cannot happen here (no Anthropic credentials), if so. */
+  /** Why runs cannot happen here (no Claude credentials, Ollama down or model not pulled), if so. */
   disabled?: string;
+  /** Which engine runs the analysts. */
+  engine?: { provider: 'anthropic' | 'ollama'; model: string; webSearch: boolean };
   schedule: { times: string[]; timeZone: string; enabled: boolean; next: string | null };
   error?: string;
 }

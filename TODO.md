@@ -23,6 +23,7 @@ Working list for PolyWatch. Check items off with a date; add follow-ups as they 
 
 ## Step 3: twice-daily agent reads
 - [x] 2026-12-19 Six analysts + strategist brief on Claude Opus 5.5 (web search, strict submit tool), edge ranking with LEAN/PASS, next-month LMArena forecast, estimates on cards and drawer, scheduler at 08:00/20:00 Nairobi, RUN NOW and `npm run insights`.
+- [x] 2026-12-19 Local engine: Ollama (`INSIGHTS_PROVIDER=ollama`, default `qwen3.5:9b`), optional Ollama web search, readiness check lists installed models. Tested against a mock Ollama server only.
 - [ ] **First live run.** Built without Anthropic credentials in the build sandbox: the agent loop is tested with a fake client only. Check the first real run's cost and quality, and tune `INSIGHTS_MAX_SEARCHES` / effort.
 - [ ] Prompt caching across analysts: confirm `cache_read_input_tokens` > 0 on the first real run (the shared system prompt may be under the minimum cacheable size).
 

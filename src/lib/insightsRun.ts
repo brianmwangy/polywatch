@@ -3,8 +3,13 @@
 // probability per market through a strict tool; then a strategist writes the
 // brief from all estimates. Server-only (Node): Claude API calls and files.
 //
-// Credentials: the SDK's default chain (ANTHROPIC_API_KEY, or an `ant auth
-// login` profile). Model, effort and search budget come from env (.env.example).
+// Two engines (INSIGHTS_PROVIDER):
+// - anthropic (default): Claude through the SDK's default credential chain
+//   (ANTHROPIC_API_KEY, or an `ant auth login` profile), with server-side web search.
+// - ollama: a local model through Ollama's Anthropic-compatible endpoint. Free,
+//   no prompt caching, no tool_choice, no server tools; web search is a client
+//   tool backed by Ollama's web search API when OLLAMA_API_KEY is set.
+// Model, effort and search budget come from env (.env.example).
 
 import Anthropic from '@anthropic-ai/sdk';
 import { existsSync } from 'node:fs';
@@ -19,8 +24,16 @@ import type { AnalystReport, Estimate, InsightsResponse, InsightsRun } from './t
 
 const WINDOW_DAYS = 30;
 
+export type Provider = 'anthropic' | 'ollama';
+
 export const config = {
-  model: () => process.env.INSIGHTS_MODEL?.trim() || 'claude-opus-5-5',
+  provider: (): Provider => (process.env.INSIGHTS_PROVIDER?.trim().toLowerCase() === 'ollama' ? 'ollama' : 'anthropic'),
+  model: () =>
+    config.provider() === 'ollama'
+      ? process.env.OLLAMA_MODEL?.trim() || 'qwen3.5:9b'
+      : process.env.INSIGHTS_MODEL?.trim() || 'claude-opus-5-5',
+  ollamaHost: () => (process.env.OLLAMA_HOST?.trim() || 'http://localhost:11434').replace(/\/+$/, '').replace(/^(?!https?:\/\/)/, 'http://'),
+  ollamaKey: () => process.env.OLLAMA_API_KEY?.trim() || '',
   effort: () => {
     const e = process.env.INSIGHTS_EFFORT?.trim();
     return e === 'low' || e === 'medium' || e === 'high' || e === 'xhigh' || e === 'max' ? e : 'high';
@@ -42,10 +55,39 @@ const PRICES: Record<string, [number, number, number]> = {
   'claude-haiku-5-5': [0.1, 0.5, 0.01],
 };
 
-export function credentialsProblem(): string | undefined {
+/** Names as Ollama lists them ("qwen3.5:9b"); a bare name means ":latest". */
+export function hasModel(installed: string[], model: string): boolean {
+  const want = model.includes(':') ? model : `${model}:latest`;
+  return installed.some(n => n === want || n === model);
+}
+
+/** Models pulled into the local Ollama, or an error if it can't be reached. */
+export async function ollamaModels(): Promise<{ models: string[] } | { error: string }> {
+  try {
+    const res = await fetch(`${config.ollamaHost()}/api/tags`, { signal: AbortSignal.timeout(3000), cache: 'no-store' });
+    if (!res.ok) return { error: `Ollama answered HTTP ${res.status}` };
+    const json = (await res.json()) as { models?: { name?: string }[] };
+    return { models: (json.models ?? []).map(m => m.name ?? '').filter(Boolean).sort() };
+  } catch {
+    return { error: `Ollama is not reachable at ${config.ollamaHost()}: start the Ollama app (or set OLLAMA_HOST)` };
+  }
+}
+
+/** Why a run can't start here, if so: missing Claude credentials, or Ollama down / model not pulled. */
+export async function credentialsProblem(): Promise<string | undefined> {
+  if (config.provider() === 'ollama') {
+    const r = await ollamaModels();
+    if ('error' in r) return r.error;
+    const model = config.model();
+    if (!hasModel(r.models, model)) {
+      const have = r.models.length ? ` (installed: ${r.models.join(', ')})` : ' (no models installed yet)';
+      return `Ollama model ${model} is not pulled: run \`ollama pull ${model}\` or set OLLAMA_MODEL${have}`;
+    }
+    return undefined;
+  }
   if (process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN) return undefined;
   if (existsSync(path.join(os.homedir(), '.config', 'anthropic'))) return undefined;
-  return 'No Anthropic credentials: run `ant auth login`, or set ANTHROPIC_API_KEY in .env.local';
+  return 'No Anthropic credentials: run `ant auth login`, or set ANTHROPIC_API_KEY in .env.local (or use a local model: INSIGHTS_PROVIDER=ollama)';
 }
 
 // ---- storage ----
@@ -147,6 +189,102 @@ export async function runUntilSubmit(
   throw new Error('too many turns without a submission');
 }
 
+// ---- the same contract on a local Ollama model ----
+
+export type SearchFn = (query: string) => Promise<string>;
+
+/** Ollama's hosted web search (free account key), formatted for the model. */
+export function ollamaSearch(key: string): SearchFn {
+  return async query => {
+    const res = await fetch('https://ollama.com/api/web_search', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ query, max_results: 5 }),
+      signal: AbortSignal.timeout(20_000),
+    });
+    if (!res.ok) throw new Error(`web search HTTP ${res.status}`);
+    const json = (await res.json()) as { results?: { title?: string; url?: string; content?: string }[] };
+    const rows = (json.results ?? []).map(r => `- ${r.title ?? ''} (${r.url ?? ''})\n  ${(r.content ?? '').replace(/\s+/g, ' ').slice(0, 600)}`);
+    return rows.length ? rows.join('\n') : 'No results.';
+  };
+}
+
+const SEARCH_TOOL: Anthropic.Tool = {
+  name: 'web_search',
+  description: 'Search the web for recent news. Returns titles, URLs and snippets. Use sparingly.',
+  input_schema: { type: 'object', properties: { query: { type: 'string' } }, required: ['query'] },
+};
+
+/**
+ * Local-model version of runUntilSubmit: plain Messages API (what Ollama's
+ * Anthropic-compatible endpoint supports), our own web_search tool when a
+ * search function is given, and the same nudge-once rule.
+ */
+export async function runLocalUntilSubmit(
+  client: Anthropic,
+  opts: { system: string; prompt: string; toolName: string; toolDescription: string; schema: object; webSearch: number },
+  usage: Usage,
+  search?: SearchFn,
+): Promise<unknown> {
+  const canSearch = Boolean(search) && opts.webSearch > 0;
+  const tools: Anthropic.Tool[] = [
+    { name: opts.toolName, description: opts.toolDescription, input_schema: opts.schema as Anthropic.Tool.InputSchema },
+  ];
+  if (canSearch) tools.unshift(SEARCH_TOOL);
+  const messages: Anthropic.MessageParam[] = [{ role: 'user', content: opts.prompt }];
+  let nudged = false;
+  let searches = 0;
+
+  for (let turn = 0; turn < 8 + opts.webSearch; turn++) {
+    const msg = await client.messages.stream({ model: config.model(), max_tokens: 16_000, system: opts.system, tools, messages }).finalMessage();
+    usage.inputTokens += msg.usage?.input_tokens ?? 0;
+    usage.outputTokens += msg.usage?.output_tokens ?? 0;
+
+    const uses = msg.content.filter((b): b is Anthropic.ToolUseBlock => b.type === 'tool_use');
+    const submit = uses.find(b => b.name === opts.toolName);
+    if (submit) return submit.input;
+    messages.push({ role: 'assistant', content: msg.content });
+
+    if (uses.length) {
+      const results: Anthropic.ToolResultBlockParam[] = [];
+      for (const u of uses) {
+        const q = (u.input as { query?: unknown })?.query;
+        if (u.name !== 'web_search' || !canSearch || typeof q !== 'string') {
+          results.push({ type: 'tool_result', tool_use_id: u.id, is_error: true, content: `Unknown tool. Call ${opts.toolName}.` });
+        } else if (searches >= opts.webSearch) {
+          results.push({ type: 'tool_result', tool_use_id: u.id, is_error: true, content: `Search budget used up. Call ${opts.toolName} now.` });
+        } else {
+          searches++;
+          usage.webSearches++;
+          const text = await search!(q).catch(err => `Search failed: ${err instanceof Error ? err.message : 'error'}`);
+          results.push({ type: 'tool_result', tool_use_id: u.id, content: text });
+        }
+      }
+      messages.push({ role: 'user', content: results });
+      continue;
+    }
+    if (nudged) throw new Error(`finished without calling ${opts.toolName} (stop: ${msg.stop_reason})`);
+    nudged = true;
+    messages.push({ role: 'user', content: `Call ${opts.toolName} now with your answer. Keep text fields short.` });
+  }
+  throw new Error('too many turns without a submission');
+}
+
+/** Picks the loop for the configured engine. */
+function submitVia(client: Anthropic, opts: Parameters<typeof runUntilSubmit>[1], usage: Usage): Promise<unknown> {
+  if (config.provider() !== 'ollama') return runUntilSubmit(client, opts, usage);
+  const key = config.ollamaKey();
+  return runLocalUntilSubmit(client, opts, usage, key ? ollamaSearch(key) : undefined);
+}
+
+/** Without a search tool the analyst must work from what it was given. */
+function searchAvailable(): boolean {
+  return config.searches() > 0 && (config.provider() !== 'ollama' || Boolean(config.ollamaKey()));
+}
+
+const NO_SEARCH_NOTE =
+  '\n\nWeb search is not available in this run: work only from the market data and headlines above, and use low confidence where you would need to check something you cannot see.';
+
 // ---- analysts + strategist ----
 
 const BRIEF_SCHEMA = {
@@ -182,15 +320,15 @@ async function runAnalyst(
   if (!picks.length) return { report: { watchlist: wl, summary: 'No markets closing in the window.', ok: true, marketsSent: 0 }, estimates: [] };
   try {
     const news = await newsFor(wl);
-    const input = await runUntilSubmit(
+    const input = await submitVia(
       client,
       {
         system: ANALYST_SYSTEM,
-        prompt: analystPrompt(wl, picks, news.items, now),
+        prompt: analystPrompt(wl, picks, news.items, now) + (searchAvailable() ? '' : NO_SEARCH_NOTE),
         toolName: 'submit_estimates',
         toolDescription: 'Submit one probability estimate per market, plus the watchlist summary and (best model only) the next-month forecast.',
         schema: SUBMIT_SCHEMA,
-        webSearch: config.searches(),
+        webSearch: searchAvailable() ? config.searches() : 0,
       },
       usage,
     );
@@ -211,6 +349,10 @@ async function runAnalyst(
 }
 
 function errorText(err: unknown): string {
+  if (config.provider() === 'ollama') {
+    if (err instanceof Anthropic.APIConnectionError) return `Ollama not reachable at ${config.ollamaHost()}`;
+    if (err instanceof Anthropic.APIError) return `Ollama error ${err.status ?? ''}: ${err.message}`.trim();
+  }
   if (err instanceof Anthropic.AuthenticationError) return 'Anthropic credentials rejected';
   if (err instanceof Anthropic.RateLimitError) return 'Anthropic rate limit hit';
   if (err instanceof Anthropic.APIError) return `Anthropic API error ${err.status ?? ''}: ${err.message}`.trim();
@@ -236,14 +378,19 @@ async function doRun(trigger: InsightsRun['trigger']): Promise<InsightsRun> {
   const started = new Date();
   const problems: string[] = [];
   const usage: Usage = { inputTokens: 0, outputTokens: 0, cacheReadTokens: 0, webSearches: 0 };
-  const client = new Anthropic();
+  const local = config.provider() === 'ollama';
+  // Ollama ignores the key but the SDK wants one; local models can be slow, so allow longer calls.
+  const client = local ? new Anthropic({ baseURL: config.ollamaHost(), apiKey: 'ollama', timeout: 30 * 60_000, maxRetries: 0 }) : new Anthropic();
 
   const { events: raw, failedTags } = await fetchEvents(allTagIds());
   if (failedTags.length) problems.push(`Polymarket: ${failedTags.length} section(s) failed to load`);
   const events = buildEvents(raw, started.getTime(), WINDOW_DAYS);
 
   const wls = WATCHLISTS.map(w => w.id).filter(id => id !== 'other');
-  const results = await Promise.all(wls.map(wl => runAnalyst(client, wl, events, usage, started)));
+  // A local model serves one request at a time well; Claude takes the six at once.
+  const results: Awaited<ReturnType<typeof runAnalyst>>[] = [];
+  if (local) for (const wl of wls) results.push(await runAnalyst(client, wl, events, usage, started));
+  else results.push(...(await Promise.all(wls.map(wl => runAnalyst(client, wl, events, usage, started)))));
   const estimates = results.flatMap(r => r.estimates);
   const analysts = results.map(r => r.report);
   for (const a of analysts) if (a.error) problems.push(`${a.watchlist}: ${a.error}`);
@@ -259,7 +406,7 @@ async function doRun(trigger: InsightsRun['trigger']): Promise<InsightsRun> {
           return `- ${e.marketId} | ${e.eventTitle} | ${e.label} | price ${(e.priceAtRun * 100).toFixed(1)}% | PolyWatch ${(e.probability * 100).toFixed(1)}% | edge ${(d.edge * 100).toFixed(1)}pts | ${e.confidence} | liquidity $${Math.round(m?.liquidity ?? 0)} | closes ${e.endDate} | ${e.rationale}`;
         })
         .join('\n');
-      const input = (await runUntilSubmit(
+      const input = (await submitVia(
         client,
         {
           system: STRATEGIST_SYSTEM,
@@ -285,15 +432,16 @@ async function doRun(trigger: InsightsRun['trigger']): Promise<InsightsRun> {
     }
   }
 
-  const [pin, pout, pcache] = PRICES[config.model()] ?? PRICES['claude-opus-5-5'];
-  const estCostUsd =
-    (usage.inputTokens * pin + usage.outputTokens * pout + usage.cacheReadTokens * pcache) / 1_000_000 + usage.webSearches * 0.01;
+  const [pin, pout, pcache] = local ? [0, 0, 0] : (PRICES[config.model()] ?? PRICES['claude-opus-5-5']);
+  const estCostUsd = local
+    ? 0
+    : (usage.inputTokens * pin + usage.outputTokens * pout + usage.cacheReadTokens * pcache) / 1_000_000 + usage.webSearches * 0.01;
   const run: InsightsRun = {
     id: started.toISOString().replace(/[:.]/g, '-'),
     startedAt: started.toISOString(),
     finishedAt: new Date().toISOString(),
     trigger,
-    model: config.model(),
+    model: local ? `ollama/${config.model()}` : config.model(),
     estimates,
     analysts,
     brief,
@@ -309,18 +457,19 @@ async function doRun(trigger: InsightsRun['trigger']): Promise<InsightsRun> {
 export async function insightsStatus(): Promise<InsightsResponse> {
   const times = config.times();
   const timeZone = config.timeZone();
-  const disabled = credentialsProblem();
+  const disabled = await credentialsProblem();
   return {
     run: await latestRun(),
     running: isRunning(),
     ...(disabled ? { disabled } : {}),
+    engine: { provider: config.provider(), model: config.model(), webSearch: searchAvailable() },
     schedule: { times, timeZone, enabled: config.scheduleOn() && !disabled, next: nextSlot(Date.now(), times, timeZone) },
   };
 }
 
 /** Called every minute by the scheduler: runs once per slot, at most two hours late. */
 export async function tickSchedule(now = Date.now()) {
-  if (!config.scheduleOn() || credentialsProblem() || isRunning()) return;
+  if (!config.scheduleOn() || isRunning() || (await credentialsProblem())) return;
   const times = config.times();
   const tz = config.timeZone();
   const slot = slotKey(now, times, tz);

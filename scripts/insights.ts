@@ -3,7 +3,7 @@
 import { credentialsProblem, runInsights } from '../src/lib/insightsRun.ts';
 import { derive } from '../src/lib/insights.ts';
 
-const problem = credentialsProblem();
+const problem = await credentialsProblem();
 if (problem) {
   console.error(problem);
   process.exit(1);

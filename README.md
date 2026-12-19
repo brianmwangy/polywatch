@@ -18,7 +18,7 @@ npm run typecheck
 npm run insights   # one analyst run now, from the command line
 ```
 
-Polymarket and the news feeds need no API keys. Insights need Claude: run `ant auth login` once (or set `ANTHROPIC_API_KEY` in `.env.local`). X is optional. To use your X API plan, copy `.env.example` to `.env.local` and set `X_BEARER_TOKEN`. Without it, X shows as "off" on the News page and everything else still works.
+Polymarket and the news feeds need no API keys. Insights need a model: either a free local one through [Ollama](https://ollama.com) (`INSIGHTS_PROVIDER=ollama`, see below), or Claude (run `ant auth login` once, or set `ANTHROPIC_API_KEY` in `.env.local`). X is optional. To use your X API plan, copy `.env.example` to `.env.local` and set `X_BEARER_TOKEN`. Without it, X shows as "off" on the News page and everything else still works.
 
 Reddit works the same way, with `REDDIT_CLIENT_ID` and `REDDIT_CLIENT_SECRET`. Reddit refuses anonymous reads from servers, and since November 2025 it approves new API keys by hand. Keys made before then still work. Without keys, Reddit shows as "off", not as a failure.
 
@@ -36,15 +36,20 @@ A failed or partial Polymarket read is shown as a red **FEED PROBLEM** banner, n
 
 ## Insights (agent reads)
 
-Engine: `src/lib/insightsRun.ts` (Claude API calls, files, schedule); prompts, schema, edge maths and schedule slots: `src/lib/insights.ts` (tested in `tests/insights.test.mjs`).
+Engine: `src/lib/insightsRun.ts` (model calls, files, schedule); prompts, schema, edge maths and schedule slots: `src/lib/insights.ts` (tested in `tests/insights.test.mjs`).
 
-- **Model**: `claude-opus-5-5` at effort `high` with adaptive thinking (change with `INSIGHTS_MODEL` / `INSIGHTS_EFFORT`). Server-side refusal fallback is on.
+- **Local model (free)**: set `INSIGHTS_PROVIDER=ollama` in `.env.local`. PolyWatch talks to Ollama's Anthropic-compatible endpoint (`OLLAMA_HOST`, default `http://localhost:11434`) with `OLLAMA_MODEL` (default `qwen3.5:9b`, a 6.6 GB download with tool calling and a 256K window; `qwen3.5:4b` for smaller GPUs). Setup:
+  1. `ollama pull qwen3.5:9b`
+  2. Raise Ollama's context length to at least 32K (Ollama app Settings slider, or `OLLAMA_CONTEXT_LENGTH=32768`). The default is 4K on GPUs under 24 GB, which cuts off the prompt.
+  3. Optional web search: a free Ollama account key as `OLLAMA_API_KEY` turns on a `web_search` tool (Ollama's search API, up to `INSIGHTS_MAX_SEARCHES` per analyst). Without it, analysts work from the market data and the news feeds only and are told to lower confidence.
+  Analysts run one after another (a local model serves one request well), so a run takes longer. The Insights page shows the engine, and says so if Ollama is not running or the model is not pulled (listing the models you have). Runs are saved with the model as `ollama/<name>` so the track record can compare engines. Small local models are weaker forecasters than Claude: treat their edges with more caution.
+- **Claude model**: `claude-opus-5-5` at effort `high` with adaptive thinking (change with `INSIGHTS_MODEL` / `INSIGHTS_EFFORT`). Server-side refusal fallback is on.
 - **How an analyst answers**: through a strict `submit_estimates` tool, so the answer always matches the schema. Unknown market ids, non-numbers and non-web links are dropped.
 - **Signal**: LEAN needs an edge of at least 5 points, medium or high confidence, and the side priced at 3¢ or more. Everything else is PASS.
 - **Saved runs**: `data/insights/runs/<time>.json` plus `latest.json` (git-ignored). Each estimate keeps the price at run time for the track record.
 - **Honest staleness**: a run older than 14 hours shows as STALE; a run with a failed analyst or feed shows as INCOMPLETE with the reasons.
-- **Cost**: each run shows its token use and an estimated dollar cost. With 6 analysts, up to 5 searches each, plus the brief, expect roughly $1-3 a run on Opus 5.5, or about $60-180 a month at two runs a day. Lower `INSIGHTS_MAX_SEARCHES` or use `INSIGHTS_MODEL=claude-sonnet-5-5` to spend less.
-- **Schedule**: the Next server checks every minute and runs once per slot (`INSIGHTS_TIMES`, `INSIGHTS_TZ`), at most two hours late; it never runs when there are no credentials or `INSIGHTS_SCHEDULE=off`. The app must be running (`npm start`) at those times.
+- **Cost**: each run shows its token use and an estimated dollar cost. With 6 analysts, up to 5 searches each, plus the brief, expect roughly $1-3 a run on Opus 5.5, or about $60-180 a month at two runs a day. Lower `INSIGHTS_MAX_SEARCHES` or use `INSIGHTS_MODEL=claude-sonnet-5-5` to spend less, or run locally with Ollama for $0.
+- **Schedule**: the Next server checks every minute and runs once per slot (`INSIGHTS_TIMES`, `INSIGHTS_TZ`), at most two hours late; it never runs when there are no credentials (or Ollama is down / the model is not pulled) or `INSIGHTS_SCHEDULE=off`. The app must be running (`npm start`) at those times.
 
 ## Rankings
 

@@ -14,10 +14,10 @@ export async function GET() {
 }
 
 export async function POST(req: Request) {
-  // Only this app's own pages may start a (paid) run.
+  // Only this app's own pages may start a run (it may be paid).
   const origin = req.headers.get('origin');
   if (origin && origin !== new URL(req.url).origin) return NextResponse.json({ error: 'forbidden' }, { status: 403 });
-  const problem = credentialsProblem();
+  const problem = await credentialsProblem();
   if (problem) return NextResponse.json({ error: problem }, { status: 409 });
   if (!isRunning()) runInsights('manual').catch(() => undefined);
   return NextResponse.json({ started: true }, { status: 202 });

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import { analystPrompt, derive, marketsFor, nextSlot, readSubmission, slotKey, SUBMIT_SCHEMA } from '../src/lib/insights.ts';
-import { runUntilSubmit } from '../src/lib/insightsRun.ts';
+import { hasModel, runLocalUntilSubmit, runUntilSubmit } from '../src/lib/insightsRun.ts';
 
 const NOW = Date.parse('2026-12-19T12:00:00Z');
 const mkt = (id, yes, over = {}) => ({
@@ -126,4 +126,47 @@ test('runUntilSubmit fails on a refusal and after an ignored nudge', async () =>
     runUntilSubmit(fakeClient([msg('end_turn', [{ type: 'text', text: 'a' }]), msg('end_turn', [{ type: 'text', text: 'b' }])]), { ...opts, webSearch: 0 }, usage0()),
     /without calling submit_estimates/,
   );
+});
+
+function fakeLocalClient(replies) {
+  const sent = [];
+  return {
+    sent,
+    messages: { stream: params => { sent.push(structuredClone(params)); const r = replies.shift(); return { finalMessage: async () => r }; } },
+  };
+}
+const lmsg = (stop_reason, content) => ({ stop_reason, content, usage: { input_tokens: 10, output_tokens: 5 } });
+
+test('runLocalUntilSubmit runs our own web_search tool within budget, without Claude-only params', async () => {
+  const queries = [];
+  const search = async q => { queries.push(q); return `- result for ${q}`; };
+  const c = fakeLocalClient([
+    lmsg('tool_use', [{ type: 'tool_use', id: 'a', name: 'web_search', input: { query: 'gpt-6 release' } }]),
+    lmsg('tool_use', [{ type: 'tool_use', id: 'b', name: 'web_search', input: { query: 'x' } }, { type: 'tool_use', id: 'c', name: 'web_search', input: { query: 'y' } }]),
+    lmsg('tool_use', [{ type: 'tool_use', id: 'd', name: 'submit_estimates', input: { ok: 2 } }]),
+  ]);
+  const u = usage0();
+  assert.deepEqual(await runLocalUntilSubmit(c, { ...opts, webSearch: 2 }, u, search), { ok: 2 });
+  assert.deepEqual(queries, ['gpt-6 release', 'x']); // third search is over budget
+  const p = c.sent[0];
+  assert.equal(p.tools[0].name, 'web_search');
+  assert.equal(p.tools[1].strict, undefined);
+  for (const k of ['betas', 'fallbacks', 'tool_choice', 'output_config']) assert.equal(p[k], undefined, k);
+  assert.equal(typeof p.system, 'string'); // no cache_control blocks
+  const last = c.sent[2].messages.at(-1).content;
+  assert.equal(last.length, 2);
+  assert.equal(last[1].is_error, true);
+  assert.deepEqual(u, { inputTokens: 30, outputTokens: 15, cacheReadTokens: 0, webSearches: 2 });
+});
+
+test('runLocalUntilSubmit without search offers only the submit tool and nudges once', async () => {
+  const c = fakeLocalClient([lmsg('end_turn', [{ type: 'text', text: 'hmm' }]), lmsg('end_turn', [{ type: 'text', text: 'still no' }])]);
+  await assert.rejects(runLocalUntilSubmit(c, opts, usage0()), /without calling submit_estimates/);
+  assert.deepEqual(c.sent[0].tools.map(t => t.name), ['submit_estimates']);
+});
+
+test('hasModel matches Ollama names, bare names mean :latest', () => {
+  assert.equal(hasModel(['qwen3.5:9b', 'llama3.2:latest'], 'qwen3.5:9b'), true);
+  assert.equal(hasModel(['qwen3.5:9b'], 'qwen3.5'), false);
+  assert.equal(hasModel(['llama3.2:latest'], 'llama3.2'), true);
 });

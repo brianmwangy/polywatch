@@ -17,6 +17,7 @@ Advisory dashboard for Polymarket tech/AI markets closing within a month (watchl
 - Watchlist rules live in `src/lib/watchlists.ts`; add a classification test in `tests/polymarket.test.mjs` when changing a pattern. Tweet-count markets are excluded at the owner's request (2026-12-19).
 - News sources live in `src/lib/sources.ts`; parsers in `src/lib/news.ts` are pure and tested against fixtures (`tests/news.test.mjs`). `src/lib/newsCache.ts` caches each source for its `ttlMin` and keeps a failing source's last items while marking it down. `src/lib/query.ts` stays free of server imports because the drawer uses it in the browser.
 - X and Reddit are optional: `X_BEARER_TOKEN`, `REDDIT_CLIENT_ID` / `REDDIT_CLIENT_SECRET` in `.env.local` (never committed). Without them those sources are `off` (`KEYED_KINDS` in `sources.ts`), which is not a failure. Reddit blocks anonymous server reads (RSS and .json), so it goes through app-only OAuth on oauth.reddit.com. Keep X reads inside the plan's cap with `X_REFRESH_MINUTES` (default 180).
+- Agent reads: `src/lib/insightsRun.ts` (server-only: Anthropic SDK, files in `data/insights/`, scheduler via `src/instrumentation.ts`); pure parts in `src/lib/insights.ts`. Analysts answer through a strict submit tool (no structured-output format, which would clash with web-search citations). Keep every assistant turn unchanged when resuming (`pause_turn`). Edge is always shown against the live price, with the run-time price kept for the record; stale (>14h) or incomplete runs must say so.
 - Rankings (`src/lib/rank.ts`) use Polymarket's numbers only and must say they are not a forecast; PolyWatch's own probability/edge is a separate, later ranking.
 
 ## Commands
@@ -24,15 +25,18 @@ Advisory dashboard for Polymarket tech/AI markets closing within a month (watchl
 npm run dev | build | start
 npm test          # node --test tests/*.test.mjs
 npm run lint
+npm run insights  # one analyst run (needs `ant auth login` or ANTHROPIC_API_KEY)
 npm run typecheck # tsc 7 (@typescript/native); `typescript` is aliased to @typescript/typescript6 for typescript-eslint and next build
 ```
 
 ## Structure
 ```
-src/app/            pages (/ markets, /rankings, /news, /portfolio) and api/ (markets, prices, news)
-src/components/     Header, EventCard, EventDrawer, NewsList, ModeToggle
-src/lib/            polymarket.ts (Gamma client + pure helpers), watchlists.ts, rank.ts, sources.ts, news.ts, newsCache.ts, query.ts, portfolio.ts, types.ts, hooks.ts, format.ts
+src/app/            pages (/ markets, /insights, /rankings, /news, /portfolio) and api/ (markets, prices, news, insights)
+src/components/     Header, EventCard, EventDrawer, EstimateBadge, NewsList, ModeToggle
+src/lib/            polymarket.ts (Gamma client + pure helpers), watchlists.ts, rank.ts, insights.ts, insightsRun.ts, sources.ts, news.ts, newsCache.ts, query.ts, portfolio.ts, types.ts, hooks.ts, format.ts
 tests/              node:test suites
+scripts/insights.ts `npm run insights`
+data/               run output (git-ignored)
 ```
 
 ## Docs stay current

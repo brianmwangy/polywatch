@@ -5,7 +5,7 @@ import EventDrawer from '@/components/EventDrawer';
 import { useFeed, useNow } from '@/lib/hooks';
 import { PRIORITY_WEIGHTS, RANK_KEYS, rankAll, type RankKey, type Ranked } from '@/lib/rank';
 import { WATCHLISTS, watchlist, type WatchlistId } from '@/lib/watchlists';
-import type { MarketsResponse } from '@/lib/types';
+import type { InsightsResponse, MarketsResponse } from '@/lib/types';
 import { cents, closesIn, pct, pts, usd } from '@/lib/format';
 
 const LIQUIDITY_FLOORS = [0, 1_000, 10_000, 100_000];
@@ -37,6 +37,8 @@ export default function RankingsPage() {
   const { data, loading, error, lastUpdated } = useFeed<MarketsResponse>('/api/markets?days=30', 120_000);
 
   const events = useMemo(() => data?.events ?? [], [data]);
+  const insights = useFeed<InsightsResponse>('/api/insights', 300_000);
+  const estimates = useMemo(() => new Map((insights.data?.run?.estimates ?? []).map(e => [e.marketId, e])), [insights.data]);
   const rows = useMemo(
     () =>
       rankAll(
@@ -203,7 +205,7 @@ export default function RankingsPage() {
         Payoff is the return on the favourite if it wins at today&apos;s price, before fees.
       </p>
 
-      {open && <EventDrawer event={open} onClose={closeDrawer} />}
+      {open && <EventDrawer event={open} onClose={closeDrawer} estimates={estimates} />}
     </main>
   );
 }

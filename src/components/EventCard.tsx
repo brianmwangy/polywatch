@@ -2,7 +2,8 @@
 
 /* eslint-disable @next/next/no-img-element -- Polymarket images come from many hosts; next/image would need each one allow-listed. */
 
-import type { PwEvent } from '@/lib/types';
+import type { Estimate, PwEvent } from '@/lib/types';
+import EstimateBadge from './EstimateBadge';
 import { watchlist } from '@/lib/watchlists';
 import { cents, closesIn, pct, pts, usd } from '@/lib/format';
 
@@ -34,7 +35,17 @@ function Change({ v }: { v: number | null }) {
   return <span className={`text-[10px] ${v > 0 ? 'value-up' : 'value-down'}`}>{pts(v)}</span>;
 }
 
-export default function EventCard({ event, now, onOpen }: { event: PwEvent; now: number; onOpen: (e: PwEvent) => void }) {
+export default function EventCard({
+  event,
+  now,
+  onOpen,
+  estimates,
+}: {
+  event: PwEvent;
+  now: number;
+  onOpen: (e: PwEvent) => void;
+  estimates?: Map<string, Estimate>;
+}) {
   const wl = watchlist(event.watchlist);
   const soon = Date.parse(event.closesAt) - now < 3 * 86_400_000;
   const top = event.markets.slice(0, 3);
@@ -65,6 +76,12 @@ export default function EventCard({ event, now, onOpen }: { event: PwEvent; now:
         )}
       </div>
 
+      {single && estimates?.get(single.id) && (
+        <div>
+          <EstimateBadge est={estimates.get(single.id) as Estimate} yes={single.yes} />
+        </div>
+      )}
+
       {single ? (
         <div className="grid grid-cols-2 gap-2 mt-auto">
           <span className="chip-yes rounded-md py-1.5 text-center text-[12px] font-bold">Yes {cents(single.yes)}</span>
@@ -75,6 +92,7 @@ export default function EventCard({ event, now, onOpen }: { event: PwEvent; now:
           {top.map(m => (
             <div key={m.id} className="flex items-center gap-2 text-[12px]">
               <span className="flex-1 min-w-0 truncate">{m.label}</span>
+              {estimates?.get(m.id) && <EstimateBadge est={estimates.get(m.id) as Estimate} yes={m.yes} compact />}
               <Change v={m.change24h} />
               <span className="font-bold w-10 text-right">{pct(m.yes)}</span>
               <span className="chip-yes rounded px-1.5 py-0.5 text-[10px] font-bold">Yes</span>

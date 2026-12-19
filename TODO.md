@@ -22,7 +22,9 @@ Working list for PolyWatch. Check items off with a date; add follow-ups as they 
 - [ ] Daily LMArena leaderboard snapshot (feeds the best-model forecast): moved to step 3, where the agent reads it.
 
 ## Step 3: twice-daily agent reads
-- [ ] 8 AM and 8 PM Nairobi: one agent per area writes own probability, edge, confidence and cited evidence per market; dashboard ranks by edge.
+- [x] 2026-12-19 Six analysts + strategist brief on Claude Opus 5.5 (web search, strict submit tool), edge ranking with LEAN/PASS, next-month LMArena forecast, estimates on cards and drawer, scheduler at 08:00/20:00 Nairobi, RUN NOW and `npm run insights`.
+- [ ] **First live run.** Built without Anthropic credentials in the build sandbox: the agent loop is tested with a fake client only. Check the first real run's cost and quality, and tune `INSIGHTS_MAX_SEARCHES` / effort.
+- [ ] Prompt caching across analysts: confirm `cache_read_input_tokens` > 0 on the first real run (the shared system prompt may be under the minimum cacheable size).
 
 ## Step 4: track record
 - [ ] Log every call and its resolution; calibration (Brier) score; portfolio returns over time.

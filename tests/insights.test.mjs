@@ -1,0 +1,129 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+
+import { analystPrompt, derive, marketsFor, nextSlot, readSubmission, slotKey, SUBMIT_SCHEMA } from '../src/lib/insights.ts';
+import { runUntilSubmit } from '../src/lib/insightsRun.ts';
+
+const NOW = Date.parse('2026-12-19T12:00:00Z');
+const mkt = (id, yes, over = {}) => ({
+  id, question: `Q${id}?`, slug: `q${id}`, label: `M${id}`,
+  outcomes: [{ label: 'Yes', price: yes }, { label: 'No', price: 1 - yes }],
+  yes, endDate: '2026-12-31T00:00:00Z', volume: 0, volume24hr: 1000, liquidity: 10000,
+  change24h: 0.02, change7d: null, bestBid: null, bestAsk: null, closed: false, ...over,
+});
+const ev = (id, watchlist, markets) => ({ id, slug: `ev-${id}`, title: `Event ${id}`, description: 'Resolves YES if X.', resolutionSource: '', watchlist, markets });
+
+test('derive: edge, side, EV and the lean threshold', () => {
+  const a = derive(0.7, 0.6, 'medium');
+  assert.ok(Math.abs(a.edge - 0.1) < 1e-9);
+  assert.equal(a.signal, 'LEAN YES');
+  assert.equal(a.side, 'Yes');
+  assert.ok(Math.abs(a.ev - (0.7 / 0.6 - 1)) < 1e-9);
+
+  const b = derive(0.2, 0.3, 'high');
+  assert.equal(b.signal, 'LEAN NO');
+  assert.equal(b.side, 'No');
+  assert.ok(Math.abs(b.sidePrice - 0.7) < 1e-9);
+  assert.ok(Math.abs(b.ev - (0.8 / 0.7 - 1)) < 1e-9);
+
+  assert.equal(derive(0.63, 0.6, 'high').signal, 'PASS'); // 3 points is noise
+  assert.equal(derive(0.9, 0.6, 'low').signal, 'PASS'); // low confidence never leans
+  assert.equal(derive(0.85, 0.99, 'high').signal, 'PASS'); // No at 1¢ is a long shot, not a lean
+  assert.ok(derive(0.8, 0.6, 'high').score > derive(0.8, 0.6, 'medium').score);
+});
+
+test('readSubmission keeps only known markets, clamps and cleans', () => {
+  const picks = [{ event: ev('a', 'releases', [mkt('1', 0.4)]), market: mkt('1', 0.4) }, { event: ev('b', 'releases', [mkt('2', 0.5)]), market: mkt('2', 0.5) }];
+  const r = readSubmission(
+    {
+      estimates: [
+        { market_id: '1', probability: 0.995, confidence: 'high', rationale: ' r ', key_risk: 'k', evidence: [{ title: 't', url: 'https://x.com/a' }, { title: 'bad', url: 'javascript:1' }] },
+        { market_id: '1', probability: 0.1, confidence: 'high', rationale: 'dup', key_risk: '', evidence: [] },
+        { market_id: '999', probability: 0.5, confidence: 'high', rationale: '', key_risk: '', evidence: [] },
+      ],
+      watchlist_summary: 'sum',
+      next_month_forecast: null,
+    },
+    picks,
+  );
+  assert.equal(r.estimates.length, 1);
+  assert.equal(r.estimates[0].probability, 0.99);
+  assert.equal(r.estimates[0].rationale, 'r');
+  assert.equal(r.estimates[0].priceAtRun, 0.4);
+  assert.deepEqual(r.estimates[0].evidence.map(e => e.url), ['https://x.com/a']);
+  assert.deepEqual(r.missing, ['2']);
+  assert.equal(r.forecast, undefined);
+  assert.equal(readSubmission({ estimates: [{ market_id: '2', probability: 55, confidence: '??' }] }, picks).estimates[0].probability, 0.55);
+});
+
+test('marketsFor picks the watchlist by priority and caps it; the prompt names every market', () => {
+  const events = [ev('a', 'releases', [mkt('1', 0.5, { liquidity: 100 }), mkt('2', 0.5, { liquidity: 900000 })]), ev('b', 'openai', [mkt('3', 0.5)])];
+  const picks = marketsFor(events, 'releases', NOW, 30, 1);
+  assert.deepEqual(picks.map(p => p.market.id), ['2']);
+  const prompt = analystPrompt('best-model', marketsFor(events, 'releases', NOW, 30), [], new Date(NOW));
+  assert.match(prompt, /market_id: 1/);
+  assert.match(prompt, /market_id: 2/);
+  assert.match(prompt, /January 2027/);
+});
+
+test('schedule slots in Nairobi time', () => {
+  const tz = 'Africa/Nairobi';
+  // 12:00 UTC = 15:00 Nairobi: the slot is 08:00 today, the next is 20:00 (17:00 UTC).
+  assert.equal(slotKey(NOW, ['08:00', '20:00'], tz), '2026-12-19 08:00');
+  assert.equal(nextSlot(NOW, ['08:00', '20:00'], tz), '2026-12-19T17:00:00.000Z');
+  // 03:00 UTC = 06:00 Nairobi: no slot yet today.
+  assert.equal(slotKey(Date.parse('2026-12-19T03:00:00Z'), ['08:00', '20:00'], tz), null);
+  assert.equal(nextSlot(NOW, ['bad'], tz), null);
+});
+
+test('the submit schema is strict-ready: every object closed and fully required', () => {
+  const walk = s => {
+    if (s.type === 'object') {
+      assert.equal(s.additionalProperties, false);
+      assert.deepEqual([...s.required].sort(), Object.keys(s.properties).sort());
+      Object.values(s.properties).forEach(walk);
+    }
+    if (s.items) walk(s.items);
+    if (s.anyOf) s.anyOf.forEach(walk);
+  };
+  walk(SUBMIT_SCHEMA);
+});
+
+function fakeClient(replies) {
+  const sent = [];
+  return {
+    sent,
+    beta: { messages: { stream: params => { sent.push(structuredClone(params)); const r = replies.shift(); return { finalMessage: async () => r }; } } },
+  };
+}
+const usage0 = () => ({ inputTokens: 0, outputTokens: 0, cacheReadTokens: 0, webSearches: 0 });
+const msg = (stop_reason, content, searches = 0) => ({
+  stop_reason, content, stop_details: null,
+  usage: { input_tokens: 10, output_tokens: 5, cache_creation_input_tokens: 0, cache_read_input_tokens: 2, server_tool_use: { web_search_requests: searches } },
+});
+const opts = { system: 's', prompt: 'p', toolName: 'submit_estimates', toolDescription: 'd', schema: SUBMIT_SCHEMA, webSearch: 3 };
+
+test('runUntilSubmit resumes pause_turn, nudges once, and returns the tool input', async () => {
+  const c = fakeClient([
+    msg('pause_turn', [{ type: 'server_tool_use', id: 's1', name: 'web_search', input: {} }], 1),
+    msg('end_turn', [{ type: 'text', text: 'thinking out loud' }], 1),
+    msg('tool_use', [{ type: 'tool_use', id: 't1', name: 'submit_estimates', input: { ok: 1 } }]),
+  ]);
+  const u = usage0();
+  assert.deepEqual(await runUntilSubmit(c, opts, u), { ok: 1 });
+  assert.equal(c.sent.length, 3);
+  assert.equal(c.sent[1].messages.at(-1).role, 'assistant'); // resumed with the paused turn, no extra user message
+  assert.equal(c.sent[2].messages.at(-1).role, 'user'); // one nudge
+  assert.equal(c.sent[0].tools[0].type, 'web_search_20260318');
+  assert.equal(c.sent[0].tools[1].strict, true);
+  assert.equal(c.sent[0].fallbacks, 'default');
+  assert.deepEqual(u, { inputTokens: 30, outputTokens: 15, cacheReadTokens: 6, webSearches: 2 });
+});
+
+test('runUntilSubmit fails on a refusal and after an ignored nudge', async () => {
+  await assert.rejects(runUntilSubmit(fakeClient([{ ...msg('refusal', []), stop_details: { category: 'cyber' } }]), opts, usage0()), /declined \(cyber\)/);
+  await assert.rejects(
+    runUntilSubmit(fakeClient([msg('end_turn', [{ type: 'text', text: 'a' }]), msg('end_turn', [{ type: 'text', text: 'b' }])]), { ...opts, webSearch: 0 }, usage0()),
+    /without calling submit_estimates/,
+  );
+});

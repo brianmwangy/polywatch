@@ -1,6 +1,6 @@
 {
   "name": "polywatch",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "private": true,
   "description": "PolyWatch: advisory dashboard for Polymarket tech/AI markets closing within a month. Public news as insight, positions tracked like a portfolio. Never places bets.",
   "license": "MIT",
@@ -10,13 +10,16 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "insights": "node --env-file-if-exists=.env.local scripts/insights.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.23.0",
     "@xmldom/xmldom": "^0.9.12",
     "next": "^16.4.6",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.3",

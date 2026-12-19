@@ -15,9 +15,10 @@ npm run build && npm start
 npm test           # unit tests (node --test)
 npm run lint
 npm run typecheck
+npm run insights   # one analyst run now, from the command line
 ```
 
-No API keys are needed except for X, which is optional. To use your X API plan, copy `.env.example` to `.env.local` and set `X_BEARER_TOKEN`. Without it, X shows as "off" on the News page and everything else still works.
+Polymarket and the news feeds need no API keys. Insights need Claude: run `ant auth login` once (or set `ANTHROPIC_API_KEY` in `.env.local`). X is optional. To use your X API plan, copy `.env.example` to `.env.local` and set `X_BEARER_TOKEN`. Without it, X shows as "off" on the News page and everything else still works.
 
 Reddit works the same way, with `REDDIT_CLIENT_ID` and `REDDIT_CLIENT_SECRET`. Reddit refuses anonymous reads from servers, and since November 2025 it approves new API keys by hand. Keys made before then still work. Without keys, Reddit shows as "off", not as a failure.
 
@@ -26,11 +27,24 @@ Reddit works the same way, with `REDDIT_CLIENT_ID` and `REDDIT_CLIENT_SECRET`. R
 | Page | What you get |
 |---|---|
 | **Markets** (`/`) | Every open Polymarket event in the AI and Tech sections (plus the watchlist tags below) with at least one market closing within 7, 14 or 30 days. Polymarket-style cards: a chance gauge and Yes/No prices for single markets, the top three outcomes with 24h moves for multi-outcome ones. Tabs per watchlist, search, sort by priority (default) / 24h volume / closing soonest / biggest 24h move. Side panels list what closes this week and the biggest 24h moves. Click a card for every market in the window, bid/ask, the resolution rules and source, and a form to log a paper position. |
+| **Insights** (`/insights`) | PolyWatch's own read. Six analysts (one per watchlist) each get their markets (up to 14, highest priority first), the latest headlines and up to 5 web searches, and give a probability, confidence, rationale, key risk and evidence links for each market. A strategist then writes the **desk brief** (top picks and the main risk). The page ranks markets by **edge** (PolyWatch probability minus the live price), with a **LEAN YES / LEAN NO / PASS** signal and the expected return per $1. Best model also gets a **next-month forecast** of the LMArena #1. Runs at 08:00 and 20:00 Nairobi time while the app is running, or on **RUN NOW** / `npm run insights`. PolyWatch estimates also appear on market cards and in each market's drawer. |
 | **Rankings** (`/rankings`) | Every market (one outcome of an event) ranked by **Priority**, **Surety**, **Probability** or **Payoff**, filterable by watchlist and minimum liquidity, with settled markets (favourite ≥ 97%) hidden by default. Rankings use Polymarket's own prices; they are not a forecast. |
 | **News** (`/news`) | One column per watchlist, newest first, from the sources below. Each headline is tagged **OFFICIAL** (the company itself), **RELEASE** (launch words) or **LEAK?** (rumour words such as "leaked", "spotted" or "imminent"), and you can filter by tag. A source-health list shows every feed as ok, down (with the error) or off. The Markets page side panel shows the latest news for the selected tab, and each market's drawer runs a **related news** search on that market's key words (for example "Claude Opus"). |
 | **Portfolio** (`/portfolio`) | Paper positions with entry price, current price for your side, cost, value and P&L, with totals. Stored in the browser (`localStorage`); Export / Import as JSON for backup. |
 
 A failed or partial Polymarket read is shown as a red **FEED PROBLEM** banner, never as an empty or calm board. A position that cannot be priced is shown as `—` and left out of the totals, never valued at zero.
+
+## Insights (agent reads)
+
+Engine: `src/lib/insightsRun.ts` (Claude API calls, files, schedule); prompts, schema, edge maths and schedule slots: `src/lib/insights.ts` (tested in `tests/insights.test.mjs`).
+
+- **Model**: `claude-opus-5-5` at effort `high` with adaptive thinking (change with `INSIGHTS_MODEL` / `INSIGHTS_EFFORT`). Server-side refusal fallback is on.
+- **How an analyst answers**: through a strict `submit_estimates` tool, so the answer always matches the schema. Unknown market ids, non-numbers and non-web links are dropped.
+- **Signal**: LEAN needs an edge of at least 5 points, medium or high confidence, and the side priced at 3¢ or more. Everything else is PASS.
+- **Saved runs**: `data/insights/runs/<time>.json` plus `latest.json` (git-ignored). Each estimate keeps the price at run time for the track record.
+- **Honest staleness**: a run older than 14 hours shows as STALE; a run with a failed analyst or feed shows as INCOMPLETE with the reasons.
+- **Cost**: each run shows its token use and an estimated dollar cost. With 6 analysts, up to 5 searches each, plus the brief, expect roughly $1-3 a run on Opus 5.5, or about $60-180 a month at two runs a day. Lower `INSIGHTS_MAX_SEARCHES` or use `INSIGHTS_MODEL=claude-sonnet-5-5` to spend less.
+- **Schedule**: the Next server checks every minute and runs once per slot (`INSIGHTS_TIMES`, `INSIGHTS_TZ`), at most two hours late; it never runs when there are no credentials or `INSIGHTS_SCHEDULE=off`. The app must be running (`npm start`) at those times.
 
 ## Rankings
 
@@ -84,6 +98,7 @@ Gamma serves `/events` pages above 50 items gzip-only; the routes send `Accept-E
 | `GET /api/markets?days=30` | `MarketsResponse`: events with markets closing within `days` (1-90), `sourceOk`, `error` |
 | `GET /api/prices?ids=1,2` | `PricesResponse`: current state of those markets, open or closed |
 | `GET /api/news?watchlist=<id>` | `NewsResponse`: news for one watchlist (or all when omitted), with per-source status and `sourceOk` |
+| `GET /api/insights` / `POST /api/insights` | Latest run, running flag and schedule / start a run now (same-origin only) |
 | `GET /api/news?q=<words>` | `NewsResponse`: a targeted Google News and Hacker News search for one market |
 
 Shapes are in `src/lib/types.ts`.
@@ -93,7 +108,7 @@ Shapes are in `src/lib/types.ts`.
 1. ✅ App shell, live tech/AI markets closing within 30 days, paper portfolio.
 1b. ✅ Rankings: priority, surety, probability, payoff; tweet-count markets dropped.
 2. ✅ News feeds per watchlist: lab newsrooms, Google News, Hacker News, Reddit, Hugging Face, and X (your plan, optional). Related news per market. (LMArena snapshots move to step 3.)
-3. Twice-daily agent reads (8 AM and 8 PM Nairobi): own probability vs market price, edge, confidence and cited evidence, ranked by edge. Next-month forecast for the best-model markets.
+3. ✅ Twice-daily agent reads (8 AM and 8 PM Nairobi): own probability vs market price, edge, confidence and cited evidence, ranked by edge; desk brief; next-month forecast for best model.
 4. Track record: every call and its resolution, calibration score and portfolio returns.
 
 See `TODO.md` for the working list.

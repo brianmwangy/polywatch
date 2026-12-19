@@ -103,3 +103,65 @@ export interface NewsResponse {
   sourceOk: boolean;
   error?: string;
 }
+
+export type Confidence = 'low' | 'medium' | 'high';
+
+/** One analyst's estimate for one market, as saved in a run. */
+export interface Estimate {
+  marketId: string;
+  eventSlug: string;
+  eventTitle: string;
+  label: string;
+  watchlist: WatchlistId;
+  /** PolyWatch's probability that the market resolves Yes, 0..1. */
+  probability: number;
+  confidence: Confidence;
+  rationale: string;
+  keyRisk: string;
+  evidence: { title: string; url: string }[];
+  /** Polymarket's Yes price when the estimate was made (for the track record). */
+  priceAtRun: number;
+  endDate: string | null;
+}
+
+export interface NextMonthForecast {
+  /** What the forecast is about, e.g. "LMArena text #1 at end of January 2027". */
+  question: string;
+  picks: { name: string; probability: number }[];
+  reasoning: string;
+}
+
+export interface AnalystReport {
+  watchlist: WatchlistId;
+  summary: string;
+  ok: boolean;
+  error?: string;
+  forecast?: NextMonthForecast;
+  marketsSent: number;
+}
+
+/** One full run of the analysts, saved to data/insights/runs/<id>.json. */
+export interface InsightsRun {
+  id: string;
+  startedAt: string;
+  finishedAt: string;
+  trigger: 'schedule' | 'manual' | 'cli';
+  model: string;
+  estimates: Estimate[];
+  analysts: AnalystReport[];
+  brief: { headline: string; picks: { marketId: string; why: string }[]; watchOut: string } | null;
+  usage: { inputTokens: number; outputTokens: number; cacheReadTokens: number; webSearches: number; estCostUsd: number };
+  /** Some analysts failed or a feed was down: the run is incomplete. */
+  complete: boolean;
+  problems: string[];
+}
+
+/** GET /api/insights */
+export interface InsightsResponse {
+  run: InsightsRun | null;
+  running: boolean;
+  /** Why runs cannot happen here (no Anthropic credentials), if so. */
+  disabled?: string;
+  schedule: { times: string[]; timeZone: string; enabled: boolean; next: string | null };
+  error?: string;
+}

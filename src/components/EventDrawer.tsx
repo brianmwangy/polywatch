@@ -7,7 +7,8 @@ import { cents, closesIn, pct, polymarketUrl, pts, usd } from '@/lib/format';
 import { useFeed, useNow, usePortfolio } from '@/lib/hooks';
 import { eventQuery } from '@/lib/query';
 import NewsList from './NewsList';
-import type { NewsResponse } from '@/lib/types';
+import type { Estimate, NewsResponse } from '@/lib/types';
+import EstimateBadge from './EstimateBadge';
 
 function LogPosition({ event, market, onDone }: { event: PwEvent; market: PwMarket; onDone: () => void }) {
   const { add } = usePortfolio();
@@ -101,7 +102,15 @@ function LogPosition({ event, market, onDone }: { event: PwEvent; market: PwMark
   );
 }
 
-export default function EventDrawer({ event, onClose }: { event: PwEvent; onClose: () => void }) {
+export default function EventDrawer({
+  event,
+  onClose,
+  estimates,
+}: {
+  event: PwEvent;
+  onClose: () => void;
+  estimates?: Map<string, Estimate>;
+}) {
   const [logging, setLogging] = useState<string | null>(null);
   const [saved, setSaved] = useState<string | null>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -184,6 +193,12 @@ export default function EventDrawer({ event, onClose }: { event: PwEvent; onClos
                   {logging === m.id ? 'CANCEL' : 'LOG'}
                 </button>
               </div>
+              {estimates?.get(m.id) && (
+                <div className="mt-1.5 text-[11px] leading-snug">
+                  <EstimateBadge est={estimates.get(m.id) as Estimate} yes={m.yes} />
+                  <span className="ml-2 text-(--text-secondary)">{estimates.get(m.id)?.rationale}</span>
+                </div>
+              )}
               {logging === m.id && (
                 <LogPosition
                   event={event}

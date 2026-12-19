@@ -9,7 +9,7 @@ import { useFeed, useNow, usePortfolio } from '@/lib/hooks';
 import { countByWatchlist, sortEvents, type SortKey } from '@/lib/polymarket';
 import { WATCHLISTS, type WatchlistId } from '@/lib/watchlists';
 import { eventPriority } from '@/lib/rank';
-import type { MarketsResponse, NewsResponse, PwEvent } from '@/lib/types';
+import type { InsightsResponse, MarketsResponse, NewsResponse, PwEvent } from '@/lib/types';
 import { closesIn, pct, pts, usd } from '@/lib/format';
 
 const WINDOWS = [7, 14, 30];
@@ -45,6 +45,8 @@ export default function MarketsPage() {
   const news = useFeed<NewsResponse>(newsUrl, 120_000);
 
   const events = useMemo(() => data?.events ?? [], [data]);
+  const insights = useFeed<InsightsResponse>('/api/insights', 300_000);
+  const estimates = useMemo(() => new Map((insights.data?.run?.estimates ?? []).map(e => [e.marketId, e])), [insights.data]);
   const counts = useMemo(() => countByWatchlist(events), [events]);
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -160,7 +162,7 @@ export default function MarketsPage() {
                   {error ? 'Markets could not be loaded.' : `No markets in this watchlist close within ${days} days.`}
                 </div>
               )
-              : shown.map(e => <EventCard key={e.id} event={e} now={now} onOpen={(ev: PwEvent) => setOpenId(ev.id)} />)}
+              : shown.map(e => <EventCard key={e.id} event={e} now={now} estimates={estimates} onOpen={(ev: PwEvent) => setOpenId(ev.id)} />)}
         </section>
 
         {/* Side panels, IRONSIGHT-style */}
@@ -233,7 +235,7 @@ export default function MarketsPage() {
         </aside>
       </div>
 
-      {open && <EventDrawer event={open} onClose={closeDrawer} />}
+      {open && <EventDrawer event={open} onClose={closeDrawer} estimates={estimates} />}
     </main>
   );
 }

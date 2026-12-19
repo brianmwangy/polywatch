@@ -74,22 +74,23 @@ test('classify puts releases and leaderboards ahead of company tags', () => {
   assert.equal(classify('#1 AI lab by OpenRouter market share week of December 14?', ['537']), 'best-model');
   assert.equal(classify('Jensen Huang divorce by...?', ['106565']), 'jensen');
   assert.equal(classify('SpaceX Starship Flight Test 16?', ['63']), 'spacex');
-  assert.equal(classify('Elon Musk # of tweets December 19-26?', ['282']), 'musk');
   assert.equal(classify('Something on Tesla stock', ['728']), 'musk');
   assert.equal(classify('Will P vs BQP be solved by...?', ['439']), 'other');
 });
 
-test('a narrow-tag event no watchlist claims is dropped; AI-section ones stay', () => {
+test('tweet-count markets are dropped; unclaimed narrow-tag events too; AI-section ones stay', () => {
   const out = buildEvents(
     [
-      event({ id: 'trump', title: 'Donald Trump # tweets December 19 - 26?', tags: [{ id: '972' }] }),
-      event({ id: 'elon', title: 'Elon Musk # tweets December 19 - 26?', tags: [{ id: '972' }] }),
+      event({ id: 'elon', title: 'Elon Musk # tweets December 19 - 26?', tags: [{ id: '282' }] }),
+      event({ id: 'policy', title: 'U.S. enacts AI safety bill by...', tags: [{ id: '537' }] }),
+      event({ id: 'pardon', title: 'Who will Trump pardon before 2027?', tags: [{ id: '106565' }] }),
+      event({ id: 'tesla', title: 'Tesla Roadster delivered by...?', tags: [{ id: '728' }] }),
       event({ id: 'pvsnp', title: 'P vs NP proven by...?', tags: [{ id: '439' }] }),
     ],
     NOW,
     30,
   );
-  assert.deepEqual(out.map(e => [e.id, e.watchlist]), [['elon', 'musk'], ['pvsnp', 'other']]);
+  assert.deepEqual(out.map(e => [e.id, e.watchlist]), [['tesla', 'musk'], ['pvsnp', 'other']]);
 });
 
 test('sortEvents orders by volume, close and move', () => {

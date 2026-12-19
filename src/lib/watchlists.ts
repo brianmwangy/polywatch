@@ -45,7 +45,7 @@ export const WATCHLISTS: Watchlist[] = [
   {
     id: 'musk',
     label: 'Elon Musk',
-    blurb: 'Musk markets: weekly tweet counts (countable from X), xAI / Grok and Tesla.',
+    blurb: 'Musk markets: xAI / Grok, Tesla, his companies and net worth (tweet-count markets left out).',
     tagIds: ['282', '101866', '728'],
     pattern: /\belon\b|\bmusk\b|\bxai\b|\bgrok\b|\btesla\b/i,
   },
@@ -60,7 +60,7 @@ export const WATCHLISTS: Watchlist[] = [
     id: 'jensen',
     label: 'Jensen / NVIDIA',
     blurb: 'Jensen Huang and NVIDIA markets, plus GPU rental prices.',
-    tagIds: ['106565', '1330'],
+    tagIds: ['1330'],
     pattern: /jensen|nvidia|\b[abh]\d{2,3}\b.*rental|gpu rental/i,
   },
   {
@@ -76,18 +76,25 @@ export const WATCHLISTS: Watchlist[] = [
 export const SECTION_TAG_IDS = ['439' /* AI */, '1401' /* Tech */];
 
 /**
- * Read only for the events a watchlist pattern claims: "Tweet Markets" (972)
- * holds the Elon Musk tweet-count markets but also everyone else's, and the
- * OpenAI tag (537) is mostly general AI policy.
+ * Read only for the events a watchlist pattern claims: the OpenAI tag (537)
+ * is mostly general AI policy, and the Jensen Huang tag (106565) also holds
+ * events where he is one option among many ("Who will Trump pardon?").
  */
-export const NARROW_TAG_IDS = ['972', '537'];
+export const NARROW_TAG_IDS = ['537', '106565'];
+
+/**
+ * Markets the owner chose not to follow (2026-12-19): tweet-count markets.
+ * Dropped whatever tag they arrive under.
+ */
+export const EXCLUDE_PATTERN = /#\s*(of\s*)?tweets|\btweet count/i;
 
 export function allTagIds(): string[] {
   return [...new Set([...SECTION_TAG_IDS, ...WATCHLISTS.flatMap(w => w.tagIds), ...NARROW_TAG_IDS])];
 }
 
-/** An event stays if a watchlist claims it or it sits in Polymarket's AI / Tech sections. */
-export function keepEvent(watchlistId: WatchlistId, tagIds: string[]): boolean {
+/** An event stays if it is not excluded and a watchlist claims it or it sits in Polymarket's AI / Tech sections. */
+export function keepEvent(title: string, watchlistId: WatchlistId, tagIds: string[]): boolean {
+  if (EXCLUDE_PATTERN.test(title)) return false;
   return watchlistId !== 'other' || tagIds.some(t => SECTION_TAG_IDS.includes(t));
 }
 

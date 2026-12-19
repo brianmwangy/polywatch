@@ -101,7 +101,8 @@ export function inWindow(m: PwMarket, now: number, windowMs: number): boolean {
  * Gamma events → PolyWatch events: only the markets that close within
  * `days`, events with none dropped, each event put on a watchlist.
  * Events arrive once per tag queried, so they are de-duplicated by id, and
- * an event from a narrow tag that no watchlist claims is dropped.
+ * an event from a narrow tag that no watchlist claims, or that matches
+ * EXCLUDE_PATTERN (tweet counts), is dropped.
  */
 export function buildEvents(raw: GammaEvent[], now: number, days: number): PwEvent[] {
   const seen = new Set<string>();
@@ -118,7 +119,7 @@ export function buildEvents(raw: GammaEvent[], now: number, days: number): PwEve
     const firstClose = Math.min(...markets.map(m => Date.parse(m.endDate as string)));
     const tagIds = (e.tags ?? []).map(t => String(t.id));
     const wl = classify(e.title, tagIds);
-    if (!keepEvent(wl, tagIds)) continue;
+    if (!keepEvent(e.title, wl, tagIds)) continue;
     out.push({
       id: String(e.id),
       slug: e.slug,

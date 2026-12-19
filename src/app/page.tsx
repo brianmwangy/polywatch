@@ -6,11 +6,14 @@ import EventDrawer from '@/components/EventDrawer';
 import { useFeed, useNow, usePortfolio } from '@/lib/hooks';
 import { countByWatchlist, sortEvents, type SortKey } from '@/lib/polymarket';
 import { WATCHLISTS, type WatchlistId } from '@/lib/watchlists';
+import { eventPriority } from '@/lib/rank';
 import type { MarketsResponse, PwEvent } from '@/lib/types';
 import { closesIn, pct, pts, usd } from '@/lib/format';
 
 const WINDOWS = [7, 14, 30];
-const SORTS: { id: SortKey; label: string }[] = [
+type GridSort = SortKey | 'priority';
+const SORTS: { id: GridSort; label: string }[] = [
+  { id: 'priority', label: 'Priority' },
   { id: 'volume', label: '24h volume' },
   { id: 'closing', label: 'Closing soonest' },
   { id: 'mover', label: 'Biggest 24h move' },
@@ -31,7 +34,7 @@ export default function MarketsPage() {
   const now = useNow(30_000);
   const [days, setDays] = useState(30);
   const [tab, setTab] = useState<WatchlistId | 'all'>('all');
-  const [sort, setSort] = useState<SortKey>('volume');
+  const [sort, setSort] = useState<GridSort>('priority');
   const [query, setQuery] = useState('');
   const [openId, setOpenId] = useState<string | null>(null);
   const { data, loading, error, lastUpdated } = useFeed<MarketsResponse>(`/api/markets?days=${days}`, 120_000);
@@ -44,8 +47,10 @@ export default function MarketsPage() {
     const list = events.filter(
       e => (tab === 'all' || e.watchlist === tab) && (!q || e.title.toLowerCase().includes(q) || e.markets.some(m => m.label.toLowerCase().includes(q))),
     );
-    return sortEvents(list, sort);
-  }, [events, tab, sort, query]);
+    if (sort !== 'priority') return sortEvents(list, sort);
+    const score = new Map(list.map(e => [e.id, eventPriority(e, now, days)]));
+    return [...list].sort((a, b) => (score.get(b.id) ?? 0) - (score.get(a.id) ?? 0));
+  }, [events, tab, sort, query, now, days]);
 
   const closingWeek = events.filter(e => Date.parse(e.closesAt) - now <= 7 * 86_400_000);
   const volume24 = events.reduce((s, e) => s + e.volume24hr, 0);
@@ -114,7 +119,7 @@ export default function MarketsPage() {
           />
           <select
             value={sort}
-            onChange={e => setSort(e.target.value as SortKey)}
+            onChange={e => setSort(e.target.value as GridSort)}
             className="bg-(--bg-panel) border border-(--border-color) rounded-md px-2 py-1.5"
             aria-label="Sort"
           >

@@ -14,7 +14,8 @@ Advisory dashboard for Polymarket tech/AI markets closing within a month (watchl
 - Gamma `/events` pages above 50 items are gzip-only: always send `Accept-Encoding: gzip`.
 - Gamma `/markets?id=` returns open markets only unless `closed=true`; `fetchMarketsById` asks for both.
 - Lib files import each other with `.ts` extensions so `node --test` can load them directly.
-- Watchlist rules live in `src/lib/watchlists.ts`; add a classification test in `tests/polymarket.test.mjs` when changing a pattern.
+- Watchlist rules live in `src/lib/watchlists.ts`; add a classification test in `tests/polymarket.test.mjs` when changing a pattern. Tweet-count markets are excluded at the owner's request (2026-12-19).
+- Rankings (`src/lib/rank.ts`) use Polymarket's numbers only and must say they are not a forecast; PolyWatch's own probability/edge is a separate, later ranking.
 
 ## Commands
 ```bash
@@ -26,9 +27,9 @@ npm run typecheck # tsc 7 (@typescript/native); `typescript` is aliased to @type
 
 ## Structure
 ```
-src/app/            pages (/ markets, /portfolio) and api/ (markets, prices)
+src/app/            pages (/ markets, /rankings, /portfolio) and api/ (markets, prices)
 src/components/     Header, EventCard, EventDrawer, ModeToggle
-src/lib/            polymarket.ts (Gamma client + pure helpers), watchlists.ts, portfolio.ts, types.ts, hooks.ts, format.ts
+src/lib/            polymarket.ts (Gamma client + pure helpers), watchlists.ts, rank.ts, portfolio.ts, types.ts, hooks.ts, format.ts
 tests/              node:test suites
 ```
 

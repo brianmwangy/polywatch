@@ -28,4 +28,6 @@ Working list for PolyWatch. Check items off with a date; add follow-ups as they 
 - [ ] Prompt caching across analysts: confirm `cache_read_input_tokens` > 0 on the first real run (the shared system prompt may be under the minimum cacheable size).
 
 ## Step 4: track record
-- [ ] Log every call and its resolution; calibration (Brier) score; portfolio returns over time.
+- [x] 2026-12-19 `/track`: final call per market scored against the market price at that run (Brier, skill, hit rate), calibration buckets, paper leans ($1 on the first LEAN), by engine and watchlist. Pure scoring in `src/lib/track.ts` (tests/track.test.mjs).
+- [ ] Portfolio returns over time: the portfolio lives in the browser (localStorage), so a history needs saved snapshots. Add if wanted.
+- [ ] Revisit LEAN thresholds (MIN_EDGE, confidence) once 30+ leans have resolved.

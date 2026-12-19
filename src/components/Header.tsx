@@ -8,6 +8,7 @@ const NAV = [
   { href: '/', label: 'MARKETS' },
   { href: '/insights', label: 'INSIGHTS' },
   { href: '/rankings', label: 'RANKINGS' },
+  { href: '/track', label: 'TRACK RECORD' },
   { href: '/news', label: 'NEWS' },
   { href: '/portfolio', label: 'PORTFOLIO' },
 ];

@@ -1,6 +1,6 @@
 # PolyWatch
 
-An advisory dashboard for **Polymarket's tech and AI markets that close within a month**. It reads live odds, sorts them into watchlists, and tracks a paper portfolio. Later steps add news feeds and twice-daily agent reads that put PolyWatch's own probability next to the market's.
+An advisory dashboard for **Polymarket's tech and AI markets that close within a month**. It reads live odds, sorts them into watchlists, and tracks a paper portfolio. It adds news feeds per watchlist, twice-daily agent reads that put PolyWatch's own probability next to the market's, and a track record that scores those calls once the markets resolve.
 
 **PolyWatch never places bets.** It advises and records; every position is logged by hand. Nothing here is financial advice.
 
@@ -28,6 +28,7 @@ Reddit works the same way, with `REDDIT_CLIENT_ID` and `REDDIT_CLIENT_SECRET`. R
 |---|---|
 | **Markets** (`/`) | Every open Polymarket event in the AI and Tech sections (plus the watchlist tags below) with at least one market closing within 7, 14 or 30 days. Polymarket-style cards: a chance gauge and Yes/No prices for single markets, the top three outcomes with 24h moves for multi-outcome ones. Tabs per watchlist, search, sort by priority (default) / 24h volume / closing soonest / biggest 24h move. Side panels list what closes this week and the biggest 24h moves. Click a card for every market in the window, bid/ask, the resolution rules and source, and a form to log a paper position. |
 | **Insights** (`/insights`) | PolyWatch's own read. Six analysts (one per watchlist) each get their markets (up to 14, highest priority first), the latest headlines and up to 5 web searches, and give a probability, confidence, rationale, key risk and evidence links for each market. A strategist then writes the **desk brief** (top picks and the main risk). The page ranks markets by **edge** (PolyWatch probability minus the live price), with a **LEAN YES / LEAN NO / PASS** signal and the expected return per $1. Best model also gets a **next-month forecast** of the LMArena #1. Runs at 08:00 and 20:00 Nairobi time while the app is running, or on **RUN NOW** / `npm run insights`. PolyWatch estimates also appear on market cards and in each market's drawer. |
+| **Track record** (`/track`) | How PolyWatch's calls did. Each market is scored once, on the **last call before it resolved**, against Polymarket's own price at that same run: **Brier** score (squared error) for PolyWatch and for the market, **skill** (1 - Brier / market Brier; above 0 beats the market), hit rate, a **calibration** table (when PolyWatch says 30-40%, how often was it Yes?), and **paper leans** ($1 on the first LEAN per market at that run's price: wins, losses, ROI, open leans marked at the live price). Broken down **by engine** (Claude vs your Ollama model) and **by watchlist**, with every call listed. A market counts as resolved only once it is closed and its price has settled to 1 or 0. |
 | **Rankings** (`/rankings`) | Every market (one outcome of an event) ranked by **Priority**, **Surety**, **Probability** or **Payoff**, filterable by watchlist and minimum liquidity, with settled markets (favourite ≥ 97%) hidden by default. Rankings use Polymarket's own prices; they are not a forecast. |
 | **News** (`/news`) | One column per watchlist, newest first, from the sources below. Each headline is tagged **OFFICIAL** (the company itself), **RELEASE** (launch words) or **LEAK?** (rumour words such as "leaked", "spotted" or "imminent"), and you can filter by tag. A source-health list shows every feed as ok, down (with the error) or off. The Markets page side panel shows the latest news for the selected tab, and each market's drawer runs a **related news** search on that market's key words (for example "Claude Opus"). |
 | **Portfolio** (`/portfolio`) | Paper positions with entry price, current price for your side, cost, value and P&L, with totals. Stored in the browser (`localStorage`); Export / Import as JSON for backup. |
@@ -104,6 +105,7 @@ Gamma serves `/events` pages above 50 items gzip-only; the routes send `Accept-E
 | `GET /api/prices?ids=1,2` | `PricesResponse`: current state of those markets, open or closed |
 | `GET /api/news?watchlist=<id>` | `NewsResponse`: news for one watchlist (or all when omitted), with per-source status and `sourceOk` |
 | `GET /api/insights` / `POST /api/insights` | Latest run, running flag and schedule / start a run now (same-origin only) |
+| `GET /api/track` | Every saved run scored against the markets' current state (settled markets are cached per server process) |
 | `GET /api/news?q=<words>` | `NewsResponse`: a targeted Google News and Hacker News search for one market |
 
 Shapes are in `src/lib/types.ts`.

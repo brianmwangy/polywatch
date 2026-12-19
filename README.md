@@ -19,6 +19,8 @@ npm run typecheck
 
 No API keys are needed except for X, which is optional. To use your X API plan, copy `.env.example` to `.env.local` and set `X_BEARER_TOKEN`. Without it, X shows as "off" on the News page and everything else still works.
 
+Reddit works the same way, with `REDDIT_CLIENT_ID` and `REDDIT_CLIENT_SECRET`. Reddit refuses anonymous reads from servers, and since November 2025 it approves new API keys by hand. Keys made before then still work. Without keys, Reddit shows as "off", not as a failure.
+
 ## What it does today
 
 | Page | What you get |
@@ -65,8 +67,8 @@ Defined in `src/lib/watchlists.ts`. An event goes to the first watchlist whose t
 | Newsrooms (RSS): OpenAI, Google AI blog, Google DeepMind, NVIDIA Newsroom, NVIDIA Blog | Official announcements | 15-30 min |
 | Google News RSS search per watchlist (also covers Anthropic, xAI and SpaceX, which have no feed) | Press coverage | 10 min |
 | Hacker News (Algolia API): stories from the last 2 days with 30+ points, sorted by keyword | Tech community | 10 min |
-| Reddit (RSS): r/LocalLLaMA, r/singularity, r/OpenAI, r/spacex, r/nvidia, r/teslamotors | Community, early leaks | 15 min |
-| Hugging Face API: newest models from openai, google, meta-llama, deepseek-ai, Qwen, mistralai, xai-org, nvidia | Open-weight releases | 30 min |
+| Hugging Face API: trending models, plus the newest from openai, google, meta-llama, deepseek-ai, Qwen, mistralai, xai-org, nvidia | Open-weight releases | 30 min |
+| Reddit API (optional, your keys): r/LocalLLaMA, r/singularity, r/OpenAI, r/spacex, r/nvidia, r/teslamotors | Community, early leaks | 15 min |
 | X API v2 recent search (your key): lab, company and leak-tracker accounts per watchlist (`X_ACCOUNTS` in `src/lib/sources.ts`) | Leaks, first-party posts | `X_REFRESH_MINUTES`, default 180 |
 
 Sources are listed in `src/lib/sources.ts`. The server caches each one for its refresh time, so the pages can poll without hitting the upstream every time. A failing source keeps showing its last good items, marked as down, and is retried every minute.

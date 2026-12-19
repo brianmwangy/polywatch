@@ -4,7 +4,8 @@
 // Lives in the Next server process; a restart starts it empty.
 
 import { fetchSource, mergeNews } from './news.ts';
-import { SOURCES, xSources, type Source } from './sources.ts';
+import { KEYED_KINDS, SOURCES, xSources, type Source } from './sources.ts';
+import type { RedditCreds } from './news.ts';
 import type { NewsItem, NewsResponse, SourceStatus } from './types.ts';
 import type { WatchlistId } from './watchlists.ts';
 
@@ -33,6 +34,18 @@ export function xToken(): string | undefined {
   return process.env.X_BEARER_TOKEN?.trim() || undefined;
 }
 
+export function redditCreds(): RedditCreds | undefined {
+  const clientId = process.env.REDDIT_CLIENT_ID?.trim();
+  const clientSecret = process.env.REDDIT_CLIENT_SECRET?.trim();
+  return clientId && clientSecret ? { clientId, clientSecret } : undefined;
+}
+
+function configured(src: Source): boolean {
+  if (src.kind === 'x') return Boolean(xToken());
+  if (src.kind === 'reddit') return Boolean(redditCreds());
+  return true;
+}
+
 export function xRefreshMin(): number {
   const n = Number(process.env.X_REFRESH_MINUTES);
   return Number.isFinite(n) && n >= 15 ? n : 180;
@@ -48,7 +61,7 @@ async function load(key: string, src: Source, query?: string): Promise<Entry> {
   if (had && Date.now() - had.at < ttl) return had;
   const running = inflight.get(key);
   if (running) return running;
-  const p = fetchSource(src, { xToken: xToken(), query })
+  const p = fetchSource(src, { xToken: xToken(), reddit: redditCreds(), query })
     .then(items => ({ at: Date.now(), items }))
     .catch((err: unknown): Entry => ({
       at: Date.now(),
@@ -66,11 +79,10 @@ async function load(key: string, src: Source, query?: string): Promise<Entry> {
 }
 
 async function collect(pairs: { key: string; src: Source; query?: string }[]): Promise<NewsResponse> {
-  const hasX = Boolean(xToken());
   const results = await Promise.all(
     pairs.map(async ({ key, src, query }) => {
-      if (src.kind === 'x' && !hasX) {
-        const status: SourceStatus = { id: src.id, name: src.name, kind: src.kind, state: 'off', error: 'X_BEARER_TOKEN not set', count: 0, fetchedAt: null };
+      if (!configured(src)) {
+        const status: SourceStatus = { id: src.id, name: src.name, kind: src.kind, state: 'off', error: KEYED_KINDS[src.kind], count: 0, fetchedAt: null };
         return { items: [] as NewsItem[], status };
       }
       const e = await load(key, src, query);

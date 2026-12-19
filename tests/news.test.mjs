@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { classifyNews, flagsFor, mergeNews, parseFeed, parseHn, parseHuggingFace, parseX } from '../src/lib/news.ts';
+import { classifyNews, fetchSource, flagsFor, mergeNews, parseFeed, parseHn, parseHuggingFace, parseReddit, parseX } from '../src/lib/news.ts';
 import { eventQuery } from '../src/lib/query.ts';
 import { xQuery } from '../src/lib/sources.ts';
 
@@ -79,6 +79,28 @@ test('parseHuggingFace and parseX', () => {
   assert.ok(x[0].watchlists.includes('musk') && x[0].flags.includes('release'));
   assert.deepEqual(parseX({ meta: { result_count: 0 } }, src({ kind: 'x' })), []);
   assert.throws(() => parseX({ title: 'Unauthorized', detail: 'Unauthorized' }, src({ kind: 'x' })), /Unauthorized/);
+});
+
+test('parseReddit reads the JSON listing and skips pinned posts', () => {
+  const json = {
+    data: {
+      children: [
+        { data: { id: 'a', title: 'Pinned rules', permalink: '/r/LocalLLaMA/a', stickied: true } },
+        { data: { id: 'b', title: 'Qwen 4 weights leaked?', permalink: '/r/LocalLLaMA/b', created_utc: 1766131200, score: 812, author: 'x' } },
+      ],
+    },
+  };
+  const out = parseReddit(json, src({ kind: 'reddit', watchlists: ['releases'] }));
+  assert.deepEqual(out.map(n => n.id), ['reddit:b']);
+  assert.equal(out[0].url, 'https://www.reddit.com/r/LocalLLaMA/b');
+  assert.equal(out[0].publishedAt, '2025-12-19T08:00:00.000Z');
+  assert.ok(out[0].flags.includes('leak'));
+  assert.throws(() => parseReddit({}, src()), /Reddit/);
+});
+
+test('keyed sources refuse to run without their keys', async () => {
+  await assert.rejects(fetchSource(src({ kind: 'reddit', target: 'spacex' })), /REDDIT_CLIENT_ID/);
+  await assert.rejects(fetchSource(src({ kind: 'x', target: 'q' })), /X_BEARER_TOKEN/);
 });
 
 test('classifyNews and flagsFor', () => {

@@ -16,7 +16,7 @@ Advisory dashboard for Polymarket tech/AI markets closing within a month (watchl
 - Lib files import each other with `.ts` extensions so `node --test` can load them directly.
 - Watchlist rules live in `src/lib/watchlists.ts`; add a classification test in `tests/polymarket.test.mjs` when changing a pattern. Tweet-count markets are excluded at the owner's request (2026-12-19).
 - News sources live in `src/lib/sources.ts`; parsers in `src/lib/news.ts` are pure and tested against fixtures (`tests/news.test.mjs`). `src/lib/newsCache.ts` caches each source for its `ttlMin` and keeps a failing source's last items while marking it down. `src/lib/query.ts` stays free of server imports because the drawer uses it in the browser.
-- X is optional: `X_BEARER_TOKEN` in `.env.local` (never committed). Without it, X sources are `off`, which is not a failure. Keep X reads inside the plan's cap with `X_REFRESH_MINUTES` (default 180).
+- X and Reddit are optional: `X_BEARER_TOKEN`, `REDDIT_CLIENT_ID` / `REDDIT_CLIENT_SECRET` in `.env.local` (never committed). Without them those sources are `off` (`KEYED_KINDS` in `sources.ts`), which is not a failure. Reddit blocks anonymous server reads (RSS and .json), so it goes through app-only OAuth on oauth.reddit.com. Keep X reads inside the plan's cap with `X_REFRESH_MINUTES` (default 180).
 - Rankings (`src/lib/rank.ts`) use Polymarket's numbers only and must say they are not a forecast; PolyWatch's own probability/edge is a separate, later ranking.
 
 ## Commands

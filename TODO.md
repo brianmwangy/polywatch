@@ -14,7 +14,8 @@ Working list for PolyWatch. Check items off with a date; add follow-ups as they 
 ## Step 2: news feeds per watchlist
 - [x] 2026-12-19 Newsrooms (OpenAI, Google AI, DeepMind, NVIDIA x2), Google News per watchlist (covers Anthropic, xAI, SpaceX), Hacker News, Reddit, Hugging Face new models; News page, latest-news panel, related news per market, source health.
 - [x] 2026-12-19 X via `X_BEARER_TOKEN` (optional), lab/company/leak-tracker accounts per watchlist, refreshed every `X_REFRESH_MINUTES` (default 180).
-- [ ] **Verify live.** The build sandbox blocks these hosts, so feeds are tested against fixtures only. On first `npm run dev`, open News → SOURCES and fix any feed that shows down (URLs can move).
+- [x] 2026-12-19 Owner's first run: 21 of 27 sources live; all six Reddit feeds refused. Reddit moved to app-only OAuth (off without keys, so not counted as a failure) and Hugging Face trending added.
+- [ ] Reddit keys: new ones need Reddit's approval since 2025-11. Apply only if the community feeds turn out to matter.
 - [ ] Check the X handles in `X_ACCOUNTS` once with a real key.
 - [ ] Anthropic and xAI have no RSS feed. Add one if they publish it.
 - [ ] GitHub releases skipped (60 requests/hour without a token); revisit if Hugging Face misses releases.

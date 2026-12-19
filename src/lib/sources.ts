@@ -1,8 +1,11 @@
 // News sources, per watchlist. Edit here to add or drop a feed; the News page
 // lists every source with its health, so a dead one shows up at once.
 //
-// All free and keyless except X, which reads the owner's API plan through
-// X_BEARER_TOKEN (see .env.example) and is off when that is unset.
+// All free and keyless except two, which are "off" (not "down") until their
+// keys are set in .env.local (see .env.example):
+// - X reads the owner's API plan through X_BEARER_TOKEN.
+// - Reddit refuses anonymous reads from servers, and since November 2025 new
+//   API credentials need Reddit's approval; REDDIT_CLIENT_ID / _SECRET turn it on.
 
 import type { WatchlistId } from './watchlists.ts';
 
@@ -21,6 +24,12 @@ export interface Source {
   /** Minutes an answer is reused before asking the source again. */
   ttlMin: number;
 }
+
+/** Kinds that need keys; without them the source is "off", never counted as a failure. */
+export const KEYED_KINDS: Partial<Record<SourceKind, string>> = {
+  x: 'X_BEARER_TOKEN not set',
+  reddit: 'Reddit needs approved API keys (REDDIT_CLIENT_ID / REDDIT_CLIENT_SECRET)',
+};
 
 const gn = (id: string, name: string, query: string, watchlists: WatchlistId[]): Source => ({
   id,
@@ -100,7 +109,7 @@ export const SOURCES: Source[] = [
   // Hacker News: one read of recent popular stories, sorted onto watchlists by keyword.
   { id: 'hn', name: 'Hacker News', kind: 'hn', target: '30', watchlists: [], ttlMin: 10 },
 
-  // Reddit communities.
+  // Reddit communities (off until Reddit API keys are set).
   reddit('LocalLLaMA', ['releases']),
   reddit('singularity', ['releases', 'best-model']),
   reddit('OpenAI', ['openai']),
@@ -108,7 +117,8 @@ export const SOURCES: Source[] = [
   reddit('nvidia', ['jensen']),
   reddit('teslamotors', ['musk']),
 
-  // New model repos from the labs that publish weights.
+  // Hugging Face: what is trending (new open models climb fast), and each lab's newest repos.
+  { id: 'hf-trending', name: 'Hugging Face · trending', kind: 'huggingface', target: '*', watchlists: ['releases'], ttlMin: 30 },
   hf('openai'),
   hf('google'),
   hf('meta-llama'),

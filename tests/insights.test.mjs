@@ -177,3 +177,26 @@ test('server-side fallback only for models that support it', () => {
   assert.equal(hasServerFallback('claude-haiku-5-5'), false);
   assert.equal(hasServerFallback('claude-sonnet-5'), false);
 });
+
+test('evidence keeps which way it points and why; the prompt puts matched news under its market', () => {
+  const m = mkt('1', 0.4);
+  const e = { ...ev('a', 'releases', [m]), title: 'Next Claude Opus released by...?' };
+  const picks = [{ event: e, market: m }];
+  const r = readSubmission(
+    { estimates: [{ market_id: '1', probability: 0.6, confidence: 'medium', rationale: '', key_risk: '', evidence: [
+      { title: 'a', url: 'https://a.com', points_to: 'YES', why: 'launched' },
+      { title: 'b', url: 'https://b.com', points_to: 'maybe', why: '' },
+    ] }] },
+    picks,
+  );
+  assert.deepEqual(r.estimates[0].evidence.map(x => [x.pointsTo, x.why]), [['yes', 'launched'], ['context', '']]);
+  const news = [
+    { id: 'n1', title: 'Claude Opus 5.6 delayed to January', url: 'https://n1', source: 's', sourceId: 's', publishedAt: new Date(NOW - 3600e3).toISOString(), watchlists: [], flags: [] },
+    { id: 'n2', title: 'Unrelated chip story', url: 'https://n2', source: 's', sourceId: 's', publishedAt: new Date(NOW).toISOString(), watchlists: [], flags: [] },
+  ];
+  const prompt = analystPrompt('releases', picks, news, new Date(NOW));
+  const block = prompt.slice(prompt.indexOf('market_id: 1'), prompt.indexOf('Other recent headlines'));
+  assert.match(block, /Claude Opus 5\.6 delayed.*keyword hint: no/);
+  assert.doesNotMatch(block, /Unrelated chip story/);
+  assert.match(prompt.slice(prompt.indexOf('Other recent headlines')), /Unrelated chip story/);
+});

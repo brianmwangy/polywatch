@@ -19,11 +19,14 @@ import os from 'node:os';
 import path from 'node:path';
 import { ANALYST_SYSTEM, analystPrompt, derive, localMinutes, marketsFor, nextSlot, readSubmission, slotKey, SUBMIT_SCHEMA } from './insights.ts';
 import { buildEvents, fetchEvents } from './polymarket.ts';
-import { newsFor } from './newsCache.ts';
+import { newsFor, newsForQuery } from './newsCache.ts';
+import { eventQuery } from './query.ts';
 import { allTagIds, WATCHLISTS, type WatchlistId } from './watchlists.ts';
 import type { AnalystReport, Estimate, InsightsResponse, InsightsRun } from './types.ts';
 
 const WINDOW_DAYS = 30;
+/** Targeted news searches per analyst (Google News + HN, cached 15 min). */
+const MAX_MARKET_SEARCHES = 8;
 
 export type Provider = 'anthropic' | 'ollama';
 
@@ -324,11 +327,30 @@ async function runAnalyst(
   if (!picks.length) return { report: { watchlist: wl, summary: 'No markets closing in the window.', ok: true, marketsSent: 0 }, estimates: [] };
   try {
     const news = await newsFor(wl);
+    // Plus a targeted search per market subject, so each market gets news about itself, not just its watchlist.
+    const queries = [
+      ...new Set(
+        picks.map(p => eventQuery(p.event.title, /\$|\d|\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)/i.test(p.market.label) ? '' : p.market.label)),
+      ),
+    ]
+      .filter(Boolean)
+      .slice(0, MAX_MARKET_SEARCHES);
+    const extra = await Promise.allSettled(queries.map(q => newsForQuery(q)));
+    const seen = new Set(news.items.map(n => n.url));
+    const pool = [...news.items];
+    for (const r of extra) {
+      if (r.status !== 'fulfilled') continue;
+      for (const n of r.value.items) {
+        if (seen.has(n.url)) continue;
+        seen.add(n.url);
+        pool.push(n);
+      }
+    }
     const input = await submitVia(
       client,
       {
         system: ANALYST_SYSTEM,
-        prompt: analystPrompt(wl, picks, news.items, now) + (searchAvailable() ? '' : NO_SEARCH_NOTE),
+        prompt: analystPrompt(wl, picks, pool, now) + (searchAvailable() ? '' : NO_SEARCH_NOTE),
         toolName: 'submit_estimates',
         toolDescription: 'Submit one probability estimate per market, plus the watchlist summary and (best model only) the next-month forecast.',
         schema: SUBMIT_SCHEMA,

@@ -35,3 +35,7 @@ Working list for PolyWatch. Check items off with a date; add follow-ups as they 
 ## Top picks
 - [x] 2026-12-19 Top 5 picks on the Markets page: favourites at 60-80¢ backed by PolyWatch's read, one per event, two per watchlist; analysts read band markets first.
 - [ ] Once the track record has resolved picks, check whether BACKED picks beat the band's base rate; tune MIN_EDGE / band if not.
+
+## Market news
+- [x] 2026-12-19 News matched per market (subject/outcome + aliases), yes/no/context hints by wording, analyst-cited evidence with points_to + why, shown in the drawer, Top picks cards and Insights.
+- [ ] Check the keyword hints against real feeds on the owner's PC (the cloud sandbox can't reach news hosts); widen `ALIASES` / patterns where good headlines are missed.

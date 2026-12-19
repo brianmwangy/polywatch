@@ -1,5 +1,6 @@
 'use client';
 
+import { DirChip } from '@/components/MarketNews';
 import { useMemo, useState } from 'react';
 import { useFeed, useNow } from '@/lib/hooks';
 import { derive, STALE_AFTER_MS, type Derived } from '@/lib/insights';
@@ -286,10 +287,14 @@ function FragmentRow({ e, live, d, dRun, now, open, onToggle }: Row & { now: num
             {e.evidence.length > 0 && (
               <ul className="mt-1 flex flex-col gap-0.5">
                 {e.evidence.map(x => (
-                  <li key={x.url}>
-                    <a href={x.url} target="_blank" rel="noopener noreferrer" className="text-(--accent) underline break-all">
-                      {x.title || x.url}
-                    </a>
+                  <li key={x.url} className="flex items-start gap-1.5">
+                    {x.pointsTo && <DirChip dir={x.pointsTo} strong />}
+                    <span>
+                      <a href={x.url} target="_blank" rel="noopener noreferrer" className="text-(--accent) underline break-all">
+                        {x.title || x.url}
+                      </a>
+                      {x.why && <span className="text-(--text-secondary)"> · {x.why}</span>}
+                    </span>
                   </li>
                 ))}
               </ul>

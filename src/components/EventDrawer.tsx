@@ -1,12 +1,13 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { PwEvent, PwMarket } from '@/lib/types';
 import { watchlist } from '@/lib/watchlists';
 import { cents, closesIn, pct, polymarketUrl, pts, usd } from '@/lib/format';
 import { useFeed, useNow, usePortfolio } from '@/lib/hooks';
 import { eventQuery } from '@/lib/query';
-import NewsList from './NewsList';
+import MarketNews from './MarketNews';
+import { matchNews } from '@/lib/signals';
 import type { Estimate, NewsResponse } from '@/lib/types';
 import EstimateBadge from './EstimateBadge';
 
@@ -115,8 +116,19 @@ export default function EventDrawer({
   const [saved, setSaved] = useState<string | null>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const now = useNow();
-  const query = eventQuery(event.title, event.binary ? '' : event.markets[0]?.label);
+  // News is matched per market: pick which outcome to read about (default: the likeliest).
+  const [newsFor, setNewsFor] = useState(() => [...event.markets].sort((a, b) => b.yes - a.yes)[0]?.id ?? '');
+  const market = event.markets.find(m => m.id === newsFor) ?? event.markets[0];
+  const entityLabel = market && !event.binary && !/\$|\d/.test(market.label) ? market.label : '';
+  const query = eventQuery(event.title, entityLabel);
   const news = useFeed<NewsResponse>(query ? `/api/news?q=${encodeURIComponent(query)}` : null, 300_000);
+  const wlNews = useFeed<NewsResponse>(`/api/news?watchlist=${event.watchlist}`, 300_000);
+  const matches = useMemo(() => {
+    if (!market) return [];
+    const seen = new Set<string>();
+    const pool = [...(news.data?.items ?? []), ...(wlNews.data?.items ?? [])].filter(n => !seen.has(n.url) && Boolean(seen.add(n.url)));
+    return matchNews(pool, event, market, now, 10);
+  }, [news.data, wlNews.data, event, market, now]);
   const wl = watchlist(event.watchlist);
 
   useEffect(() => {
@@ -214,20 +226,34 @@ export default function EventDrawer({
         </div>
 
         <div className="panel">
-          <div className="panel-header justify-between">
-            <span>RELATED NEWS</span>
-            <span className="text-[10px] font-normal normal-case tracking-normal text-(--text-secondary)">search: {query || '—'}</span>
+          <div className="panel-header justify-between gap-2">
+            <span>NEWS FOR THIS MARKET</span>
+            {event.markets.length > 1 && (
+              <select
+                value={market?.id}
+                onChange={e => setNewsFor(e.target.value)}
+                className="bg-(--bg-panel) border border-(--border-color) rounded-md px-1.5 py-0.5 text-[10px] font-normal normal-case tracking-normal max-w-[55%]"
+                aria-label="Outcome to read news for"
+              >
+                {event.markets.map(m => (
+                  <option key={m.id} value={m.id}>
+                    {m.label} ({pct(m.yes)})
+                  </option>
+                ))}
+              </select>
+            )}
           </div>
-          {(news.error || news.data?.sourceOk === false) && (
+          {(news.error || news.data?.sourceOk === false || wlNews.error || wlNews.data?.sourceOk === false) && (
             <div className="px-3 py-1.5 text-[10px]" style={{ color: 'var(--red)' }}>
-              {news.error ?? news.data?.error}: some news may be missing.
+              FEED PROBLEM: {news.error ?? news.data?.error ?? wlNews.error ?? wlNews.data?.error}. Some news may be missing.
             </div>
           )}
-          {news.loading ? (
+          {news.loading && wlNews.loading ? (
             <div className="p-3 text-[11px] text-(--text-secondary)">Searching…</div>
           ) : (
-            <NewsList items={(news.data?.items ?? []).slice(0, 12)} now={now} empty="Nothing found for this market in recent news." />
+            <MarketNews matches={matches} est={market ? estimates?.get(market.id) : undefined} now={now} />
           )}
+          <div className="px-3 py-1.5 text-[10px] text-(--text-secondary)">search: {query || '—'} + {wl?.label ?? event.watchlist} feeds</div>
         </div>
 
         <div className="panel">

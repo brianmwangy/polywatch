@@ -118,7 +118,8 @@ export interface Estimate {
   confidence: Confidence;
   rationale: string;
   keyRisk: string;
-  evidence: { title: string; url: string }[];
+  /** Sources the analyst cites; pointsTo / why say what each implies for this market (absent in runs before 2026-12-19). */
+  evidence: { title: string; url: string; pointsTo?: 'yes' | 'no' | 'context'; why?: string }[];
   /** Polymarket's Yes price when the estimate was made (for the track record). */
   priceAtRun: number;
   endDate: string | null;

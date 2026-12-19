@@ -5,7 +5,10 @@ import { BANDS } from '@/lib/rank';
 import { MIN_PICK_LIQUIDITY, shortlist, type Pick, type RowTier } from '@/lib/shortlist';
 import { watchlist } from '@/lib/watchlists';
 import { cents, closesIn, pct, pts, usd } from '@/lib/format';
-import type { Estimate, PwEvent } from '@/lib/types';
+import type { Estimate, NewsResponse, PwEvent } from '@/lib/types';
+import { useFeed } from '@/lib/hooks';
+import { matchNews, type MatchedNews } from '@/lib/signals';
+import { DirChip, TallyLine } from './MarketNews';
 
 const TIER: Record<RowTier, { label: string; color: string; help: string }> = {
   backed: { label: 'BACKED', color: 'var(--green)', help: 'PolyWatch puts the favourite 5+ points above its price, with medium or high confidence.' },
@@ -14,7 +17,8 @@ const TIER: Record<RowTier, { label: string; color: string; help: string }> = {
   unread: { label: 'NO READ', color: 'var(--text-secondary)', help: 'No PolyWatch read for this market yet: market numbers only. Run the analysts first.' },
 };
 
-function PickCard({ p, rank, now, onOpen }: { p: Pick; rank: number; now: number; onOpen: () => void }) {
+function PickCard({ p, rank, now, onOpen, news }: { p: Pick; rank: number; now: number; onOpen: () => void; news: MatchedNews[] }) {
+  const lead = news[0];
   const t = TIER[p.tier];
   const multi = p.event.markets.length > 1;
   return (
@@ -45,6 +49,21 @@ function PickCard({ p, rank, now, onOpen }: { p: Pick; rank: number; now: number
         )}
       </div>
       {p.rationale && <div className="text-[10px] text-(--text-secondary) line-clamp-3">{p.rationale}</div>}
+      <div className="text-[10px] border-t border-(--border-color) pt-1.5 mt-0.5">
+        {lead ? (
+          <>
+            <div className="text-(--text-secondary) mb-0.5">
+              News: <TallyLine matches={news} />
+            </div>
+            <div className="flex items-start gap-1.5">
+              <DirChip dir={lead.hint.direction} strong={lead.hint.strong} />
+              <span className="line-clamp-2">{lead.item.title}</span>
+            </div>
+          </>
+        ) : (
+          <span className="text-(--text-secondary)">No headline names this market yet.</span>
+        )}
+      </div>
       <div className="mt-auto flex gap-3 text-[10px] text-(--text-secondary)">
         <span>closes {closesIn(p.market.endDate, now)}</span>
         <span>liq {usd(p.market.liquidity)}</span>
@@ -73,6 +92,11 @@ export default function TopPicks({
   const band = (BANDS.find(b => b.id === bandId) ?? BANDS[0]).band;
   const s = useMemo(() => shortlist(events, estimates, now, days, { band }), [events, estimates, now, days, band]);
   const backed = s.picks.filter(p => p.tier === 'backed').length;
+  const feed = useFeed<NewsResponse>('/api/news', 300_000);
+  const pickNews = useMemo(
+    () => new Map(s.picks.map(p => [p.market.id, matchNews(feed.data?.items ?? [], p.event, p.market, now, 6)])),
+    [s.picks, feed.data, now],
+  );
 
   return (
     <section className="flex flex-col gap-2" aria-label="Top picks">
@@ -107,7 +131,7 @@ export default function TopPicks({
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5 gap-2">
           {s.picks.map((p, i) => (
-            <PickCard key={p.market.id} p={p} rank={i + 1} now={now} onOpen={() => onOpen(p.event)} />
+            <PickCard key={p.market.id} p={p} rank={i + 1} now={now} onOpen={() => onOpen(p.event)} news={pickNews.get(p.market.id) ?? []} />
           ))}
         </div>
       )}

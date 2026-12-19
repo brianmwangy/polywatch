@@ -4,11 +4,15 @@
 
 import type { Confidence, Estimate, NewsItem, PwEvent, PwMarket } from './types.ts';
 import { inBand, rankMarket } from './rank.ts';
+import { matchNews } from './signals.ts';
 import { watchlist as watchlistDef, type WatchlistId } from './watchlists.ts';
 
 /** Markets per analyst, highest priority first: keeps each read focused and its cost bounded. */
 export const MAX_MARKETS_PER_ANALYST = 14;
 export const MAX_NEWS_PER_ANALYST = 30;
+/** Headlines matched to each market in the prompt, and the general ones after them. */
+export const NEWS_PER_MARKET = 4;
+export const GENERAL_NEWS = 10;
 /** Insights older than this are shown as stale, never as current. */
 export const STALE_AFTER_MS = 14 * 3_600_000;
 
@@ -64,8 +68,16 @@ export function marketsFor(events: PwEvent[], wl: WatchlistId, now: number, days
 
 const pct = (p: number) => `${(p * 100).toFixed(1)}%`;
 
-function marketBlock(e: PwEvent, m: PwMarket): string {
+function marketBlock(e: PwEvent, m: PwMarket, news: NewsItem[], now: number, used: Set<string>): string {
   const rules = (e.description || '').replace(/\s+/g, ' ').trim().slice(0, 1200);
+  const matched = matchNews(news, e, m, now, NEWS_PER_MARKET);
+  for (const x of matched) used.add(x.item.id);
+  const newsLines = matched.length
+    ? matched.map(
+        x =>
+          `    - [${x.item.publishedAt ?? 'undated'}] ${x.item.title} (${x.item.publisher ?? x.item.source}) ${x.item.url} {keyword hint: ${x.hint.direction}${x.hint.direction !== 'context' ? `, ${x.hint.reason}` : ''}}`,
+      )
+    : ['    (none matched in the feeds)'];
   return [
     `- market_id: ${m.id}`,
     `  event: ${e.title}`,
@@ -74,6 +86,8 @@ function marketBlock(e: PwEvent, m: PwMarket): string {
     `  closes: ${m.endDate ?? 'unknown'}`,
     `  liquidity_usd: ${Math.round(m.liquidity)}`,
     `  resolution: ${rules || 'not given'}${e.resolutionSource ? ` [source: ${e.resolutionSource}]` : ''}`,
+    `  news matched to this market:`,
+    ...newsLines,
   ].join('\n');
 }
 
@@ -95,11 +109,13 @@ How to work:
 - Prefer few, targeted searches. Do not search for markets where nothing could plausibly have changed.
 - Confidence: high = strong, recent, citable evidence; medium = reasonable inference; low = little information beyond the price.
 - Probabilities between 0.01 and 0.99. Keep rationale to at most three sentences. Evidence must be real URLs you saw.
+- Each market comes with the headlines matched to it. Their "keyword hint" is a rough guess from wording; judge each yourself against the resolution rules. In evidence, cite the one to three items that most move the market, each with points_to (yes, no or context for this market's YES) and why: one line on what it implies for the outcome (a launch already out, a delay, a leaderboard lead, a schedule). Prefer first-party and dated sources; skip items that do not bear on the outcome.
 
 When you are done, call submit_estimates exactly once with one estimate for every market_id you were given.`;
 
 export function analystPrompt(wl: WatchlistId, picks: { event: PwEvent; market: PwMarket }[], news: NewsItem[], now: Date): string {
   const def = watchlistDef(wl);
+  const used = new Set<string>();
   const nextMonth = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1)).toLocaleString('en-US', {
     month: 'long',
     year: 'numeric',
@@ -112,10 +128,10 @@ export function analystPrompt(wl: WatchlistId, picks: { event: PwEvent; market: 
   return `Today is ${now.toISOString()}. Watchlist: ${def?.label ?? wl} (${def?.blurb ?? ''}).
 
 Markets (${picks.length}):
-${picks.map(p => marketBlock(p.event, p.market)).join('\n')}
+${picks.map(p => marketBlock(p.event, p.market, news, now.getTime(), used)).join('\n')}
 
-Recent headlines from PolyWatch's feeds:
-${newsBlock(news.slice(0, MAX_NEWS_PER_ANALYST))}
+Other recent headlines for this watchlist:
+${newsBlock(news.filter(n => !used.has(n.id)).slice(0, GENERAL_NEWS))}
 ${extra}
 Also give watchlist_summary: two or three sentences on what matters most in this watchlist right now.`;
 }
@@ -143,8 +159,13 @@ export const SUBMIT_SCHEMA = {
             items: {
               type: 'object',
               additionalProperties: false,
-              required: ['title', 'url'],
-              properties: { title: { type: 'string' }, url: { type: 'string' } },
+              required: ['title', 'url', 'points_to', 'why'],
+              properties: {
+                title: { type: 'string' },
+                url: { type: 'string' },
+                points_to: { type: 'string', enum: ['yes', 'no', 'context'], description: "Which way this item points for the market's YES" },
+                why: { type: 'string', description: 'One line: what it implies for the outcome' },
+              },
             },
           },
         },
@@ -204,7 +225,16 @@ export function readSubmission(raw: unknown, picks: { event: PwEvent; market: Pw
     seen.add(id);
     const conf = (['low', 'medium', 'high'] as const).includes(e.confidence as Confidence) ? (e.confidence as Confidence) : 'low';
     const evidence = (Array.isArray(e.evidence) ? e.evidence : [])
-      .map(x => ({ title: str((x as { title?: unknown }).title), url: str((x as { url?: unknown }).url) }))
+      .map(x => {
+        const o = x as { title?: unknown; url?: unknown; points_to?: unknown; why?: unknown };
+        const dir = str(o.points_to).toLowerCase();
+        return {
+          title: str(o.title),
+          url: str(o.url),
+          pointsTo: (dir === 'yes' || dir === 'no' ? dir : 'context') as 'yes' | 'no' | 'context',
+          why: str(o.why).slice(0, 240),
+        };
+      })
       .filter(x => /^https?:\/\//i.test(x.url))
       .slice(0, 6);
     estimates.push({

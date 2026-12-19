@@ -2,14 +2,15 @@
 
 import { useMemo, useState } from 'react';
 import { BANDS } from '@/lib/rank';
-import { MIN_PICK_LIQUIDITY, shortlist, type Pick, type PickTier } from '@/lib/shortlist';
+import { MIN_PICK_LIQUIDITY, shortlist, type Pick, type RowTier } from '@/lib/shortlist';
 import { watchlist } from '@/lib/watchlists';
 import { cents, closesIn, pct, pts, usd } from '@/lib/format';
 import type { Estimate, PwEvent } from '@/lib/types';
 
-const TIER: Record<PickTier, { label: string; color: string; help: string }> = {
+const TIER: Record<RowTier, { label: string; color: string; help: string }> = {
   backed: { label: 'BACKED', color: 'var(--green)', help: 'PolyWatch puts the favourite 5+ points above its price, with medium or high confidence.' },
   agrees: { label: 'AGREES', color: 'var(--amber)', help: 'PolyWatch is at or above the price, but by less than 5 points or with low confidence.' },
+  against: { label: 'AGAINST', color: 'var(--red)', help: 'PolyWatch puts the favourite below its price: never a pick.' },
   unread: { label: 'NO READ', color: 'var(--text-secondary)', help: 'No PolyWatch read for this market yet: market numbers only. Run the analysts first.' },
 };
 
@@ -68,6 +69,7 @@ export default function TopPicks({
   onOpen: (e: PwEvent) => void;
 }) {
   const [bandId, setBandId] = useState(BANDS[0].id);
+  const [showAll, setShowAll] = useState(false);
   const band = (BANDS.find(b => b.id === bandId) ?? BANDS[0]).band;
   const s = useMemo(() => shortlist(events, estimates, now, days, { band }), [events, estimates, now, days, band]);
   const backed = s.picks.filter(p => p.tier === 'backed').length;
@@ -89,7 +91,7 @@ export default function TopPicks({
           ))}
         </select>
         <span className="text-[10px] text-(--text-secondary)">
-          {s.candidates} favourites in the band · {backed} backed by PolyWatch · {s.against} left out (PolyWatch below the price) · one per event, two
+          {s.candidates} favourites in the band · {backed} backed by PolyWatch · {s.against} against (PolyWatch below the price, never picked) · one per event, two
           per watchlist
         </span>
       </div>
@@ -108,6 +110,54 @@ export default function TopPicks({
             <PickCard key={p.market.id} p={p} rank={i + 1} now={now} onOpen={() => onOpen(p.event)} />
           ))}
         </div>
+      )}
+      {s.all.length > 0 && (
+        <details className="panel" open={showAll} onToggle={e => setShowAll((e.target as HTMLDetailsElement).open)}>
+          <summary className="px-3 py-2 text-[11px] font-bold tracking-[1px] cursor-pointer">
+            ALL {s.all.length} FAVOURITES IN THE BAND, TIERED
+          </summary>
+          <div className="overflow-x-auto">
+            <table className="w-full text-[12px]">
+              <thead className="text-[10px] text-(--text-secondary) text-left">
+                <tr className="border-y border-(--border-color)">
+                  <th className="px-3 py-1.5 font-normal">TIER</th>
+                  <th className="px-3 py-1.5 font-normal">MARKET</th>
+                  <th className="px-3 py-1.5 font-normal text-right">FAVOURITE</th>
+                  <th className="px-3 py-1.5 font-normal text-right">PAYS</th>
+                  <th className="px-3 py-1.5 font-normal text-right">POLYWATCH</th>
+                  <th className="px-3 py-1.5 font-normal text-right">EDGE</th>
+                  <th className="px-3 py-1.5 font-normal text-right">LIQUIDITY</th>
+                  <th className="px-3 py-1.5 font-normal text-right">CLOSES</th>
+                </tr>
+              </thead>
+              <tbody>
+                {s.all.map(p => (
+                  <tr key={p.market.id} className="data-row cursor-pointer" onClick={() => onOpen(p.event)}>
+                    <td className="px-3 py-1.5 text-[10px] font-bold" style={{ color: TIER[p.tier].color }} title={TIER[p.tier].help}>
+                      {TIER[p.tier].label}
+                      {s.picks.includes(p) && <span className="text-(--accent)"> · PICK</span>}
+                    </td>
+                    <td className="px-3 py-1.5 max-w-[460px] truncate">
+                      {p.event.markets.length > 1 ? <b>{p.market.label}</b> : null}
+                      {p.event.markets.length > 1 ? ' · ' : ''}
+                      {p.event.title}
+                    </td>
+                    <td className="px-3 py-1.5 text-right font-bold">
+                      {p.side} {cents(p.price)}
+                    </td>
+                    <td className="px-3 py-1.5 text-right text-(--green)">+{pct(p.payoff)}</td>
+                    <td className="px-3 py-1.5 text-right">{p.pwChance === null ? '—' : pct(p.pwChance)}</td>
+                    <td className="px-3 py-1.5 text-right" style={{ color: p.edge === null ? undefined : p.edge > 0 ? 'var(--green)' : 'var(--red)' }}>
+                      {p.edge === null ? '—' : pts(p.edge)}
+                    </td>
+                    <td className="px-3 py-1.5 text-right">{usd(p.market.liquidity)}</td>
+                    <td className="px-3 py-1.5 text-right">{closesIn(p.market.endDate, now)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </details>
       )}
       <p className="text-[10px] text-(--text-secondary)">
         Picks are favourites priced in the band with at least {usd(MIN_PICK_LIQUIDITY)} liquidity, ranked BACKED first, then AGREES, then NO READ, and within

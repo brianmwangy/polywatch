@@ -21,6 +21,8 @@ import { favourite, inBand, PICK_BAND, rankMarket, type Band } from './rank.ts';
 import type { Confidence, Estimate, PwEvent, PwMarket } from './types.ts';
 
 export type PickTier = 'backed' | 'agrees' | 'unread';
+/** `against` rows are listed in the full band table, never picked. */
+export type RowTier = PickTier | 'against';
 
 export const MIN_PICK_LIQUIDITY = 5_000;
 export const PICKS = 5;
@@ -34,7 +36,7 @@ export interface Pick {
   price: number;
   /** Return on $1 if the favourite wins: (1 - p) / p. */
   payoff: number;
-  tier: PickTier;
+  tier: RowTier;
   /** PolyWatch's chance for the favourite side, its edge over the price, and expected return per $1. */
   pwChance: number | null;
   edge: number | null;
@@ -48,6 +50,8 @@ export interface Pick {
 
 export interface Shortlist {
   picks: Pick[];
+  /** Every candidate in the band, picks included, best first; `against` rows last. */
+  all: Pick[];
   /** Markets in the band (and liquid enough) before the PolyWatch filter. */
   candidates: number;
   /** In the band, but PolyWatch puts the favourite below its price. */
@@ -55,7 +59,7 @@ export interface Shortlist {
   band: Band;
 }
 
-const TIER_RANK: Record<PickTier, number> = { backed: 2, agrees: 1, unread: 0 };
+const TIER_RANK: Record<RowTier, number> = { backed: 3, agrees: 2, unread: 1, against: 0 };
 
 export function shortlist(
   events: PwEvent[],
@@ -82,7 +86,7 @@ export function shortlist(
       const yesLabel = (market.outcomes.find(o => o.label.toLowerCase() === 'yes') ?? market.outcomes[0]).label;
       const favIsYes = fav.label === yesLabel;
       const pwChance = est ? (favIsYes ? est.probability : 1 - est.probability) : null;
-      let tier: PickTier = 'unread';
+      let tier: RowTier = 'unread';
       let edge: number | null = null;
       let ev: number | null = null;
       if (est && pwChance !== null) {
@@ -90,9 +94,8 @@ export function shortlist(
         ev = pwChance / fav.price - 1;
         if (edge < 0) {
           against++;
-          continue;
-        }
-        tier = edge >= MIN_EDGE && est.confidence !== 'low' ? 'backed' : 'agrees';
+          tier = 'against';
+        } else tier = edge >= MIN_EDGE && est.confidence !== 'low' ? 'backed' : 'agrees';
       }
       // Within a tier: expected return weighted by confidence; unread ones by market priority.
       const score = ev !== null && est ? ev * CONF_WEIGHT[est.confidence] : r.priority / 1000;
@@ -121,11 +124,12 @@ export function shortlist(
   const perList = new Map<string, number>();
   for (const p of all) {
     if (picks.length >= n) break;
+    if (p.tier === 'against') continue;
     if (perEvent.has(p.event.id)) continue;
     if ((perList.get(p.event.watchlist) ?? 0) >= MAX_PER_WATCHLIST) continue;
     picks.push(p);
     perEvent.add(p.event.id);
     perList.set(p.event.watchlist, (perList.get(p.event.watchlist) ?? 0) + 1);
   }
-  return { picks, candidates, against, band };
+  return { picks, all, candidates, against, band };
 }

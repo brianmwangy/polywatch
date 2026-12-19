@@ -40,6 +40,7 @@ test('PolyWatch below the price drops the market and counts it; low confidence o
   const s = shortlist(events, ests, NOW, 30);
   assert.equal(s.against, 1);
   assert.deepEqual(s.picks.map(p => [p.market.id, p.tier]), [['2', 'agrees'], ['3', 'agrees']]);
+  assert.deepEqual(s.all.map(p => p.tier), ['agrees', 'agrees', 'against']); // listed, never picked
 });
 
 test('one pick per event, two per watchlist, five at most', () => {

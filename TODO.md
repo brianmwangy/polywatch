@@ -31,3 +31,7 @@ Working list for PolyWatch. Check items off with a date; add follow-ups as they 
 - [x] 2026-12-19 `/track`: final call per market scored against the market price at that run (Brier, skill, hit rate), calibration buckets, paper leans ($1 on the first LEAN), by engine and watchlist. Pure scoring in `src/lib/track.ts` (tests/track.test.mjs).
 - [ ] Portfolio returns over time: the portfolio lives in the browser (localStorage), so a history needs saved snapshots. Add if wanted.
 - [ ] Revisit LEAN thresholds (MIN_EDGE, confidence) once 30+ leans have resolved.
+
+## Top picks
+- [x] 2026-12-19 Top 5 picks on the Markets page: favourites at 60-80¢ backed by PolyWatch's read, one per event, two per watchlist; analysts read band markets first.
+- [ ] Once the track record has resolved picks, check whether BACKED picks beat the band's base rate; tune MIN_EDGE / band if not.

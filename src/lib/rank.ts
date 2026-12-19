@@ -138,3 +138,20 @@ export function rankAll(events: PwEvent[], now: number, windowDays: number, opts
 export function eventPriority(e: PwEvent, now: number, windowDays: number): number {
   return Math.max(0, ...e.markets.map(m => rankMarket(e, m, now, windowDays).priority));
 }
+
+/** Price band for the favourite in the Top picks (owner: 60-80¢, 2026-12-19). */
+export interface Band {
+  lo: number;
+  hi: number;
+}
+export const PICK_BAND: Band = { lo: 0.6, hi: 0.8 };
+export const BANDS: { id: string; label: string; band: Band }[] = [
+  { id: '60-80', label: 'Favourite 60–80¢', band: { lo: 0.6, hi: 0.8 } },
+  { id: '70-90', label: 'Favourite 70–90¢', band: { lo: 0.7, hi: 0.9 } },
+  { id: '50-70', label: 'Favourite 50–70¢', band: { lo: 0.5, hi: 0.7 } },
+];
+
+export function inBand(m: PwMarket, band: Band = PICK_BAND): boolean {
+  const p = favourite(m).price;
+  return p >= band.lo && p <= band.hi;
+}

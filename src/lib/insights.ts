@@ -3,7 +3,7 @@
 // No network or SDK here, so tests/insights.test.mjs can load it directly.
 
 import type { Confidence, Estimate, NewsItem, PwEvent, PwMarket } from './types.ts';
-import { rankMarket } from './rank.ts';
+import { inBand, rankMarket } from './rank.ts';
 import { watchlist as watchlistDef, type WatchlistId } from './watchlists.ts';
 
 /** Markets per analyst, highest priority first: keeps each read focused and its cost bounded. */
@@ -35,7 +35,7 @@ export interface Derived {
   score: number;
 }
 
-const CONF_WEIGHT: Record<Confidence, number> = { low: 0.4, medium: 0.7, high: 1 };
+export const CONF_WEIGHT: Record<Confidence, number> = { low: 0.4, medium: 0.7, high: 1 };
 
 export function derive(probability: number, yesPrice: number, confidence: Confidence): Derived {
   const edge = probability - yesPrice;
@@ -48,13 +48,18 @@ export function derive(probability: number, yesPrice: number, confidence: Confid
   return { edge, signal, side, sidePrice, ev, score: Math.abs(edge) * CONF_WEIGHT[confidence] };
 }
 
-/** Markets an analyst gets: its watchlist's, by priority, capped. */
+/**
+ * Markets an analyst gets: its watchlist's, capped. Markets whose favourite is
+ * in the Top-picks band (PICK_BAND, 60-80¢) come first so they always get a
+ * read; the rest follow by priority.
+ */
 export function marketsFor(events: PwEvent[], wl: WatchlistId, now: number, days: number, cap = MAX_MARKETS_PER_ANALYST) {
   return events
     .filter(e => e.watchlist === wl)
-    .flatMap(e => e.markets.map(m => ({ event: e, market: m, priority: rankMarket(e, m, now, days).priority })))
-    .sort((a, b) => b.priority - a.priority)
-    .slice(0, cap);
+    .flatMap(e => e.markets.map(m => ({ event: e, market: m, priority: rankMarket(e, m, now, days).priority, band: inBand(m) })))
+    .sort((a, b) => Number(b.band) - Number(a.band) || b.priority - a.priority)
+    .slice(0, cap)
+    .map(({ event, market, priority }) => ({ event, market, priority }));
 }
 
 const pct = (p: number) => `${(p * 100).toFixed(1)}%`;

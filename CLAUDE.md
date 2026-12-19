@@ -19,6 +19,7 @@ Advisory dashboard for Polymarket tech/AI markets closing within a month (watchl
 - X and Reddit are optional: `X_BEARER_TOKEN`, `REDDIT_CLIENT_ID` / `REDDIT_CLIENT_SECRET` in `.env.local` (never committed). Without them those sources are `off` (`KEYED_KINDS` in `sources.ts`), which is not a failure. Reddit blocks anonymous server reads (RSS and .json), so it goes through app-only OAuth on oauth.reddit.com. Keep X reads inside the plan's cap with `X_REFRESH_MINUTES` (default 180).
 - Agent reads: `src/lib/insightsRun.ts` (server-only: Anthropic SDK, against a local Ollama model (the default engine, `qwen3:8b`, owner's choice) via its Anthropic-compatible endpoint, or Claude with `INSIGHTS_PROVIDER=anthropic` (the Ollama endpoint has no tool_choice, caching, betas or server tools, so `runLocalUntilSubmit` sends plain Messages requests, runs analysts one at a time, and backs a client `web_search` tool with Ollama's search API when `OLLAMA_API_KEY` is set), files in `data/insights/`, scheduler via `src/instrumentation.ts`); pure parts in `src/lib/insights.ts`. Analysts answer through a strict submit tool (no structured-output format, which would clash with web-search citations). Keep every assistant turn unchanged when resuming (`pause_turn`). Edge is always shown against the live price, with the run-time price kept for the record; stale (>14h) or incomplete runs must say so.
 - Track record (`src/lib/track.ts`, pure; route `api/track`): a market is resolved only when closed and settled to >=0.99 / <=0.01; each market is scored once on its final call vs `priceAtRun`; paper leans are $1 on the first LEAN; open leans without a live price are left out, never valued at zero. Per-engine scores rebuild rows from that engine's runs only.
+- Top picks (`src/lib/shortlist.ts`, pure; `TopPicks` on the Markets page): favourites in `PICK_BAND` (60-80¢, owner's choice) with liquidity >= $5K; tiers backed / agrees / unread from the latest estimates; a market where PolyWatch is below the price is never a pick; one per event, two per watchlist. `marketsFor` sends band markets to analysts first.
 - Rankings (`src/lib/rank.ts`) use Polymarket's numbers only and must say they are not a forecast; PolyWatch's own probability/edge is a separate, later ranking.
 
 ## Commands
@@ -33,8 +34,8 @@ npm run typecheck # tsc 7 (@typescript/native); `typescript` is aliased to @type
 ## Structure
 ```
 src/app/            pages (/ markets, /insights, /rankings, /track, /news, /portfolio) and api/ (markets, prices, news, insights, track)
-src/components/     Header, EventCard, EventDrawer, EstimateBadge, NewsList, ModeToggle
-src/lib/            polymarket.ts (Gamma client + pure helpers), watchlists.ts, rank.ts, insights.ts, insightsRun.ts, track.ts, sources.ts, news.ts, newsCache.ts, query.ts, portfolio.ts, types.ts, hooks.ts, format.ts
+src/components/     Header, TopPicks, EventCard, EventDrawer, EstimateBadge, NewsList, ModeToggle
+src/lib/            polymarket.ts (Gamma client + pure helpers), watchlists.ts, rank.ts, insights.ts, insightsRun.ts, shortlist.ts, track.ts, sources.ts, news.ts, newsCache.ts, query.ts, portfolio.ts, types.ts, hooks.ts, format.ts
 tests/              node:test suites
 scripts/insights.ts `npm run insights`
 data/               run output (git-ignored)

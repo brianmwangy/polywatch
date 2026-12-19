@@ -4,6 +4,8 @@ import { useCallback, useMemo, useState } from 'react';
 import EventCard from '@/components/EventCard';
 import EventDrawer from '@/components/EventDrawer';
 import NewsList from '@/components/NewsList';
+import TopPicks from '@/components/TopPicks';
+import { STALE_AFTER_MS } from '@/lib/insights';
 import Link from 'next/link';
 import { useFeed, useNow, usePortfolio } from '@/lib/hooks';
 import { countByWatchlist, sortEvents, type SortKey } from '@/lib/polymarket';
@@ -89,6 +91,17 @@ export default function MarketsPage() {
           FEED PROBLEM: {error}.{' '}
           {data ? `Showing data from ${lastUpdated?.toLocaleTimeString() ?? 'earlier'}; it may be stale or incomplete.` : 'No market data.'}
         </div>
+      )}
+
+      {!loading && events.length > 0 && (
+        <TopPicks
+          events={events}
+          estimates={estimates}
+          now={now}
+          days={days}
+          stale={Boolean(insights.data?.run && now - Date.parse(insights.data.run.finishedAt) > STALE_AFTER_MS)}
+          onOpen={(ev: PwEvent) => setOpenId(ev.id)}
+        />
       )}
 
       {/* Watchlist tabs, Polymarket-style */}

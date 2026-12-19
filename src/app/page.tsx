@@ -1,0 +1,219 @@
+'use client';
+
+import { useCallback, useMemo, useState } from 'react';
+import EventCard from '@/components/EventCard';
+import EventDrawer from '@/components/EventDrawer';
+import { useFeed, useNow, usePortfolio } from '@/lib/hooks';
+import { countByWatchlist, sortEvents, type SortKey } from '@/lib/polymarket';
+import { WATCHLISTS, type WatchlistId } from '@/lib/watchlists';
+import type { MarketsResponse, PwEvent } from '@/lib/types';
+import { closesIn, pct, pts, usd } from '@/lib/format';
+
+const WINDOWS = [7, 14, 30];
+const SORTS: { id: SortKey; label: string }[] = [
+  { id: 'volume', label: '24h volume' },
+  { id: 'closing', label: 'Closing soonest' },
+  { id: 'mover', label: 'Biggest 24h move' },
+];
+
+function Metric({ label, value, tone }: { label: string; value: string; tone?: string }) {
+  return (
+    <div className="panel px-3 py-2 min-w-0">
+      <div className="text-[9px] tracking-[1.5px] text-(--text-secondary)">{label}</div>
+      <div className="text-[15px] font-bold truncate" style={tone ? { color: tone } : undefined}>
+        {value}
+      </div>
+    </div>
+  );
+}
+
+export default function MarketsPage() {
+  const now = useNow(30_000);
+  const [days, setDays] = useState(30);
+  const [tab, setTab] = useState<WatchlistId | 'all'>('all');
+  const [sort, setSort] = useState<SortKey>('volume');
+  const [query, setQuery] = useState('');
+  const [openId, setOpenId] = useState<string | null>(null);
+  const { data, loading, error, lastUpdated } = useFeed<MarketsResponse>(`/api/markets?days=${days}`, 120_000);
+  const { positions } = usePortfolio();
+
+  const events = useMemo(() => data?.events ?? [], [data]);
+  const counts = useMemo(() => countByWatchlist(events), [events]);
+  const shown = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    const list = events.filter(
+      e => (tab === 'all' || e.watchlist === tab) && (!q || e.title.toLowerCase().includes(q) || e.markets.some(m => m.label.toLowerCase().includes(q))),
+    );
+    return sortEvents(list, sort);
+  }, [events, tab, sort, query]);
+
+  const closingWeek = events.filter(e => Date.parse(e.closesAt) - now <= 7 * 86_400_000);
+  const volume24 = events.reduce((s, e) => s + e.volume24hr, 0);
+  const movers = useMemo(
+    () =>
+      events
+        .flatMap(e => e.markets.map(m => ({ e, m })))
+        .filter(x => x.m.change24h !== null && Math.abs(x.m.change24h) >= 0.01)
+        .sort((a, b) => Math.abs(b.m.change24h as number) - Math.abs(a.m.change24h as number))
+        .slice(0, 8),
+    [events],
+  );
+  const closeDrawer = useCallback(() => setOpenId(null), []);
+  const open = openId ? events.find(e => e.id === openId) ?? null : null;
+  const activeList = tab === 'all' ? null : WATCHLISTS.find(w => w.id === tab);
+
+  return (
+    <main className="p-3 flex flex-col gap-3 max-w-[1800px] mx-auto">
+      {/* Metrics strip */}
+      <section className="grid grid-cols-2 md:grid-cols-5 gap-2" aria-label="Summary">
+        <Metric label={`EVENTS ≤${days}D`} value={loading ? '…' : String(events.length)} />
+        <Metric label="MARKETS" value={loading ? '…' : String(events.reduce((s, e) => s + e.markets.length, 0))} />
+        <Metric label="CLOSING ≤7D" value={loading ? '…' : String(closingWeek.length)} tone="var(--amber)" />
+        <Metric label="24H VOLUME" value={loading ? '…' : usd(volume24)} />
+        <Metric label="OPEN POSITIONS" value={String(positions.length)} tone="var(--accent)" />
+      </section>
+
+      {error && (
+        <div role="alert" className="panel px-3 py-2 text-[11px]" style={{ color: 'var(--red)' }}>
+          FEED PROBLEM: {error}.{' '}
+          {data ? `Showing data from ${lastUpdated?.toLocaleTimeString() ?? 'earlier'}; it may be stale or incomplete.` : 'No market data.'}
+        </div>
+      )}
+
+      {/* Watchlist tabs, Polymarket-style */}
+      <nav className="flex gap-1 overflow-x-auto pb-1" aria-label="Watchlists">
+        {[{ id: 'all' as const, label: 'All' }, ...WATCHLISTS].map(w => {
+          const on = tab === w.id;
+          const n = w.id === 'all' ? events.length : counts[w.id];
+          return (
+            <button
+              key={w.id}
+              type="button"
+              onClick={() => setTab(w.id)}
+              aria-pressed={on}
+              className={`shrink-0 px-3 py-1.5 rounded-full text-[12px] font-bold border transition-colors ${
+                on ? 'bg-(--accent) text-(--on-accent) border-(--accent)' : 'border-(--border-color) text-(--text-secondary) hover:text-(--accent)'
+              }`}
+            >
+              {w.label} <span className="opacity-70">{loading ? '' : n}</span>
+            </button>
+          );
+        })}
+      </nav>
+
+      <div className="flex flex-wrap items-center gap-2 text-[11px]">
+        {activeList && <p className="text-(--text-secondary) mr-auto">{activeList.blurb}</p>}
+        <div className={`flex items-center gap-2 ${activeList ? '' : 'ml-auto'}`}>
+          <input
+            type="search"
+            placeholder="Search markets"
+            value={query}
+            onChange={e => setQuery(e.target.value)}
+            className="bg-(--bg-panel) border border-(--border-color) rounded-md px-2 py-1.5 w-44"
+            aria-label="Search markets"
+          />
+          <select
+            value={sort}
+            onChange={e => setSort(e.target.value as SortKey)}
+            className="bg-(--bg-panel) border border-(--border-color) rounded-md px-2 py-1.5"
+            aria-label="Sort"
+          >
+            {SORTS.map(s => (
+              <option key={s.id} value={s.id}>
+                {s.label}
+              </option>
+            ))}
+          </select>
+          <div className="flex rounded-md border border-(--border-color) overflow-hidden" role="group" aria-label="Closes within">
+            {WINDOWS.map(d => (
+              <button
+                key={d}
+                type="button"
+                onClick={() => setDays(d)}
+                aria-pressed={days === d}
+                className={`px-2 py-1.5 ${days === d ? 'bg-(--accent) text-(--on-accent) font-bold' : 'text-(--text-secondary)'}`}
+              >
+                ≤{d}d
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 xl:grid-cols-[1fr_320px] gap-3 items-start">
+        {/* Card grid */}
+        <section aria-label="Markets" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-3">
+          {loading
+            ? [...Array(8)].map((_, i) => <div key={i} className="loading-shimmer h-44 rounded-lg" />)
+            : shown.length === 0
+              ? (
+                <div className="col-span-full panel p-6 text-center text-[12px] text-(--text-secondary)">
+                  {error ? 'Markets could not be loaded.' : `No markets in this watchlist close within ${days} days.`}
+                </div>
+              )
+              : shown.map(e => <EventCard key={e.id} event={e} now={now} onOpen={(ev: PwEvent) => setOpenId(ev.id)} />)}
+        </section>
+
+        {/* Side panels, IRONSIGHT-style */}
+        <aside className="flex flex-col gap-3">
+          <div className="panel">
+            <div className="panel-header">
+              <span className="status-dot" style={{ background: 'var(--amber)' }} />
+              CLOSING THIS WEEK
+            </div>
+            {closingWeek.length === 0 ? (
+              <div className="p-3 text-[11px] text-(--text-secondary)">{loading ? 'Loading…' : 'Nothing closes in the next 7 days.'}</div>
+            ) : (
+              sortEvents(closingWeek, 'closing').slice(0, 10).map(e => (
+                <button key={e.id} type="button" onClick={() => setOpenId(e.id)} className="data-row w-full text-left flex gap-2">
+                  <span className="flex-1 min-w-0 truncate">{e.title}</span>
+                  <span className="shrink-0" style={{ color: 'var(--amber)' }}>
+                    {closesIn(e.closesAt, now)}
+                  </span>
+                </button>
+              ))
+            )}
+          </div>
+
+          <div className="panel">
+            <div className="panel-header">
+              <span className="status-dot" />
+              BIGGEST 24H MOVES
+            </div>
+            {movers.length === 0 ? (
+              <div className="p-3 text-[11px] text-(--text-secondary)">{loading ? 'Loading…' : 'No market moved a point or more today.'}</div>
+            ) : (
+              movers.map(({ e, m }) => (
+                <button key={m.id} type="button" onClick={() => setOpenId(e.id)} className="data-row w-full text-left">
+                  <div className="truncate text-[11px] text-(--text-secondary)">{e.title}</div>
+                  <div className="flex gap-2">
+                    <span className="flex-1 min-w-0 truncate">{m.label}</span>
+                    <span className="font-bold">{pct(m.yes)}</span>
+                    <span className={(m.change24h as number) >= 0 ? 'value-up' : 'value-down'}>{pts(m.change24h as number)}</span>
+                  </div>
+                </button>
+              ))
+            )}
+          </div>
+
+          <div className="panel">
+            <div className="panel-header">
+              <span className="status-dot" style={{ background: 'var(--purple)' }} />
+              INSIGHTS
+            </div>
+            <p className="p-3 text-[11px] leading-relaxed text-(--text-secondary)">
+              News feeds and the twice-daily agent reads arrive in the next build steps. Each market will get PolyWatch&apos;s own
+              probability next to Polymarket&apos;s, the edge between them and the evidence behind it.
+            </p>
+          </div>
+
+          <div className="text-[10px] text-(--text-secondary) px-1">
+            {lastUpdated ? `Updated ${lastUpdated.toLocaleTimeString()}` : ''}
+          </div>
+        </aside>
+      </div>
+
+      {open && <EventDrawer event={open} onClose={closeDrawer} />}
+    </main>
+  );
+}

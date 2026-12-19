@@ -4,7 +4,8 @@
 // brief from all estimates. Server-only (Node): Claude API calls and files.
 //
 // Two engines (INSIGHTS_PROVIDER):
-// - anthropic (default): Claude through the SDK's default credential chain
+// - ollama (default, owner's choice 2026-12-19): a local model, see below.
+// - anthropic: Claude through the SDK's default credential chain
 //   (ANTHROPIC_API_KEY, or an `ant auth login` profile), with server-side web search.
 // - ollama: a local model through Ollama's Anthropic-compatible endpoint. Free,
 //   no prompt caching, no tool_choice, no server tools; web search is a client
@@ -27,11 +28,10 @@ const WINDOW_DAYS = 30;
 export type Provider = 'anthropic' | 'ollama';
 
 export const config = {
-  provider: (): Provider => (process.env.INSIGHTS_PROVIDER?.trim().toLowerCase() === 'ollama' ? 'ollama' : 'anthropic'),
-  model: () =>
-    config.provider() === 'ollama'
-      ? process.env.OLLAMA_MODEL?.trim() || 'qwen3.5:9b'
-      : process.env.INSIGHTS_MODEL?.trim() || 'claude-opus-5-5',
+  provider: (): Provider => (process.env.INSIGHTS_PROVIDER?.trim().toLowerCase() === 'anthropic' ? 'anthropic' : 'ollama'),
+  model: () => (config.provider() === 'ollama' ? config.ollamaModel() : config.claudeModel()),
+  ollamaModel: () => process.env.OLLAMA_MODEL?.trim() || 'qwen3:8b',
+  claudeModel: () => process.env.INSIGHTS_MODEL?.trim() || 'claude-opus-5-5',
   ollamaHost: () => (process.env.OLLAMA_HOST?.trim() || 'http://localhost:11434').replace(/\/+$/, '').replace(/^(?!https?:\/\/)/, 'http://'),
   ollamaKey: () => process.env.OLLAMA_API_KEY?.trim() || '',
   effort: () => {
@@ -60,7 +60,7 @@ const PRICES: Record<string, [number, number, number]> = {
   'claude-haiku-5-5': [0.1, 0.5, 0.01],
 };
 
-/** Names as Ollama lists them ("qwen3.5:9b"); a bare name means ":latest". */
+/** Names as Ollama lists them ("qwen3:8b"); a bare name means ":latest". */
 export function hasModel(installed: string[], model: string): boolean {
   const want = model.includes(':') ? model : `${model}:latest`;
   return installed.some(n => n === want || n === model);
@@ -92,7 +92,7 @@ export async function credentialsProblem(): Promise<string | undefined> {
   }
   if (process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN) return undefined;
   if (existsSync(path.join(os.homedir(), '.config', 'anthropic'))) return undefined;
-  return 'No Anthropic credentials: run `ant auth login`, or set ANTHROPIC_API_KEY in .env.local (or use a local model: INSIGHTS_PROVIDER=ollama)';
+  return 'No Anthropic credentials: run `ant auth login`, or set ANTHROPIC_API_KEY in .env.local (or use the free local model: INSIGHTS_PROVIDER=ollama)';
 }
 
 // ---- storage ----
@@ -164,9 +164,9 @@ export async function runUntilSubmit(
   for (let turn = 0; turn < 8; turn++) {
     const msg = await client.beta.messages
       .stream({
-        model: config.model(),
+        model: config.claudeModel(),
         max_tokens: 32_000,
-        ...(hasServerFallback(config.model()) ? { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' as const } : {}),
+        ...(hasServerFallback(config.claudeModel()) ? { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' as const } : {}),
         output_config: { effort: config.effort() },
         // Stable system prompt first so it caches across the analysts.
         system: [{ type: 'text', text: opts.system, cache_control: { type: 'ephemeral' } }],
@@ -240,7 +240,7 @@ export async function runLocalUntilSubmit(
   let searches = 0;
 
   for (let turn = 0; turn < 8 + opts.webSearch; turn++) {
-    const msg = await client.messages.stream({ model: config.model(), max_tokens: 16_000, system: opts.system, tools, messages }).finalMessage();
+    const msg = await client.messages.stream({ model: config.ollamaModel(), max_tokens: 16_000, system: opts.system, tools, messages }).finalMessage();
     usage.inputTokens += msg.usage?.input_tokens ?? 0;
     usage.outputTokens += msg.usage?.output_tokens ?? 0;
 

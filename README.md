@@ -18,7 +18,7 @@ npm run typecheck
 npm run insights   # one analyst run now, from the command line
 ```
 
-Polymarket and the news feeds need no API keys. Insights need a model: either a free local one through [Ollama](https://ollama.com) (`INSIGHTS_PROVIDER=ollama`, see below), or Claude (run `ant auth login` once, or set `ANTHROPIC_API_KEY` in `.env.local`). X is optional. To use your X API plan, copy `.env.example` to `.env.local` and set `X_BEARER_TOKEN`. Without it, X shows as "off" on the News page and everything else still works.
+Polymarket and the news feeds need no API keys. Insights run on a free local model through [Ollama](https://ollama.com) by default (see below). Claude is optional (`INSIGHTS_PROVIDER=anthropic`, then `ant auth login` once or `ANTHROPIC_API_KEY` in `.env.local`). X is optional. To use your X API plan, copy `.env.example` to `.env.local` and set `X_BEARER_TOKEN`. Without it, X shows as "off" on the News page and everything else still works.
 
 Reddit works the same way, with `REDDIT_CLIENT_ID` and `REDDIT_CLIENT_SECRET`. Reddit refuses anonymous reads from servers, and since November 2025 it approves new API keys by hand. Keys made before then still work. Without keys, Reddit shows as "off", not as a failure.
 
@@ -39,12 +39,12 @@ A failed or partial Polymarket read is shown as a red **FEED PROBLEM** banner, n
 
 Engine: `src/lib/insightsRun.ts` (model calls, files, schedule); prompts, schema, edge maths and schedule slots: `src/lib/insights.ts` (tested in `tests/insights.test.mjs`).
 
-- **Local model (free)**: set `INSIGHTS_PROVIDER=ollama` in `.env.local`. PolyWatch talks to Ollama's Anthropic-compatible endpoint (`OLLAMA_HOST`, default `http://localhost:11434`) with `OLLAMA_MODEL` (default `qwen3.5:9b`, a 6.6 GB download with tool calling and a 256K window; `qwen3.5:4b` for smaller GPUs). Setup:
-  1. `ollama pull qwen3.5:9b`
+- **Local model (free, the default)**: `INSIGHTS_PROVIDER=ollama`. PolyWatch talks to Ollama's Anthropic-compatible endpoint (`OLLAMA_HOST`, default `http://localhost:11434`) with `OLLAMA_MODEL` (default `qwen3:8b`, a 5.2 GB download with tool calling and thinking; `qwen3.5:9b` is a newer alternative). Models without tool calling (llama3, codellama) can't be used. Setup:
+  1. `ollama pull qwen3:8b`
   2. Raise Ollama's context length to at least 32K (Ollama app Settings slider, or `OLLAMA_CONTEXT_LENGTH=32768`). The default is 4K on GPUs under 24 GB, which cuts off the prompt.
   3. Optional web search: a free Ollama account key as `OLLAMA_API_KEY` turns on a `web_search` tool (Ollama's search API, up to `INSIGHTS_MAX_SEARCHES` per analyst). Without it, analysts work from the market data and the news feeds only and are told to lower confidence.
   Analysts run one after another (a local model serves one request well), so a run takes longer. The Insights page shows the engine, and says so if Ollama is not running or the model is not pulled (listing the models you have). Runs are saved with the model as `ollama/<name>` so the track record can compare engines. Small local models are weaker forecasters than Claude: treat their edges with more caution.
-- **Claude model**: `claude-opus-5-5` at effort `high` with adaptive thinking (change with `INSIGHTS_MODEL` / `INSIGHTS_EFFORT`). Server-side refusal fallback is on for Opus 5.5 and Sonnet 5.5 (Haiku has none: a refusal fails that analyst and the run says so).
+- **Claude (optional, `INSIGHTS_PROVIDER=anthropic`)**: `claude-opus-5-5` at effort `high` with adaptive thinking (change with `INSIGHTS_MODEL` / `INSIGHTS_EFFORT`). Server-side refusal fallback is on for Opus 5.5 and Sonnet 5.5 (Haiku has none: a refusal fails that analyst and the run says so).
 - **Cheaper Claude runs** (estimates, not measured yet; a run is roughly 150-300K input and 30-60K output tokens plus searches at $0.01 each): Opus 5.5 about $1-3, Sonnet 5.5 (`INSIGHTS_MODEL=claude-sonnet-5-5`) about $0.50-1.50, Haiku 5.5 (`claude-haiku-5-5`) about $0.10-0.40, mostly web searches. `INSIGHTS_EFFORT=medium` and `INSIGHTS_MAX_SEARCHES=2` cut further. The Insights page shows each run's real cost, and the track record compares engines.
 - **How an analyst answers**: through a strict `submit_estimates` tool, so the answer always matches the schema. Unknown market ids, non-numbers and non-web links are dropped.
 - **Signal**: LEAN needs an edge of at least 5 points, medium or high confidence, and the side priced at 3¢ or more. Everything else is PASS.

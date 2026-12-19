@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import { analystPrompt, derive, marketsFor, nextSlot, readSubmission, slotKey, SUBMIT_SCHEMA } from '../src/lib/insights.ts';
-import { hasModel, runLocalUntilSubmit, runUntilSubmit } from '../src/lib/insightsRun.ts';
+import { hasModel, hasServerFallback, runLocalUntilSubmit, runUntilSubmit } from '../src/lib/insightsRun.ts';
 
 const NOW = Date.parse('2026-12-19T12:00:00Z');
 const mkt = (id, yes, over = {}) => ({
@@ -169,4 +169,11 @@ test('hasModel matches Ollama names, bare names mean :latest', () => {
   assert.equal(hasModel(['qwen3.5:9b', 'llama3.2:latest'], 'qwen3.5:9b'), true);
   assert.equal(hasModel(['qwen3.5:9b'], 'qwen3.5'), false);
   assert.equal(hasModel(['llama3.2:latest'], 'llama3.2'), true);
+});
+
+test('server-side fallback only for models that support it', () => {
+  assert.equal(hasServerFallback('claude-opus-5-5'), true);
+  assert.equal(hasServerFallback('claude-sonnet-5-5'), true);
+  assert.equal(hasServerFallback('claude-haiku-5-5'), false);
+  assert.equal(hasServerFallback('claude-sonnet-5'), false);
 });

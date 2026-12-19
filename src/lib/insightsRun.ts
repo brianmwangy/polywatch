@@ -48,6 +48,11 @@ export const config = {
   dir: () => process.env.INSIGHTS_DIR?.trim() || path.join(process.cwd(), 'data', 'insights'),
 };
 
+/** Models that take the server-side refusal fallback (Haiku has none: a refusal just fails that analyst). */
+export function hasServerFallback(model: string): boolean {
+  return /^claude-(opus-5(-5)?|sonnet-5-5|fable-5(-[12])?|mythos-5-[12])$/.test(model);
+}
+
 /** $ per million tokens (input, output, cache read) for cost estimates; web search is $10 per 1,000. */
 const PRICES: Record<string, [number, number, number]> = {
   'claude-opus-5-5': [4, 20, 0.2],
@@ -161,8 +166,7 @@ export async function runUntilSubmit(
       .stream({
         model: config.model(),
         max_tokens: 32_000,
-        betas: ['server-side-fallback-2026-07-01'],
-        fallbacks: 'default',
+        ...(hasServerFallback(config.model()) ? { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' as const } : {}),
         output_config: { effort: config.effort() },
         // Stable system prompt first so it caches across the analysts.
         system: [{ type: 'text', text: opts.system, cache_control: { type: 'ephemeral' } }],

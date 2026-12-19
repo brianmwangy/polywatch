@@ -12,9 +12,13 @@ Working list for PolyWatch. Check items off with a date; add follow-ups as they 
 - [ ] Revisit the priority weights once there is a track record (step 4) showing which factors mattered.
 
 ## Step 2: news feeds per watchlist
-- [ ] Lab newsrooms (OpenAI, Anthropic, Google DeepMind, xAI, NVIDIA, SpaceX), Google News per market, Hacker News, Reddit, Hugging Face new models, GitHub releases.
-- [ ] Daily LMArena leaderboard snapshot (feeds the best-model forecast).
-- [ ] X via the owner's Basic plan (limited reads): a short list of known leakers and lab/company accounts. Free tier as fallback. Key in `.env.local`, never committed. (Tweet-count markets are out of scope for now.)
+- [x] 2026-12-19 Newsrooms (OpenAI, Google AI, DeepMind, NVIDIA x2), Google News per watchlist (covers Anthropic, xAI, SpaceX), Hacker News, Reddit, Hugging Face new models; News page, latest-news panel, related news per market, source health.
+- [x] 2026-12-19 X via `X_BEARER_TOKEN` (optional), lab/company/leak-tracker accounts per watchlist, refreshed every `X_REFRESH_MINUTES` (default 180).
+- [ ] **Verify live.** The build sandbox blocks these hosts, so feeds are tested against fixtures only. On first `npm run dev`, open News → SOURCES and fix any feed that shows down (URLs can move).
+- [ ] Check the X handles in `X_ACCOUNTS` once with a real key.
+- [ ] Anthropic and xAI have no RSS feed. Add one if they publish it.
+- [ ] GitHub releases skipped (60 requests/hour without a token); revisit if Hugging Face misses releases.
+- [ ] Daily LMArena leaderboard snapshot (feeds the best-model forecast): moved to step 3, where the agent reads it.
 
 ## Step 3: twice-daily agent reads
 - [ ] 8 AM and 8 PM Nairobi: one agent per area writes own probability, edge, confidence and cited evidence per market; dashboard ranks by edge.

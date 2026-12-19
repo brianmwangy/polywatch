@@ -3,11 +3,13 @@
 import { useCallback, useMemo, useState } from 'react';
 import EventCard from '@/components/EventCard';
 import EventDrawer from '@/components/EventDrawer';
+import NewsList from '@/components/NewsList';
+import Link from 'next/link';
 import { useFeed, useNow, usePortfolio } from '@/lib/hooks';
 import { countByWatchlist, sortEvents, type SortKey } from '@/lib/polymarket';
 import { WATCHLISTS, type WatchlistId } from '@/lib/watchlists';
 import { eventPriority } from '@/lib/rank';
-import type { MarketsResponse, PwEvent } from '@/lib/types';
+import type { MarketsResponse, NewsResponse, PwEvent } from '@/lib/types';
 import { closesIn, pct, pts, usd } from '@/lib/format';
 
 const WINDOWS = [7, 14, 30];
@@ -39,6 +41,8 @@ export default function MarketsPage() {
   const [openId, setOpenId] = useState<string | null>(null);
   const { data, loading, error, lastUpdated } = useFeed<MarketsResponse>(`/api/markets?days=${days}`, 120_000);
   const { positions } = usePortfolio();
+  const newsUrl = tab === 'all' || tab === 'other' ? '/api/news' : `/api/news?watchlist=${tab}`;
+  const news = useFeed<NewsResponse>(newsUrl, 120_000);
 
   const events = useMemo(() => data?.events ?? [], [data]);
   const counts = useMemo(() => countByWatchlist(events), [events]);
@@ -202,14 +206,25 @@ export default function MarketsPage() {
           </div>
 
           <div className="panel">
-            <div className="panel-header">
-              <span className="status-dot" style={{ background: 'var(--purple)' }} />
-              INSIGHTS
+            <div className="panel-header justify-between">
+              <span className="flex items-center gap-2">
+                <span className="status-dot" style={{ background: 'var(--purple)' }} />
+                LATEST NEWS{activeList ? ` · ${activeList.label}` : ''}
+              </span>
+              <Link href="/news" className="text-[10px] font-normal text-(--text-secondary) hover:text-(--accent)">
+                ALL →
+              </Link>
             </div>
-            <p className="p-3 text-[11px] leading-relaxed text-(--text-secondary)">
-              News feeds and the twice-daily agent reads arrive in the next build steps. Each market will get PolyWatch&apos;s own
-              probability next to Polymarket&apos;s, the edge between them and the evidence behind it.
-            </p>
+            {(news.error || news.data?.sourceOk === false) && (
+              <div className="px-3 py-1.5 text-[10px]" style={{ color: 'var(--red)' }}>
+                {news.error ?? news.data?.error}: some news may be missing.
+              </div>
+            )}
+            {news.loading ? (
+              <div className="p-3 text-[11px] text-(--text-secondary)">Loading…</div>
+            ) : (
+              <NewsList items={(news.data?.items ?? []).slice(0, 10)} now={now} empty="No news in the last two days." />
+            )}
           </div>
 
           <div className="text-[10px] text-(--text-secondary) px-1">

@@ -4,7 +4,10 @@ import { useEffect, useRef, useState } from 'react';
 import type { PwEvent, PwMarket } from '@/lib/types';
 import { watchlist } from '@/lib/watchlists';
 import { cents, closesIn, pct, polymarketUrl, pts, usd } from '@/lib/format';
-import { useNow, usePortfolio } from '@/lib/hooks';
+import { useFeed, useNow, usePortfolio } from '@/lib/hooks';
+import { eventQuery } from '@/lib/query';
+import NewsList from './NewsList';
+import type { NewsResponse } from '@/lib/types';
 
 function LogPosition({ event, market, onDone }: { event: PwEvent; market: PwMarket; onDone: () => void }) {
   const { add } = usePortfolio();
@@ -103,6 +106,8 @@ export default function EventDrawer({ event, onClose }: { event: PwEvent; onClos
   const [saved, setSaved] = useState<string | null>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const now = useNow();
+  const query = eventQuery(event.title, event.binary ? '' : event.markets[0]?.label);
+  const news = useFeed<NewsResponse>(query ? `/api/news?q=${encodeURIComponent(query)}` : null, 300_000);
   const wl = watchlist(event.watchlist);
 
   useEffect(() => {
@@ -191,6 +196,23 @@ export default function EventDrawer({ event, onClose }: { event: PwEvent; onClos
               )}
             </div>
           ))}
+        </div>
+
+        <div className="panel">
+          <div className="panel-header justify-between">
+            <span>RELATED NEWS</span>
+            <span className="text-[10px] font-normal normal-case tracking-normal text-(--text-secondary)">search: {query || '—'}</span>
+          </div>
+          {(news.error || news.data?.sourceOk === false) && (
+            <div className="px-3 py-1.5 text-[10px]" style={{ color: 'var(--red)' }}>
+              {news.error ?? news.data?.error}: some news may be missing.
+            </div>
+          )}
+          {news.loading ? (
+            <div className="p-3 text-[11px] text-(--text-secondary)">Searching…</div>
+          ) : (
+            <NewsList items={(news.data?.items ?? []).slice(0, 12)} now={now} empty="Nothing found for this market in recent news." />
+          )}
         </div>
 
         <div className="panel">

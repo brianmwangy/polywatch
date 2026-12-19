@@ -1,0 +1,117 @@
+// Server-side cache in front of the news sources, so the page can poll often
+// while each source is asked at most once per its ttlMin (X: X_REFRESH_MINUTES,
+// default 180, to stay inside the Basic plan's monthly read cap).
+// Lives in the Next server process; a restart starts it empty.
+
+import { fetchSource, mergeNews } from './news.ts';
+import { SOURCES, xSources, type Source } from './sources.ts';
+import type { NewsItem, NewsResponse, SourceStatus } from './types.ts';
+import type { WatchlistId } from './watchlists.ts';
+
+interface Entry {
+  at: number;
+  items: NewsItem[];
+  error?: string;
+  /** Last good items, kept on screen (and flagged) while the source is failing. */
+  stale?: NewsItem[];
+}
+
+const cache = new Map<string, Entry>();
+
+/** Node's fetch says only "fetch failed"; the cause (DNS, refused, timeout) is what helps. */
+function describe(err: unknown): string {
+  if (!(err instanceof Error)) return 'failed';
+  const cause = (err as Error & { cause?: { code?: string; message?: string } }).cause;
+  if (err.name === 'TimeoutError') return 'timed out';
+  return cause?.code || cause?.message ? `${err.message} (${cause.code ?? cause.message})` : err.message;
+}
+const inflight = new Map<string, Promise<Entry>>();
+/** Failed sources are retried sooner than their ttl, but not on every poll. */
+const ERROR_RETRY_MS = 60_000;
+
+export function xToken(): string | undefined {
+  return process.env.X_BEARER_TOKEN?.trim() || undefined;
+}
+
+export function xRefreshMin(): number {
+  const n = Number(process.env.X_REFRESH_MINUTES);
+  return Number.isFinite(n) && n >= 15 ? n : 180;
+}
+
+export function allSources(): Source[] {
+  return [...SOURCES, ...xSources(xRefreshMin())];
+}
+
+async function load(key: string, src: Source, query?: string): Promise<Entry> {
+  const had = cache.get(key);
+  const ttl = had?.error ? ERROR_RETRY_MS : src.ttlMin * 60_000;
+  if (had && Date.now() - had.at < ttl) return had;
+  const running = inflight.get(key);
+  if (running) return running;
+  const p = fetchSource(src, { xToken: xToken(), query })
+    .then(items => ({ at: Date.now(), items }))
+    .catch((err: unknown): Entry => ({
+      at: Date.now(),
+      items: [],
+      error: describe(err),
+      stale: had?.items.length ? had.items : had?.stale,
+    }))
+    .then(e => {
+      cache.set(key, e);
+      inflight.delete(key);
+      return e;
+    });
+  inflight.set(key, p);
+  return p;
+}
+
+async function collect(pairs: { key: string; src: Source; query?: string }[]): Promise<NewsResponse> {
+  const hasX = Boolean(xToken());
+  const results = await Promise.all(
+    pairs.map(async ({ key, src, query }) => {
+      if (src.kind === 'x' && !hasX) {
+        const status: SourceStatus = { id: src.id, name: src.name, kind: src.kind, state: 'off', error: 'X_BEARER_TOKEN not set', count: 0, fetchedAt: null };
+        return { items: [] as NewsItem[], status };
+      }
+      const e = await load(key, src, query);
+      const items = e.error ? (e.stale ?? []) : e.items;
+      const status: SourceStatus = {
+        id: src.id,
+        name: src.name,
+        kind: src.kind,
+        state: e.error ? 'error' : 'ok',
+        ...(e.error ? { error: e.stale ? `${e.error} (showing earlier items)` : e.error } : {}),
+        count: items.length,
+        fetchedAt: new Date(e.at).toISOString(),
+      };
+      return { items, status };
+    }),
+  );
+  const failed = results.filter(r => r.status.state === 'error');
+  return {
+    items: mergeNews(results.map(r => r.items)).slice(0, 200),
+    sources: results.map(r => r.status),
+    updated: new Date().toISOString(),
+    sourceOk: failed.length === 0,
+    ...(failed.length ? { error: `${failed.length} of ${results.filter(r => r.status.state !== 'off').length} news sources failed` } : {}),
+  };
+}
+
+/** Everything for one watchlist (or all when null). */
+export function newsFor(watchlist: WatchlistId | null): Promise<NewsResponse> {
+  const srcs = allSources().filter(s => !watchlist || s.watchlists.length === 0 || s.watchlists.includes(watchlist));
+  return collect(srcs.map(src => ({ key: src.id, src }))).then(r =>
+    watchlist ? { ...r, items: r.items.filter(n => n.watchlists.includes(watchlist)) } : r,
+  );
+}
+
+/** A targeted search for one market: Google News and Hacker News on `query`. */
+export function newsForQuery(query: string): Promise<NewsResponse> {
+  const gn = SOURCES.find(s => s.kind === 'google-news') as Source;
+  const hn = SOURCES.find(s => s.kind === 'hn') as Source;
+  const searchSrc = (base: Source, name: string): Source => ({ ...base, id: `${base.id}-q`, name, watchlists: [], ttlMin: 15 });
+  return collect([
+    { key: `gnq:${query}`, src: searchSrc(gn, 'Google News'), query },
+    { key: `hnq:${query}`, src: searchSrc(hn, 'Hacker News'), query },
+  ]);
+}

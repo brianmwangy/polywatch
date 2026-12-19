@@ -7,6 +7,7 @@ import ModeToggle from './ModeToggle';
 const NAV = [
   { href: '/', label: 'MARKETS' },
   { href: '/rankings', label: 'RANKINGS' },
+  { href: '/news', label: 'NEWS' },
   { href: '/portfolio', label: 'PORTFOLIO' },
 ];
 

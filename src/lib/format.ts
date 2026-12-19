@@ -42,3 +42,13 @@ export function closesIn(iso: string | null, now = Date.now()): string {
 export function polymarketUrl(eventSlug: string): string {
   return `https://polymarket.com/event/${encodeURIComponent(eventSlug)}`;
 }
+
+export function ago(iso: string | null, now = Date.now()): string {
+  if (!iso) return '';
+  const s = (now - Date.parse(iso)) / 1000;
+  if (!Number.isFinite(s)) return '';
+  if (s < 60) return 'now';
+  if (s < 3600) return `${Math.floor(s / 60)}m ago`;
+  if (s < 86_400) return `${Math.floor(s / 3600)}h ago`;
+  return `${Math.floor(s / 86_400)}d ago`;
+}

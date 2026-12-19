@@ -17,7 +17,7 @@ npm run lint
 npm run typecheck
 ```
 
-No API keys are needed for what is built so far.
+No API keys are needed except for X, which is optional. To use your X API plan, copy `.env.example` to `.env.local` and set `X_BEARER_TOKEN`. Without it, X shows as "off" on the News page and everything else still works.
 
 ## What it does today
 
@@ -25,6 +25,7 @@ No API keys are needed for what is built so far.
 |---|---|
 | **Markets** (`/`) | Every open Polymarket event in the AI and Tech sections (plus the watchlist tags below) with at least one market closing within 7, 14 or 30 days. Polymarket-style cards: a chance gauge and Yes/No prices for single markets, the top three outcomes with 24h moves for multi-outcome ones. Tabs per watchlist, search, sort by priority (default) / 24h volume / closing soonest / biggest 24h move. Side panels list what closes this week and the biggest 24h moves. Click a card for every market in the window, bid/ask, the resolution rules and source, and a form to log a paper position. |
 | **Rankings** (`/rankings`) | Every market (one outcome of an event) ranked by **Priority**, **Surety**, **Probability** or **Payoff**, filterable by watchlist and minimum liquidity, with settled markets (favourite ≥ 97%) hidden by default. Rankings use Polymarket's own prices; they are not a forecast. |
+| **News** (`/news`) | One column per watchlist, newest first, from the sources below. Each headline is tagged **OFFICIAL** (the company itself), **RELEASE** (launch words) or **LEAK?** (rumour words such as "leaked", "spotted" or "imminent"), and you can filter by tag. A source-health list shows every feed as ok, down (with the error) or off. The Markets page side panel shows the latest news for the selected tab, and each market's drawer runs a **related news** search on that market's key words (for example "Claude Opus"). |
 | **Portfolio** (`/portfolio`) | Paper positions with entry price, current price for your side, cost, value and P&L, with totals. Stored in the browser (`localStorage`); Export / Import as JSON for backup. |
 
 A failed or partial Polymarket read is shown as a red **FEED PROBLEM** banner, never as an empty or calm board. A position that cannot be priced is shown as `—` and left out of the totals, never valued at zero.
@@ -61,6 +62,16 @@ Defined in `src/lib/watchlists.ts`. An event goes to the first watchlist whose t
 | Source | Used for | Refresh |
 |---|---|---|
 | Polymarket Gamma API (`gamma-api.polymarket.com`, public, no key) | Events, markets, prices | Markets every 2 min, portfolio prices every 1 min |
+| Newsrooms (RSS): OpenAI, Google AI blog, Google DeepMind, NVIDIA Newsroom, NVIDIA Blog | Official announcements | 15-30 min |
+| Google News RSS search per watchlist (also covers Anthropic, xAI and SpaceX, which have no feed) | Press coverage | 10 min |
+| Hacker News (Algolia API): stories from the last 2 days with 30+ points, sorted by keyword | Tech community | 10 min |
+| Reddit (RSS): r/LocalLLaMA, r/singularity, r/OpenAI, r/spacex, r/nvidia, r/teslamotors | Community, early leaks | 15 min |
+| Hugging Face API: newest models from openai, google, meta-llama, deepseek-ai, Qwen, mistralai, xai-org, nvidia | Open-weight releases | 30 min |
+| X API v2 recent search (your key): lab, company and leak-tracker accounts per watchlist (`X_ACCOUNTS` in `src/lib/sources.ts`) | Leaks, first-party posts | `X_REFRESH_MINUTES`, default 180 |
+
+Sources are listed in `src/lib/sources.ts`. The server caches each one for its refresh time, so the pages can poll without hitting the upstream every time. A failing source keeps showing its last good items, marked as down, and is retried every minute.
+
+**X budget.** Every 3 hours, each of the six watchlists asks for 10 posts, which comes to about 14,400 posts a month. Raise or lower `X_REFRESH_MINUTES` to fit your plan's read cap.
 
 Gamma serves `/events` pages above 50 items gzip-only; the routes send `Accept-Encoding: gzip`.
 
@@ -70,6 +81,8 @@ Gamma serves `/events` pages above 50 items gzip-only; the routes send `Accept-E
 |---|---|
 | `GET /api/markets?days=30` | `MarketsResponse`: events with markets closing within `days` (1-90), `sourceOk`, `error` |
 | `GET /api/prices?ids=1,2` | `PricesResponse`: current state of those markets, open or closed |
+| `GET /api/news?watchlist=<id>` | `NewsResponse`: news for one watchlist (or all when omitted), with per-source status and `sourceOk` |
+| `GET /api/news?q=<words>` | `NewsResponse`: a targeted Google News and Hacker News search for one market |
 
 Shapes are in `src/lib/types.ts`.
 
@@ -77,7 +90,7 @@ Shapes are in `src/lib/types.ts`.
 
 1. ✅ App shell, live tech/AI markets closing within 30 days, paper portfolio.
 1b. ✅ Rankings: priority, surety, probability, payoff; tweet-count markets dropped.
-2. News feeds per watchlist: lab newsrooms, Google News, Hacker News, Reddit, Hugging Face, GitHub releases, LMArena snapshots, and X (Basic plan, limited reads).
+2. ✅ News feeds per watchlist: lab newsrooms, Google News, Hacker News, Reddit, Hugging Face, and X (your plan, optional). Related news per market. (LMArena snapshots move to step 3.)
 3. Twice-daily agent reads (8 AM and 8 PM Nairobi): own probability vs market price, edge, confidence and cited evidence, ranked by edge. Next-month forecast for the best-model markets.
 4. Track record: every call and its resolution, calibration score and portfolio returns.
 

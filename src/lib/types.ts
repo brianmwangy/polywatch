@@ -64,3 +64,42 @@ export interface PricesResponse {
   sourceOk: boolean;
   error?: string;
 }
+
+export type NewsFlag = 'official' | 'release' | 'leak';
+
+export interface NewsItem {
+  id: string;
+  title: string;
+  url: string;
+  /** Source display name ("Google News · OpenAI", "r/LocalLLaMA"). */
+  source: string;
+  sourceId: string;
+  /** Publisher inside an aggregator (Google News "Reuters", X "@sama"). */
+  publisher?: string;
+  publishedAt: string | null;
+  watchlists: WatchlistId[];
+  flags: NewsFlag[];
+  /** Engagement where the source gives one: HN points, Reddit score, X likes. */
+  score?: number;
+}
+
+export interface SourceStatus {
+  id: string;
+  name: string;
+  kind: string;
+  /** off = not configured (X without a key); never counted as a failure. */
+  state: 'ok' | 'error' | 'off';
+  error?: string;
+  count: number;
+  fetchedAt: string | null;
+}
+
+/** GET /api/news */
+export interface NewsResponse {
+  items: NewsItem[];
+  sources: SourceStatus[];
+  updated: string;
+  /** False when any configured source failed: the list may be missing news. */
+  sourceOk: boolean;
+  error?: string;
+}

@@ -15,6 +15,8 @@ Advisory dashboard for Polymarket tech/AI markets closing within a month (watchl
 - Gamma `/markets?id=` returns open markets only unless `closed=true`; `fetchMarketsById` asks for both.
 - Lib files import each other with `.ts` extensions so `node --test` can load them directly.
 - Watchlist rules live in `src/lib/watchlists.ts`; add a classification test in `tests/polymarket.test.mjs` when changing a pattern. Tweet-count markets are excluded at the owner's request (2026-12-19).
+- News sources live in `src/lib/sources.ts`; parsers in `src/lib/news.ts` are pure and tested against fixtures (`tests/news.test.mjs`). `src/lib/newsCache.ts` caches each source for its `ttlMin` and keeps a failing source's last items while marking it down. `src/lib/query.ts` stays free of server imports because the drawer uses it in the browser.
+- X is optional: `X_BEARER_TOKEN` in `.env.local` (never committed). Without it, X sources are `off`, which is not a failure. Keep X reads inside the plan's cap with `X_REFRESH_MINUTES` (default 180).
 - Rankings (`src/lib/rank.ts`) use Polymarket's numbers only and must say they are not a forecast; PolyWatch's own probability/edge is a separate, later ranking.
 
 ## Commands
@@ -27,9 +29,9 @@ npm run typecheck # tsc 7 (@typescript/native); `typescript` is aliased to @type
 
 ## Structure
 ```
-src/app/            pages (/ markets, /rankings, /portfolio) and api/ (markets, prices)
-src/components/     Header, EventCard, EventDrawer, ModeToggle
-src/lib/            polymarket.ts (Gamma client + pure helpers), watchlists.ts, rank.ts, portfolio.ts, types.ts, hooks.ts, format.ts
+src/app/            pages (/ markets, /rankings, /news, /portfolio) and api/ (markets, prices, news)
+src/components/     Header, EventCard, EventDrawer, NewsList, ModeToggle
+src/lib/            polymarket.ts (Gamma client + pure helpers), watchlists.ts, rank.ts, sources.ts, news.ts, newsCache.ts, query.ts, portfolio.ts, types.ts, hooks.ts, format.ts
 tests/              node:test suites
 ```
 

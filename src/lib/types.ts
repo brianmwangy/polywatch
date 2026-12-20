@@ -125,6 +125,11 @@ export interface Estimate {
   /** Polymarket's Yes price when the estimate was made (for the track record). */
   priceAtRun: number;
   endDate: string | null;
+  /** Set on blended estimates (see blendEstimates): how many runs were averaged, their high-low range, the previous run's value, and whether they disagree too much to back a pick. */
+  runs?: number;
+  spread?: number;
+  previous?: number;
+  unstable?: boolean;
 }
 
 export interface NextMonthForecast {
@@ -165,6 +170,8 @@ export interface InsightsResponse {
   running: boolean;
   /** Why runs cannot happen here (no Claude credentials, Ollama down or model not pulled), if so. */
   disabled?: string;
+  /** The estimates every page uses: each market blended over the last few runs (newest counts most). */
+  blended?: Estimate[];
   /** Set on the hosted site (Vercel): runs come from GitHub Actions, so there is no RUN NOW here. */
   hosted?: string;
   /** Which engine runs the analysts. */

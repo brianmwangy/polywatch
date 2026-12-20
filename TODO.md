@@ -33,6 +33,8 @@ Working list for PolyWatch. Check items off with a date; add follow-ups as they 
 - [ ] Revisit LEAN thresholds (MIN_EDGE, confidence) once 30+ leans have resolved.
 
 ## Top picks
+- [x] 2026-12-20 Consistent picks (0.9.0): estimates blended over the last 3 runs, unstable flag, sticky picks with a 3¢ buffer, LAST CHANGE note with reasons.
+- [ ] Move pick memory server-side (published with the runs) if the owner wants the same picks on every device.
 - [x] 2026-12-19 Top 5 picks on the Markets page: favourites at 60-80¢ backed by PolyWatch's read, one per event, two per watchlist; analysts read band markets first.
 - [ ] Once the track record has resolved picks, check whether BACKED picks beat the band's base rate; tune MIN_EDGE / band if not.
 

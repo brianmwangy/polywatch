@@ -183,3 +183,63 @@ export function useFocus() {
     },
   };
 }
+
+/** Top picks last shown per band, so the next view keeps them unless they clearly fail, and says what changed. */
+export interface PickChange {
+  marketId: string;
+  label: string;
+  reason?: string;
+}
+export interface PickMemory {
+  ids: string[];
+  labels: Record<string, string>;
+  at: string;
+  /** The last change to this band's picks, kept until the next one. */
+  change?: { at: string; added: PickChange[]; dropped: PickChange[] };
+}
+type PickStore = Record<string, PickMemory>;
+
+export const PICKS_KEY = 'polywatch-picks-v1';
+const pickListeners = new Set<() => void>();
+let picksRaw: string | null | undefined;
+let picksCache: PickStore = {};
+const NO_PICKS: PickStore = {};
+
+function readPicks(): PickStore {
+  const raw = typeof window === 'undefined' ? null : window.localStorage.getItem(PICKS_KEY);
+  if (raw !== picksRaw) {
+    picksRaw = raw;
+    try {
+      const v = JSON.parse(raw ?? '{}');
+      picksCache = v && typeof v === 'object' && !Array.isArray(v) ? v : {};
+    } catch {
+      picksCache = {};
+    }
+  }
+  return picksCache;
+}
+
+function subscribePicks(fn: () => void) {
+  pickListeners.add(fn);
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === PICKS_KEY) fn();
+  };
+  window.addEventListener('storage', onStorage);
+  return () => {
+    pickListeners.delete(fn);
+    window.removeEventListener('storage', onStorage);
+  };
+}
+
+export function usePickMemory(band: string) {
+  const store = useSyncExternalStore(subscribePicks, readPicks, () => NO_PICKS);
+  const memory: PickMemory | undefined = Array.isArray(store[band]?.ids) ? store[band] : undefined;
+  const save = useCallback(
+    (next: PickMemory) => {
+      window.localStorage.setItem(PICKS_KEY, JSON.stringify({ ...readPicks(), [band]: next }));
+      pickListeners.forEach(fn => fn());
+    },
+    [band],
+  );
+  return { memory, save };
+}

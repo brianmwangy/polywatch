@@ -17,7 +17,7 @@ import { existsSync } from 'node:fs';
 import { mkdir, readdir, readFile, rename, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { ANALYST_SYSTEM, analystPrompt, derive, localMinutes, marketsFor, nextSlot, readSubmission, slotKey, SUBMIT_SCHEMA } from './insights.ts';
+import { ANALYST_SYSTEM, analystPrompt, BLEND_RUNS, blendEstimates, derive, localMinutes, marketsFor, nextSlot, readSubmission, slotKey, SUBMIT_SCHEMA } from './insights.ts';
 import { buildEvents, fetchEvents } from './polymarket.ts';
 import { newsFor, newsForQuery } from './newsCache.ts';
 import { eventQuery } from './query.ts';
@@ -133,10 +133,11 @@ export function latestRun(): Promise<InsightsRun | null> {
   return readJson<InsightsRun>(path.join(config.dir(), 'latest.json'));
 }
 
-/** Every saved run, oldest first (for the track record). */
-export async function allRuns(): Promise<InsightsRun[]> {
+/** Every saved run, oldest first (for the track record); `last` keeps only the newest n. */
+export async function allRuns(last?: number): Promise<InsightsRun[]> {
   const dir = path.join(config.dir(), 'runs');
-  const files = (await readdir(dir).catch(() => [] as string[])).filter(f => f.endsWith('.json')).sort();
+  let files = (await readdir(dir).catch(() => [] as string[])).filter(f => f.endsWith('.json')).sort();
+  if (last) files = files.slice(-last);
   const runs = await Promise.all(files.map(f => readJson<InsightsRun>(path.join(dir, f))));
   return runs.filter((r): r is InsightsRun => r !== null);
 }
@@ -494,6 +495,15 @@ async function doRun(trigger: InsightsRun['trigger']): Promise<InsightsRun> {
   return run;
 }
 
+/** The latest run's estimates blended with the runs before it (see blendEstimates). */
+export async function blendedEstimates(run: InsightsRun | null): Promise<Estimate[]> {
+  if (!run) return [];
+  const recent = await allRuns(BLEND_RUNS + 1);
+  // latest.json can be newer than the runs/ folder for a moment; make sure it is included.
+  if (!recent.some(r => r.id === run.id)) recent.push(run);
+  return blendEstimates(recent, Date.parse(run.finishedAt));
+}
+
 export async function insightsStatus(): Promise<InsightsResponse> {
   const times = config.times();
   const timeZone = config.timeZone();
@@ -501,6 +511,7 @@ export async function insightsStatus(): Promise<InsightsResponse> {
     const run = await latestRun();
     return {
       run,
+      blended: await blendedEstimates(run),
       running: false,
       hosted: HOSTED_NOTE,
       ...(run
@@ -510,8 +521,10 @@ export async function insightsStatus(): Promise<InsightsResponse> {
     };
   }
   const disabled = await credentialsProblem();
+  const run = await latestRun();
   return {
-    run: await latestRun(),
+    run,
+    blended: await blendedEstimates(run),
     running: isRunning(),
     ...(disabled ? { disabled } : {}),
     engine: { provider: config.provider(), model: config.model(), webSearch: searchAvailable() },

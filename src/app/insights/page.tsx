@@ -41,18 +41,20 @@ export default function InsightsPage() {
     return m;
   }, [markets.data]);
 
+  // Same blended numbers as Top picks and Rankings (several runs averaged), not just the newest run.
+  const blended = useMemo(() => ins.data?.blended ?? run?.estimates ?? [], [ins.data, run]);
   const rows: Row[] = useMemo(
     () =>
-      (run?.estimates ?? [])
+      blended
         .map(e => {
           const live = liveYes.get(e.marketId) ?? null;
           return { e, live, d: derive(e.probability, live ?? e.priceAtRun, e.confidence), dRun: derive(e.probability, e.priceAtRun, e.confidence) };
         })
         .filter(r => !onlySignals || r.d.signal !== 'PASS')
         .sort((a, b) => b.d.score - a.d.score),
-    [run, liveYes, onlySignals],
+    [blended, liveYes, onlySignals],
   );
-  const byId = new Map((run?.estimates ?? []).map(e => [e.marketId, e]));
+  const byId = new Map(blended.map(e => [e.marketId, e]));
   const forecast = run?.analysts.find(a => a.forecast)?.forecast;
 
   const start = async () => {
@@ -194,7 +196,8 @@ export default function InsightsPage() {
             </tbody>
           </table>
           <p className="px-3 py-2 text-[12px] text-(--text-secondary)">
-            Edge = PolyWatch probability − live Yes price. LEAN needs ≥5 points, medium or high confidence, and the side priced at 3¢ or more. EV is the return per $1 on
+            PolyWatch probability = this market&apos;s estimate blended over the last 3 runs within 36h (newest counts most), the same numbers Top picks and Rankings
+            use. Runs that disagree by more than 20 points are marked unstable and treated as low confidence. Edge = PolyWatch probability − live Yes price. LEAN needs ≥5 points, medium or high confidence, and the side priced at 3¢ or more. EV is the return per $1 on
             the leaning side if PolyWatch is right, before fees. Advice only; PolyWatch never places bets.
           </p>
         </section>
@@ -274,13 +277,27 @@ function FragmentRow({ e, live, d, dRun, now, open, onToggle }: Row & { now: num
             <div className="text-[12px] text-(--text-secondary)">was {pct(e.priceAtRun)}</div>
           ) : null}
         </td>
-        <td className="px-3 py-2 text-right font-bold">{pct(e.probability)}</td>
+        <td className="px-3 py-2 text-right font-bold">
+          {pct(e.probability)}
+          {e.runs !== undefined && e.runs > 1 && (
+            <div className="text-[12px] font-normal text-(--text-secondary)" title={`Blended over ${e.runs} runs; they ranged ${Math.round((e.spread ?? 0) * 100)} points`}>
+              {e.runs} runs{e.previous !== undefined ? ` · was ${pct(e.previous)}` : ''}
+            </div>
+          )}
+        </td>
         <td className="px-3 py-2 text-right font-bold" style={{ color: d.edge >= 0 ? 'var(--green)' : 'var(--red)' }}>
           {fmtEdge(d.edge)}
           {Math.abs(d.edge - dRun.edge) >= 0.01 && <div className="text-[12px] font-normal text-(--text-secondary)">{fmtEdge(dRun.edge)} at run</div>}
         </td>
         <td className="px-3 py-2 text-right">{d.signal === 'PASS' ? '—' : `${d.ev >= 0 ? '+' : ''}${(d.ev * 100).toFixed(0)}%`}</td>
-        <td className="px-3 py-2 text-[13px]">{e.confidence}</td>
+        <td className="px-3 py-2 text-[13px]">
+          {e.confidence}
+          {e.unstable && (
+            <div className="text-[12px]" style={{ color: 'var(--amber)' }} title="The last runs disagree by more than 20 points, so this read cannot back a pick yet">
+              unstable
+            </div>
+          )}
+        </td>
         <td className="px-3 py-2 text-right whitespace-nowrap">{closesIn(e.endDate, now)}</td>
       </tr>
       {open && (

@@ -303,3 +303,53 @@ export function slotKey(t: number, times: string[], timeZone: string): string | 
   if (past === undefined) return null;
   return `${day} ${String(Math.floor(past / 60)).padStart(2, '0')}:${String(past % 60).padStart(2, '0')}`;
 }
+
+// ---- blending: one consistent set of numbers across runs ----
+//
+// A single run is one noisy read (a small model, one or two searches). Every
+// page (Top picks, Insights, Rankings, alerts) uses the same blend: each
+// market's probability averaged over the last BLEND_RUNS runs from the past
+// BLEND_MAX_AGE_H hours, newest weighted most. If those runs disagree by more
+// than UNSTABLE_SPREAD, the blend is marked unstable and its confidence drops
+// to low, so it cannot back a pick until the runs agree again.
+
+export const BLEND_RUNS = 3;
+export const BLEND_MAX_AGE_H = 36;
+export const UNSTABLE_SPREAD = 0.2;
+const BLEND_WEIGHTS = [3, 2, 1];
+
+export function blendEstimates(runs: { finishedAt: string; estimates: Estimate[] }[], now: number): Estimate[] {
+  const recent = [...runs]
+    .filter(r => now - Date.parse(r.finishedAt) <= BLEND_MAX_AGE_H * 3_600_000)
+    .sort((a, b) => Date.parse(b.finishedAt) - Date.parse(a.finishedAt))
+    .slice(0, BLEND_RUNS);
+  const byMarket = new Map<string, { est: Estimate; w: number }[]>();
+  recent.forEach((run, i) => {
+    for (const est of run.estimates) {
+      const list = byMarket.get(est.marketId) ?? [];
+      // A market estimated twice in one run (should not happen) counts once.
+      if (list.length && list[list.length - 1].w === BLEND_WEIGHTS[i]) continue;
+      list.push({ est, w: BLEND_WEIGHTS[i] });
+      byMarket.set(est.marketId, list);
+    }
+  });
+  const out: Estimate[] = [];
+  for (const list of byMarket.values()) {
+    const newest = list[0].est;
+    const wSum = list.reduce((s, x) => s + x.w, 0);
+    const probability = list.reduce((s, x) => s + x.est.probability * x.w, 0) / wSum;
+    const ps = list.map(x => x.est.probability);
+    const spread = Math.max(...ps) - Math.min(...ps);
+    const unstable = list.length > 1 && spread > UNSTABLE_SPREAD;
+    out.push({
+      ...newest,
+      probability,
+      confidence: unstable ? 'low' : newest.confidence,
+      runs: list.length,
+      spread,
+      ...(list.length > 1 ? { previous: list[1].est.probability } : {}),
+      unstable,
+    });
+  }
+  return out;
+}

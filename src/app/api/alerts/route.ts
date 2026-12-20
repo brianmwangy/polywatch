@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { alertsFor, buildTargets, type AlertsResponse } from '@/lib/alerts';
-import { latestRun } from '@/lib/insightsRun';
+import { blendedEstimates, latestRun } from '@/lib/insightsRun';
 import { newsFor } from '@/lib/newsCache';
 import { buildEvents, fetchEvents } from '@/lib/polymarket';
 import { shortlist } from '@/lib/shortlist';
@@ -29,7 +29,7 @@ export async function GET(req: Request) {
     if (failedTags.length) problems.push(`Polymarket: ${failedTags.length} section(s) failed`);
     if (!news.sourceOk) problems.push(news.error ?? 'some news sources failed');
     const events = buildEvents(raw, now, WINDOW_DAYS);
-    const estimates = new Map((run?.estimates ?? []).map(e => [e.marketId, e]));
+    const estimates = new Map((await blendedEstimates(run)).map(e => [e.marketId, e]));
     const picks = shortlist(events, estimates, now, WINDOW_DAYS).picks.map(p => p.market.id);
     const targets = buildTargets(events, { focus: ids(params.get('focus')), positions: ids(params.get('positions')), picks });
     const body: AlertsResponse = {

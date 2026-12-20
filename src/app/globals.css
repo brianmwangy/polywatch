@@ -1,0 +1,163 @@
+@import 'tailwindcss';
+
+/* Palette: IRONSIGHT's HUD surfaces with a Polymarket-style blue accent.
+   --accent is chrome only (logo, headers, tabs, focus); green / red / amber
+   carry meaning (Yes / No / closing soon) and never change with the accent. */
+:root {
+  --bg-primary: #05070a;
+  --bg-secondary: #0b0e13;
+  --bg-panel: #10141b;
+  --bg-panel-header: #0b0e13;
+  --bg-raised: #161b24;
+  --text-primary: #e6e8eb;
+  --text-secondary: #9aa3af;
+  --tint-rgb: 255, 255, 255;
+
+  --accent: #5b8cff;
+  --accent-rgb: 91, 140, 255;
+  --on-accent: #000000;
+  --border-color: #232a35;
+  --border-rgb: 35, 42, 53;
+
+  --green: #2fd67b;
+  --green-rgb: 47, 214, 123;
+  --red: #ff5a6e;
+  --red-rgb: 255, 90, 110;
+  --amber: #ffb020;
+  --purple: #b18cff;
+}
+
+[data-mode='light'] {
+  --bg-primary: #f4f6f9;
+  --bg-secondary: #ffffff;
+  --bg-panel: #ffffff;
+  --bg-panel-header: #f7f8fa;
+  --bg-raised: #eef1f5;
+  --text-primary: #0d1117;
+  --text-secondary: #4f5967;
+  --tint-rgb: 0, 0, 0;
+
+  --accent: #1652f0;
+  --accent-rgb: 22, 82, 240;
+  --on-accent: #ffffff;
+  --border-color: #dde2e9;
+  --border-rgb: 221, 226, 233;
+
+  --green: #067a3e;
+  --green-rgb: 6, 122, 62;
+  --red: #c8102e;
+  --red-rgb: 200, 16, 46;
+  --amber: #8a5a00;
+  --purple: #6c3fd1;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-color) transparent;
+}
+
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-space-mono), 'JetBrains Mono', ui-monospace, monospace;
+}
+
+.panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  position: relative;
+  overflow: hidden;
+}
+
+.panel::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.45;
+}
+
+.panel-header {
+  background: var(--bg-panel-header);
+  border-bottom: 1px solid var(--border-color);
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@keyframes radar-sweep {
+  to { transform: rotate(360deg); }
+}
+.radar-sweep { animation: radar-sweep 4s linear infinite; }
+
+.card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  transition: border-color 0.15s, transform 0.15s;
+}
+.card:hover { border-color: rgba(var(--accent-rgb), 0.6); }
+
+.data-row {
+  border-bottom: 1px solid rgba(var(--border-rgb), 0.6);
+  padding: 6px 12px;
+  font-size: 14px;
+  transition: background 0.15s;
+}
+.data-row:hover { background: rgba(var(--accent-rgb), 0.06); }
+
+/* Polymarket-style outcome buttons: tinted Yes / No chips. */
+.chip-yes {
+  background: rgba(var(--green-rgb), 0.14);
+  color: var(--green);
+}
+.chip-no {
+  background: rgba(var(--red-rgb), 0.14);
+  color: var(--red);
+}
+.chip-yes:hover { background: rgba(var(--green-rgb), 0.24); }
+.chip-no:hover { background: rgba(var(--red-rgb), 0.24); }
+
+.value-up { color: var(--green); }
+.value-down { color: var(--red); }
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.loading-shimmer {
+  background: linear-gradient(90deg, var(--bg-panel) 25%, rgba(var(--accent-rgb), 0.08) 50%, var(--bg-panel) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .radar-sweep, .status-dot, .loading-shimmer { animation: none; }
+}

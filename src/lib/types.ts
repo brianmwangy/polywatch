@@ -1,0 +1,183 @@
+// Shapes shared by the API routes and the UI, defined once.
+
+import type { WatchlistId } from './watchlists.ts';
+
+export interface PwOutcome {
+  label: string;
+  /** Probability 0..1 (Polymarket price in dollars per share). */
+  price: number;
+  /** Polymarket CLOB token id for this outcome (price history); missing on old data. */
+  token?: string;
+}
+
+export interface PwMarket {
+  id: string;
+  question: string;
+  slug: string;
+  /** Short name inside a multi-outcome event ("Google", "January 15"). */
+  label: string;
+  outcomes: PwOutcome[];
+  /** Price of "Yes", or of the first outcome when there is no Yes. */
+  yes: number;
+  endDate: string | null;
+  volume: number;
+  volume24hr: number;
+  liquidity: number;
+  change24h: number | null;
+  change7d: number | null;
+  bestBid: number | null;
+  bestAsk: number | null;
+  closed: boolean;
+}
+
+export interface PwEvent {
+  id: string;
+  slug: string;
+  title: string;
+  description: string;
+  resolutionSource: string;
+  image: string | null;
+  watchlist: WatchlistId;
+  tags: string[];
+  volume: number;
+  volume24hr: number;
+  liquidity: number;
+  /** Earliest close among the markets shown. */
+  closesAt: string;
+  binary: boolean;
+  /** Only the markets that close inside the window, highest Yes first. */
+  markets: PwMarket[];
+}
+
+/** GET /api/markets */
+export interface MarketsResponse {
+  events: PwEvent[];
+  days: number;
+  updated: string;
+  /** False when any Polymarket tag failed to load: the list may be incomplete. */
+  sourceOk: boolean;
+  error?: string;
+}
+
+/** GET /api/prices?ids= */
+export interface PricesResponse {
+  markets: PwMarket[];
+  updated: string;
+  sourceOk: boolean;
+  error?: string;
+}
+
+export type NewsFlag = 'official' | 'release' | 'leak';
+
+export interface NewsItem {
+  id: string;
+  title: string;
+  url: string;
+  /** Source display name ("Google News · OpenAI", "r/LocalLLaMA"). */
+  source: string;
+  sourceId: string;
+  /** Publisher inside an aggregator (Google News "Reuters", X "@sama"). */
+  publisher?: string;
+  publishedAt: string | null;
+  watchlists: WatchlistId[];
+  flags: NewsFlag[];
+  /** Engagement where the source gives one: HN points, Reddit score, X likes. */
+  score?: number;
+}
+
+export interface SourceStatus {
+  id: string;
+  name: string;
+  kind: string;
+  /** off = not configured (X without a key); never counted as a failure. */
+  state: 'ok' | 'error' | 'off';
+  error?: string;
+  count: number;
+  fetchedAt: string | null;
+}
+
+/** GET /api/news */
+export interface NewsResponse {
+  items: NewsItem[];
+  sources: SourceStatus[];
+  updated: string;
+  /** False when any configured source failed: the list may be missing news. */
+  sourceOk: boolean;
+  error?: string;
+}
+
+export type Confidence = 'low' | 'medium' | 'high';
+
+/** One analyst's estimate for one market, as saved in a run. */
+export interface Estimate {
+  marketId: string;
+  eventSlug: string;
+  eventTitle: string;
+  label: string;
+  watchlist: WatchlistId;
+  /** PolyWatch's probability that the market resolves Yes, 0..1. */
+  probability: number;
+  confidence: Confidence;
+  rationale: string;
+  keyRisk: string;
+  /** Sources the analyst cites; pointsTo / why say what each implies for this market (absent in runs before 2026-12-19). */
+  evidence: { title: string; url: string; pointsTo?: 'yes' | 'no' | 'context'; why?: string }[];
+  /** Polymarket's Yes price when the estimate was made (for the track record). */
+  priceAtRun: number;
+  endDate: string | null;
+}
+
+export interface NextMonthForecast {
+  /** What the forecast is about, e.g. "LMArena text #1 at end of January 2027". */
+  question: string;
+  picks: { name: string; probability: number }[];
+  reasoning: string;
+}
+
+export interface AnalystReport {
+  watchlist: WatchlistId;
+  summary: string;
+  ok: boolean;
+  error?: string;
+  forecast?: NextMonthForecast;
+  marketsSent: number;
+}
+
+/** One full run of the analysts, saved to data/insights/runs/<id>.json. */
+export interface InsightsRun {
+  id: string;
+  startedAt: string;
+  finishedAt: string;
+  trigger: 'schedule' | 'manual' | 'cli';
+  model: string;
+  estimates: Estimate[];
+  analysts: AnalystReport[];
+  brief: { headline: string; picks: { marketId: string; why: string }[]; watchOut: string } | null;
+  usage: { inputTokens: number; outputTokens: number; cacheReadTokens: number; webSearches: number; estCostUsd: number };
+  /** Some analysts failed or a feed was down: the run is incomplete. */
+  complete: boolean;
+  problems: string[];
+}
+
+/** GET /api/insights */
+export interface InsightsResponse {
+  run: InsightsRun | null;
+  running: boolean;
+  /** Why runs cannot happen here (no Claude credentials, Ollama down or model not pulled), if so. */
+  disabled?: string;
+  /** Set on the hosted site (Vercel): runs come from GitHub Actions, so there is no RUN NOW here. */
+  hosted?: string;
+  /** Which engine runs the analysts. */
+  engine?: { provider: 'anthropic' | 'ollama'; model: string; webSearch: boolean };
+  schedule: { times: string[]; timeZone: string; enabled: boolean; next: string | null };
+  error?: string;
+}
+
+/** GET /api/history */
+export interface HistoryResponse {
+  points: { t: number; p: number }[];
+  interval: '1d' | '1w' | '1m' | 'max';
+  updated: string;
+  sourceOk: boolean;
+  error?: string;
+}

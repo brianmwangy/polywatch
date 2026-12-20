@@ -35,3 +35,6 @@ graphify-out/
 .local-ci-pass.json
 # Local CI pass cache (scripts/check-ci-local.mjs) - per-machine, never committed
 .local-ci-cache.json
+
+# PolyWatch run data (insights, track record)
+data/

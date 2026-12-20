@@ -1,0 +1,135 @@
+// News sources, per watchlist. Edit here to add or drop a feed; the News page
+// lists every source with its health, so a dead one shows up at once.
+//
+// All free and keyless except two, which are "off" (not "down") until their
+// keys are set in .env.local (see .env.example):
+// - X reads the owner's API plan through X_BEARER_TOKEN.
+// - Reddit refuses anonymous reads from servers, and since November 2025 new
+//   API credentials need Reddit's approval; REDDIT_CLIENT_ID / _SECRET turn it on.
+
+import type { WatchlistId } from './watchlists.ts';
+
+export type SourceKind = 'rss' | 'google-news' | 'hn' | 'reddit' | 'huggingface' | 'x';
+
+export interface Source {
+  id: string;
+  name: string;
+  kind: SourceKind;
+  /** Feed URL, search query, subreddit, Hugging Face org or X query, depending on kind. */
+  target: string;
+  /** Watchlists every item from it belongs to. Items can also join others by keyword. */
+  watchlists: WatchlistId[];
+  /** First-party: the company itself. */
+  official?: boolean;
+  /** Minutes an answer is reused before asking the source again. */
+  ttlMin: number;
+}
+
+/** Kinds that need keys; without them the source is "off", never counted as a failure. */
+export const KEYED_KINDS: Partial<Record<SourceKind, string>> = {
+  x: 'X_BEARER_TOKEN not set',
+  reddit: 'Reddit needs approved API keys (REDDIT_CLIENT_ID / REDDIT_CLIENT_SECRET)',
+};
+
+const gn = (id: string, name: string, query: string, watchlists: WatchlistId[]): Source => ({
+  id,
+  name,
+  kind: 'google-news',
+  target: query,
+  watchlists,
+  ttlMin: 10,
+});
+
+const reddit = (sub: string, watchlists: WatchlistId[]): Source => ({
+  id: `reddit-${sub.toLowerCase()}`,
+  name: `r/${sub}`,
+  kind: 'reddit',
+  target: sub,
+  watchlists,
+  ttlMin: 15,
+});
+
+const hf = (org: string): Source => ({
+  id: `hf-${org.toLowerCase()}`,
+  name: `Hugging Face · ${org}`,
+  kind: 'huggingface',
+  target: org,
+  watchlists: ['releases'],
+  official: true,
+  ttlMin: 30,
+});
+
+/**
+ * X accounts per watchlist. Handles as of 2026-12; check them if X results
+ * dry up. Leak-trackers are accounts known for spotting unreleased models in
+ * app code and changelogs before launch.
+ */
+export const X_ACCOUNTS: Partial<Record<WatchlistId, string[]>> = {
+  releases: ['testingcatalog', 'btibor91', 'AnthropicAI', 'GoogleDeepMind', 'xai', 'deepseek_ai', 'Alibaba_Qwen'],
+  'best-model': ['lmarena_ai', 'ArtificialAnlys'],
+  openai: ['OpenAI', 'sama', 'OpenAIDevs'],
+  musk: ['elonmusk', 'xai', 'Tesla'],
+  spacex: ['SpaceX', 'NASASpaceflight'],
+  jensen: ['nvidia', 'nvidianewsroom'],
+};
+
+/** First-party accounts: their posts are flagged OFFICIAL (the rest, e.g. leak trackers, are not). */
+export const X_OFFICIAL = new Set(
+  ['AnthropicAI', 'GoogleDeepMind', 'xai', 'deepseek_ai', 'Alibaba_Qwen', 'lmarena_ai', 'OpenAI', 'sama', 'OpenAIDevs', 'elonmusk', 'Tesla', 'SpaceX', 'nvidia', 'nvidianewsroom'].map(h => h.toLowerCase()),
+);
+
+/** One X recent-search query per watchlist: posts from its accounts, no reposts or replies. */
+export function xQuery(handles: string[]): string {
+  return `(${handles.map(h => `from:${h}`).join(' OR ')}) -is:retweet -is:reply`;
+}
+
+export function xSources(refreshMin: number): Source[] {
+  return (Object.entries(X_ACCOUNTS) as [WatchlistId, string[]][]).map(([wl, handles]) => ({
+    id: `x-${wl}`,
+    name: `X · ${wl}`,
+    kind: 'x',
+    target: xQuery(handles),
+    watchlists: [wl],
+    ttlMin: refreshMin,
+  }));
+}
+
+export const SOURCES: Source[] = [
+  // Company newsrooms (first-party).
+  { id: 'openai-news', name: 'OpenAI News', kind: 'rss', target: 'https://openai.com/news/rss.xml', watchlists: ['openai', 'releases'], official: true, ttlMin: 15 },
+  { id: 'google-ai', name: 'Google AI blog', kind: 'rss', target: 'https://blog.google/technology/ai/rss/', watchlists: ['releases'], official: true, ttlMin: 15 },
+  { id: 'deepmind', name: 'Google DeepMind blog', kind: 'rss', target: 'https://deepmind.google/blog/rss.xml', watchlists: ['releases'], official: true, ttlMin: 15 },
+  { id: 'nvidia-newsroom', name: 'NVIDIA Newsroom', kind: 'rss', target: 'https://nvidianews.nvidia.com/releases.xml', watchlists: ['jensen'], official: true, ttlMin: 15 },
+  { id: 'nvidia-blog', name: 'NVIDIA Blog', kind: 'rss', target: 'https://blogs.nvidia.com/feed/', watchlists: ['jensen'], official: true, ttlMin: 30 },
+
+  // Google News searches (covers labs with no feed of their own: Anthropic, xAI, SpaceX).
+  gn('gn-best-model', 'Google News · leaderboards', '"LMArena" OR "Chatbot Arena" OR "AI leaderboard" OR "LiveBench" OR "Artificial Analysis"', ['best-model']),
+  gn('gn-releases', 'Google News · model releases', '(Claude OR Gemini OR GPT OR Grok OR Llama OR DeepSeek OR Qwen) (release OR launch OR leak OR "new model")', ['releases']),
+  gn('gn-anthropic', 'Google News · Anthropic', 'Anthropic Claude', ['releases']),
+  gn('gn-openai', 'Google News · OpenAI', 'OpenAI OR ChatGPT OR "Sam Altman"', ['openai']),
+  gn('gn-musk', 'Google News · Musk / xAI / Tesla', '"Elon Musk" OR xAI OR Grok OR Tesla', ['musk']),
+  gn('gn-spacex', 'Google News · SpaceX', 'SpaceX OR Starship OR Starlink', ['spacex']),
+  gn('gn-nvidia', 'Google News · NVIDIA', '"Jensen Huang" OR Nvidia', ['jensen']),
+
+  // Hacker News: one read of recent popular stories, sorted onto watchlists by keyword.
+  { id: 'hn', name: 'Hacker News', kind: 'hn', target: '30', watchlists: [], ttlMin: 10 },
+
+  // Reddit communities (off until Reddit API keys are set).
+  reddit('LocalLLaMA', ['releases']),
+  reddit('singularity', ['releases', 'best-model']),
+  reddit('OpenAI', ['openai']),
+  reddit('spacex', ['spacex']),
+  reddit('nvidia', ['jensen']),
+  reddit('teslamotors', ['musk']),
+
+  // Hugging Face: what is trending (new open models climb fast), and each lab's newest repos.
+  { id: 'hf-trending', name: 'Hugging Face · trending', kind: 'huggingface', target: '*', watchlists: ['releases'], ttlMin: 30 },
+  hf('openai'),
+  hf('google'),
+  hf('meta-llama'),
+  hf('deepseek-ai'),
+  hf('Qwen'),
+  hf('mistralai'),
+  hf('xai-org'),
+  hf('nvidia'),
+];

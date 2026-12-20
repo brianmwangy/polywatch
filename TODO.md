@@ -1,0 +1,58 @@
+# TODO
+
+Working list for PolyWatch. Check items off with a date; add follow-ups as they surface.
+
+## Step 1: app shell and live markets
+- [x] 2026-12-19 Polymarket tech/AI events closing within 7/14/30 days, watchlist tabs, sort, search, closing-this-week and 24h-movers panels, event drawer with resolution rules.
+- [x] 2026-12-19 Paper portfolio (localStorage, export/import), priced from Polymarket for open and closed markets.
+- [ ] low - Dockerfile / docker-compose like IRONSIGHT's, if the app is to run as a service.
+
+## Step 1b: rankings
+- [x] 2026-12-19 Rankings page (priority, surety, probability, payoff) and priority sort on the grid; tweet-count markets dropped at the owner's request.
+- [ ] Revisit the priority weights once there is a track record (step 4) showing which factors mattered.
+
+## Step 2: news feeds per watchlist
+- [x] 2026-12-19 Newsrooms (OpenAI, Google AI, DeepMind, NVIDIA x2), Google News per watchlist (covers Anthropic, xAI, SpaceX), Hacker News, Reddit, Hugging Face new models; News page, latest-news panel, related news per market, source health.
+- [x] 2026-12-19 X via `X_BEARER_TOKEN` (optional), lab/company/leak-tracker accounts per watchlist, refreshed every `X_REFRESH_MINUTES` (default 180).
+- [x] 2026-12-19 Owner's first run: 21 of 27 sources live; all six Reddit feeds refused. Reddit moved to app-only OAuth (off without keys, so not counted as a failure) and Hugging Face trending added.
+- [ ] Reddit keys: new ones need Reddit's approval since 2025-11. Apply only if the community feeds turn out to matter.
+- [ ] Check the X handles in `X_ACCOUNTS` once with a real key.
+- [ ] Anthropic and xAI have no RSS feed. Add one if they publish it.
+- [ ] GitHub releases skipped (60 requests/hour without a token); revisit if Hugging Face misses releases.
+- [ ] Daily LMArena leaderboard snapshot (feeds the best-model forecast): moved to step 3, where the agent reads it.
+
+## Step 3: twice-daily agent reads
+- [x] 2026-12-19 Six analysts + strategist brief on Claude Opus 5.5 (web search, strict submit tool), edge ranking with LEAN/PASS, next-month LMArena forecast, estimates on cards and drawer, scheduler at 08:00/20:00 Nairobi, RUN NOW and `npm run insights`.
+- [x] 2026-12-19 Local engine: Ollama (`INSIGHTS_PROVIDER=ollama`, the default engine since 2026-12-19 with `qwen3:8b`), optional Ollama web search, readiness check lists installed models. Tested against a mock Ollama server only.
+- [ ] **First live run.** Built without Anthropic credentials in the build sandbox: the agent loop is tested with a fake client only. Check the first real run's cost and quality, and tune `INSIGHTS_MAX_SEARCHES` / effort.
+- [ ] Prompt caching across analysts: confirm `cache_read_input_tokens` > 0 on the first real run (the shared system prompt may be under the minimum cacheable size).
+
+## Step 4: track record
+- [x] 2026-12-19 `/track`: final call per market scored against the market price at that run (Brier, skill, hit rate), calibration buckets, paper leans ($1 on the first LEAN), by engine and watchlist. Pure scoring in `src/lib/track.ts` (tests/track.test.mjs).
+- [ ] Portfolio returns over time: the portfolio lives in the browser (localStorage), so a history needs saved snapshots. Add if wanted.
+- [ ] Revisit LEAN thresholds (MIN_EDGE, confidence) once 30+ leans have resolved.
+
+## Top picks
+- [x] 2026-12-19 Top 5 picks on the Markets page: favourites at 60-80¢ backed by PolyWatch's read, one per event, two per watchlist; analysts read band markets first.
+- [ ] Once the track record has resolved picks, check whether BACKED picks beat the band's base rate; tune MIN_EDGE / band if not.
+
+## Market news
+- [x] 2026-12-19 News matched per market (subject/outcome + aliases), yes/no/context hints by wording, analyst-cited evidence with points_to + why, shown in the drawer, Top picks cards and Insights.
+- [ ] Check the keyword hints against real feeds on the owner's PC (the cloud sandbox can't reach news hosts); widen `ALIASES` / patterns where good headlines are missed.
+
+## Decision UX (2026-12-20)
+- [x] Larger text (+2px across the app). (The A / A+ / A++ zoom button was dropped in 0.7.0: the default size is enough.)
+- [x] Sort direction: Rankings column headers (click to sort, again to reverse) and a ↓/↑ on the market grid.
+- [x] My focus: star markets; they lead the Markets page with PolyWatch's read and their news.
+- [x] ALERTS bell: strong, direct, <24h news on focus / positions / Top picks; opt-in desktop notification + beep.
+- [x] X: since_id reads (pay only for new posts), first-party accounts flagged OFFICIAL, guide in docs/X.md.
+- [ ] Tune alert thresholds on real feeds (owner's PC); maybe a per-market X search for starred markets only.
+
+## Branding + portfolio (2026-12-20, 0.7.0)
+- [x] Logo (watch ring + breakout price line), favicon, app icons, share image, installable manifest.
+- [x] Sun / moon icon for light/dark; bell icon for alerts; text-size control removed.
+- [x] Portfolio: log market + amount placed + price paid + date; SOLD / REOPEN; WON / LOST on settlement; realized vs unrealized P&L, win/loss.
+- [x] Odds trend chart in the market drawer with headlines pinned and the 6h price move after each.
+- [x] Vercel-ready (0.8.0): hosted mode, Actions job publishing runs to `published/insights/`, docs/DEPLOY.md. Owner: merge PR 1, add the secret, import on Vercel.
+- [ ] Prune old published runs if the repo grows too much (track record needs them).
+- [ ] Portfolio value over time (needs saved snapshots).

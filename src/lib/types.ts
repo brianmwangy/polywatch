@@ -6,6 +6,8 @@ export interface PwOutcome {
   label: string;
   /** Probability 0..1 (Polymarket price in dollars per share). */
   price: number;
+  /** Polymarket CLOB token id for this outcome (price history); missing on old data. */
+  token?: string;
 }
 
 export interface PwMarket {
@@ -166,5 +168,14 @@ export interface InsightsResponse {
   /** Which engine runs the analysts. */
   engine?: { provider: 'anthropic' | 'ollama'; model: string; webSearch: boolean };
   schedule: { times: string[]; timeZone: string; enabled: boolean; next: string | null };
+  error?: string;
+}
+
+/** GET /api/history */
+export interface HistoryResponse {
+  points: { t: number; p: number }[];
+  interval: '1d' | '1w' | '1m' | 'max';
+  updated: string;
+  sourceOk: boolean;
   error?: string;
 }

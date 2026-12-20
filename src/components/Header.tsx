@@ -3,8 +3,8 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import ModeToggle from './ModeToggle';
-import TextSize from './TextSize';
 import AlertBell from './AlertBell';
+import Logo from './Logo';
 
 const NAV = [
   { href: '/', label: 'MARKETS' },
@@ -19,22 +19,15 @@ export default function Header() {
   const path = usePathname();
   return (
     <header className="sticky top-0 z-30 border-b border-(--border-color) bg-(--bg-secondary)/95 backdrop-blur">
-      <div className="flex items-center justify-between gap-4 px-4 py-2">
-        <Link href="/" className="flex items-center gap-3 shrink-0">
-          <div className="relative w-8 h-8" aria-hidden="true">
-            <div className="absolute inset-0 rounded-full border border-(--accent) opacity-40" />
-            <div className="absolute inset-2 rounded-full border border-(--accent) opacity-25" />
-            <div className="absolute bottom-1/2 left-1/2 -ml-px w-0.5 h-4 bg-(--accent) origin-bottom radar-sweep" />
-            <div className="absolute top-1/2 left-1/2 w-1.5 h-1.5 bg-(--green) rounded-full -translate-x-1/2 -translate-y-1/2" />
-          </div>
-          <div>
-            <div className="text-base font-bold tracking-[3px] text-(--accent)">POLYWATCH</div>
-            <div className="text-[11px] text-(--text-secondary) tracking-[2px] hidden sm:block">
-              TECH &amp; AI PREDICTION DESK // ADVISORY ONLY
-            </div>
-          </div>
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-2">
+        <Link href="/" className="shrink-0" aria-label="PolyWatch home">
+          <Logo />
         </Link>
-        <nav className="flex items-center gap-1 text-[13px] font-bold tracking-[1.5px]">
+        <div className="flex items-center gap-1 sm:order-last">
+          <AlertBell />
+          <ModeToggle />
+        </div>
+        <nav className="order-last sm:order-none w-full sm:w-auto sm:ml-auto flex items-center gap-1 overflow-x-auto text-[13px] font-bold tracking-[1.5px]" aria-label="Main">
           {NAV.map(n => {
             const on = n.href === '/' ? path === '/' : path.startsWith(n.href);
             return (
@@ -42,7 +35,7 @@ export default function Header() {
                 key={n.href}
                 href={n.href}
                 aria-current={on ? 'page' : undefined}
-                className={`px-3 py-1.5 rounded-md transition-colors ${
+                className={`shrink-0 px-3 py-1.5 rounded-md transition-colors ${
                   on ? 'bg-(--accent) text-(--on-accent)' : 'text-(--text-secondary) hover:text-(--accent)'
                 }`}
               >
@@ -50,9 +43,6 @@ export default function Header() {
               </Link>
             );
           })}
-          <AlertBell />
-          <TextSize />
-          <ModeToggle />
         </nav>
       </div>
     </header>

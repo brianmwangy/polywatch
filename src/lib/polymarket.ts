@@ -18,6 +18,7 @@ export interface GammaMarket {
   groupItemTitle?: string;
   outcomes: string;
   outcomePrices: string;
+  clobTokenIds?: string;
   endDate?: string;
   closed?: boolean;
   active?: boolean;
@@ -71,12 +72,17 @@ export function normalizeMarket(m: GammaMarket): PwMarket | null {
   const prices = parseList(m.outcomePrices).map(p => num(p));
   if (!outcomes.length || outcomes.length !== prices.length || prices.some(p => p === null)) return null;
   const yesIdx = Math.max(0, outcomes.findIndex(o => o.toLowerCase() === 'yes'));
+  const tokens = parseList(m.clobTokenIds);
   return {
     id: String(m.id),
     question: m.question,
     slug: m.slug,
     label: m.groupItemTitle || m.question,
-    outcomes: outcomes.map((label, i) => ({ label, price: prices[i] as number })),
+    outcomes: outcomes.map((label, i) => ({
+      label,
+      price: prices[i] as number,
+      ...(tokens.length === outcomes.length && /^\d+$/.test(tokens[i]) ? { token: tokens[i] } : {}),
+    })),
     yes: prices[yesIdx] as number,
     endDate: m.endDate ?? null,
     volume: num(m.volumeNum) ?? 0,

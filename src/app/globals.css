@@ -56,8 +56,6 @@
   scrollbar-color: var(--border-color) transparent;
 }
 
-html[data-text='lg'] { zoom: 1.12; }
-html[data-text='xl'] { zoom: 1.25; }
 
 body {
   background: var(--bg-primary);

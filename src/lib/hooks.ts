@@ -106,9 +106,11 @@ export function usePortfolio() {
   const positions = useSyncExternalStore(subscribe, read, () => EMPTY);
   return {
     positions,
-    add: (p: Omit<Position, 'id' | 'openedAt'>) =>
-      write([...read(), { ...p, id: crypto.randomUUID(), openedAt: new Date().toISOString() }]),
+    /** openedAt defaults to now; pass it to back-date a position placed earlier. */
+    add: (p: Omit<Position, 'id' | 'openedAt'> & { openedAt?: string }) =>
+      write([...read(), { ...p, id: crypto.randomUUID(), openedAt: p.openedAt ?? new Date().toISOString() }]),
     remove: (id: string) => write(read().filter(p => p.id !== id)),
+    update: (id: string, fn: (p: Position) => Position) => write(read().map(p => (p.id === id ? fn(p) : p))),
     replaceAll: (next: Position[]) => write(next),
   };
 }

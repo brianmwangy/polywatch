@@ -35,11 +35,12 @@ Reddit works the same way, with `REDDIT_CLIENT_ID` and `REDDIT_CLIENT_SECRET`. R
 | **Track record** (`/track`) | How PolyWatch's calls did. Each market is scored once, on the **last call before it resolved**, against Polymarket's own price at that same run: **Brier** score (squared error) for PolyWatch and for the market, **skill** (1 - Brier / market Brier; above 0 beats the market), hit rate, a **calibration** table (when PolyWatch says 30-40%, how often was it Yes?), and **paper leans** ($1 on the first LEAN per market at that run's price: wins, losses, ROI, open leans marked at the live price). Broken down **by engine** (Claude vs your Ollama model) and **by watchlist**, with every call listed. A market counts as resolved only once it is closed and its price has settled to 1 or 0. |
 | **Rankings** (`/rankings`) | Every market (one outcome of an event) ranked by **Priority**, **Surety**, **Probability** or **Payoff** (or click any column: YES, SURETY, PAYOFF, PRIORITY, 24H, LIQUIDITY, CLOSES; click again to flip high→low / low→high), filterable by watchlist and minimum liquidity, with settled markets (favourite ≥ 97%) hidden by default. Rankings use Polymarket's own prices; they are not a forecast. |
 | **News** (`/news`) | One column per watchlist, newest first, from the sources below. Each headline is tagged **OFFICIAL** (the company itself), **RELEASE** (launch words) or **LEAK?** (rumour words such as "leaked", "spotted" or "imminent"), and you can filter by tag. A source-health list shows every feed as ok, down (with the error) or off. The Markets page side panel shows the latest news for the selected tab, and each market's drawer runs a **related news** search on that market's key words (for example "Claude Opus"). |
-| **Portfolio** (`/portfolio`) | Paper positions with entry price, current price for your side, cost, value and P&L, with totals. Stored in the browser (`localStorage`); Export / Import as JSON for backup. |
+| **Portfolio** (`/portfolio`) | Log what you placed on Polymarket: **+ Log a position** → search the market → side, amount placed ($), price paid, date, note (or LOG in a market's drawer). Open positions are marked at today's price (unrealized P&L); press **SOLD** with your exit price when you sell early; settled markets close themselves at 100¢ / 0¢ (WON / LOST). Totals: at stake, open value, unrealized, realized, total P&L and win/loss count. Stored in the browser (`localStorage`); Export / Import as JSON for backup. PolyWatch never trades. |
+| **Odds trend** (market drawer) | The outcome's price over 1D / 1W / 1M / ALL (Polymarket data API `v2/prices-history`), hover for exact values, PolyWatch's estimate as a dashed line, and each matched headline pinned where it came out with the price move in the 6h after. Polymarket publishes price history, not liquidity history, so liquidity and 24h volume are today's numbers. Logic: `src/lib/history.ts`, route `/api/history`. |
 
 A failed or partial Polymarket read is shown as a red **FEED PROBLEM** banner, never as an empty or calm board. A position that cannot be priced is shown as `—` and left out of the totals, never valued at zero.
 
-**Readability**: text is sized close to Polymarket's; the **A / A+ / A++** button in the header scales the whole app (112% / 125%), remembered in your browser. The market grid's ↓/↑ button reverses its sort.
+**Readability**: text is sized close to Polymarket's. The sun / moon button in the header switches light and dark mode. The market grid's ↓/↑ button reverses its sort.
 
 ## Insights (agent reads)
 
@@ -91,6 +92,7 @@ Defined in `src/lib/watchlists.ts`. An event goes to the first watchlist whose t
 | Source | Used for | Refresh |
 |---|---|---|
 | Polymarket Gamma API (`gamma-api.polymarket.com`, public, no key) | Events, markets, prices | Markets every 2 min, portfolio prices every 1 min |
+| Polymarket data API (`data-api.polymarket.com/v2/prices-history`, public, no key) | Price history for the odds trend | On opening a market, cached 5 min |
 | Newsrooms (RSS): OpenAI, Google AI blog, Google DeepMind, NVIDIA Newsroom, NVIDIA Blog | Official announcements | 15-30 min |
 | Google News RSS search per watchlist (also covers Anthropic, xAI and SpaceX, which have no feed) | Press coverage | 10 min |
 | Hacker News (Algolia API): stories from the last 2 days with 30+ points, sorted by keyword | Tech community | 10 min |
@@ -112,6 +114,7 @@ Gamma serves `/events` pages above 50 items gzip-only; the routes send `Accept-E
 | `GET /api/prices?ids=1,2` | `PricesResponse`: current state of those markets, open or closed |
 | `GET /api/news?watchlist=<id>` | `NewsResponse`: news for one watchlist (or all when omitted), with per-source status and `sourceOk` |
 | `GET /api/insights` / `POST /api/insights` | Latest run, running flag and schedule / start a run now (same-origin only) |
+| `GET /api/history?token=&interval=1d\|1w\|1m\|max` | `HistoryResponse`: price points of one outcome (CLOB token id) |
 | `GET /api/alerts?focus=&positions=` | Strong, direct news alerts on your starred markets, paper positions and the Top picks |
 | `GET /api/track` | Every saved run scored against the markets' current state (settled markets are cached per server process) |
 | `GET /api/news?q=<words>` | `NewsResponse`: a targeted Google News and Hacker News search for one market |

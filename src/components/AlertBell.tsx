@@ -126,21 +126,26 @@ export default function AlertBell() {
 
   const down = Boolean(error) || data?.sourceOk === false;
   return (
-    <div className="relative ml-2" ref={box}>
+    <div className="relative" ref={box}>
       <button
         type="button"
         onClick={() => setOpen(o => !o)}
         aria-expanded={open}
         aria-label={`News alerts: ${unseen.length} new${high ? `, ${high} high` : ''}`}
-        className="relative px-2.5 py-1.5 rounded-md border text-[13px] font-bold"
+        title="News alerts"
+        className="relative h-9 min-w-9 px-2 flex items-center justify-center gap-1 rounded-md border text-[13px] font-bold"
         style={{
           borderColor: high ? 'var(--red)' : 'var(--border-color)',
           color: high ? 'var(--red)' : unseen.length ? 'var(--amber)' : 'var(--text-secondary)',
           boxShadow: high ? '0 0 12px rgba(255,51,102,0.35)' : undefined,
         }}
       >
-        ALERTS {unseen.length > 0 && <span>({unseen.length})</span>}
-        {down && <span title="Some feeds failed: alerts may be missing"> !</span>}
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+          <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+        </svg>
+        {unseen.length > 0 && <span>{unseen.length}</span>}
+        {down && <span title="Some feeds failed: alerts may be missing">!</span>}
       </button>
       {open && (
         <div className="absolute right-0 mt-2 w-[min(92vw,460px)] max-h-[70vh] overflow-y-auto panel z-50 shadow-xl">

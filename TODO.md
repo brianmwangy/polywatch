@@ -41,9 +41,17 @@ Working list for PolyWatch. Check items off with a date; add follow-ups as they 
 - [ ] Check the keyword hints against real feeds on the owner's PC (the cloud sandbox can't reach news hosts); widen `ALIASES` / patterns where good headlines are missed.
 
 ## Decision UX (2026-12-20)
-- [x] Larger text (+2px across the app) and an A / A+ / A++ zoom button.
+- [x] Larger text (+2px across the app). (The A / A+ / A++ zoom button was dropped in 0.7.0: the default size is enough.)
 - [x] Sort direction: Rankings column headers (click to sort, again to reverse) and a ↓/↑ on the market grid.
 - [x] My focus: star markets; they lead the Markets page with PolyWatch's read and their news.
 - [x] ALERTS bell: strong, direct, <24h news on focus / positions / Top picks; opt-in desktop notification + beep.
 - [x] X: since_id reads (pay only for new posts), first-party accounts flagged OFFICIAL, guide in docs/X.md.
 - [ ] Tune alert thresholds on real feeds (owner's PC); maybe a per-market X search for starred markets only.
+
+## Branding + portfolio (2026-12-20, 0.7.0)
+- [x] Logo (watch ring + breakout price line), favicon, app icons, share image, installable manifest.
+- [x] Sun / moon icon for light/dark; bell icon for alerts; text-size control removed.
+- [x] Portfolio: log market + amount placed + price paid + date; SOLD / REOPEN; WON / LOST on settlement; realized vs unrealized P&L, win/loss.
+- [x] Odds trend chart in the market drawer with headlines pinned and the 6h price move after each.
+- [ ] Deploy to Vercel (owner's choice): analyst runs via GitHub Actions, run files committed or stored where Vercel can read them.
+- [ ] Portfolio value over time (needs saved snapshots).

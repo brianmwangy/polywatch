@@ -26,6 +26,7 @@ Advisory dashboard for Polymarket tech/AI markets closing within a month (watchl
 - Price history (`src/lib/history.ts`, pure; route `api/history`): Polymarket's data API `v2/prices-history` by outcome token id (`PwOutcome.token` from Gamma `clobTokenIds`); the old CLOB endpoint is retired. `newsMoves` gives the price move in the 6h after each matched headline: correlation, never labelled as cause.
 - Branding: mark in `src/components/Logo.tsx` (theme colours) and the same drawing on a dark tile in `src/app/icon.svg`; PNGs (`app/apple-icon.png`, `public/icon-192.png`, `public/icon-512.png`, `app/opengraph-image.png`) are rendered from it. `app/manifest.ts` makes the app installable.
 - Top picks (`src/lib/shortlist.ts`, pure; `TopPicks` on the Markets page): favourites in `PICK_BAND` (60-80¢, owner's choice) with liquidity >= $5K; tiers backed / agrees / unread from the latest estimates; a market where PolyWatch is below the price is tier `against`: listed in the band table, never a pick; one per event, two per watchlist. `marketsFor` sends band markets to analysts first.
+- Hosting (Vercel, `docs/DEPLOY.md`): `hosted()` (env `VERCEL` or `INSIGHTS_HOSTED=1`) turns off the in-app scheduler and RUN NOW and reads runs from `published/insights/` (committed by `.github/workflows/insights.yml`, Haiku twice daily; traced into the API routes in `next.config.ts`). Never write files on the hosted path. X stays off in Actions and on Vercel (cold starts lose `since_id`).
 - Rankings (`src/lib/rank.ts`) use Polymarket's numbers only and must say they are not a forecast; PolyWatch's own probability/edge is a separate, later ranking.
 
 ## Commands
@@ -41,6 +42,9 @@ npm run typecheck # tsc 7 (@typescript/native); `typescript` is aliased to @type
 ```
 src/app/            pages (/ markets, /insights, /rankings, /track, /news, /portfolio) and api/ (markets, prices, history, news, insights, track, alerts)
 docs/X.md           X news: accounts, costs, setup
+docs/DEPLOY.md      Vercel + GitHub Actions setup
+published/insights/ analyst runs published by Actions for the hosted site (committed)
+.github/workflows/  ci.yml, insights.yml (twice-daily hosted run)
 src/components/     Header, AlertBell, Logo, StarButton, LogForm, AddPosition, PriceTrend, FocusPanel, TopPicks, MarketNews, EventCard, EventDrawer, EstimateBadge, NewsList, ModeToggle
 src/lib/            polymarket.ts (Gamma client + pure helpers), watchlists.ts, rank.ts, insights.ts, insightsRun.ts, shortlist.ts, signals.ts, alerts.ts, track.ts, history.ts, sources.ts, news.ts, newsCache.ts, query.ts, portfolio.ts, types.ts, hooks.ts, format.ts
 tests/              node:test suites

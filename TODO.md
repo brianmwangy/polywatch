@@ -53,5 +53,6 @@ Working list for PolyWatch. Check items off with a date; add follow-ups as they 
 - [x] Sun / moon icon for light/dark; bell icon for alerts; text-size control removed.
 - [x] Portfolio: log market + amount placed + price paid + date; SOLD / REOPEN; WON / LOST on settlement; realized vs unrealized P&L, win/loss.
 - [x] Odds trend chart in the market drawer with headlines pinned and the 6h price move after each.
-- [ ] Deploy to Vercel (owner's choice): analyst runs via GitHub Actions, run files committed or stored where Vercel can read them.
+- [x] Vercel-ready (0.8.0): hosted mode, Actions job publishing runs to `published/insights/`, docs/DEPLOY.md. Owner: merge PR 1, add the secret, import on Vercel.
+- [ ] Prune old published runs if the repo grows too much (track record needs them).
 - [ ] Portfolio value over time (needs saved snapshots).

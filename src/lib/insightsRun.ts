@@ -30,6 +30,14 @@ const MAX_MARKET_SEARCHES = 8;
 
 export type Provider = 'anthropic' | 'ollama';
 
+/** True on Vercel (or with INSIGHTS_HOSTED=1): read-only, no scheduler; GitHub Actions does the runs. */
+export function hosted(): boolean {
+  return Boolean(process.env.VERCEL) || process.env.INSIGHTS_HOSTED === '1';
+}
+
+export const HOSTED_NOTE =
+  'On the hosted site the analysts run in GitHub Actions (workflow "PolyWatch insights"), and each run is published here a few minutes later. To run one now: GitHub → Actions → PolyWatch insights → Run workflow.';
+
 export const config = {
   provider: (): Provider => (process.env.INSIGHTS_PROVIDER?.trim().toLowerCase() === 'anthropic' ? 'anthropic' : 'ollama'),
   model: () => (config.provider() === 'ollama' ? config.ollamaModel() : config.claudeModel()),
@@ -48,7 +56,13 @@ export const config = {
   times: () => (process.env.INSIGHTS_TIMES?.trim() || '08:00,20:00').split(',').map(s => s.trim()).filter(Boolean),
   timeZone: () => process.env.INSIGHTS_TZ?.trim() || 'Africa/Nairobi',
   scheduleOn: () => (process.env.INSIGHTS_SCHEDULE?.trim() || 'on') !== 'off',
-  dir: () => process.env.INSIGHTS_DIR?.trim() || path.join(process.cwd(), 'data', 'insights'),
+  // Locally runs go to data/insights (git-ignored). The hosted copy reads published/insights,
+  // which the GitHub Actions job commits after each run.
+  dir: () => {
+    const d = process.env.INSIGHTS_DIR?.trim();
+    if (d) return path.isAbsolute(d) ? d : path.join(process.cwd(), d);
+    return path.join(process.cwd(), ...(hosted() ? ['published', 'insights'] : ['data', 'insights']));
+  },
 };
 
 /** Models that take the server-side refusal fallback (Haiku has none: a refusal just fails that analyst). */
@@ -483,6 +497,18 @@ async function doRun(trigger: InsightsRun['trigger']): Promise<InsightsRun> {
 export async function insightsStatus(): Promise<InsightsResponse> {
   const times = config.times();
   const timeZone = config.timeZone();
+  if (hosted()) {
+    const run = await latestRun();
+    return {
+      run,
+      running: false,
+      hosted: HOSTED_NOTE,
+      ...(run
+        ? { engine: { provider: run.model.startsWith('claude') ? 'anthropic' : 'ollama', model: run.model, webSearch: run.usage.webSearches > 0 } }
+        : {}),
+      schedule: { times, timeZone, enabled: true, next: nextSlot(Date.now(), times, timeZone) },
+    };
+  }
   const disabled = await credentialsProblem();
   return {
     run: await latestRun(),
@@ -495,7 +521,7 @@ export async function insightsStatus(): Promise<InsightsResponse> {
 
 /** Called every minute by the scheduler: runs once per slot, at most two hours late. */
 export async function tickSchedule(now = Date.now()) {
-  if (!config.scheduleOn() || isRunning() || (await credentialsProblem())) return;
+  if (hosted() || !config.scheduleOn() || isRunning() || (await credentialsProblem())) return;
   const times = config.times();
   const tz = config.timeZone();
   const slot = slotKey(now, times, tz);

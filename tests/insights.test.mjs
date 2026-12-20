@@ -200,3 +200,26 @@ test('evidence keeps which way it points and why; the prompt puts matched news u
   assert.doesNotMatch(block, /Unrelated chip story/);
   assert.match(prompt.slice(prompt.indexOf('Other recent headlines')), /Unrelated chip story/);
 });
+
+test('hosted mode reads published runs and has no scheduler', async () => {
+  const { config, hosted, tickSchedule } = await import('../src/lib/insightsRun.ts');
+  const saved = { V: process.env.VERCEL, H: process.env.INSIGHTS_HOSTED, D: process.env.INSIGHTS_DIR };
+  try {
+    delete process.env.INSIGHTS_DIR;
+    delete process.env.VERCEL;
+    delete process.env.INSIGHTS_HOSTED;
+    assert.equal(hosted(), false);
+    assert.match(config.dir(), /data[\\/]insights$/);
+    process.env.VERCEL = '1';
+    assert.equal(hosted(), true);
+    assert.match(config.dir(), /published[\\/]insights$/);
+    process.env.INSIGHTS_DIR = 'published/insights';
+    assert.ok(config.dir().endsWith('published/insights') && config.dir().startsWith('/'));
+    assert.equal(await tickSchedule(), undefined); // returns before any credential or file check
+  } finally {
+    for (const [k, v] of [['VERCEL', saved.V], ['INSIGHTS_HOSTED', saved.H], ['INSIGHTS_DIR', saved.D]]) {
+      if (v === undefined) delete process.env[k];
+      else process.env[k] = v;
+    }
+  }
+});

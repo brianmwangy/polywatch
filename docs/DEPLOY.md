@@ -1,0 +1,55 @@
+# Deploying PolyWatch to Vercel
+
+The hosted site is the same app. Two things differ from running it on your PC:
+
+- **Analyst runs happen in GitHub Actions, not in the app.** Vercel has no
+  always-on server and cannot save files. The job `.github/workflows/insights.yml`
+  runs Haiku at 08:00 and 20:00 Nairobi, commits the result to `published/insights/`,
+  and that commit makes Vercel redeploy with it (a few minutes later).
+- **The site is public to anyone with its link.** Picks, estimates and news are
+  visible. Your portfolio, stars and alerts stay in your own browser.
+
+## One-time setup (about 10 minutes)
+
+1. **Merge PR 1 into `main`** on GitHub. Vercel deploys `main`, and scheduled
+   Actions only run from `main`.
+2. **Add your Anthropic key to GitHub**: repository → Settings → Secrets and
+   variables → Actions → New repository secret. Name `ANTHROPIC_API_KEY`, value
+   your `sk-ant-...` key. (Create a separate key for this, so you can revoke it alone.)
+3. **Let Actions push**: Settings → Actions → General → Workflow permissions →
+   "Read and write permissions" → Save.
+4. **First run**: Actions tab → "PolyWatch insights" → Run workflow. It takes about
+   2 minutes and should end with a commit "insights: run ...".
+5. **Vercel**: sign in at vercel.com with GitHub → Add New → Project → import
+   `polywatch` (grant the Vercel app access to the repo if asked) → leave the
+   defaults (Next.js) → Deploy. No environment variables are needed.
+6. Open the `.vercel.app` link. Insights should show the run from step 4.
+
+## Costs
+
+| Item | Cost |
+|---|---|
+| Vercel Hobby | free (personal, non-commercial use) |
+| GitHub Actions | ~4 min a run x 60 runs = ~240 of the 2,000 free minutes a month (private repo) |
+| Claude Haiku 5.5 | ~$0.09 a run, ~$5.40 a month at twice a day |
+| Repo growth | ~110 KB a run, ~7 MB a month in `published/insights/` |
+
+## Changing the analysts
+
+Repository variables (Settings → Secrets and variables → Actions → Variables)
+override the defaults without a code change: `INSIGHTS_MODEL`
+(default `claude-haiku-5-5`), `INSIGHTS_EFFORT` (`medium`), `INSIGHTS_MAX_SEARCHES` (`1`).
+To change the times, edit the two `cron` lines (they are in UTC: Nairobi is UTC+3).
+
+## X on the hosted site
+
+Leave `X_BEARER_TOKEN` out of Vercel and Actions for now. Both start cold
+(serverless instances and fresh Actions runners), so neither keeps the `since_id`
+that stops X re-billing posts you already bought. X stays useful on your PC.
+
+## How the code knows it is hosted
+
+`VERCEL` is set on Vercel. Then `hosted()` in `src/lib/insightsRun.ts` turns
+off the in-app scheduler and RUN NOW, and reads runs from `published/insights/`
+(bundled into the API routes by `outputFileTracingIncludes` in `next.config.ts`).
+`INSIGHTS_HOSTED=1` gives the same behaviour anywhere else.

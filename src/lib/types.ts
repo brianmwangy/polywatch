@@ -165,6 +165,8 @@ export interface InsightsResponse {
   running: boolean;
   /** Why runs cannot happen here (no Claude credentials, Ollama down or model not pulled), if so. */
   disabled?: string;
+  /** Set on the hosted site (Vercel): runs come from GitHub Actions, so there is no RUN NOW here. */
+  hosted?: string;
   /** Which engine runs the analysts. */
   engine?: { provider: 'anthropic' | 'ollama'; model: string; webSearch: boolean };
   schedule: { times: string[]; timeZone: string; enabled: boolean; next: string | null };

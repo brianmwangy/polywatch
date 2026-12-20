@@ -33,6 +33,12 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // Emit a self-contained server bundle for a slim Docker runtime image
   output: "standalone",
+  // The hosted copy reads published analyst runs from disk: ship them with the routes that read them.
+  outputFileTracingIncludes: {
+    "/api/insights": ["./published/insights/**/*"],
+    "/api/track": ["./published/insights/**/*"],
+    "/api/alerts": ["./published/insights/**/*"],
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

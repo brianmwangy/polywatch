@@ -94,15 +94,19 @@ export default function InsightsPage() {
             {ins.data.schedule.enabled && ins.data.schedule.next && ` · next ${new Date(ins.data.schedule.next).toLocaleTimeString()}`}
           </span>
         )}
-        <button
-          type="button"
-          onClick={start}
-          disabled={running || Boolean(ins.data?.disabled)}
-          className="ml-auto px-3 py-1.5 rounded-md bg-(--accent) text-(--on-accent) font-bold disabled:opacity-40"
-        >
-          {running ? 'RUNNING… (a few minutes)' : 'RUN NOW'}
-        </button>
+        {!ins.data?.hosted && (
+          <button
+            type="button"
+            onClick={start}
+            disabled={running || Boolean(ins.data?.disabled)}
+            className="ml-auto px-3 py-1.5 rounded-md bg-(--accent) text-(--on-accent) font-bold disabled:opacity-40"
+          >
+            {running ? 'RUNNING… (a few minutes)' : 'RUN NOW'}
+          </button>
+        )}
       </div>
+
+      {ins.data?.hosted && <div className="panel px-3 py-2 text-[13px] text-(--text-secondary)">{ins.data.hosted}</div>}
 
       {ins.data?.disabled && (
         <div role="alert" className="panel px-3 py-2 text-[13px]" style={{ color: 'var(--amber)' }}>

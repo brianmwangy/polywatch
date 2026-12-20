@@ -1,6 +1,6 @@
 {
   "name": "polywatch",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "private": true,
   "description": "PolyWatch: advisory dashboard for Polymarket tech/AI markets closing within a month. Public news as insight, positions tracked like a portfolio. Never places bets.",
   "license": "MIT",

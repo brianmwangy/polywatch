@@ -22,6 +22,10 @@ Polymarket and the news feeds need no API keys. Insights run on a free local mod
 
 Reddit works the same way, with `REDDIT_CLIENT_ID` and `REDDIT_CLIENT_SECRET`. Reddit refuses anonymous reads from servers, and since November 2025 it approves new API keys by hand. Keys made before then still work. Without keys, Reddit shows as "off", not as a failure.
 
+## Hosting
+
+Deployed on Vercel, with the twice-daily analyst runs in GitHub Actions: see [docs/DEPLOY.md](docs/DEPLOY.md). On the hosted site there is no RUN NOW; runs arrive from Actions.
+
 ## What it does today
 
 | Page | What you get |

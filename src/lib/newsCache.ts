@@ -1,9 +1,9 @@
 // Server-side cache in front of the news sources, so the page can poll often
 // while each source is asked at most once per its ttlMin (X: X_REFRESH_MINUTES,
-// default 180, to stay inside the Basic plan's monthly read cap).
+// default 180). X reads use since_id, so each refresh pays only for new posts.
 // Lives in the Next server process; a restart starts it empty.
 
-import { fetchSource, mergeNews } from './news.ts';
+import { fetchSource, mergeNews, mergeX, newestXId } from './news.ts';
 import { KEYED_KINDS, SOURCES, xSources, type Source } from './sources.ts';
 import type { RedditCreds } from './news.ts';
 import type { NewsItem, NewsResponse, SourceStatus } from './types.ts';
@@ -61,8 +61,11 @@ async function load(key: string, src: Source, query?: string): Promise<Entry> {
   if (had && Date.now() - had.at < ttl) return had;
   const running = inflight.get(key);
   if (running) return running;
-  const p = fetchSource(src, { xToken: xToken(), reddit: redditCreds(), query })
-    .then(items => ({ at: Date.now(), items }))
+  // X bills every post returned, so ask only for posts newer than the ones already held, and keep those.
+  const prev = had?.items.length ? had.items : (had?.stale ?? []);
+  const isX = src.kind === 'x';
+  const p = fetchSource(src, { xToken: xToken(), reddit: redditCreds(), query, sinceId: isX ? newestXId(prev) : undefined })
+    .then(items => ({ at: Date.now(), items: isX ? mergeX(items, prev, Date.now()) : items }))
     .catch((err: unknown): Entry => ({
       at: Date.now(),
       items: [],

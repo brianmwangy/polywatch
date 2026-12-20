@@ -15,7 +15,7 @@ export function DirChip({ dir, strong }: { dir: Direction; strong?: boolean }) {
   const d = DIR[dir];
   return (
     <span
-      className={`px-1 rounded text-[9px] border shrink-0 ${strong ? 'font-bold' : ''}`}
+      className={`px-1 rounded text-[11px] border shrink-0 ${strong ? 'font-bold' : ''}`}
       style={{ color: d.color, borderColor: d.color, borderStyle: strong || dir === 'context' ? 'solid' : 'dashed' }}
       title={dir === 'context' ? 'Background for this market' : strong ? 'Strong signal by wording' : 'Weak signal by wording'}
     >
@@ -41,23 +41,23 @@ export default function MarketNews({ matches, est, now }: { matches: MatchedNews
     <div className="flex flex-col">
       {cited.length > 0 && (
         <div className="px-3 py-2 border-b border-(--border-color)">
-          <div className="text-[10px] font-bold tracking-[1px] mb-1">POLYWATCH&apos;S READ OF THE NEWS</div>
+          <div className="text-[12px] font-bold tracking-[1px] mb-1">POLYWATCH&apos;S READ OF THE NEWS</div>
           <ul className="flex flex-col gap-1.5">
             {cited.map(x => (
-              <li key={x.url} className="text-[11px] leading-snug">
+              <li key={x.url} className="text-[13px] leading-snug">
                 <div className="flex items-start gap-1.5">
                   <DirChip dir={x.pointsTo ?? 'context'} strong />
                   <a href={x.url} target="_blank" rel="noopener noreferrer" className="hover:text-(--accent)">
                     {x.title || x.url}
                   </a>
                 </div>
-                {x.why && <div className="text-[10px] text-(--text-secondary) ml-1 mt-0.5">{x.why}</div>}
+                {x.why && <div className="text-[12px] text-(--text-secondary) ml-1 mt-0.5">{x.why}</div>}
               </li>
             ))}
           </ul>
         </div>
       )}
-      <div className="px-3 pt-2 text-[10px] text-(--text-secondary)">
+      <div className="px-3 pt-2 text-[12px] text-(--text-secondary)">
         {matches.length ? (
           <>
             Headlines about this market: <TallyLine matches={matches} />. Direction is a keyword read of the wording, not a forecast.
@@ -71,11 +71,11 @@ export default function MarketNews({ matches, est, now }: { matches: MatchedNews
           <li key={m.item.id} className="data-row">
             <div className="flex items-start gap-1.5">
               <DirChip dir={m.hint.direction} strong={m.hint.strong} />
-              <a href={m.item.url} target="_blank" rel="noopener noreferrer" className="hover:text-(--accent) text-[12px] leading-snug">
+              <a href={m.item.url} target="_blank" rel="noopener noreferrer" className="hover:text-(--accent) text-[14px] leading-snug">
                 {m.item.title}
               </a>
             </div>
-            <div className="flex flex-wrap items-center gap-1.5 mt-1 text-[10px] text-(--text-secondary)">
+            <div className="flex flex-wrap items-center gap-1.5 mt-1 text-[12px] text-(--text-secondary)">
               {m.hint.direction !== 'context' && <span>{m.hint.reason}</span>}
               <Flags flags={m.item.flags} />
               <span className="truncate max-w-[50%]">{m.item.publisher ? `${m.item.publisher} · ${m.item.source}` : m.item.source}</span>

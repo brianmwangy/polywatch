@@ -20,6 +20,9 @@ Advisory dashboard for Polymarket tech/AI markets closing within a month (watchl
 - Agent reads: `src/lib/insightsRun.ts` (server-only: Anthropic SDK, against a local Ollama model (the default engine, `qwen3:8b`, owner's choice) via its Anthropic-compatible endpoint, or Claude with `INSIGHTS_PROVIDER=anthropic` (the Ollama endpoint has no tool_choice, caching, betas or server tools, so `runLocalUntilSubmit` sends plain Messages requests, runs analysts one at a time, and backs a client `web_search` tool with Ollama's search API when `OLLAMA_API_KEY` is set), files in `data/insights/`, scheduler via `src/instrumentation.ts`); pure parts in `src/lib/insights.ts`. Analysts answer through a strict submit tool (no structured-output format, which would clash with web-search citations). Keep every assistant turn unchanged when resuming (`pause_turn`). Edge is always shown against the live price, with the run-time price kept for the record; stale (>14h) or incomplete runs must say so.
 - Track record (`src/lib/track.ts`, pure; route `api/track`): a market is resolved only when closed and settled to >=0.99 / <=0.01; each market is scored once on its final call vs `priceAtRun`; paper leans are $1 on the first LEAN; open leans without a live price are left out, never valued at zero. Per-engine scores rebuild rows from that engine's runs only.
 - Market news (`src/lib/signals.ts`, pure, client-safe): a headline is shown for a market only if it names its subject or outcome entity (aliases in `ALIASES`); `hintFor` gives yes / no / context by wording and is labelled a keyword read, never a forecast; a negated outcome ("No release ...") flips it. Analysts get matched headlines per market (`NEWS_PER_MARKET`) plus up to `MAX_MARKET_SEARCHES` targeted searches, and cite evidence with `points_to` + `why`.
+- Focus + alerts: starred markets live in `localStorage` (`polywatch-focus-v1`, `useFocus` in `hooks.ts`). `src/lib/alerts.ts` (pure) raises an alert only for a directional, close (score >= 0.45), <24h headline on a focus / position / pick market with a strong wording signal or an official / leak source; route `api/alerts`. Desktop notifications are opt-in, never requested on load.
+- X reads use `since_id` (`newestXId` / `mergeX` in `news.ts`) because every returned post is billed; first-party handles are `X_OFFICIAL` in `sources.ts`. Guide: `docs/X.md`.
+- Text: base sizes are 12-14px; `TextSize` sets `html[data-text]` zoom (112% / 125%), applied before paint in `layout.tsx`.
 - Top picks (`src/lib/shortlist.ts`, pure; `TopPicks` on the Markets page): favourites in `PICK_BAND` (60-80¢, owner's choice) with liquidity >= $5K; tiers backed / agrees / unread from the latest estimates; a market where PolyWatch is below the price is tier `against`: listed in the band table, never a pick; one per event, two per watchlist. `marketsFor` sends band markets to analysts first.
 - Rankings (`src/lib/rank.ts`) use Polymarket's numbers only and must say they are not a forecast; PolyWatch's own probability/edge is a separate, later ranking.
 
@@ -34,9 +37,10 @@ npm run typecheck # tsc 7 (@typescript/native); `typescript` is aliased to @type
 
 ## Structure
 ```
-src/app/            pages (/ markets, /insights, /rankings, /track, /news, /portfolio) and api/ (markets, prices, news, insights, track)
-src/components/     Header, TopPicks, MarketNews, EventCard, EventDrawer, EstimateBadge, NewsList, ModeToggle
-src/lib/            polymarket.ts (Gamma client + pure helpers), watchlists.ts, rank.ts, insights.ts, insightsRun.ts, shortlist.ts, signals.ts, track.ts, sources.ts, news.ts, newsCache.ts, query.ts, portfolio.ts, types.ts, hooks.ts, format.ts
+src/app/            pages (/ markets, /insights, /rankings, /track, /news, /portfolio) and api/ (markets, prices, news, insights, track, alerts)
+docs/X.md           X news: accounts, costs, setup
+src/components/     Header, AlertBell, TextSize, StarButton, FocusPanel, TopPicks, MarketNews, EventCard, EventDrawer, EstimateBadge, NewsList, ModeToggle
+src/lib/            polymarket.ts (Gamma client + pure helpers), watchlists.ts, rank.ts, insights.ts, insightsRun.ts, shortlist.ts, signals.ts, alerts.ts, track.ts, sources.ts, news.ts, newsCache.ts, query.ts, portfolio.ts, types.ts, hooks.ts, format.ts
 tests/              node:test suites
 scripts/insights.ts `npm run insights`
 data/               run output (git-ignored)

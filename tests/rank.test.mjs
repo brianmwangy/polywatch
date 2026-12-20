@@ -68,3 +68,14 @@ test('rankAll sorts by each key and applies the filters', () => {
   assert.deepEqual(ids('probability', { maxSurety: 0.94 }), ['a', 'b', 'd']);
   assert.equal(eventPriority(events[2], NOW, 30), rankMarket(events[2], events[2].markets[0], NOW, 30).priority);
 });
+
+test('rankAll: asc reverses the order, closes defaults to soonest first', async () => {
+  const { rankAll, DEFAULT_DIR } = await import('../src/lib/rank.ts');
+  const m = (id, yes, end) => ({ id, question: '', slug: '', label: id, outcomes: [{ label: 'Yes', price: yes }, { label: 'No', price: 1 - yes }], yes, endDate: end, volume: 0, volume24hr: 0, liquidity: 1000, change24h: 0, change7d: null, bestBid: null, bestAsk: null, closed: false });
+  const e = { id: 'e', slug: 'e', title: 'E', description: '', resolutionSource: '', watchlist: 'releases', markets: [m('a', 0.2, '2027-01-10T00:00:00Z'), m('b', 0.7, '2026-12-25T00:00:00Z')], closesAt: '' };
+  const now = Date.parse('2026-12-20T00:00:00Z');
+  assert.deepEqual(rankAll([e], now, 30, { key: 'probability' }).map(r => r.market.id), ['b', 'a']);
+  assert.deepEqual(rankAll([e], now, 30, { key: 'probability', dir: 'asc' }).map(r => r.market.id), ['a', 'b']);
+  assert.equal(DEFAULT_DIR.closes, 'asc');
+  assert.deepEqual(rankAll([e], now, 30, { key: 'closes', dir: 'asc' }).map(r => r.market.id), ['b', 'a']);
+});

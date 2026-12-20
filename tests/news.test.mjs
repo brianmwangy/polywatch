@@ -77,6 +77,7 @@ test('parseHuggingFace and parseX', () => {
   assert.equal(x[0].publisher, '@xai');
   assert.equal(x[0].score, 5000);
   assert.ok(x[0].watchlists.includes('musk') && x[0].flags.includes('release'));
+  assert.ok(x[0].flags.includes('official')); // @xai is a first-party account
   assert.deepEqual(parseX({ meta: { result_count: 0 } }, src({ kind: 'x' })), []);
   assert.throws(() => parseX({ title: 'Unauthorized', detail: 'Unauthorized' }, src({ kind: 'x' })), /Unauthorized/);
 });
@@ -131,4 +132,14 @@ test('eventQuery keeps the distinctive words of a market', () => {
 
 test('xQuery builds one recent-search query per account list', () => {
   assert.equal(xQuery(['OpenAI', 'sama']), '(from:OpenAI OR from:sama) -is:retweet -is:reply');
+});
+
+test('X since_id helpers: newest id and a rolling merge', async () => {
+  const { newestXId, mergeX } = await import('../src/lib/news.ts');
+  const now = Date.parse('2026-12-20T00:00:00Z');
+  const x = (id, daysAgo) => ({ id: `x:${id}`, title: id, url: '', source: 'X', sourceId: 'x', publishedAt: new Date(now - daysAgo * 864e5).toISOString(), watchlists: [], flags: [] });
+  assert.equal(newestXId([x('99', 0), x('1000', 0), x('999', 0)]), '1000');
+  assert.equal(newestXId([]), undefined);
+  const merged = mergeX([x('5', 0)], [x('5', 0), x('4', 1), x('3', 9)], now);
+  assert.deepEqual(merged.map(n => n.id), ['x:5', 'x:4']); // de-duplicated, 9-day-old post dropped
 });

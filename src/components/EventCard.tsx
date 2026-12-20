@@ -32,7 +32,7 @@ function Gauge({ p }: { p: number }) {
 
 function Change({ v }: { v: number | null }) {
   if (v === null || Math.abs(v) < 0.005) return null;
-  return <span className={`text-[10px] ${v > 0 ? 'value-up' : 'value-down'}`}>{pts(v)}</span>;
+  return <span className={`text-[12px] ${v > 0 ? 'value-up' : 'value-down'}`}>{pts(v)}</span>;
 }
 
 export default function EventCard({
@@ -64,14 +64,14 @@ export default function EventCard({
         ) : (
           <div className="w-10 h-10 rounded-md shrink-0 bg-(--bg-raised)" />
         )}
-        <div className="flex-1 min-w-0 text-[13px] font-bold leading-snug line-clamp-3">{event.title}</div>
+        <div className="flex-1 min-w-0 text-[15px] font-bold leading-snug line-clamp-3">{event.title}</div>
         {single && (
           <div className="shrink-0 flex flex-col items-center -mt-1">
             <Gauge p={single.yes} />
-            <div className="text-[13px] font-bold -mt-1" style={{ color: probColor(single.yes) }}>
+            <div className="text-[15px] font-bold -mt-1" style={{ color: probColor(single.yes) }}>
               {pct(single.yes)}
             </div>
-            <div className="text-[9px] text-(--text-secondary)">chance</div>
+            <div className="text-[11px] text-(--text-secondary)">chance</div>
           </div>
         )}
       </div>
@@ -84,28 +84,28 @@ export default function EventCard({
 
       {single ? (
         <div className="grid grid-cols-2 gap-2 mt-auto">
-          <span className="chip-yes rounded-md py-1.5 text-center text-[12px] font-bold">Yes {cents(single.yes)}</span>
-          <span className="chip-no rounded-md py-1.5 text-center text-[12px] font-bold">No {cents(1 - single.yes)}</span>
+          <span className="chip-yes rounded-md py-1.5 text-center text-[14px] font-bold">Yes {cents(single.yes)}</span>
+          <span className="chip-no rounded-md py-1.5 text-center text-[14px] font-bold">No {cents(1 - single.yes)}</span>
         </div>
       ) : (
         <div className="flex flex-col gap-1.5 mt-auto">
           {top.map(m => (
-            <div key={m.id} className="flex items-center gap-2 text-[12px]">
+            <div key={m.id} className="flex items-center gap-2 text-[14px]">
               <span className="flex-1 min-w-0 truncate">{m.label}</span>
               {estimates?.get(m.id) && <EstimateBadge est={estimates.get(m.id) as Estimate} yes={m.yes} compact />}
               <Change v={m.change24h} />
               <span className="font-bold w-10 text-right">{pct(m.yes)}</span>
-              <span className="chip-yes rounded px-1.5 py-0.5 text-[10px] font-bold">Yes</span>
-              <span className="chip-no rounded px-1.5 py-0.5 text-[10px] font-bold">No</span>
+              <span className="chip-yes rounded px-1.5 py-0.5 text-[12px] font-bold">Yes</span>
+              <span className="chip-no rounded px-1.5 py-0.5 text-[12px] font-bold">No</span>
             </div>
           ))}
           {event.markets.length > 3 && (
-            <div className="text-[10px] text-(--text-secondary)">+{event.markets.length - 3} more closing in window</div>
+            <div className="text-[12px] text-(--text-secondary)">+{event.markets.length - 3} more closing in window</div>
           )}
         </div>
       )}
 
-      <div className="flex items-center gap-2 text-[10px] text-(--text-secondary) border-t border-(--border-color) pt-2">
+      <div className="flex items-center gap-2 text-[12px] text-(--text-secondary) border-t border-(--border-color) pt-2">
         <span className="px-1.5 py-0.5 rounded bg-(--bg-raised) text-(--accent) truncate max-w-[45%]">{wl?.label}</span>
         <span>{usd(event.volume24hr)} 24h</span>
         <span className="ml-auto" style={soon ? { color: 'var(--amber)' } : undefined}>

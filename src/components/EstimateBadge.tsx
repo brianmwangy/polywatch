@@ -9,7 +9,7 @@ export default function EstimateBadge({ est, yes, compact = false }: { est: Esti
   const color = d.signal === 'LEAN YES' ? 'var(--green)' : d.signal === 'LEAN NO' ? 'var(--red)' : 'var(--text-secondary)';
   return (
     <span
-      className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded border text-[10px] font-bold whitespace-nowrap"
+      className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded border text-[12px] font-bold whitespace-nowrap"
       style={{ color, borderColor: color }}
       title={`PolyWatch ${Math.round(est.probability * 100)}% (${est.confidence} confidence) vs market ${Math.round(yes * 100)}%. ${est.rationale}`}
     >

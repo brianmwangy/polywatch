@@ -5,6 +5,7 @@ import EventCard from '@/components/EventCard';
 import EventDrawer from '@/components/EventDrawer';
 import NewsList from '@/components/NewsList';
 import TopPicks from '@/components/TopPicks';
+import FocusPanel from '@/components/FocusPanel';
 import { STALE_AFTER_MS } from '@/lib/insights';
 import Link from 'next/link';
 import { useFeed, useNow, usePortfolio } from '@/lib/hooks';
@@ -26,8 +27,8 @@ const SORTS: { id: GridSort; label: string }[] = [
 function Metric({ label, value, tone }: { label: string; value: string; tone?: string }) {
   return (
     <div className="panel px-3 py-2 min-w-0">
-      <div className="text-[9px] tracking-[1.5px] text-(--text-secondary)">{label}</div>
-      <div className="text-[15px] font-bold truncate" style={tone ? { color: tone } : undefined}>
+      <div className="text-[11px] tracking-[1.5px] text-(--text-secondary)">{label}</div>
+      <div className="text-[17px] font-bold truncate" style={tone ? { color: tone } : undefined}>
         {value}
       </div>
     </div>
@@ -40,7 +41,9 @@ export default function MarketsPage() {
   const [tab, setTab] = useState<WatchlistId | 'all'>('all');
   const [sort, setSort] = useState<GridSort>('priority');
   const [query, setQuery] = useState('');
-  const [openId, setOpenId] = useState<string | null>(null);
+  const [reversed, setReversed] = useState(false);
+  // ?open=<event id> (from an alert) opens that market's drawer once markets load.
+  const [openId, setOpenId] = useState<string | null>(() => (typeof window === 'undefined' ? null : new URLSearchParams(window.location.search).get('open')));
   const { data, loading, error, lastUpdated } = useFeed<MarketsResponse>(`/api/markets?days=${days}`, 120_000);
   const { positions } = usePortfolio();
   const newsUrl = tab === 'all' || tab === 'other' ? '/api/news' : `/api/news?watchlist=${tab}`;
@@ -55,10 +58,14 @@ export default function MarketsPage() {
     const list = events.filter(
       e => (tab === 'all' || e.watchlist === tab) && (!q || e.title.toLowerCase().includes(q) || e.markets.some(m => m.label.toLowerCase().includes(q))),
     );
-    if (sort !== 'priority') return sortEvents(list, sort);
-    const score = new Map(list.map(e => [e.id, eventPriority(e, now, days)]));
-    return [...list].sort((a, b) => (score.get(b.id) ?? 0) - (score.get(a.id) ?? 0));
-  }, [events, tab, sort, query, now, days]);
+    let out: PwEvent[];
+    if (sort !== 'priority') out = sortEvents(list, sort);
+    else {
+      const score = new Map(list.map(e => [e.id, eventPriority(e, now, days)]));
+      out = [...list].sort((a, b) => (score.get(b.id) ?? 0) - (score.get(a.id) ?? 0));
+    }
+    return reversed ? out.reverse() : out;
+  }, [events, tab, sort, query, now, days, reversed]);
 
   const closingWeek = events.filter(e => Date.parse(e.closesAt) - now <= 7 * 86_400_000);
   const volume24 = events.reduce((s, e) => s + e.volume24hr, 0);
@@ -87,10 +94,14 @@ export default function MarketsPage() {
       </section>
 
       {error && (
-        <div role="alert" className="panel px-3 py-2 text-[11px]" style={{ color: 'var(--red)' }}>
+        <div role="alert" className="panel px-3 py-2 text-[13px]" style={{ color: 'var(--red)' }}>
           FEED PROBLEM: {error}.{' '}
           {data ? `Showing data from ${lastUpdated?.toLocaleTimeString() ?? 'earlier'}; it may be stale or incomplete.` : 'No market data.'}
         </div>
+      )}
+
+      {!loading && events.length > 0 && (
+        <FocusPanel events={events} estimates={estimates} now={now} onOpen={(ev: PwEvent) => setOpenId(ev.id)} />
       )}
 
       {!loading && events.length > 0 && (
@@ -115,7 +126,7 @@ export default function MarketsPage() {
               type="button"
               onClick={() => setTab(w.id)}
               aria-pressed={on}
-              className={`shrink-0 px-3 py-1.5 rounded-full text-[12px] font-bold border transition-colors ${
+              className={`shrink-0 px-3 py-1.5 rounded-full text-[14px] font-bold border transition-colors ${
                 on ? 'bg-(--accent) text-(--on-accent) border-(--accent)' : 'border-(--border-color) text-(--text-secondary) hover:text-(--accent)'
               }`}
             >
@@ -125,7 +136,7 @@ export default function MarketsPage() {
         })}
       </nav>
 
-      <div className="flex flex-wrap items-center gap-2 text-[11px]">
+      <div className="flex flex-wrap items-center gap-2 text-[13px]">
         {activeList && <p className="text-(--text-secondary) mr-auto">{activeList.blurb}</p>}
         <div className={`flex items-center gap-2 ${activeList ? '' : 'ml-auto'}`}>
           <input
@@ -148,6 +159,16 @@ export default function MarketsPage() {
               </option>
             ))}
           </select>
+          <button
+            type="button"
+            onClick={() => setReversed(v => !v)}
+            aria-pressed={reversed}
+            className="px-2 py-1.5 rounded-md border border-(--border-color) font-bold text-(--text-secondary) hover:text-(--accent)"
+            aria-label={reversed ? 'Reversed order. Click for normal order' : 'Normal order. Click to reverse'}
+            title="Reverse the order"
+          >
+            {reversed ? '↑' : '↓'}
+          </button>
           <div className="flex rounded-md border border-(--border-color) overflow-hidden" role="group" aria-label="Closes within">
             {WINDOWS.map(d => (
               <button
@@ -171,7 +192,7 @@ export default function MarketsPage() {
             ? [...Array(8)].map((_, i) => <div key={i} className="loading-shimmer h-44 rounded-lg" />)
             : shown.length === 0
               ? (
-                <div className="col-span-full panel p-6 text-center text-[12px] text-(--text-secondary)">
+                <div className="col-span-full panel p-6 text-center text-[14px] text-(--text-secondary)">
                   {error ? 'Markets could not be loaded.' : `No markets in this watchlist close within ${days} days.`}
                 </div>
               )
@@ -186,7 +207,7 @@ export default function MarketsPage() {
               CLOSING THIS WEEK
             </div>
             {closingWeek.length === 0 ? (
-              <div className="p-3 text-[11px] text-(--text-secondary)">{loading ? 'Loading…' : 'Nothing closes in the next 7 days.'}</div>
+              <div className="p-3 text-[13px] text-(--text-secondary)">{loading ? 'Loading…' : 'Nothing closes in the next 7 days.'}</div>
             ) : (
               sortEvents(closingWeek, 'closing').slice(0, 10).map(e => (
                 <button key={e.id} type="button" onClick={() => setOpenId(e.id)} className="data-row w-full text-left flex gap-2">
@@ -205,11 +226,11 @@ export default function MarketsPage() {
               BIGGEST 24H MOVES
             </div>
             {movers.length === 0 ? (
-              <div className="p-3 text-[11px] text-(--text-secondary)">{loading ? 'Loading…' : 'No market moved a point or more today.'}</div>
+              <div className="p-3 text-[13px] text-(--text-secondary)">{loading ? 'Loading…' : 'No market moved a point or more today.'}</div>
             ) : (
               movers.map(({ e, m }) => (
                 <button key={m.id} type="button" onClick={() => setOpenId(e.id)} className="data-row w-full text-left">
-                  <div className="truncate text-[11px] text-(--text-secondary)">{e.title}</div>
+                  <div className="truncate text-[13px] text-(--text-secondary)">{e.title}</div>
                   <div className="flex gap-2">
                     <span className="flex-1 min-w-0 truncate">{m.label}</span>
                     <span className="font-bold">{pct(m.yes)}</span>
@@ -226,23 +247,23 @@ export default function MarketsPage() {
                 <span className="status-dot" style={{ background: 'var(--purple)' }} />
                 LATEST NEWS{activeList ? ` · ${activeList.label}` : ''}
               </span>
-              <Link href="/news" className="text-[10px] font-normal text-(--text-secondary) hover:text-(--accent)">
+              <Link href="/news" className="text-[12px] font-normal text-(--text-secondary) hover:text-(--accent)">
                 ALL →
               </Link>
             </div>
             {(news.error || news.data?.sourceOk === false) && (
-              <div className="px-3 py-1.5 text-[10px]" style={{ color: 'var(--red)' }}>
+              <div className="px-3 py-1.5 text-[12px]" style={{ color: 'var(--red)' }}>
                 {news.error ?? news.data?.error}: some news may be missing.
               </div>
             )}
             {news.loading ? (
-              <div className="p-3 text-[11px] text-(--text-secondary)">Loading…</div>
+              <div className="p-3 text-[13px] text-(--text-secondary)">Loading…</div>
             ) : (
               <NewsList items={(news.data?.items ?? []).slice(0, 10)} now={now} empty="No news in the last two days." />
             )}
           </div>
 
-          <div className="text-[10px] text-(--text-secondary) px-1">
+          <div className="text-[12px] text-(--text-secondary) px-1">
             {lastUpdated ? `Updated ${lastUpdated.toLocaleTimeString()}` : ''}
           </div>
         </aside>

@@ -28,7 +28,7 @@ export default function NewsPage() {
 
   return (
     <main className="p-3 flex flex-col gap-3 max-w-[1900px] mx-auto">
-      <div className="flex flex-wrap items-center gap-2 text-[11px]">
+      <div className="flex flex-wrap items-center gap-2 text-[13px]">
         <div className="flex rounded-md border border-(--border-color) overflow-hidden font-bold" role="group" aria-label="Filter">
           {FILTERS.map(f => (
             <button
@@ -58,7 +58,7 @@ export default function NewsPage() {
       </div>
 
       {(error || bad.length > 0) && (
-        <div role="alert" className="panel px-3 py-2 text-[11px]" style={{ color: 'var(--red)' }}>
+        <div role="alert" className="panel px-3 py-2 text-[13px]" style={{ color: 'var(--red)' }}>
           FEED PROBLEM: {error ?? `${bad.length} source(s) down`}. News from those sources may be missing: {bad.map(s => s.name).join(', ')}
         </div>
       )}
@@ -66,7 +66,7 @@ export default function NewsPage() {
       {showSources && (
         <div className="panel">
           <div className="panel-header">SOURCE HEALTH</div>
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 text-[11px]">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 text-[13px]">
             {sources.map(s => (
               <div key={s.id} className="data-row flex items-center gap-2">
                 <span
@@ -94,7 +94,7 @@ export default function NewsPage() {
                   <span className="status-dot" />
                   {w.label}
                 </span>
-                <span className="text-[10px] text-(--text-secondary) font-normal">{loading ? '' : list.length}</span>
+                <span className="text-[12px] text-(--text-secondary) font-normal">{loading ? '' : list.length}</span>
               </div>
               <div className="overflow-y-auto">
                 {loading ? (

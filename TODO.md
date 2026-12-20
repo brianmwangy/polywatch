@@ -39,3 +39,11 @@ Working list for PolyWatch. Check items off with a date; add follow-ups as they 
 ## Market news
 - [x] 2026-12-19 News matched per market (subject/outcome + aliases), yes/no/context hints by wording, analyst-cited evidence with points_to + why, shown in the drawer, Top picks cards and Insights.
 - [ ] Check the keyword hints against real feeds on the owner's PC (the cloud sandbox can't reach news hosts); widen `ALIASES` / patterns where good headlines are missed.
+
+## Decision UX (2026-12-20)
+- [x] Larger text (+2px across the app) and an A / A+ / A++ zoom button.
+- [x] Sort direction: Rankings column headers (click to sort, again to reverse) and a ↓/↑ on the market grid.
+- [x] My focus: star markets; they lead the Markets page with PolyWatch's read and their news.
+- [x] ALERTS bell: strong, direct, <24h news on focus / positions / Top picks; opt-in desktop notification + beep.
+- [x] X: since_id reads (pay only for new posts), first-party accounts flagged OFFICIAL, guide in docs/X.md.
+- [ ] Tune alert thresholds on real feeds (owner's PC); maybe a per-market X search for starred markets only.

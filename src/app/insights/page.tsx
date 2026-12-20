@@ -72,7 +72,7 @@ export default function InsightsPage() {
   return (
     <main className="p-3 flex flex-col gap-3 max-w-[1600px] mx-auto">
       {/* Run bar */}
-      <div className="panel px-3 py-2 flex flex-wrap items-center gap-3 text-[11px]">
+      <div className="panel px-3 py-2 flex flex-wrap items-center gap-3 text-[13px]">
         <span className="flex items-center gap-2 font-bold text-(--accent) tracking-[1.5px]">
           <span className="status-dot" style={{ background: running ? 'var(--amber)' : stale || !run ? 'var(--red)' : 'var(--green)' }} />
           AGENT READS
@@ -105,17 +105,17 @@ export default function InsightsPage() {
       </div>
 
       {ins.data?.disabled && (
-        <div role="alert" className="panel px-3 py-2 text-[11px]" style={{ color: 'var(--amber)' }}>
+        <div role="alert" className="panel px-3 py-2 text-[13px]" style={{ color: 'var(--amber)' }}>
           Agent reads are off: {ins.data.disabled}. Then restart the app.
         </div>
       )}
       {(startError || ins.error) && (
-        <div role="alert" className="panel px-3 py-2 text-[11px]" style={{ color: 'var(--red)' }}>
+        <div role="alert" className="panel px-3 py-2 text-[13px]" style={{ color: 'var(--red)' }}>
           {startError ?? ins.error}
         </div>
       )}
       {run && (stale || !run.complete) && (
-        <div role="alert" className="panel px-3 py-2 text-[11px]" style={{ color: 'var(--red)' }}>
+        <div role="alert" className="panel px-3 py-2 text-[13px]" style={{ color: 'var(--red)' }}>
           {stale && `STALE: these reads are ${ago(run.finishedAt, now)}, older than one schedule cycle. `}
           {!run.complete && `INCOMPLETE RUN: ${run.problems.join(' · ')}`}
         </div>
@@ -124,7 +124,7 @@ export default function InsightsPage() {
       {run?.brief && (
         <section className="panel">
           <div className="panel-header">DESK BRIEF</div>
-          <div className="p-3 flex flex-col gap-2 text-[12px] leading-relaxed">
+          <div className="p-3 flex flex-col gap-2 text-[14px] leading-relaxed">
             <p>{run.brief.headline}</p>
             <ol className="list-decimal pl-5 flex flex-col gap-1">
               {run.brief.picks.map(p => {
@@ -138,7 +138,7 @@ export default function InsightsPage() {
               })}
             </ol>
             {run.brief.watchOut && (
-              <p className="text-[11px]" style={{ color: 'var(--amber)' }}>
+              <p className="text-[13px]" style={{ color: 'var(--amber)' }}>
                 Watch out: {run.brief.watchOut}
               </p>
             )}
@@ -151,13 +151,13 @@ export default function InsightsPage() {
         <section className="panel overflow-x-auto">
           <div className="panel-header justify-between">
             <span>EDGE RANKING</span>
-            <label className="flex items-center gap-1.5 text-[10px] font-normal normal-case tracking-normal text-(--text-secondary)">
+            <label className="flex items-center gap-1.5 text-[12px] font-normal normal-case tracking-normal text-(--text-secondary)">
               <input type="checkbox" checked={onlySignals} onChange={e => setOnlySignals(e.target.checked)} />
               Only markets with a lean
             </label>
           </div>
-          <table className="w-full text-[12px]">
-            <thead className="text-[10px] text-(--text-secondary) text-left">
+          <table className="w-full text-[14px]">
+            <thead className="text-[12px] text-(--text-secondary) text-left">
               <tr className="border-b border-(--border-color)">
                 <th className="px-3 py-2 font-normal">MARKET</th>
                 <th className="px-3 py-2 font-normal">SIGNAL</th>
@@ -189,7 +189,7 @@ export default function InsightsPage() {
               )}
             </tbody>
           </table>
-          <p className="px-3 py-2 text-[10px] text-(--text-secondary)">
+          <p className="px-3 py-2 text-[12px] text-(--text-secondary)">
             Edge = PolyWatch probability − live Yes price. LEAN needs ≥5 points, medium or high confidence, and the side priced at 3¢ or more. EV is the return per $1 on
             the leaning side if PolyWatch is right, before fees. Advice only; PolyWatch never places bets.
           </p>
@@ -199,8 +199,8 @@ export default function InsightsPage() {
           {forecast && (
             <section className="panel">
               <div className="panel-header">NEXT-MONTH FORECAST</div>
-              <div className="p-3 text-[11px] flex flex-col gap-2">
-                <div className="font-bold text-[12px]">{forecast.question}</div>
+              <div className="p-3 text-[13px] flex flex-col gap-2">
+                <div className="font-bold text-[14px]">{forecast.question}</div>
                 {forecast.picks.map(p => (
                   <div key={p.name}>
                     <div className="flex justify-between">
@@ -229,12 +229,12 @@ export default function InsightsPage() {
                         style={{ background: !a ? 'var(--text-secondary)' : a.ok ? 'var(--green)' : 'var(--red)' }}
                         aria-label={a?.ok ? 'ok' : 'problem'}
                       />
-                      <span className="font-bold text-[11px]">{w.label}</span>
-                      <span className="ml-auto text-[10px] text-(--text-secondary)">{a ? `${a.marketsSent} markets` : 'not run'}</span>
+                      <span className="font-bold text-[13px]">{w.label}</span>
+                      <span className="ml-auto text-[12px] text-(--text-secondary)">{a ? `${a.marketsSent} markets` : 'not run'}</span>
                     </div>
-                    {a?.summary && <p className="text-[11px] text-(--text-secondary) mt-1 leading-snug">{a.summary}</p>}
+                    {a?.summary && <p className="text-[13px] text-(--text-secondary) mt-1 leading-snug">{a.summary}</p>}
                     {a?.error && (
-                      <p className="text-[10px] mt-1" style={{ color: 'var(--red)' }}>
+                      <p className="text-[12px] mt-1" style={{ color: 'var(--red)' }}>
                         {a.error}
                       </p>
                     )}
@@ -256,32 +256,32 @@ function FragmentRow({ e, live, d, dRun, now, open, onToggle }: Row & { now: num
         <td className="px-3 py-2 max-w-[380px]">
           <span className="font-bold">{e.label}</span>
           {e.label !== e.eventTitle && <span className="text-(--text-secondary)"> · {e.eventTitle}</span>}
-          <div className="text-[10px] text-(--accent)">{watchlist(e.watchlist)?.label}</div>
+          <div className="text-[12px] text-(--accent)">{watchlist(e.watchlist)?.label}</div>
         </td>
         <td className="px-3 py-2 font-bold whitespace-nowrap" style={{ color: SIGNAL_COLOR[d.signal] }}>
           {d.signal}
-          {d.signal !== 'PASS' && <div className="text-[10px] font-normal text-(--text-secondary)">{d.side} at {cents(d.sidePrice)}</div>}
+          {d.signal !== 'PASS' && <div className="text-[12px] font-normal text-(--text-secondary)">{d.side} at {cents(d.sidePrice)}</div>}
         </td>
         <td className="px-3 py-2 text-right">
           {pct(live ?? e.priceAtRun)}
           {live === null ? (
-            <div className="text-[10px] text-(--text-secondary)">at run</div>
+            <div className="text-[12px] text-(--text-secondary)">at run</div>
           ) : Math.abs(live - e.priceAtRun) >= 0.01 ? (
-            <div className="text-[10px] text-(--text-secondary)">was {pct(e.priceAtRun)}</div>
+            <div className="text-[12px] text-(--text-secondary)">was {pct(e.priceAtRun)}</div>
           ) : null}
         </td>
         <td className="px-3 py-2 text-right font-bold">{pct(e.probability)}</td>
         <td className="px-3 py-2 text-right font-bold" style={{ color: d.edge >= 0 ? 'var(--green)' : 'var(--red)' }}>
           {fmtEdge(d.edge)}
-          {Math.abs(d.edge - dRun.edge) >= 0.01 && <div className="text-[10px] font-normal text-(--text-secondary)">{fmtEdge(dRun.edge)} at run</div>}
+          {Math.abs(d.edge - dRun.edge) >= 0.01 && <div className="text-[12px] font-normal text-(--text-secondary)">{fmtEdge(dRun.edge)} at run</div>}
         </td>
         <td className="px-3 py-2 text-right">{d.signal === 'PASS' ? '—' : `${d.ev >= 0 ? '+' : ''}${(d.ev * 100).toFixed(0)}%`}</td>
-        <td className="px-3 py-2 text-[11px]">{e.confidence}</td>
+        <td className="px-3 py-2 text-[13px]">{e.confidence}</td>
         <td className="px-3 py-2 text-right whitespace-nowrap">{closesIn(e.endDate, now)}</td>
       </tr>
       {open && (
         <tr className="border-b border-(--border-color)">
-          <td colSpan={8} className="px-3 py-2 text-[11px] leading-relaxed bg-(--bg-raised)">
+          <td colSpan={8} className="px-3 py-2 text-[13px] leading-relaxed bg-(--bg-raised)">
             <p>{e.rationale}</p>
             {e.keyRisk && <p className="mt-1" style={{ color: 'var(--amber)' }}>Risk: {e.keyRisk}</p>}
             {e.evidence.length > 0 && (

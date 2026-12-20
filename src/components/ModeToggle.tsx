@@ -28,7 +28,7 @@ export default function ModeToggle() {
     <button
       type="button"
       onClick={flip}
-      className="ml-2 px-2 py-1.5 rounded-md border border-(--border-color) text-[10px] text-(--text-secondary) hover:text-(--accent)"
+      className="ml-2 px-2 py-1.5 rounded-md border border-(--border-color) text-[12px] text-(--text-secondary) hover:text-(--accent)"
       aria-label={`Switch to ${light ? 'dark' : 'light'} mode`}
     >
       {light ? 'DARK' : 'LIGHT'}

@@ -73,6 +73,11 @@ export const X_ACCOUNTS: Partial<Record<WatchlistId, string[]>> = {
   jensen: ['nvidia', 'nvidianewsroom'],
 };
 
+/** First-party accounts: their posts are flagged OFFICIAL (the rest, e.g. leak trackers, are not). */
+export const X_OFFICIAL = new Set(
+  ['AnthropicAI', 'GoogleDeepMind', 'xai', 'deepseek_ai', 'Alibaba_Qwen', 'lmarena_ai', 'OpenAI', 'sama', 'OpenAIDevs', 'elonmusk', 'Tesla', 'SpaceX', 'nvidia', 'nvidianewsroom'].map(h => h.toLowerCase()),
+);
+
 /** One X recent-search query per watchlist: posts from its accounts, no reposts or replies. */
 export function xQuery(handles: string[]): string {
   return `(${handles.map(h => `from:${h}`).join(' OR ')}) -is:retweet -is:reply`;

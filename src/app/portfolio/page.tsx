@@ -9,8 +9,8 @@ import { cents, polymarketUrl, usd } from '@/lib/format';
 function Tile({ label, value, tone }: { label: string; value: string; tone?: string }) {
   return (
     <div className="panel px-3 py-2">
-      <div className="text-[9px] tracking-[1.5px] text-(--text-secondary)">{label}</div>
-      <div className="text-[18px] font-bold" style={tone ? { color: tone } : undefined}>
+      <div className="text-[11px] tracking-[1.5px] text-(--text-secondary)">{label}</div>
+      <div className="text-[20px] font-bold" style={tone ? { color: tone } : undefined}>
         {value}
       </div>
     </div>
@@ -72,7 +72,7 @@ export default function PortfolioPage() {
       </section>
 
       {(error || t.unpriced > 0) && positions.length > 0 && (
-        <div role="alert" className="panel px-3 py-2 text-[11px]" style={{ color: 'var(--red)' }}>
+        <div role="alert" className="panel px-3 py-2 text-[13px]" style={{ color: 'var(--red)' }}>
           {error ? `PRICE FEED PROBLEM: ${error}. ` : ''}
           {t.unpriced > 0 && `${t.unpriced} position(s) could not be priced and are left out of value and P&L.`}
         </div>
@@ -104,16 +104,16 @@ export default function PortfolioPage() {
             />
           </span>
         </div>
-        {importMsg && <div className="px-3 py-2 text-[11px] text-(--text-secondary)" role="status">{importMsg}</div>}
+        {importMsg && <div className="px-3 py-2 text-[13px] text-(--text-secondary)" role="status">{importMsg}</div>}
 
         {positions.length === 0 ? (
-          <div className="p-6 text-center text-[12px] text-(--text-secondary)">
+          <div className="p-6 text-center text-[14px] text-(--text-secondary)">
             No positions yet. Open a market on the Markets page and press LOG to record a paper position.
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-[12px]">
-              <thead className="text-[10px] text-(--text-secondary) text-left">
+            <table className="w-full text-[14px]">
+              <thead className="text-[12px] text-(--text-secondary) text-left">
                 <tr className="border-b border-(--border-color)">
                   <th className="px-3 py-2 font-normal">MARKET</th>
                   <th className="px-3 py-2 font-normal">SIDE</th>
@@ -133,14 +133,14 @@ export default function PortfolioPage() {
                       <a href={polymarketUrl(r.position.eventSlug)} target="_blank" rel="noopener noreferrer" className="hover:text-(--accent)">
                         {r.position.title}
                       </a>
-                      <div className="text-[10px] text-(--text-secondary)">
+                      <div className="text-[12px] text-(--text-secondary)">
                         {new Date(r.position.openedAt).toLocaleDateString()}
                         {r.closed && ' · CLOSED'}
                         {r.position.note && ` · ${r.position.note}`}
                       </div>
                     </td>
                     <td className="px-3 py-2">
-                      <span className={`${r.position.outcome.toLowerCase() === 'no' ? 'chip-no' : 'chip-yes'} rounded px-1.5 py-0.5 text-[10px] font-bold`}>
+                      <span className={`${r.position.outcome.toLowerCase() === 'no' ? 'chip-no' : 'chip-yes'} rounded px-1.5 py-0.5 text-[12px] font-bold`}>
                         {r.position.outcome}
                       </span>
                     </td>
@@ -151,13 +151,13 @@ export default function PortfolioPage() {
                     <td className="px-3 py-2 text-right">{r.value === null ? '—' : usd(r.value, false)}</td>
                     <td className="px-3 py-2 text-right font-bold" style={{ color: tone(r.pnl) }}>
                       {r.pnl === null ? '—' : `${usd(r.pnl, false)}`}
-                      {r.pnlPct !== null && <div className="text-[10px] font-normal">{(r.pnlPct * 100).toFixed(1)}%</div>}
+                      {r.pnlPct !== null && <div className="text-[12px] font-normal">{(r.pnlPct * 100).toFixed(1)}%</div>}
                     </td>
                     <td className="px-3 py-2 text-right">
                       <button
                         type="button"
                         onClick={() => remove(r.position.id)}
-                        className="text-[10px] text-(--text-secondary) hover:text-(--red)"
+                        className="text-[12px] text-(--text-secondary) hover:text-(--red)"
                         aria-label={`Remove ${r.position.title}`}
                       >
                         REMOVE
@@ -171,7 +171,7 @@ export default function PortfolioPage() {
         )}
       </div>
 
-      <p className="text-[10px] text-(--text-secondary) px-1">
+      <p className="text-[12px] text-(--text-secondary) px-1">
         Positions live in this browser only (export to back them up). Values use Polymarket&apos;s current price for your side, so
         a resolved market shows 100¢ or 0¢. {lastUpdated ? `Prices updated ${lastUpdated.toLocaleTimeString()}.` : ''}
       </p>

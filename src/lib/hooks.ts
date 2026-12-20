@@ -122,3 +122,62 @@ export function useNow(ms = 30_000): number {
   }, [ms]);
   return now;
 }
+
+// ---- Focus list (starred markets, localStorage) ----
+
+export interface FocusItem {
+  marketId: string;
+  eventId: string;
+  label: string;
+  eventTitle: string;
+  addedAt: string;
+}
+
+export const FOCUS_KEY = 'polywatch-focus-v1';
+const focusListeners = new Set<() => void>();
+let focusRaw: string | null | undefined;
+let focusCache: FocusItem[] = [];
+const NO_FOCUS: FocusItem[] = [];
+
+function readFocus(): FocusItem[] {
+  const raw = typeof window === 'undefined' ? null : window.localStorage.getItem(FOCUS_KEY);
+  if (raw !== focusRaw) {
+    focusRaw = raw;
+    try {
+      const v = JSON.parse(raw ?? '[]');
+      focusCache = Array.isArray(v) ? v.filter(x => x && typeof x.marketId === 'string' && /^\d+$/.test(x.marketId)) : [];
+    } catch {
+      focusCache = [];
+    }
+  }
+  return focusCache;
+}
+
+function subscribeFocus(fn: () => void) {
+  focusListeners.add(fn);
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === FOCUS_KEY) fn();
+  };
+  window.addEventListener('storage', onStorage);
+  return () => {
+    focusListeners.delete(fn);
+    window.removeEventListener('storage', onStorage);
+  };
+}
+
+/** Markets you starred: they lead the Markets page and drive news alerts. */
+export function useFocus() {
+  const items = useSyncExternalStore(subscribeFocus, readFocus, () => NO_FOCUS);
+  const write = (next: FocusItem[]) => {
+    window.localStorage.setItem(FOCUS_KEY, JSON.stringify(next));
+    focusListeners.forEach(fn => fn());
+  };
+  return {
+    items,
+    has: (marketId: string) => items.some(i => i.marketId === marketId),
+    toggle: (item: Omit<FocusItem, 'addedAt'>) => {
+      const cur = readFocus();
+      write(cur.some(i => i.marketId === item.marketId) ? cur.filter(i => i.marketId !== item.marketId) : [...cur, { ...item, addedAt: new Date().toISOString() }]);
+    },
+  };
+}

@@ -56,6 +56,9 @@
   scrollbar-color: var(--border-color) transparent;
 }
 
+html[data-text='lg'] { zoom: 1.12; }
+html[data-text='xl'] { zoom: 1.25; }
+
 body {
   background: var(--bg-primary);
   color: var(--text-primary);
@@ -83,7 +86,7 @@ body {
   background: var(--bg-panel-header);
   border-bottom: 1px solid var(--border-color);
   padding: 8px 12px;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 1.5px;
@@ -122,7 +125,7 @@ body {
 .data-row {
   border-bottom: 1px solid rgba(var(--border-rgb), 0.6);
   padding: 6px 12px;
-  font-size: 12px;
+  font-size: 14px;
   transition: background 0.15s;
 }
 .data-row:hover { background: rgba(var(--accent-rgb), 0.06); }

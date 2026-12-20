@@ -3,12 +3,14 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import ModeToggle from './ModeToggle';
+import TextSize from './TextSize';
+import AlertBell from './AlertBell';
 
 const NAV = [
   { href: '/', label: 'MARKETS' },
   { href: '/insights', label: 'INSIGHTS' },
   { href: '/rankings', label: 'RANKINGS' },
-  { href: '/track', label: 'TRACK RECORD' },
+  { href: '/track', label: 'TRACK' },
   { href: '/news', label: 'NEWS' },
   { href: '/portfolio', label: 'PORTFOLIO' },
 ];
@@ -26,13 +28,13 @@ export default function Header() {
             <div className="absolute top-1/2 left-1/2 w-1.5 h-1.5 bg-(--green) rounded-full -translate-x-1/2 -translate-y-1/2" />
           </div>
           <div>
-            <div className="text-sm font-bold tracking-[3px] text-(--accent)">POLYWATCH</div>
-            <div className="text-[9px] text-(--text-secondary) tracking-[2px] hidden sm:block">
+            <div className="text-base font-bold tracking-[3px] text-(--accent)">POLYWATCH</div>
+            <div className="text-[11px] text-(--text-secondary) tracking-[2px] hidden sm:block">
               TECH &amp; AI PREDICTION DESK // ADVISORY ONLY
             </div>
           </div>
         </Link>
-        <nav className="flex items-center gap-1 text-[11px] font-bold tracking-[1.5px]">
+        <nav className="flex items-center gap-1 text-[13px] font-bold tracking-[1.5px]">
           {NAV.map(n => {
             const on = n.href === '/' ? path === '/' : path.startsWith(n.href);
             return (
@@ -48,6 +50,8 @@ export default function Header() {
               </Link>
             );
           })}
+          <AlertBell />
+          <TextSize />
           <ModeToggle />
         </nav>
       </div>

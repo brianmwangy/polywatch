@@ -82,9 +82,12 @@ export function rankMarket(event: PwEvent, market: PwMarket, now: number, window
   };
 }
 
-export type RankKey = 'priority' | 'surety' | 'probability' | 'payoff';
+export type RankKey = 'priority' | 'surety' | 'probability' | 'payoff' | 'move' | 'liquidity' | 'closes';
+export type SortDir = 'desc' | 'asc';
+/** The natural first direction per key: biggest first, except closing time (soonest first). */
+export const DEFAULT_DIR: Record<RankKey, SortDir> = { priority: 'desc', surety: 'desc', probability: 'desc', payoff: 'desc', move: 'desc', liquidity: 'desc', closes: 'asc' };
 
-export const RANK_KEYS: { id: RankKey; label: string; help: string }[] = [
+export const RANK_KEYS: { id: Extract<RankKey, 'priority' | 'surety' | 'probability' | 'payoff'>; label: string; help: string }[] = [
   {
     id: 'priority',
     label: 'Priority',
@@ -116,6 +119,8 @@ export interface RankOptions {
   minLiquidity?: number;
   /** Leave out markets already this settled or more (0..1); 1 keeps all. */
   maxSurety?: number;
+  /** desc (default) or asc. */
+  dir?: SortDir;
 }
 
 export function rankAll(events: PwEvent[], now: number, windowDays: number, opts: RankOptions): Ranked[] {
@@ -129,9 +134,13 @@ export function rankAll(events: PwEvent[], now: number, windowDays: number, opts
     surety: r => r.surety,
     probability: r => r.market.yes,
     payoff: r => r.payoff,
+    move: r => Math.abs(r.market.change24h ?? 0),
+    liquidity: r => r.market.liquidity,
+    closes: r => r.daysLeft,
   };
-  // Ties go to the more liquid market.
-  return rows.sort((a, b) => by[opts.key](b) - by[opts.key](a) || b.market.liquidity - a.market.liquidity);
+  const sign = opts.dir === 'asc' ? -1 : 1;
+  // Ties go to the more liquid market, whichever the direction.
+  return rows.sort((a, b) => sign * (by[opts.key](b) - by[opts.key](a)) || b.market.liquidity - a.market.liquidity);
 }
 
 /** Best priority among an event's markets: lets the card grid sort by priority too. */

@@ -7,6 +7,7 @@ import { cents, closesIn, pct, polymarketUrl, pts, usd } from '@/lib/format';
 import { useFeed, useNow, usePortfolio } from '@/lib/hooks';
 import { eventQuery } from '@/lib/query';
 import MarketNews from './MarketNews';
+import StarButton from './StarButton';
 import { matchNews } from '@/lib/signals';
 import type { Estimate, NewsResponse } from '@/lib/types';
 import EstimateBadge from './EstimateBadge';
@@ -26,7 +27,7 @@ function LogPosition({ event, market, onDone }: { event: PwEvent; market: PwMark
 
   return (
     <form
-      className="mt-2 p-3 rounded-md bg-(--bg-raised) flex flex-col gap-2 text-[11px]"
+      className="mt-2 p-3 rounded-md bg-(--bg-raised) flex flex-col gap-2 text-[13px]"
       onSubmit={e => {
         e.preventDefault();
         if (!valid) return;
@@ -144,36 +145,36 @@ export default function EventDrawer({
       <aside className="relative w-full max-w-xl h-full overflow-y-auto bg-(--bg-secondary) border-l border-(--border-color) p-4 flex flex-col gap-4">
         <div className="flex items-start gap-3">
           <div className="flex-1">
-            <div className="text-[10px] text-(--accent) tracking-[1.5px] mb-1">{wl?.label.toUpperCase()}</div>
-            <h2 className="text-base font-bold leading-snug">{event.title}</h2>
+            <div className="text-[12px] text-(--accent) tracking-[1.5px] mb-1">{wl?.label.toUpperCase()}</div>
+            <h2 className="text-lg font-bold leading-snug">{event.title}</h2>
           </div>
           <button
             ref={closeRef}
             type="button"
             onClick={onClose}
-            className="px-2 py-1 rounded-md border border-(--border-color) text-[11px] text-(--text-secondary) hover:text-(--accent)"
+            className="px-2 py-1 rounded-md border border-(--border-color) text-[13px] text-(--text-secondary) hover:text-(--accent)"
           >
             CLOSE
           </button>
         </div>
 
-        <div className="grid grid-cols-3 gap-2 text-center text-[11px]">
+        <div className="grid grid-cols-3 gap-2 text-center text-[13px]">
           <div className="panel p-2">
-            <div className="text-(--text-secondary) text-[9px]">24H VOLUME</div>
+            <div className="text-(--text-secondary) text-[11px]">24H VOLUME</div>
             <div className="font-bold">{usd(event.volume24hr)}</div>
           </div>
           <div className="panel p-2">
-            <div className="text-(--text-secondary) text-[9px]">LIQUIDITY</div>
+            <div className="text-(--text-secondary) text-[11px]">LIQUIDITY</div>
             <div className="font-bold">{usd(event.liquidity)}</div>
           </div>
           <div className="panel p-2">
-            <div className="text-(--text-secondary) text-[9px]">FIRST CLOSE</div>
+            <div className="text-(--text-secondary) text-[11px]">FIRST CLOSE</div>
             <div className="font-bold">{closesIn(event.closesAt, now)}</div>
           </div>
         </div>
 
         {saved && (
-          <div className="text-[11px] px-3 py-2 rounded-md chip-yes" role="status">
+          <div className="text-[13px] px-3 py-2 rounded-md chip-yes" role="status">
             Logged in your portfolio: {saved}
           </div>
         )}
@@ -184,29 +185,30 @@ export default function EventDrawer({
             <div key={m.id} className="data-row">
               <div className="flex items-center gap-2">
                 <div className="flex-1 min-w-0">
-                  <div className="text-[12px] leading-tight">{m.label}</div>
-                  <div className="text-[10px] text-(--text-secondary) mt-0.5">
+                  <div className="text-[14px] leading-tight">{m.label}</div>
+                  <div className="text-[12px] text-(--text-secondary) mt-0.5">
                     closes {closesIn(m.endDate, now)} · {usd(m.volume)} vol
                     {m.bestBid !== null && m.bestAsk !== null && ` · bid ${cents(m.bestBid)} / ask ${cents(m.bestAsk)}`}
                   </div>
                 </div>
                 <div className="text-right shrink-0">
-                  <div className="text-[14px] font-bold">{pct(m.yes)}</div>
-                  <div className="text-[10px] text-(--text-secondary)">
+                  <div className="text-[16px] font-bold">{pct(m.yes)}</div>
+                  <div className="text-[12px] text-(--text-secondary)">
                     {m.change24h !== null && <span className={m.change24h >= 0 ? 'value-up' : 'value-down'}>{pts(m.change24h)} 24h</span>}
                   </div>
                 </div>
+                <StarButton event={event} market={m} />
                 <button
                   type="button"
                   onClick={() => setLogging(logging === m.id ? null : m.id)}
-                  className="shrink-0 px-2 py-1 rounded-md border border-(--border-color) text-[10px] hover:text-(--accent)"
+                  className="shrink-0 px-2 py-1 rounded-md border border-(--border-color) text-[12px] hover:text-(--accent)"
                   aria-expanded={logging === m.id}
                 >
                   {logging === m.id ? 'CANCEL' : 'LOG'}
                 </button>
               </div>
               {estimates?.get(m.id) && (
-                <div className="mt-1.5 text-[11px] leading-snug">
+                <div className="mt-1.5 text-[13px] leading-snug">
                   <EstimateBadge est={estimates.get(m.id) as Estimate} yes={m.yes} />
                   <span className="ml-2 text-(--text-secondary)">{estimates.get(m.id)?.rationale}</span>
                 </div>
@@ -232,7 +234,7 @@ export default function EventDrawer({
               <select
                 value={market?.id}
                 onChange={e => setNewsFor(e.target.value)}
-                className="bg-(--bg-panel) border border-(--border-color) rounded-md px-1.5 py-0.5 text-[10px] font-normal normal-case tracking-normal max-w-[55%]"
+                className="bg-(--bg-panel) border border-(--border-color) rounded-md px-1.5 py-0.5 text-[12px] font-normal normal-case tracking-normal max-w-[55%]"
                 aria-label="Outcome to read news for"
               >
                 {event.markets.map(m => (
@@ -244,21 +246,21 @@ export default function EventDrawer({
             )}
           </div>
           {(news.error || news.data?.sourceOk === false || wlNews.error || wlNews.data?.sourceOk === false) && (
-            <div className="px-3 py-1.5 text-[10px]" style={{ color: 'var(--red)' }}>
+            <div className="px-3 py-1.5 text-[12px]" style={{ color: 'var(--red)' }}>
               FEED PROBLEM: {news.error ?? news.data?.error ?? wlNews.error ?? wlNews.data?.error}. Some news may be missing.
             </div>
           )}
           {news.loading && wlNews.loading ? (
-            <div className="p-3 text-[11px] text-(--text-secondary)">Searching…</div>
+            <div className="p-3 text-[13px] text-(--text-secondary)">Searching…</div>
           ) : (
             <MarketNews matches={matches} est={market ? estimates?.get(market.id) : undefined} now={now} />
           )}
-          <div className="px-3 py-1.5 text-[10px] text-(--text-secondary)">search: {query || '—'} + {wl?.label ?? event.watchlist} feeds</div>
+          <div className="px-3 py-1.5 text-[12px] text-(--text-secondary)">search: {query || '—'} + {wl?.label ?? event.watchlist} feeds</div>
         </div>
 
         <div className="panel">
           <div className="panel-header">HOW IT RESOLVES</div>
-          <div className="p-3 text-[11px] leading-relaxed text-(--text-secondary) whitespace-pre-line">
+          <div className="p-3 text-[13px] leading-relaxed text-(--text-secondary) whitespace-pre-line">
             {event.description || 'Polymarket gives no description for this event.'}
             {/^https?:\/\//i.test(event.resolutionSource) && (
               <div className="mt-2">
@@ -275,7 +277,7 @@ export default function EventDrawer({
           href={polymarketUrl(event.slug)}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-center px-3 py-2 rounded-md border border-(--accent) text-(--accent) text-[12px] font-bold hover:bg-(--accent) hover:text-(--on-accent)"
+          className="text-center px-3 py-2 rounded-md border border-(--accent) text-(--accent) text-[14px] font-bold hover:bg-(--accent) hover:text-(--on-accent)"
         >
           OPEN ON POLYMARKET ↗
         </a>

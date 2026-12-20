@@ -15,11 +15,11 @@ const tone = (v: number | null) => (v === null ? undefined : v > 0 ? 'var(--gree
 function Metric({ label, value, sub, color }: { label: string; value: string; sub?: string; color?: string }) {
   return (
     <div className="panel px-3 py-2 min-w-[150px] flex-1">
-      <div className="text-[10px] text-(--text-secondary) tracking-[1px]">{label}</div>
-      <div className="text-lg font-bold" style={color ? { color } : undefined}>
+      <div className="text-[12px] text-(--text-secondary) tracking-[1px]">{label}</div>
+      <div className="text-xl font-bold" style={color ? { color } : undefined}>
         {value}
       </div>
-      {sub && <div className="text-[10px] text-(--text-secondary)">{sub}</div>}
+      {sub && <div className="text-[12px] text-(--text-secondary)">{sub}</div>}
     </div>
   );
 }
@@ -27,9 +27,9 @@ function Metric({ label, value, sub, color }: { label: string; value: string; su
 function SummaryTable({ title, rows, nameOf }: { title: string; rows: [string, TrackSummary][]; nameOf: (k: string) => string }) {
   return (
     <section className="panel overflow-x-auto">
-      <div className="px-3 py-2 text-[11px] font-bold tracking-[1px] border-b border-(--border-color)">{title}</div>
-      <table className="w-full text-[12px]">
-        <thead className="text-[10px] text-(--text-secondary) text-left">
+      <div className="px-3 py-2 text-[13px] font-bold tracking-[1px] border-b border-(--border-color)">{title}</div>
+      <table className="w-full text-[14px]">
+        <thead className="text-[12px] text-(--text-secondary) text-left">
           <tr className="border-b border-(--border-color)">
             <th className="px-3 py-1.5 font-normal" />
             <th className="px-3 py-1.5 font-normal text-right">RESOLVED</th>
@@ -87,7 +87,7 @@ export default function TrackPage() {
 
   return (
     <main className="p-3 flex flex-col gap-3 max-w-[1600px] mx-auto">
-      <div className="flex flex-wrap items-center gap-2 text-[11px] text-(--text-secondary)">
+      <div className="flex flex-wrap items-center gap-2 text-[13px] text-(--text-secondary)">
         <span className="font-bold text-(--text-primary) tracking-[1px]">TRACK RECORD</span>
         <span>
           {loading
@@ -99,7 +99,7 @@ export default function TrackPage() {
         </span>
       </div>
 
-      <p className="text-[11px] text-(--text-secondary)">
+      <p className="text-[13px] text-(--text-secondary)">
         Each market is scored once, on PolyWatch&apos;s last call before it resolved, against Polymarket&apos;s own price at that same run.
         Brier is the squared error (0 is perfect, 0.25 is a coin flip); SKILL above 0 means PolyWatch beat the market price. Paper leans are $1 on
         the first LEAN signal per market at that run&apos;s price. Small samples say little: wait for dozens of resolved markets before trusting
@@ -107,13 +107,13 @@ export default function TrackPage() {
       </p>
 
       {error && (
-        <div role="alert" className="panel px-3 py-2 text-[11px]" style={{ color: 'var(--red)' }}>
+        <div role="alert" className="panel px-3 py-2 text-[13px]" style={{ color: 'var(--red)' }}>
           FEED PROBLEM: {error}. {data ? 'Scores may be incomplete.' : 'No track record data.'}
         </div>
       )}
 
       {data && data.runs === 0 && (
-        <div className="panel px-3 py-3 text-[12px] text-(--text-secondary)">
+        <div className="panel px-3 py-3 text-[14px] text-(--text-secondary)">
           No saved runs yet. Run the analysts on the Insights page; their calls are scored here as the markets resolve (all within 30 days).
         </div>
       )}
@@ -144,11 +144,11 @@ export default function TrackPage() {
 
           <div className="grid gap-3 lg:grid-cols-2">
             <section className="panel overflow-x-auto">
-              <div className="px-3 py-2 text-[11px] font-bold tracking-[1px] border-b border-(--border-color)">
+              <div className="px-3 py-2 text-[13px] font-bold tracking-[1px] border-b border-(--border-color)">
                 CALIBRATION <span className="font-normal text-(--text-secondary)">· when PolyWatch says X%, how often is it Yes?</span>
               </div>
-              <table className="w-full text-[12px]">
-                <thead className="text-[10px] text-(--text-secondary) text-left">
+              <table className="w-full text-[14px]">
+                <thead className="text-[12px] text-(--text-secondary) text-left">
                   <tr className="border-b border-(--border-color)">
                     <th className="px-3 py-1.5 font-normal">SAID</th>
                     <th className="px-3 py-1.5 font-normal text-right">N</th>
@@ -176,7 +176,7 @@ export default function TrackPage() {
                   })}
                 </tbody>
               </table>
-              <div className="px-3 py-1.5 text-[10px] text-(--text-secondary)">
+              <div className="px-3 py-1.5 text-[12px] text-(--text-secondary)">
                 GAP above 0: under-confident (it happened more often than said). Amber: off by 15 points or more.
               </div>
             </section>
@@ -193,8 +193,8 @@ export default function TrackPage() {
 
           <section className="panel overflow-x-auto">
             <div className="flex flex-wrap items-center gap-2 px-3 py-2 border-b border-(--border-color)">
-              <span className="text-[11px] font-bold tracking-[1px]">CALLS</span>
-              <div className="flex rounded-md border border-(--border-color) overflow-hidden text-[11px] font-bold ml-auto" role="group" aria-label="Show">
+              <span className="text-[13px] font-bold tracking-[1px]">CALLS</span>
+              <div className="flex rounded-md border border-(--border-color) overflow-hidden text-[13px] font-bold ml-auto" role="group" aria-label="Show">
                 {(['all', 'resolved', 'open', 'leans'] as Filter[]).map(f => (
                   <button
                     key={f}
@@ -208,8 +208,8 @@ export default function TrackPage() {
                 ))}
               </div>
             </div>
-            <table className="w-full text-[12px]">
-              <thead className="text-[10px] text-(--text-secondary) text-left">
+            <table className="w-full text-[14px]">
+              <thead className="text-[12px] text-(--text-secondary) text-left">
                 <tr className="border-b border-(--border-color)">
                   <th className="px-3 py-1.5 font-normal">MARKET</th>
                   <th className="px-3 py-1.5 font-normal">ENGINE</th>
@@ -239,11 +239,11 @@ export default function TrackPage() {
                           <span className="font-bold">{r.label}</span>
                           {r.label !== r.eventTitle && <span className="text-(--text-secondary)"> · {r.eventTitle}</span>}
                         </a>
-                        <div className="text-[10px] text-(--text-secondary)">
+                        <div className="text-[12px] text-(--text-secondary)">
                           {watchlist(r.watchlist)?.label ?? r.watchlist} · last call {new Date(r.madeAt).toLocaleString()}
                         </div>
                       </td>
-                      <td className="px-3 py-1.5 text-[11px] text-(--text-secondary)">{r.model}</td>
+                      <td className="px-3 py-1.5 text-[13px] text-(--text-secondary)">{r.model}</td>
                       <td className="px-3 py-1.5 text-right">{r.calls}</td>
                       <td className="px-3 py-1.5 text-right font-bold">{pct(r.probability)}</td>
                       <td className="px-3 py-1.5 text-right">{cents(r.priceAtRun)}</td>

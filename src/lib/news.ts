@@ -5,7 +5,7 @@
 
 import { DOMParser, type Element as XmlElement } from '@xmldom/xmldom';
 import type { NewsFlag, NewsItem } from './types.ts';
-import type { Source } from './sources.ts';
+import { X_OFFICIAL, type Source } from './sources.ts';
 import type { WatchlistId } from './watchlists.ts';
 
 /** Keywords that put an item on a watchlist, whatever source it came from. */
@@ -180,7 +180,7 @@ export function parseX(json: unknown, src: Source): NewsItem[] {
   const users = new Map((r.includes?.users ?? []).map(u => [u.id, u.username]));
   return (r.data ?? []).map(t => {
     const user = users.get(t.author_id ?? '') ?? 'i';
-    return item(src, {
+    return item(X_OFFICIAL.has(user.toLowerCase()) ? { ...src, official: true } : src, {
       id: `x:${t.id}`,
       title: clean(t.text).slice(0, 280),
       url: `https://x.com/${user}/status/${t.id}`,
@@ -213,6 +213,8 @@ export interface RedditCreds {
 }
 
 export interface FetchOpts {
+  /** X only: return just posts newer than this id (each X post read is billed, so never re-read old ones). */
+  sinceId?: string;
   xToken?: string;
   reddit?: RedditCreds;
   /** Overrides the Google News / HN query (per-market search). */
@@ -299,7 +301,8 @@ export async function fetchSource(src: Source, opts: FetchOpts = {}): Promise<Ne
       if (!opts.xToken) throw new Error('X_BEARER_TOKEN not set');
       const url =
         `https://api.x.com/2/tweets/search/recent?query=${encodeURIComponent(src.target)}&max_results=10` +
-        '&tweet.fields=created_at,public_metrics,author_id&expansions=author_id&user.fields=username';
+        '&tweet.fields=created_at,public_metrics,author_id&expansions=author_id&user.fields=username' +
+        (opts.sinceId && /^\d+$/.test(opts.sinceId) ? `&since_id=${opts.sinceId}` : '');
       const res = await fetch(url, {
         headers: { Authorization: `Bearer ${opts.xToken}`, 'User-Agent': UA },
         cache: 'no-store',
@@ -310,4 +313,25 @@ export async function fetchSource(src: Source, opts: FetchOpts = {}): Promise<Ne
       return parseX(body, src);
     }
   }
+}
+
+/** Newest X post id among items (ids are numeric strings, compared by length then text). */
+export function newestXId(items: NewsItem[]): string | undefined {
+  let best: string | undefined;
+  for (const n of items) {
+    const id = n.id.startsWith('x:') ? n.id.slice(2) : '';
+    if (!/^\d+$/.test(id)) continue;
+    if (!best || id.length > best.length || (id.length === best.length && id > best)) best = id;
+  }
+  return best;
+}
+
+/** X keeps a rolling window: new posts on top of the ones already read, up to `max` and `days` old. */
+export function mergeX(fresh: NewsItem[], old: NewsItem[], now: number, max = 60, days = 7): NewsItem[] {
+  const seen = new Set<string>();
+  const cutoff = now - days * 86_400_000;
+  return [...fresh, ...old]
+    .filter(n => !seen.has(n.id) && Boolean(seen.add(n.id)))
+    .filter(n => !n.publishedAt || Date.parse(n.publishedAt) >= cutoff)
+    .slice(0, max);
 }

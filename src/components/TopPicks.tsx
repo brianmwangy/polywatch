@@ -9,6 +9,7 @@ import type { Estimate, NewsResponse, PwEvent } from '@/lib/types';
 import { useFeed } from '@/lib/hooks';
 import { matchNews, type MatchedNews } from '@/lib/signals';
 import { DirChip, TallyLine } from './MarketNews';
+import StarButton from './StarButton';
 
 const TIER: Record<RowTier, { label: string; color: string; help: string }> = {
   backed: { label: 'BACKED', color: 'var(--green)', help: 'PolyWatch puts the favourite 5+ points above its price, with medium or high confidence.' },
@@ -22,22 +23,29 @@ function PickCard({ p, rank, now, onOpen, news }: { p: Pick; rank: number; now: 
   const t = TIER[p.tier];
   const multi = p.event.markets.length > 1;
   return (
-    <button type="button" onClick={onOpen} className="panel text-left p-3 flex flex-col gap-1.5 hover:border-(--accent) min-w-0">
-      <div className="flex items-center gap-2 text-[10px]">
+    <div
+      role="button"
+      tabIndex={0}
+      onClick={onOpen}
+      onKeyDown={e => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), onOpen())}
+      className="panel text-left p-3 flex flex-col gap-1.5 hover:border-(--accent) min-w-0 cursor-pointer"
+    >
+      <div className="flex items-center gap-2 text-[12px]">
         <span className="font-bold text-(--accent)">#{rank}</span>
         <span className="font-bold tracking-[1px]" style={{ color: t.color }} title={t.help}>
           {t.label}
         </span>
         <span className="ml-auto text-(--text-secondary)">{watchlist(p.event.watchlist)?.label}</span>
+        <StarButton event={p.event} market={p.market} />
       </div>
-      <div className="text-[12px] font-bold leading-snug line-clamp-2">{multi ? `${p.market.label} · ${p.event.title}` : p.event.title}</div>
+      <div className="text-[14px] font-bold leading-snug line-clamp-2">{multi ? `${p.market.label} · ${p.event.title}` : p.event.title}</div>
       <div className="flex items-baseline gap-2">
-        <span className="text-[18px] font-bold">
+        <span className="text-[20px] font-bold">
           {p.side} {cents(p.price)}
         </span>
-        <span className="text-[11px] text-(--green)">pays +{pct(p.payoff)}</span>
+        <span className="text-[13px] text-(--green)">pays +{pct(p.payoff)}</span>
       </div>
-      <div className="text-[11px]">
+      <div className="text-[13px]">
         {p.pwChance === null ? (
           <span className="text-(--text-secondary)">PolyWatch: no read yet</span>
         ) : (
@@ -48,8 +56,8 @@ function PickCard({ p, rank, now, onOpen, news }: { p: Pick; rank: number; now: 
           </>
         )}
       </div>
-      {p.rationale && <div className="text-[10px] text-(--text-secondary) line-clamp-3">{p.rationale}</div>}
-      <div className="text-[10px] border-t border-(--border-color) pt-1.5 mt-0.5">
+      {p.rationale && <div className="text-[12px] text-(--text-secondary) line-clamp-3">{p.rationale}</div>}
+      <div className="text-[12px] border-t border-(--border-color) pt-1.5 mt-0.5">
         {lead ? (
           <>
             <div className="text-(--text-secondary) mb-0.5">
@@ -64,11 +72,11 @@ function PickCard({ p, rank, now, onOpen, news }: { p: Pick; rank: number; now: 
           <span className="text-(--text-secondary)">No headline names this market yet.</span>
         )}
       </div>
-      <div className="mt-auto flex gap-3 text-[10px] text-(--text-secondary)">
+      <div className="mt-auto flex gap-3 text-[12px] text-(--text-secondary)">
         <span>closes {closesIn(p.market.endDate, now)}</span>
         <span>liq {usd(p.market.liquidity)}</span>
       </div>
-    </button>
+    </div>
   );
 }
 
@@ -101,11 +109,11 @@ export default function TopPicks({
   return (
     <section className="flex flex-col gap-2" aria-label="Top picks">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-[12px] font-bold tracking-[2px]">TOP {s.picks.length || ''} PICKS</span>
+        <span className="text-[14px] font-bold tracking-[2px]">TOP {s.picks.length || ''} PICKS</span>
         <select
           value={bandId}
           onChange={e => setBandId(e.target.value)}
-          className="bg-(--bg-panel) border border-(--border-color) rounded-md px-2 py-1 text-[11px]"
+          className="bg-(--bg-panel) border border-(--border-color) rounded-md px-2 py-1 text-[13px]"
           aria-label="Favourite price band"
         >
           {BANDS.map(b => (
@@ -114,18 +122,18 @@ export default function TopPicks({
             </option>
           ))}
         </select>
-        <span className="text-[10px] text-(--text-secondary)">
+        <span className="text-[12px] text-(--text-secondary)">
           {s.candidates} favourites in the band · {backed} backed by PolyWatch · {s.against} against (PolyWatch below the price, never picked) · one per event, two
           per watchlist
         </span>
       </div>
       {stale && (
-        <div role="alert" className="panel px-3 py-1.5 text-[11px]" style={{ color: 'var(--amber)' }}>
+        <div role="alert" className="panel px-3 py-1.5 text-[13px]" style={{ color: 'var(--amber)' }}>
           PolyWatch&apos;s read is older than one schedule cycle: BACKED / AGREES use stale estimates against live prices.
         </div>
       )}
       {s.picks.length === 0 ? (
-        <div className="panel px-3 py-3 text-[12px] text-(--text-secondary)">
+        <div className="panel px-3 py-3 text-[14px] text-(--text-secondary)">
           No favourite in this band passes the filters right now. Try another band, or a longer window.
         </div>
       ) : (
@@ -137,12 +145,12 @@ export default function TopPicks({
       )}
       {s.all.length > 0 && (
         <details className="panel" open={showAll} onToggle={e => setShowAll((e.target as HTMLDetailsElement).open)}>
-          <summary className="px-3 py-2 text-[11px] font-bold tracking-[1px] cursor-pointer">
+          <summary className="px-3 py-2 text-[13px] font-bold tracking-[1px] cursor-pointer">
             ALL {s.all.length} FAVOURITES IN THE BAND, TIERED
           </summary>
           <div className="overflow-x-auto">
-            <table className="w-full text-[12px]">
-              <thead className="text-[10px] text-(--text-secondary) text-left">
+            <table className="w-full text-[14px]">
+              <thead className="text-[12px] text-(--text-secondary) text-left">
                 <tr className="border-y border-(--border-color)">
                   <th className="px-3 py-1.5 font-normal">TIER</th>
                   <th className="px-3 py-1.5 font-normal">MARKET</th>
@@ -157,7 +165,7 @@ export default function TopPicks({
               <tbody>
                 {s.all.map(p => (
                   <tr key={p.market.id} className="data-row cursor-pointer" onClick={() => onOpen(p.event)}>
-                    <td className="px-3 py-1.5 text-[10px] font-bold" style={{ color: TIER[p.tier].color }} title={TIER[p.tier].help}>
+                    <td className="px-3 py-1.5 text-[12px] font-bold" style={{ color: TIER[p.tier].color }} title={TIER[p.tier].help}>
                       {TIER[p.tier].label}
                       {s.picks.includes(p) && <span className="text-(--accent)"> · PICK</span>}
                     </td>
@@ -183,7 +191,7 @@ export default function TopPicks({
           </div>
         </details>
       )}
-      <p className="text-[10px] text-(--text-secondary)">
+      <p className="text-[12px] text-(--text-secondary)">
         Picks are favourites priced in the band with at least {usd(MIN_PICK_LIQUIDITY)} liquidity, ranked BACKED first, then AGREES, then NO READ, and within
         each by expected return per $1 at PolyWatch&apos;s probability, weighted by confidence. Advisory only: PolyWatch never places bets.
       </p>

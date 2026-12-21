@@ -4,15 +4,18 @@ The hosted site is the same app. Two things differ from running it on your PC:
 
 - **Analyst runs happen in GitHub Actions, not in the app.** Vercel has no
   always-on server and cannot save files. The job `.github/workflows/insights.yml`
-  runs Haiku at 08:00 and 20:00 Nairobi, commits the result to `published/insights/`,
-  and that commit makes Vercel redeploy with it (a few minutes later).
+  runs Haiku around 08:15 and 20:15 Nairobi, commits the result to `published/insights/`
+  on `main` (even when you start it from another branch), and that commit makes
+  Vercel redeploy with it (a few minutes later). GitHub often starts scheduled
+  runs late, by minutes to a few hours; "Run workflow" is always available.
 - **The site is public to anyone with its link.** Picks, estimates and news are
   visible. Your portfolio, stars and alerts stay in your own browser.
 
 ## One-time setup (about 10 minutes)
 
-1. **Merge PR 1 into `main`** on GitHub. Vercel deploys `main`, and scheduled
-   Actions only run from `main`.
+1. **Merge PR 1 into `main`** on GitHub, and make `main` the **default branch**
+   (Settings → General → Default branch). Vercel deploys `main`, and GitHub runs
+   scheduled Actions only from the default branch.
 2. **Add your Anthropic key to GitHub**: repository → Settings → Secrets and
    variables → Actions → New repository secret. Name `ANTHROPIC_API_KEY`, value
    your `sk-ant-...` key. (Create a separate key for this, so you can revoke it alone.)

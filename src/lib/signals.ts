@@ -118,11 +118,11 @@ export function hintFor(title: string, t: MarketTerms, flags?: NewsFlag[]): News
   const flip = (h: NewsHint): NewsHint => (t.negated && h.direction !== 'context' ? { ...h, direction: h.direction === 'yes' ? 'no' : 'yes' } : h);
   const subjectHit = t.subject.length > 0 && hasAny(title, t.subject);
   const entityHit = t.entity.length > 0 && hasAny(title, t.entity);
+  const hard = flags ? flags.includes('leak-strong') : leakGrade(title) === 'strong';
 
   if (t.kind === 'release' && (subjectHit || entityHit)) {
     if (DELAY.test(title)) return flip({ direction: 'no', strong: true, reason: 'delay or denial reported' });
     if (RELEASE_DONE.test(title) && !FUTURE.test(title)) return flip({ direction: 'yes', strong: true, reason: 'launch reported' });
-    const hard = flags ? flags.includes('leak-strong') : leakGrade(title) === 'strong';
     if (hard) return flip({ direction: 'yes', strong: true, reason: 'hard leak (model found in code / API / builds): launch may be hours or days away' });
     if (LEAK.test(title) || FUTURE.test(title)) return flip({ direction: 'yes', strong: false, reason: 'leak or teaser: launch may be near' });
   }
@@ -142,9 +142,11 @@ export function hintFor(title: string, t: MarketTerms, flags?: NewsFlag[]): News
   }
 
   if (t.kind === 'other' && (subjectHit || entityHit)) {
-    if (NEGATIVE.test(title) || DELAY.test(title)) return flip({ direction: 'no', strong: false, reason: 'setback reported' });
-    if (CONFIRM.test(title) && !FUTURE.test(title)) return flip({ direction: 'yes', strong: false, reason: 'confirmation reported' });
+    if (NEGATIVE.test(title) || DELAY.test(title)) return flip({ direction: 'no', strong: hard, reason: hard ? 'hard leak or filing points to a setback' : 'setback reported' });
+    if (CONFIRM.test(title) && !FUTURE.test(title)) return flip({ direction: 'yes', strong: hard, reason: hard ? 'hard leak or filing points to it happening' : 'confirmation reported' });
   }
+  // A hard leak with no clear direction (a scoop, a filing, a stealth model) is still worth reading.
+  if (hard && (subjectHit || entityHit)) return { direction: 'context', strong: true, reason: 'hard leak, scoop or filing: read it' };
   return { direction: 'context', strong: false, reason: 'background' };
 }
 

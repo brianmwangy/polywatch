@@ -34,7 +34,11 @@ Working list for PolyWatch. Check items off with a date; add follow-ups as they 
 
 ## Leaks and X
 - [x] 2026-12-21 Hard vs weak leak grading, HARD LEAK badge, LEAK WATCH alerts on every open release market, `x-leaks` query, X on the hosted site via the hourly X news Action (0.10.0). Owner: add the `X_BEARER_TOKEN` Actions secret and run the workflow once.
-- [ ] Check which extra leak accounts are worth paying for (add with `X_LEAKERS`), and whether hard-leak alerts fire too often.
+- [x] 2026-12-21 Free leak channels (TestingCatalog RSS + Telegram, OpenRouter, SDK commits, Google News scoops & filings) and leak grading/alerts for every market. X stays an optional paid add-on (owner: no spend for now).
+- [ ] Price-jump watch: a market moving 10+ points in an hour with no matching headline is often a leak trading ahead of the news (Polymarket data API, free).
+- [ ] More free channels to try: Bluesky public search (no key), more leak-tracker Telegram channels, LMArena's model list for anonymous models, app-store / changelog pages.
+- [ ] Later, if worth paying: X (`docs/X.md`), extra leak accounts via `X_LEAKERS`.
+- [ ] Check after a week whether hard-leak alerts fire too often on busy watchlists (Musk, NVIDIA).
 - [ ] Alert on a hard leak for a model that has no Polymarket market yet.
 
 ## Top picks

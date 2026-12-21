@@ -9,12 +9,13 @@
 //   - and either a strong wording signal (launched, delayed, tops LMArena) or an official / leak source.
 // Severity is HIGH for a strong signal under HIGH_AGE_H old, otherwise WATCH.
 //
-// Leak watch: every open model-release market is also a target (reason 'leak'),
-// but for those only a STRONG leak (leaks.ts: a model found in code, an API or
-// a build, a leaked benchmark or date, or a known leaker) raises an alert, once
+// Leak watch: every open market is also a target (reason 'leak'), but for those
+// only a STRONG leak (leaks.ts: a model found in code, an API, a build or a
+// catalogue; a leaked document; a filing; a top-outlet scoop; a known leak
+// tracker) raises an alert, even one with no clear direction, once
 // per headline, on the market it matches best. Weak "rumour" headlines never do.
 
-import { marketTerms, matchNews, type NewsHint } from './signals.ts';
+import { matchNews, type NewsHint } from './signals.ts';
 import type { NewsItem, PwEvent, PwMarket } from './types.ts';
 
 export const ALERT_MIN_SCORE = 0.45;
@@ -60,8 +61,9 @@ export function alertsFor(targets: Target[], news: NewsItem[], now: number): New
   for (const t of targets) {
     const leakOnly = t.reasons.every(r => r === 'leak');
     for (const m of matchNews(news, t.event, t.market, now, 10)) {
-      if (m.score < ALERT_MIN_SCORE || m.hint.direction === 'context') continue;
-      if (leakOnly && !m.item.flags.includes('leak-strong')) continue;
+      const hardLeak = m.item.flags.includes('leak-strong');
+      if (m.score < ALERT_MIN_SCORE || (m.hint.direction === 'context' && !hardLeak)) continue;
+      if (leakOnly && !hardLeak) continue;
       const ageH = m.item.publishedAt ? (now - Date.parse(m.item.publishedAt)) / 3_600_000 : Infinity;
       if (!(ageH <= ALERT_MAX_AGE_H)) continue;
       const sourced = m.item.flags.includes('official') || m.item.flags.includes('leak');
@@ -115,7 +117,7 @@ export function buildTargets(events: PwEvent[], ids: { focus: string[]; position
   return [...targets.values()];
 }
 
-/** Open model-release markets: watched for strong leaks even when not starred, held or picked. */
+/** Every open market: watched for hard leaks even when not starred, held or picked. */
 export function leakWatchIds(events: PwEvent[]): string[] {
-  return events.flatMap(e => e.markets.filter(m => !m.closed && marketTerms(e, m).kind === 'release').map(m => m.id));
+  return events.flatMap(e => e.markets.filter(m => !m.closed).map(m => m.id));
 }

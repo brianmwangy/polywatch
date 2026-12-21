@@ -162,7 +162,7 @@ export default function AlertBell() {
             </div>
           )}
           <div className="px-3 py-1.5 text-[12px] text-(--text-secondary) border-b border-(--border-color)">
-            Strong, direct headlines from the last 24h on your ★ focus markets, paper positions and Top picks, plus hard leaks (model found in code, an API or a build; known leakers) on any model-release market. Direction is a keyword read.{' '}
+            Strong, direct headlines from the last 24h on your ★ focus markets, paper positions and Top picks, plus hard leaks (a model found in code, an API or a catalogue; leaked documents; filings; top-outlet scoops; leak trackers) on any market. Direction is a keyword read.{' '}
             <button type="button" onClick={toggleNotify} className="underline hover:text-(--accent)">
               Desktop alerts: {notify ? 'ON' : 'OFF'}
             </button>

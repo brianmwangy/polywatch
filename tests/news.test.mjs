@@ -143,3 +143,43 @@ test('X since_id helpers: newest id and a rolling merge', async () => {
   const merged = mergeX([x('5', 0)], [x('5', 0), x('4', 1), x('3', 9)], now);
   assert.deepEqual(merged.map(n => n.id), ['x:5', 'x:4']); // de-duplicated, 9-day-old post dropped
 });
+
+test('parseTelegram reads a public channel preview page (newest first) and grades a tracker post', async () => {
+  const { parseTelegram } = await import('../src/lib/news.ts');
+  const src = { id: 'tg-testingcatalog', name: 'Telegram · TestingCatalog', kind: 'telegram', target: 'testingcatalog', watchlists: ['releases'], leaks: 'tracker', ttlMin: 15 };
+  const post = (n, text, t) =>
+    `<div class="tgme_widget_message_wrap js-widget_message_wrap"><div class="tgme_widget_message" data-post="testingcatalog/${n}"><div class="tgme_widget_message_text js-message_text" dir="auto">${text}</div><time datetime="${t}" class="time">x</time></div></div>`;
+  const html = `<div class="tgme_channel_info"></div>${post(7066, 'Old &amp; quiet post', '2026-12-21T17:00:00+00:00')}${post(7067, 'Claude Opus 5.6 model IDs spotted in Claude Code build<br/>Launch soon?', '2026-12-21T18:40:00+00:00')}`;
+  const out = parseTelegram(html, src);
+  assert.equal(out.length, 2);
+  assert.equal(out[0].id, 'tg:testingcatalog/7067');
+  assert.equal(out[0].url, 'https://t.me/testingcatalog/7067');
+  assert.equal(out[0].title, 'Claude Opus 5.6 model IDs spotted in Claude Code build Launch soon?');
+  assert.ok(out[0].flags.includes('leak-strong'));
+  assert.equal(out[1].title, 'Old & quiet post');
+  assert.throws(() => parseTelegram('<html>nothing</html>', src), /not a Telegram preview page/);
+});
+
+test('parseOpenRouter lists only new models and marks stealth ones', async () => {
+  const { parseOpenRouter } = await import('../src/lib/news.ts');
+  const src = { id: 'openrouter', name: 'OpenRouter · new models', kind: 'openrouter', target: 'models', watchlists: ['releases'], leaks: 'code', ttlMin: 30 };
+  const now = Date.parse('2026-12-21T19:00:00Z');
+  const s = now / 1000;
+  const out = parseOpenRouter(
+    {
+      data: [
+        { id: 'anthropic/claude-opus-5.6', name: 'Anthropic: Claude Opus 5.6', created: s - 3600 },
+        { id: 'openrouter/aurora-alpha', name: 'Aurora Alpha', created: s - 7200, description: 'This is a cloaked model provided to the community for feedback.' },
+        { id: 'old/model', name: 'Old', created: s - 30 * 86400 },
+      ],
+    },
+    src,
+    now,
+  );
+  assert.deepEqual(out.map(n => n.title), [
+    'OpenRouter lists Anthropic: Claude Opus 5.6 (anthropic/claude-opus-5.6)',
+    'OpenRouter lists stealth model Aurora Alpha (openrouter/aurora-alpha)',
+  ]);
+  assert.ok(out.every(n => n.flags.includes('leak-strong')));
+  assert.throws(() => parseOpenRouter({}, src, now), /unexpected OpenRouter/);
+});

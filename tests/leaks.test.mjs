@@ -29,3 +29,15 @@ test('flagsFor marks hard leaks, and never grades an official post as a leak tra
   assert.deepEqual(flagsFor('Insiders say GPT-6 could arrive soon', false), ['leak']);
   assert.deepEqual(flagsFor('Gemini 4 is coming to AI Studio', true), ['official']);
 });
+
+test('leakGrade beyond model releases: filings, stealth models, top-outlet scoops; code sources need a model name', () => {
+  assert.equal(leakGrade('OpenAI files trademark for "GPT-7"'), 'strong');
+  assert.equal(leakGrade('SpaceX NOTAM points to Starship flight next week'), 'strong');
+  assert.equal(leakGrade('Mystery model on LMArena beats every Gemini'), 'strong');
+  assert.equal(leakGrade('Exclusive: Nvidia to delay Rubin shipments, sources say', 'Reuters'), 'strong');
+  assert.equal(leakGrade('Exclusive: Nvidia to delay Rubin shipments, sources say', 'randomblog.io'), 'weak');
+  assert.equal(leakGrade('feat(api): add claude-opus-5-7 to model list', undefined, 'code'), 'strong');
+  assert.equal(leakGrade('chore(internal): codegen update', undefined, 'code'), null);
+  assert.equal(leakGrade('What we know about the next Gemini', undefined, 'tracker'), null); // no leak wording, even from a tracker
+  assert.equal(leakGrade('Gemini 4 Pro is coming to AI Studio soon', undefined, 'tracker'), 'strong');
+});

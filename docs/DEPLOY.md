@@ -36,6 +36,7 @@ The hosted site is the same app. Two things differ from running it on your PC:
 | GitHub Actions | ~4 min a run x 60 runs = ~240 of the 2,000 free minutes a month (private repo) |
 | Claude Haiku 5.5 | ~$0.09 a run, ~$5.40 a month at twice a day |
 | Repo growth | ~110 KB a run, ~7 MB a month in `published/insights/` |
+| X news job (optional) | ~1 Actions minute an hour, ~720 minutes a month; X posts as in `docs/X.md` |
 
 ## Changing the analysts
 
@@ -46,9 +47,23 @@ To change the times, edit the two `cron` lines (they are in UTC: Nairobi is UTC+
 
 ## X on the hosted site
 
-Leave `X_BEARER_TOKEN` out of Vercel and Actions for now. Both start cold
-(serverless instances and fresh Actions runners), so neither keeps the `since_id`
-that stops X re-billing posts you already bought. X stays useful on your PC.
+X is read by its own GitHub Actions job, `.github/workflows/x-news.yml`, every
+hour at :41. It keeps what it already read in `published/x/feed.json` (committed
+to `main`), so each read asks X only for newer posts (`since_id`) and a quiet
+hour costs nothing and commits nothing. The site reads that file; never put
+`X_BEARER_TOKEN` in Vercel (cold starts would re-buy posts).
+
+To turn it on:
+1. Settings → Secrets and variables → Actions → New repository secret:
+   `X_BEARER_TOKEN` = your X app's Bearer Token.
+2. Actions → "PolyWatch X news" → Run workflow (branch `main`). It should end
+   with a commit "x: news ...". Then News → SOURCES shows `X · ... (published)` rows.
+3. Optional variables: `X_WATCHLISTS` (default `leaks,releases,openai,best-model`;
+   add `musk,spacex,jensen` if you want them: @elonmusk alone posts a lot, and
+   every post is billed) and `X_LEAKERS` (extra leak accounts, comma list).
+
+Without the secret the job skips quietly. If no new post is published for 12
+hours, the News page marks the X rows as a problem.
 
 ## How the code knows it is hosted
 

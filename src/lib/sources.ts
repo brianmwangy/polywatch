@@ -7,6 +7,7 @@
 // - Reddit refuses anonymous reads from servers, and since November 2025 new
 //   API credentials need Reddit's approval; REDDIT_CLIENT_ID / _SECRET turn it on.
 
+import { leakerHandles } from './leaks.ts';
 import type { WatchlistId } from './watchlists.ts';
 
 export type SourceKind = 'rss' | 'google-news' | 'hn' | 'reddit' | 'huggingface' | 'x';
@@ -61,11 +62,12 @@ const hf = (org: string): Source => ({
 
 /**
  * X accounts per watchlist. Handles as of 2026-12; check them if X results
- * dry up. Leak-trackers are accounts known for spotting unreleased models in
- * app code and changelogs before launch.
+ * dry up. Leak trackers (accounts known for spotting unreleased models in app
+ * code, APIs and changelogs before launch) are their own query, `x-leaks`:
+ * `leakerHandles()` in leaks.ts, extended with X_LEAKERS.
  */
 export const X_ACCOUNTS: Partial<Record<WatchlistId, string[]>> = {
-  releases: ['testingcatalog', 'btibor91', 'AnthropicAI', 'GoogleDeepMind', 'xai', 'deepseek_ai', 'Alibaba_Qwen'],
+  releases: ['AnthropicAI', 'GoogleDeepMind', 'xai', 'deepseek_ai', 'Alibaba_Qwen'],
   'best-model': ['lmarena_ai', 'ArtificialAnlys'],
   openai: ['OpenAI', 'sama', 'OpenAIDevs'],
   musk: ['elonmusk', 'xai', 'Tesla'],
@@ -83,15 +85,23 @@ export function xQuery(handles: string[]): string {
   return `(${handles.map(h => `from:${h}`).join(' OR ')}) -is:retweet -is:reply`;
 }
 
-export function xSources(refreshMin: number): Source[] {
-  return (Object.entries(X_ACCOUNTS) as [WatchlistId, string[]][]).map(([wl, handles]) => ({
-    id: `x-${wl}`,
-    name: `X · ${wl}`,
-    kind: 'x',
-    target: xQuery(handles),
-    watchlists: [wl],
-    ttlMin: refreshMin,
-  }));
+/**
+ * The X queries: `x-leaks` first, then one per watchlist. `only` (env
+ * X_WATCHLISTS, e.g. "leaks,releases,openai") keeps just those, to spend less;
+ * empty keeps all.
+ */
+export function xSources(refreshMin: number, only = ''): Source[] {
+  const keep = only
+    .split(',')
+    .map(s => s.trim())
+    .filter(Boolean);
+  const all: Source[] = [
+    { id: 'x-leaks', name: 'X · leak trackers', kind: 'x', target: xQuery(leakerHandles()), watchlists: ['releases'], ttlMin: refreshMin },
+    ...(Object.entries(X_ACCOUNTS) as [WatchlistId, string[]][]).map(
+      ([wl, handles]): Source => ({ id: `x-${wl}`, name: `X · ${wl}`, kind: 'x', target: xQuery(handles), watchlists: [wl], ttlMin: refreshMin }),
+    ),
+  ];
+  return keep.length ? all.filter(s => keep.includes(s.id.slice(2))) : all;
 }
 
 export const SOURCES: Source[] = [

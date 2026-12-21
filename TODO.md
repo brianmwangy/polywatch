@@ -32,6 +32,11 @@ Working list for PolyWatch. Check items off with a date; add follow-ups as they 
 - [ ] Portfolio returns over time: the portfolio lives in the browser (localStorage), so a history needs saved snapshots. Add if wanted.
 - [ ] Revisit LEAN thresholds (MIN_EDGE, confidence) once 30+ leans have resolved.
 
+## Leaks and X
+- [x] 2026-12-21 Hard vs weak leak grading, HARD LEAK badge, LEAK WATCH alerts on every open release market, `x-leaks` query, X on the hosted site via the hourly X news Action (0.10.0). Owner: add the `X_BEARER_TOKEN` Actions secret and run the workflow once.
+- [ ] Check which extra leak accounts are worth paying for (add with `X_LEAKERS`), and whether hard-leak alerts fire too often.
+- [ ] Alert on a hard leak for a model that has no Polymarket market yet.
+
 ## Top picks
 - [x] 2026-12-20 Consistent picks (0.9.0): estimates blended over the last 3 runs, unstable flag, sticky picks with a 3¢ buffer, LAST CHANGE note with reasons.
 - [ ] Move pick memory server-side (published with the runs) if the owner wants the same picks on every device.

@@ -8,15 +8,20 @@
 //   - published within ALERT_MAX_AGE_H,
 //   - and either a strong wording signal (launched, delayed, tops LMArena) or an official / leak source.
 // Severity is HIGH for a strong signal under HIGH_AGE_H old, otherwise WATCH.
+//
+// Leak watch: every open model-release market is also a target (reason 'leak'),
+// but for those only a STRONG leak (leaks.ts: a model found in code, an API or
+// a build, a leaked benchmark or date, or a known leaker) raises an alert, once
+// per headline, on the market it matches best. Weak "rumour" headlines never do.
 
-import { matchNews, type NewsHint } from './signals.ts';
+import { marketTerms, matchNews, type NewsHint } from './signals.ts';
 import type { NewsItem, PwEvent, PwMarket } from './types.ts';
 
 export const ALERT_MIN_SCORE = 0.45;
 export const ALERT_MAX_AGE_H = 24;
 const HIGH_AGE_H = 6;
 
-export type AlertReason = 'focus' | 'position' | 'pick';
+export type AlertReason = 'focus' | 'position' | 'pick' | 'leak';
 export type Severity = 'high' | 'watch';
 
 export interface Target {
@@ -50,14 +55,18 @@ export interface AlertsResponse {
 
 export function alertsFor(targets: Target[], news: NewsItem[], now: number): NewsAlert[] {
   const out: NewsAlert[] = [];
+  // Leak-only targets: one alert per headline, on the market it matches best.
+  const leakBest = new Map<string, NewsAlert>();
   for (const t of targets) {
+    const leakOnly = t.reasons.every(r => r === 'leak');
     for (const m of matchNews(news, t.event, t.market, now, 10)) {
       if (m.score < ALERT_MIN_SCORE || m.hint.direction === 'context') continue;
+      if (leakOnly && !m.item.flags.includes('leak-strong')) continue;
       const ageH = m.item.publishedAt ? (now - Date.parse(m.item.publishedAt)) / 3_600_000 : Infinity;
       if (!(ageH <= ALERT_MAX_AGE_H)) continue;
       const sourced = m.item.flags.includes('official') || m.item.flags.includes('leak');
       if (!m.hint.strong && !sourced) continue;
-      out.push({
+      const alert: NewsAlert = {
         id: `${t.market.id}:${m.item.id}`,
         marketId: t.market.id,
         eventId: t.event.id,
@@ -70,9 +79,14 @@ export function alertsFor(targets: Target[], news: NewsItem[], now: number): New
         hint: m.hint,
         score: m.score,
         severity: m.hint.strong && ageH <= HIGH_AGE_H ? 'high' : 'watch',
-      });
+      };
+      if (!leakOnly) out.push(alert);
+      else if ((leakBest.get(m.item.id)?.score ?? -1) < alert.score) leakBest.set(m.item.id, alert);
     }
   }
+  // A headline already alerting on a priority market needs no extra leak alert.
+  const direct = new Set(out.map(a => a.item.id));
+  out.push(...[...leakBest.values()].filter(a => !direct.has(a.item.id)));
   // Newest first within severity; one alert per headline per market.
   return out.sort(
     (a, b) =>
@@ -82,7 +96,7 @@ export function alertsFor(targets: Target[], news: NewsItem[], now: number): New
 }
 
 /** Merge focus ids, position ids and picks into one target list (a market listed once, with every reason). */
-export function buildTargets(events: PwEvent[], ids: { focus: string[]; positions: string[]; picks: string[] }): Target[] {
+export function buildTargets(events: PwEvent[], ids: { focus: string[]; positions: string[]; picks: string[]; leaks?: string[] }): Target[] {
   const byId = new Map(events.flatMap(e => e.markets.map(m => [m.id, { event: e, market: m }] as const)));
   const targets = new Map<string, Target>();
   const add = (list: string[], reason: AlertReason) => {
@@ -97,5 +111,11 @@ export function buildTargets(events: PwEvent[], ids: { focus: string[]; position
   add(ids.focus, 'focus');
   add(ids.positions, 'position');
   add(ids.picks, 'pick');
+  add(ids.leaks ?? [], 'leak');
   return [...targets.values()];
+}
+
+/** Open model-release markets: watched for strong leaks even when not starred, held or picked. */
+export function leakWatchIds(events: PwEvent[]): string[] {
+  return events.flatMap(e => e.markets.filter(m => !m.closed && marketTerms(e, m).kind === 'release').map(m => m.id));
 }

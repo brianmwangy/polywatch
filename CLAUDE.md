@@ -21,13 +21,15 @@ Advisory dashboard for Polymarket tech/AI markets closing within a month (watchl
 - Track record (`src/lib/track.ts`, pure; route `api/track`): a market is resolved only when closed and settled to >=0.99 / <=0.01; each market is scored once on its final call vs `priceAtRun`; paper leans are $1 on the first LEAN; open leans without a live price are left out, never valued at zero. Per-engine scores rebuild rows from that engine's runs only.
 - Market news (`src/lib/signals.ts`, pure, client-safe): a headline is shown for a market only if it names its subject or outcome entity (aliases in `ALIASES`); `hintFor` gives yes / no / context by wording and is labelled a keyword read, never a forecast; a negated outcome ("No release ...") flips it. Analysts get matched headlines per market (`NEWS_PER_MARKET`) plus up to `MAX_MARKET_SEARCHES` targeted searches, and cite evidence with `points_to` + `why`.
 - Focus + alerts: starred markets live in `localStorage` (`polywatch-focus-v1`, `useFocus` in `hooks.ts`). `src/lib/alerts.ts` (pure) raises an alert only for a directional, close (score >= 0.45), <24h headline on a focus / position / pick market with a strong wording signal or an official / leak source; route `api/alerts`. Desktop notifications are opt-in, never requested on load.
-- X reads use `since_id` (`newestXId` / `mergeX` in `news.ts`) because every returned post is billed; first-party handles are `X_OFFICIAL` in `sources.ts`. Guide: `docs/X.md`.
+- X reads use `since_id` (`newestXId` / `mergeX` in `news.ts`) because every returned post is billed; first-party handles are `X_OFFICIAL` in `sources.ts`; leak trackers are the `x-leaks` query (`leakerHandles()` in `leaks.ts`, plus `X_LEAKERS`); `X_WATCHLISTS` keeps a subset of queries. Guide: `docs/X.md`.
+- Leaks (`src/lib/leaks.ts`, pure, client-safe): `leakGrade` = strong for a model found in code / API / builds / cloud catalogues, a leaked document (benchmarks, date, system card), or a leak-wording post from a known leaker; weak for rumour wording only. Flags `leak` + `leak-strong` (shown HARD LEAK). `hintFor` makes a hard leak a strong yes on release markets. Every open release market is an alert target with reason `leak` (`leakWatchIds`), alerting on hard leaks only, once per event.
+- Hosted X (`src/lib/xFeed.ts`, pure; `scripts/xnews.ts`; `.github/workflows/x-news.yml`, hourly): Actions reads X with since_id from `published/x/feed.json` and commits it to main only when something changed. Without `X_BEARER_TOKEN` the news cache serves that file (rows named `(published)`); no new post for `X_FEED_STALE_H` (12h) or a stored error shows as a source error. Never call X from Vercel.
 - Text: base sizes are 12-14px (raised 2px in 0.6.0 for readability); no text-size control (dropped at the owner's request, 2026-12-20).
 - Price history (`src/lib/history.ts`, pure; route `api/history`): Polymarket's data API `v2/prices-history` by outcome token id (`PwOutcome.token` from Gamma `clobTokenIds`); the old CLOB endpoint is retired. `newsMoves` gives the price move in the 6h after each matched headline: correlation, never labelled as cause.
 - Branding: mark in `src/components/Logo.tsx` (theme colours) and the same drawing on a dark tile in `src/app/icon.svg`; PNGs (`app/apple-icon.png`, `public/icon-192.png`, `public/icon-512.png`, `app/opengraph-image.png`) are rendered from it. `app/manifest.ts` makes the app installable.
 - Top picks (`src/lib/shortlist.ts`, pure; `TopPicks` on the Markets page): favourites in `PICK_BAND` (60-80¢, owner's choice) with liquidity >= $5K; tiers backed / agrees / unread from the latest estimates; a market where PolyWatch is below the price is tier `against`: listed in the band table, never a pick; one per event, two per watchlist. `marketsFor` sends band markets to analysts first. Stability (0.9.0, owner asked for consistent picks): `incumbents` (last shown picks, `usePickMemory` in `hooks.ts`, key `polywatch-picks-v1` per band:window) keep their seat within their tier and get a `PICK_BUFFER` (3¢) band margin; every dropped incumbent gets a reason in `dropped`, shown as LAST CHANGE. The memory is only written when markets and insights have both loaded and the markets feed is not partial.
 - Blended estimates (`blendEstimates` in `insights.ts`, `blendedEstimates` in `insightsRun.ts`, `InsightsResponse.blended`): the last `BLEND_RUNS` (3) runs within 36h, weights 3:2:1 by run position; spread > 0.2 = `unstable`, confidence low. Every consumer (Insights, Top picks, Rankings, focus, alerts) uses `blended`, never a single run's numbers; the track record still scores each run's own calls.
-- Hosting (Vercel, `docs/DEPLOY.md`): `hosted()` (env `VERCEL` or `INSIGHTS_HOSTED=1`) turns off the in-app scheduler and RUN NOW and reads runs from `published/insights/` (committed by `.github/workflows/insights.yml`, Haiku twice daily; traced into the API routes in `next.config.ts`). Never write files on the hosted path. X stays off in Actions and on Vercel (cold starts lose `since_id`).
+- Hosting (Vercel, `docs/DEPLOY.md`): `hosted()` (env `VERCEL` or `INSIGHTS_HOSTED=1`) turns off the in-app scheduler and RUN NOW and reads runs from `published/insights/` (committed by `.github/workflows/insights.yml`, Haiku twice daily; traced into the API routes in `next.config.ts`). Never write files on the hosted path. Vercel never calls X; X reaches it through the published X feed (below).
 - Rankings (`src/lib/rank.ts`) use Polymarket's numbers only and must say they are not a forecast; PolyWatch's own probability/edge is a separate, later ranking.
 
 ## Commands
@@ -35,6 +37,7 @@ Advisory dashboard for Polymarket tech/AI markets closing within a month (watchl
 npm run dev | build | start
 npm test          # node --test tests/*.test.mjs
 npm run lint
+npm run xnews     # one X read into published/x/feed.json (needs X_BEARER_TOKEN)
 npm run insights  # one analyst run (needs Ollama running with OLLAMA_MODEL pulled; or INSIGHTS_PROVIDER=anthropic + `ant auth login` / ANTHROPIC_API_KEY)
 npm run typecheck # tsc 7 (@typescript/native); `typescript` is aliased to @typescript/typescript6 for typescript-eslint and next build
 ```
@@ -45,11 +48,12 @@ src/app/            pages (/ markets, /insights, /rankings, /track, /news, /port
 docs/X.md           X news: accounts, costs, setup
 docs/DEPLOY.md      Vercel + GitHub Actions setup
 published/insights/ analyst runs published by Actions for the hosted site (committed)
-.github/workflows/  ci.yml, insights.yml (twice-daily hosted run)
+published/x/         X feed published hourly by Actions (committed)
+.github/workflows/  ci.yml, insights.yml (twice-daily hosted run), x-news.yml (hourly X read)
 src/components/     Header, AlertBell, Logo, StarButton, LogForm, AddPosition, PriceTrend, FocusPanel, TopPicks, MarketNews, EventCard, EventDrawer, EstimateBadge, NewsList, ModeToggle
-src/lib/            polymarket.ts (Gamma client + pure helpers), watchlists.ts, rank.ts, insights.ts, insightsRun.ts, shortlist.ts, signals.ts, alerts.ts, track.ts, history.ts, sources.ts, news.ts, newsCache.ts, query.ts, portfolio.ts, types.ts, hooks.ts, format.ts
+src/lib/            polymarket.ts (Gamma client + pure helpers), watchlists.ts, rank.ts, insights.ts, insightsRun.ts, shortlist.ts, signals.ts, leaks.ts, xFeed.ts, alerts.ts, track.ts, history.ts, sources.ts, news.ts, newsCache.ts, query.ts, portfolio.ts, types.ts, hooks.ts, format.ts
 tests/              node:test suites
-scripts/insights.ts `npm run insights`
+scripts/insights.ts `npm run insights`; scripts/xnews.ts `npm run xnews`
 data/               run output (git-ignored)
 ```
 

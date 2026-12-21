@@ -4,18 +4,20 @@ X is where model releases leak first (leak trackers, lab staff, the labs' own ac
 
 ## What PolyWatch reads
 
-One **recent-search** query per watchlist, posts only (no reposts, no replies), from these accounts (`X_ACCOUNTS` in `src/lib/sources.ts`):
+One **recent-search** query for the leak trackers and one per watchlist, posts only (no reposts, no replies), from these accounts (`leakerHandles()` in `src/lib/leaks.ts`, `X_ACCOUNTS` in `src/lib/sources.ts`):
 
-| Watchlist | Accounts |
+| Query | Accounts |
 |---|---|
-| Model releases | @testingcatalog, @btibor91 (leak trackers), @AnthropicAI, @GoogleDeepMind, @xai, @deepseek_ai, @Alibaba_Qwen |
+| Leak trackers (`x-leaks`) | @testingcatalog, @btibor91, plus any in `X_LEAKERS` (comma list, e.g. `X_LEAKERS=someleaker,another`) |
+| Model releases | @AnthropicAI, @GoogleDeepMind, @xai, @deepseek_ai, @Alibaba_Qwen |
 | Best model | @lmarena_ai, @ArtificialAnlys |
 | OpenAI | @OpenAI, @sama, @OpenAIDevs |
 | Musk | @elonmusk, @xai, @Tesla |
 | SpaceX | @SpaceX, @NASASpaceflight |
 | NVIDIA | @nvidia, @nvidianewsroom |
 
-- Posts from the labs' own accounts are flagged **OFFICIAL**; leak-tracker posts get **LEAK?** when the wording says so. Both feed the per-market news matching and the **ALERTS** bell, so an official "now available" post on a starred market raises a HIGH alert within one refresh.
+- Posts from the labs' own accounts are flagged **OFFICIAL**. Leaks are graded (`src/lib/leaks.ts`): **HARD LEAK** = a concrete artefact (a model ID or name found in an app build, code, an API, console or cloud catalogue; a leaked benchmark, system card or date) or a leak-wording post from a known leak tracker; **LEAK?** = rumour, insider or teaser wording only. Both feed the per-market news matching and the **ALERTS** bell: a hard leak on **any** open model-release market raises a **LEAK WATCH** alert (HIGH when under 6 hours old), starred or not. Example: "Claude Opus 5.6 and Sonnet 5.6 model IDs spotted in Claude Code build" came about an hour before the launch.
+- `X_WATCHLISTS` (comma list of `leaks`, `releases`, `best-model`, `openai`, `musk`, `spacex`, `jensen`) keeps only those queries. Empty = all.
 - Each watchlist is read at most once every `X_REFRESH_MINUTES` (default 180, minimum 15), up to 10 posts a read.
 - Each read asks only for posts **newer than the last one seen** (`since_id`), and keeps the earlier ones for 7 days. So a refresh with nothing new costs nothing.
 
@@ -29,7 +31,11 @@ Worst case with the defaults (6 watchlists, 8 reads a day, 10 new posts every re
 - Drop accounts you don't need from `X_ACCOUNTS` (fewer accounts, fewer posts).
 - Watch usage in the Developer Console for the first week.
 
-## Set it up
+## On the hosted site
+
+Vercel never calls X. The job `.github/workflows/x-news.yml` runs `npm run xnews` every hour at :41: it reads only posts newer than the ones saved in `published/x/feed.json` and commits the file to `main` when something is new, which redeploys the site. Setup: add the repository secret `X_BEARER_TOKEN` and run the workflow once (`docs/DEPLOY.md`). It defaults to `X_WATCHLISTS=leaks,releases,openai,best-model` (repository variable) to keep the bill down. Leaks reach the site within about an hour plus GitHub's start delay; your PC (with the key in `.env.local`) is quicker with a lower `X_REFRESH_MINUTES`.
+
+## Set it up on your PC
 
 1. In the [Developer Console](https://console.x.com), open your app → **Keys and tokens** → copy the **Bearer Token** (app-only; PolyWatch never posts).
 2. In `.env.local` (never committed): `X_BEARER_TOKEN=...` and, optionally, `X_REFRESH_MINUTES=180`.

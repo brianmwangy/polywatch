@@ -7,12 +7,13 @@ const FLAG_STYLE: Record<string, { label: string; color: string }> = {
   official: { label: 'OFFICIAL', color: 'var(--accent)' },
   release: { label: 'RELEASE', color: 'var(--green)' },
   leak: { label: 'LEAK?', color: 'var(--amber)' },
+  'leak-strong': { label: 'HARD LEAK', color: 'var(--red)' },
 };
 
 export function Flags({ flags }: { flags: string[] }) {
   return (
     <>
-      {flags.map(f => (
+      {(flags.includes('leak-strong') ? flags.filter(f => f !== 'leak') : flags).map(f => (
         <span
           key={f}
           className="px-1 rounded text-[11px] font-bold border"

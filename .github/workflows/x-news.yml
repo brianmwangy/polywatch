@@ -1,0 +1,68 @@
+name: PolyWatch X news
+
+# X posts for the hosted (Vercel) site, mainly to catch model leaks early.
+# Every hour at :41 (GitHub may start it late), `npm run xnews` reads only the
+# posts newer than those already saved (since_id) and commits
+# published/x/feed.json to main when there is something new; that push makes
+# Vercel redeploy with it. A quiet hour reads nothing and commits nothing.
+# Needs the repository secret X_BEARER_TOKEN; without it the job skips (no failure email).
+# Which queries run: repository variable X_WATCHLISTS (default below). Extra
+# leak accounts: variable X_LEAKERS (comma list of handles). Costs: docs/X.md.
+
+on:
+  schedule:
+    - cron: '41 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: x-news
+  cancel-in-progress: false
+
+jobs:
+  read:
+    name: Read X
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      HAS_KEY: ${{ secrets.X_BEARER_TOKEN != '' }}
+    steps:
+      - name: No key
+        if: env.HAS_KEY != 'true'
+        run: echo "::notice::Add the X_BEARER_TOKEN repository secret to publish X news. Skipping."
+
+      - uses: actions/checkout@v7
+        if: env.HAS_KEY == 'true'
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v7
+        if: env.HAS_KEY == 'true'
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install
+        if: env.HAS_KEY == 'true'
+        run: npm ci
+
+      - name: Read X
+        if: env.HAS_KEY == 'true'
+        env:
+          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
+          X_WATCHLISTS: ${{ vars.X_WATCHLISTS || 'leaks,releases,openai,best-model' }}
+          X_LEAKERS: ${{ vars.X_LEAKERS }}
+        run: npm run xnews
+
+      - name: Publish
+        if: env.HAS_KEY == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add published/x
+          if git diff --cached --quiet; then echo "Nothing new to publish."; exit 0; fi
+          git commit -m "x: news $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase --autostash origin main
+          git push origin HEAD:main

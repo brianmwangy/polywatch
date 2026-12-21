@@ -5,6 +5,7 @@
 
 import { DOMParser, type Element as XmlElement } from '@xmldom/xmldom';
 import type { NewsFlag, NewsItem } from './types.ts';
+import { leakGrade, LEAK } from './leaks.ts';
 import { X_OFFICIAL, type Source } from './sources.ts';
 import type { WatchlistId } from './watchlists.ts';
 
@@ -18,7 +19,6 @@ export const NEWS_PATTERNS: Record<Exclude<WatchlistId, 'other'>, RegExp> = {
   jensen: /jensen|nvidia|\bblackwell\b|\brubin\b|\bh100\b|\bh200\b|\bb200\b|\bb300\b|\bgpu\b/i,
 };
 
-const LEAK = /\bleak|\bspotted\b|\brumou?r|\binsider|\breportedly\b|\bimminent\b|\bhidden\b|\bstrings?\b.*\b(code|app)\b|\bcode (reveals|suggests|shows)\b|\bteas(e|es|ed|er)\b|\bcoming soon\b|\bsources say\b/i;
 const RELEASE = /\blaunch(es|ed)?\b|\breleas(e|es|ed)\b|\bnow available\b|\bintroduc(e|es|ing)\b|\brolls? out\b|\brolling out\b|\bunveil|\bships?\b|\bgenerally available\b/i;
 
 export function classifyNews(title: string, sourceWatchlists: WatchlistId[]): WatchlistId[] {
@@ -27,11 +27,13 @@ export function classifyNews(title: string, sourceWatchlists: WatchlistId[]): Wa
   return [...out];
 }
 
-export function flagsFor(title: string, official: boolean): NewsFlag[] {
+export function flagsFor(title: string, official: boolean, publisher?: string): NewsFlag[] {
   const f: NewsFlag[] = [];
   if (official) f.push('official');
   if (RELEASE.test(title)) f.push('release');
-  if (LEAK.test(title)) f.push('leak');
+  const leak = official ? (LEAK.test(title) ? 'weak' : null) : leakGrade(title, publisher);
+  if (leak) f.push('leak');
+  if (leak === 'strong') f.push('leak-strong');
   return f;
 }
 
@@ -49,7 +51,7 @@ function item(src: Source, raw: Omit<NewsItem, 'source' | 'sourceId' | 'watchlis
     source: src.name,
     sourceId: src.id,
     watchlists: classifyNews(raw.title, src.watchlists),
-    flags: flagsFor(raw.title, Boolean(src.official)),
+    flags: flagsFor(raw.title, Boolean(src.official), raw.publisher),
   };
 }
 

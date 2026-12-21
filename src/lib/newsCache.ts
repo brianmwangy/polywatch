@@ -3,7 +3,10 @@
 // default 180). X reads use since_id, so each refresh pays only for new posts.
 // Lives in the Next server process; a restart starts it empty.
 
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import { fetchSource, mergeNews, mergeX, newestXId } from './news.ts';
+import { parseXFeed, publishedXState, X_FEED_PATH, type XFeed } from './xFeed.ts';
 import { KEYED_KINDS, SOURCES, xSources, type Source } from './sources.ts';
 import type { RedditCreds } from './news.ts';
 import type { NewsItem, NewsResponse, SourceStatus } from './types.ts';
@@ -40,8 +43,25 @@ export function redditCreds(): RedditCreds | undefined {
   return clientId && clientSecret ? { clientId, clientSecret } : undefined;
 }
 
+/**
+ * Without a key, X comes from the feed GitHub Actions publishes (the hosted
+ * site). Re-read at most once a minute; a new deploy ships a new file anyway.
+ */
+let xFeedCache: { at: number; feed: XFeed | null } | null = null;
+export function publishedXFeed(): XFeed | null {
+  if (xFeedCache && Date.now() - xFeedCache.at < 60_000) return xFeedCache.feed;
+  let feed: XFeed | null = null;
+  try {
+    feed = parseXFeed(JSON.parse(readFileSync(path.join(/* turbopackIgnore: true */ process.cwd(), X_FEED_PATH), 'utf8')));
+  } catch {
+    feed = null;
+  }
+  xFeedCache = { at: Date.now(), feed };
+  return feed;
+}
+
 function configured(src: Source): boolean {
-  if (src.kind === 'x') return Boolean(xToken());
+  if (src.kind === 'x') return Boolean(xToken()) || Boolean(publishedXFeed());
   if (src.kind === 'reddit') return Boolean(redditCreds());
   return true;
 }
@@ -52,7 +72,7 @@ export function xRefreshMin(): number {
 }
 
 export function allSources(): Source[] {
-  return [...SOURCES, ...xSources(xRefreshMin())];
+  return [...SOURCES, ...xSources(xRefreshMin(), process.env.X_WATCHLISTS ?? '')];
 }
 
 async function load(key: string, src: Source, query?: string): Promise<Entry> {
@@ -87,6 +107,20 @@ async function collect(pairs: { key: string; src: Source; query?: string }[]): P
       if (!configured(src)) {
         const status: SourceStatus = { id: src.id, name: src.name, kind: src.kind, state: 'off', error: KEYED_KINDS[src.kind], count: 0, fetchedAt: null };
         return { items: [] as NewsItem[], status };
+      }
+      const feed = src.kind === 'x' && !xToken() ? publishedXFeed() : null;
+      if (feed) {
+        const x = publishedXState(feed, src.id, Date.now());
+        const status: SourceStatus = {
+          id: src.id,
+          name: `${src.name} (published)`,
+          kind: src.kind,
+          state: x.off ? 'off' : x.error ? 'error' : 'ok',
+          ...(x.error ? { error: x.off ? x.error : x.items.length ? `${x.error} (showing earlier posts)` : x.error } : {}),
+          count: x.items.length,
+          fetchedAt: x.fetchedAt,
+        };
+        return { items: x.items, status };
       }
       const e = await load(key, src, query);
       const items = e.error ? (e.stale ?? []) : e.items;

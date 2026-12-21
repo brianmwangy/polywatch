@@ -10,7 +10,8 @@
 // Tested in tests/signals.test.mjs.
 
 import { eventQuery } from './query.ts';
-import type { NewsItem, PwEvent, PwMarket } from './types.ts';
+import { leakGrade } from './leaks.ts';
+import type { NewsFlag, NewsItem, PwEvent, PwMarket } from './types.ts';
 
 export type MarketKind = 'release' | 'best-model' | 'price' | 'other';
 export type Direction = 'yes' | 'no' | 'context';
@@ -112,8 +113,8 @@ export function marketTerms(event: PwEvent, market: PwMarket): MarketTerms {
   };
 }
 
-/** Which way one headline points for this market, by its wording. */
-export function hintFor(title: string, t: MarketTerms): NewsHint {
+/** Which way one headline points for this market, by its wording (and its source's flags, when known). */
+export function hintFor(title: string, t: MarketTerms, flags?: NewsFlag[]): NewsHint {
   const flip = (h: NewsHint): NewsHint => (t.negated && h.direction !== 'context' ? { ...h, direction: h.direction === 'yes' ? 'no' : 'yes' } : h);
   const subjectHit = t.subject.length > 0 && hasAny(title, t.subject);
   const entityHit = t.entity.length > 0 && hasAny(title, t.entity);
@@ -121,6 +122,8 @@ export function hintFor(title: string, t: MarketTerms): NewsHint {
   if (t.kind === 'release' && (subjectHit || entityHit)) {
     if (DELAY.test(title)) return flip({ direction: 'no', strong: true, reason: 'delay or denial reported' });
     if (RELEASE_DONE.test(title) && !FUTURE.test(title)) return flip({ direction: 'yes', strong: true, reason: 'launch reported' });
+    const hard = flags ? flags.includes('leak-strong') : leakGrade(title) === 'strong';
+    if (hard) return flip({ direction: 'yes', strong: true, reason: 'hard leak (model found in code / API / builds): launch may be hours or days away' });
     if (LEAK.test(title) || FUTURE.test(title)) return flip({ direction: 'yes', strong: false, reason: 'leak or teaser: launch may be near' });
   }
 
@@ -165,6 +168,7 @@ export function relevance(item: NewsItem, t: MarketTerms, now: number): number {
   let s = 0.55 * subj + (entityHit ? 0.35 : 0) + (board ? 0.25 : 0);
   if (item.flags.includes('official')) s += 0.1;
   if (item.flags.includes('release') || item.flags.includes('leak')) s += 0.05;
+  if (item.flags.includes('leak-strong')) s += 0.05;
   const age = item.publishedAt ? Math.max(0, now - Date.parse(item.publishedAt)) / DAY : 7;
   return Math.min(1, s) * Math.max(0.2, Math.pow(0.5, age / 3));
 }
@@ -174,7 +178,7 @@ export function matchNews(items: NewsItem[], event: PwEvent, market: PwMarket, n
   const t = marketTerms(event, market);
   const seen = new Set<string>();
   return items
-    .map(item => ({ item, score: relevance(item, t, now), hint: hintFor(item.title, t) }))
+    .map(item => ({ item, score: relevance(item, t, now), hint: hintFor(item.title, t, item.flags) }))
     .filter(m => m.score >= MIN_MATCH)
     // Directional headlines get a small lift: they are the ones that can move the market.
     .sort((a, b) => b.score + (b.hint.direction !== 'context' ? 0.1 : 0) - (a.score + (a.hint.direction !== 'context' ? 0.1 : 0)))

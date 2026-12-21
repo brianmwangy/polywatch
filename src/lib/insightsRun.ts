@@ -60,8 +60,8 @@ export const config = {
   // which the GitHub Actions job commits after each run.
   dir: () => {
     const d = process.env.INSIGHTS_DIR?.trim();
-    if (d) return path.isAbsolute(d) ? d : path.join(process.cwd(), d);
-    return path.join(process.cwd(), ...(hosted() ? ['published', 'insights'] : ['data', 'insights']));
+    if (d) return path.isAbsolute(d) ? d : path.join(/* turbopackIgnore: true */ process.cwd(), d);
+    return path.join(/* turbopackIgnore: true */ process.cwd(), ...(hosted() ? ['published', 'insights'] : ['data', 'insights']));
   },
 };
 

@@ -33,13 +33,17 @@ test('market terms: kind, subject, outcome entity with aliases, negation, above'
   assert.equal(marketTerms(price, above).above, true);
 });
 
-test('release hints: launched → yes, delayed → no, teaser → weak yes; flipped for "No release"', () => {
+test('release hints: launched → yes, delayed → no, hard leak → strong yes, teaser → weak yes; flipped for "No release"', () => {
   const t = marketTerms(opusEv, opusBy);
   assert.deepEqual(hintFor('Anthropic launches Claude Opus 5.6', t), { direction: 'yes', strong: true, reason: 'launch reported' });
   assert.equal(hintFor('Claude Opus 5.6 delayed to January, sources say', t).direction, 'no');
   const leak = hintFor('Claude Opus 5.6 spotted in Anthropic console code', t);
   assert.equal(leak.direction, 'yes');
-  assert.equal(leak.strong, false);
+  assert.equal(leak.strong, true); // a hard leak: the model found in code
+  assert.match(leak.reason, /hard leak/);
+  const rumour = hintFor('Claude Opus 5.6 coming soon, insiders say', t);
+  assert.deepEqual([rumour.direction, rumour.strong], ['yes', false]);
+  assert.equal(hintFor('Claude Opus 5.6 spotted in Anthropic console code', t, ['leak']).strong, false); // flags win when given
   assert.equal(hintFor('Anthropic will release Claude Opus 5.6 next week', t).strong, false); // future tense is not a launch
   assert.equal(hintFor('Anthropic launches Claude Opus 5.6', marketTerms(opusEv, opusNo)).direction, 'no');
   assert.equal(hintFor('Gemini 4 launches today', t).direction, 'context'); // other model

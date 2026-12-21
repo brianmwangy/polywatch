@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { alertsFor, buildTargets } from '../src/lib/alerts.ts';
+import { alertsFor, buildTargets, leakWatchIds } from '../src/lib/alerts.ts';
 
 const NOW = Date.parse('2026-12-20T09:00:00Z');
 const mkt = (id, label, yes = 0.6) => ({
@@ -40,4 +40,21 @@ test('buildTargets merges reasons and skips markets not in the window', () => {
   const t = buildTargets([ev1], { focus: ['1', '99'], positions: ['1'], picks: ['1'] });
   assert.equal(t.length, 1);
   assert.deepEqual(t[0].reasons, ['focus', 'position', 'pick']);
+});
+
+test('leak watch: any open release market alerts on a hard leak only, once per headline', () => {
+  const jan = mkt('2', 'January 31');
+  const ev = { ...ev1, markets: [opus, jan] };
+  const targets = buildTargets([ev], { focus: [], positions: [], picks: [], leaks: leakWatchIds([ev]) });
+  assert.deepEqual(targets.map(t => t.reasons), [['leak'], ['leak']]);
+  const a = alertsFor(
+    targets,
+    [
+      item('Claude Opus 5.6 model IDs spotted in Claude Code build', 1, ['leak', 'leak-strong']),
+      item('Claude Opus 5.6 coming soon, insiders say', 1, ['leak']), // weak: no alert on a leak-only market
+    ],
+    NOW,
+  );
+  assert.equal(a.length, 1);
+  assert.deepEqual([a[0].severity, a[0].hint.direction, a[0].reasons], ['high', 'yes', ['leak']]);
 });

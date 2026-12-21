@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { alertsFor, buildTargets, type AlertsResponse } from '@/lib/alerts';
+import { alertsFor, buildTargets, leakWatchIds, type AlertsResponse } from '@/lib/alerts';
 import { blendedEstimates, latestRun } from '@/lib/insightsRun';
 import { newsFor } from '@/lib/newsCache';
 import { buildEvents, fetchEvents } from '@/lib/polymarket';
@@ -19,7 +19,8 @@ const ids = (v: string | null) =>
     .slice(0, MAX_IDS);
 
 // GET /api/alerts?focus=1,2&positions=3: strong, direct headlines on your
-// starred markets, paper positions and the current Top picks.
+// starred markets, paper positions and the current Top picks, plus strong
+// leaks on any open model-release market.
 export async function GET(req: Request) {
   const params = new URL(req.url).searchParams;
   const now = Date.now();
@@ -31,7 +32,7 @@ export async function GET(req: Request) {
     const events = buildEvents(raw, now, WINDOW_DAYS);
     const estimates = new Map((await blendedEstimates(run)).map(e => [e.marketId, e]));
     const picks = shortlist(events, estimates, now, WINDOW_DAYS).picks.map(p => p.market.id);
-    const targets = buildTargets(events, { focus: ids(params.get('focus')), positions: ids(params.get('positions')), picks });
+    const targets = buildTargets(events, { focus: ids(params.get('focus')), positions: ids(params.get('positions')), picks, leaks: leakWatchIds(events) });
     const body: AlertsResponse = {
       alerts: alertsFor(targets, news.items, now),
       targets: targets.length,

@@ -67,7 +67,8 @@ export interface PricesResponse {
   error?: string;
 }
 
-export type NewsFlag = 'official' | 'release' | 'leak';
+/** leak = sounds like a leak; leak-strong = a concrete artefact or a known leaker (see leakGrade in news.ts). */
+export type NewsFlag = 'official' | 'release' | 'leak' | 'leak-strong';
 
 export interface NewsItem {
   id: string;

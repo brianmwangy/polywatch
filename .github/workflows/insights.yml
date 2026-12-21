@@ -1,16 +1,19 @@
 name: PolyWatch insights
 
-# The analyst run for the hosted (Vercel) site: twice a day at 08:00 and 20:00
-# Nairobi (05:00 / 17:00 UTC), plus "Run workflow" by hand. Results are
-# committed to published/insights/, and that push makes Vercel redeploy with them.
+# The analyst run for the hosted (Vercel) site: twice a day around 08:15 and 20:15
+# Nairobi (05:13 / 17:13 UTC), plus "Run workflow" by hand. Results are
+# committed to published/insights/ on main, whichever branch started the run,
+# and that push makes Vercel redeploy production with them.
+# GitHub starts scheduled runs only from the repository's default branch (must be
+# main) and often starts them late; minutes past the hour are less busy.
 # Needs the repository secret ANTHROPIC_API_KEY. Model and budget can be changed
 # with repository variables (Settings > Secrets and variables > Actions > Variables).
 # X is left out on purpose: each run starts cold, so it would re-buy the same posts.
 
 on:
   schedule:
-    - cron: '0 5 * * *'
-    - cron: '0 17 * * *'
+    - cron: '13 5 * * *'
+    - cron: '13 17 * * *'
   workflow_dispatch:
 
 permissions:
@@ -27,6 +30,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: main
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
@@ -52,5 +57,5 @@ jobs:
           git add published/insights
           if git diff --cached --quiet; then echo "Nothing new to publish."; exit 0; fi
           git commit -m "insights: run $(date -u +%Y-%m-%dT%H:%MZ)"
-          git pull --rebase --autostash
-          git push
+          git pull --rebase --autostash origin main
+          git push origin HEAD:main

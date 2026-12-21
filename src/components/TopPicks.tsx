@@ -1,12 +1,12 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { BANDS } from '@/lib/rank';
-import { MIN_PICK_LIQUIDITY, shortlist, type Pick, type RowTier } from '@/lib/shortlist';
+import { MIN_PICK_LIQUIDITY, PICK_BUFFER, shortlist, type Pick, type RowTier } from '@/lib/shortlist';
 import { watchlist } from '@/lib/watchlists';
 import { cents, closesIn, pct, pts, usd } from '@/lib/format';
 import type { Estimate, NewsResponse, PwEvent } from '@/lib/types';
-import { useFeed } from '@/lib/hooks';
+import { useFeed, usePickMemory, type PickChange } from '@/lib/hooks';
 import { matchNews, type MatchedNews } from '@/lib/signals';
 import { DirChip, TallyLine } from './MarketNews';
 import StarButton from './StarButton';
@@ -86,6 +86,7 @@ export default function TopPicks({
   now,
   days,
   stale,
+  ready,
   onOpen,
 }: {
   events: PwEvent[];
@@ -93,12 +94,29 @@ export default function TopPicks({
   now: number;
   days: number;
   stale: boolean;
+  /** Markets and PolyWatch's read have both loaded: only then is a change of picks real. */
+  ready: boolean;
   onOpen: (e: PwEvent) => void;
 }) {
   const [bandId, setBandId] = useState(BANDS[0].id);
   const [showAll, setShowAll] = useState(false);
   const band = (BANDS.find(b => b.id === bandId) ?? BANDS[0]).band;
-  const s = useMemo(() => shortlist(events, estimates, now, days, { band }), [events, estimates, now, days, band]);
+  const { memory, save } = usePickMemory(`${bandId}:${days}d`);
+  const incumbents = memory?.ids;
+  const s = useMemo(() => shortlist(events, estimates, now, days, { band, incumbents }), [events, estimates, now, days, band, incumbents]);
+  const pickIds = s.picks.map(p => p.market.id).join(',');
+  useEffect(() => {
+    if (!ready || events.length === 0) return;
+    if (memory && memory.ids.join(',') === pickIds) return;
+    const labelOf = (p: (typeof s.picks)[number]) => (p.event.markets.length > 1 ? `${p.market.label} · ${p.event.title}` : p.event.title);
+    const labels: Record<string, string> = Object.fromEntries(s.picks.map(p => [p.market.id, labelOf(p)]));
+    const at = new Date().toISOString();
+    if (!memory) return save({ ids: s.picks.map(p => p.market.id), labels, at });
+    const added: PickChange[] = s.picks.filter(p => !memory.ids.includes(p.market.id)).map(p => ({ marketId: p.market.id, label: labels[p.market.id] }));
+    const dropped: PickChange[] = s.dropped.map(d => ({ marketId: d.marketId, label: memory.labels[d.marketId] ?? d.marketId, reason: d.reason }));
+    save({ ids: s.picks.map(p => p.market.id), labels, at, change: added.length || dropped.length ? { at, added, dropped } : memory.change });
+  }, [ready, events.length, memory, pickIds, s, save]);
+  const change = memory?.change;
   const backed = s.picks.filter(p => p.tier === 'backed').length;
   const feed = useFeed<NewsResponse>('/api/news', 300_000);
   const pickNews = useMemo(
@@ -130,6 +148,23 @@ export default function TopPicks({
       {stale && (
         <div role="alert" className="panel px-3 py-1.5 text-[13px]" style={{ color: 'var(--amber)' }}>
           PolyWatch&apos;s read is older than one schedule cycle: BACKED / AGREES use stale estimates against live prices.
+        </div>
+      )}
+      {change && (change.added.length > 0 || change.dropped.length > 0) && (
+        <div className="panel px-3 py-2 text-[13px] flex flex-col gap-0.5">
+          <span className="text-[12px] font-bold tracking-[1px] text-(--text-secondary)">
+            LAST CHANGE TO THESE PICKS · {new Date(change.at).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}
+          </span>
+          {change.dropped.map(d => (
+            <span key={`d${d.marketId}`}>
+              <b style={{ color: 'var(--red)' }}>OUT</b> {d.label}: {d.reason}
+            </span>
+          ))}
+          {change.added.map(a => (
+            <span key={`a${a.marketId}`}>
+              <b style={{ color: 'var(--green)' }}>IN</b> {a.label}
+            </span>
+          ))}
         </div>
       )}
       {s.picks.length === 0 ? (
@@ -193,7 +228,9 @@ export default function TopPicks({
       )}
       <p className="text-[12px] text-(--text-secondary)">
         Picks are favourites priced in the band with at least {usd(MIN_PICK_LIQUIDITY)} liquidity, ranked BACKED first, then AGREES, then NO READ, and within
-        each by expected return per $1 at PolyWatch&apos;s probability, weighted by confidence. Advisory only: PolyWatch never places bets.
+        each by expected return per $1 at PolyWatch&apos;s probability, weighted by confidence. PolyWatch&apos;s probability is a blend of the last 3
+        analyst runs, so one noisy read can&apos;t flip a pick, and a pick you have seen keeps its seat until it leaves the band by more than{' '}
+        {Math.round(PICK_BUFFER * 100)}¢, PolyWatch turns against it, or a higher tier outranks it. Advisory only: PolyWatch never places bets.
       </p>
     </section>
   );

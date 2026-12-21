@@ -15,6 +15,11 @@
 // and counted, never shown as picks.
 // At most one pick per event and two per watchlist, so five picks are five
 // different bets, not five outcomes of one question.
+//
+// Stability: picks you were already shown (`incumbents`) stay unless they
+// clearly fail: they get a PICK_BUFFER price margin around the band and keep
+// their place ahead of newcomers in the same tier. Each one that leaves is
+// reported in `dropped` with the reason, so a change is never silent.
 
 import { CONF_WEIGHT, MIN_EDGE } from './insights.ts';
 import { favourite, inBand, PICK_BAND, rankMarket, type Band } from './rank.ts';
@@ -25,6 +30,8 @@ export type PickTier = 'backed' | 'agrees' | 'unread';
 export type RowTier = PickTier | 'against';
 
 export const MIN_PICK_LIQUIDITY = 5_000;
+/** Extra price room for a current pick before it leaves the band (3¢ each side). */
+export const PICK_BUFFER = 0.03;
 export const PICKS = 5;
 const MAX_PER_WATCHLIST = 2;
 
@@ -57,6 +64,8 @@ export interface Shortlist {
   /** In the band, but PolyWatch puts the favourite below its price. */
   against: number;
   band: Band;
+  /** Current picks (incumbents) that are no longer picks, with why. */
+  dropped: { marketId: string; reason: string }[];
 }
 
 const TIER_RANK: Record<RowTier, number> = { backed: 3, agrees: 2, unread: 1, against: 0 };
@@ -66,8 +75,9 @@ export function shortlist(
   estimates: Map<string, Estimate>,
   now: number,
   windowDays: number,
-  opts: { band?: Band; n?: number; minLiquidity?: number } = {},
+  opts: { band?: Band; n?: number; minLiquidity?: number; incumbents?: string[] } = {},
 ): Shortlist {
+  const incumbents = new Set(opts.incumbents ?? []);
   const band = opts.band ?? PICK_BAND;
   const n = opts.n ?? PICKS;
   const minLiq = opts.minLiquidity ?? MIN_PICK_LIQUIDITY;
@@ -77,7 +87,9 @@ export function shortlist(
 
   for (const event of events) {
     for (const market of event.markets) {
-      if (market.closed || market.liquidity < minLiq || !inBand(market, band)) continue;
+      const held = incumbents.has(market.id);
+      const wide = held ? { lo: band.lo - PICK_BUFFER, hi: band.hi + PICK_BUFFER } : band;
+      if (market.closed || market.liquidity < minLiq || !inBand(market, wide)) continue;
       candidates++;
       const fav = favourite(market);
       const r = rankMarket(event, market, now, windowDays);
@@ -122,14 +134,43 @@ export function shortlist(
   const picks: Pick[] = [];
   const perEvent = new Set<string>();
   const perList = new Map<string, number>();
-  for (const p of all) {
-    if (picks.length >= n) break;
-    if (p.tier === 'against') continue;
-    if (perEvent.has(p.event.id)) continue;
-    if ((perList.get(p.event.watchlist) ?? 0) >= MAX_PER_WATCHLIST) continue;
+  const take = (p: Pick) => {
+    if (picks.length >= n || p.tier === 'against' || picks.includes(p)) return;
+    if (perEvent.has(p.event.id)) return;
+    if ((perList.get(p.event.watchlist) ?? 0) >= MAX_PER_WATCHLIST) return;
     picks.push(p);
     perEvent.add(p.event.id);
     perList.set(p.event.watchlist, (perList.get(p.event.watchlist) ?? 0) + 1);
+  };
+  // A current pick keeps its seat while it still qualifies, unless a newcomer is in a higher tier.
+  for (const tier of ['backed', 'agrees', 'unread'] as const) {
+    for (const p of all) if (p.tier === tier && incumbents.has(p.market.id)) take(p);
+    for (const p of all) if (p.tier === tier) take(p);
   }
-  return { picks, all, candidates, against, band };
+  picks.sort((a, b) => TIER_RANK[b.tier] - TIER_RANK[a.tier] || b.score - a.score);
+
+  const kept = new Set(picks.map(p => p.market.id));
+  const dropped: { marketId: string; reason: string }[] = [];
+  for (const id of incumbents) {
+    if (kept.has(id)) continue;
+    dropped.push({ marketId: id, reason: dropReason(id, all, events, minLiq) });
+  }
+  return { picks, all, candidates, against, band, dropped };
+}
+
+function dropReason(id: string, all: Pick[], events: PwEvent[], minLiq: number): string {
+  const row = all.find(p => p.market.id === id);
+  if (row?.tier === 'against') {
+    return `PolyWatch now puts ${row.side} at ${Math.round((row.pwChance ?? 0) * 100)}%, below its ${Math.round(row.price * 100)}¢ price`;
+  }
+  if (row) return 'outranked: a market in a higher tier took its place';
+  for (const e of events)
+    for (const m of e.markets) {
+      if (m.id !== id) continue;
+      if (m.closed) return 'market closed';
+      if (m.liquidity < minLiq) return `liquidity fell below $${minLiq / 1000}K`;
+      const f = favourite(m);
+      return `favourite now ${f.label} at ${Math.round(f.price * 100)}¢, outside the band`;
+    }
+  return 'market closed or left the time window';
 }

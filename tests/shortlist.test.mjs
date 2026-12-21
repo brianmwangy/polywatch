@@ -60,3 +60,31 @@ test('band markets go to the analyst first', () => {
   const events = [ev('a', 'releases', [mkt('1', 0.5, { liquidity: 1e6, volume24hr: 1e6 }), mkt('2', 0.75, { liquidity: 10 })])];
   assert.deepEqual(marketsFor(events, 'releases', NOW, 30, 1).map(p => p.market.id), ['2']);
 });
+
+test('a current pick keeps its seat inside a 3c buffer and every drop says why', () => {
+  // Six unread favourites; without incumbents the top 5 by priority would be taken.
+  const events = ['a', 'b', 'c', 'd', 'e', 'f'].map((id, i) =>
+    ev(id, ['releases', 'spacex', 'musk', 'openai', 'jensen', 'best-model'][i], [mkt(String(i + 1), 0.7, { liquidity: 20000 + i * 10000 })]),
+  );
+  const fresh = shortlist(events, new Map(), NOW, 30);
+  assert.equal(fresh.picks.length, 5);
+  const left = events.map(e => e.markets[0].id).find(id => !fresh.picks.some(p => p.market.id === id));
+  // The left-out market was a pick before: it keeps its seat (same tier), one newcomer waits.
+  const sticky = shortlist(events, new Map(), NOW, 30, { incumbents: [left] });
+  assert.ok(sticky.picks.some(p => p.market.id === left));
+  assert.deepEqual(sticky.dropped, []);
+
+  // Drifts to 82c: outside 60-80, inside the buffer, so still a pick.
+  events[0].markets[0] = mkt('1', 0.82);
+  const drift = shortlist(events, new Map(), NOW, 30, { incumbents: ['1'] });
+  assert.ok(drift.picks.some(p => p.market.id === '1'));
+  // At 85c it leaves, with the reason.
+  events[0].markets[0] = mkt('1', 0.85);
+  const gone = shortlist(events, new Map(), NOW, 30, { incumbents: ['1'] });
+  assert.ok(!gone.picks.some(p => p.market.id === '1'));
+  assert.match(gone.dropped[0].reason, /favourite now Yes at 85/);
+  // PolyWatch turning against it is named too.
+  events[0].markets[0] = mkt('1', 0.7);
+  const against = shortlist(events, new Map([['1', est('1', 0.5)]]), NOW, 30, { incumbents: ['1'] });
+  assert.match(against.dropped[0].reason, /PolyWatch now puts Yes at 50%, below its 70/);
+});

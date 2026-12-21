@@ -51,7 +51,7 @@ export default function MarketsPage() {
 
   const events = useMemo(() => data?.events ?? [], [data]);
   const insights = useFeed<InsightsResponse>('/api/insights', 300_000);
-  const estimates = useMemo(() => new Map((insights.data?.run?.estimates ?? []).map(e => [e.marketId, e])), [insights.data]);
+  const estimates = useMemo(() => new Map((insights.data?.blended ?? insights.data?.run?.estimates ?? []).map(e => [e.marketId, e])), [insights.data]);
   const counts = useMemo(() => countByWatchlist(events), [events]);
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -110,6 +110,7 @@ export default function MarketsPage() {
           estimates={estimates}
           now={now}
           days={days}
+          ready={Boolean(insights.data) && data?.sourceOk !== false}
           stale={Boolean(insights.data?.run && now - Date.parse(insights.data.run.finishedAt) > STALE_AFTER_MS)}
           onOpen={(ev: PwEvent) => setOpenId(ev.id)}
         />

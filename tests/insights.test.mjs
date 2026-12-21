@@ -223,3 +223,35 @@ test('hosted mode reads published runs and has no scheduler', async () => {
     }
   }
 });
+
+test('blendEstimates averages the last 3 runs (newest weighted most) and flags disagreement', async () => {
+  const { blendEstimates, UNSTABLE_SPREAD } = await import('../src/lib/insights.ts');
+  const e = (id, p, confidence = 'medium') => ({ marketId: id, eventSlug: '', eventTitle: '', label: '', watchlist: 'releases', probability: p, confidence, rationale: `r${p}`, keyRisk: '', evidence: [], priceAtRun: 0.5, endDate: null });
+  const T = Date.parse('2026-12-20T17:00:00Z');
+  const run = (hAgo, ests) => ({ finishedAt: new Date(T - hAgo * 3_600_000).toISOString(), estimates: ests });
+  const out = blendEstimates(
+    [
+      run(24, [e('a', 0.5), e('b', 0.2)]),
+      run(0, [e('a', 0.8)]), // newest
+      run(12, [e('a', 0.7), e('b', 0.6)]),
+      run(48, [e('a', 0.0)]), // too old: ignored
+    ],
+    T,
+  );
+  const a = out.find(x => x.marketId === 'a');
+  assert.ok(Math.abs(a.probability - (0.8 * 3 + 0.7 * 2 + 0.5) / 6) < 1e-9);
+  assert.equal(a.runs, 3);
+  assert.equal(a.previous, 0.7);
+  assert.equal(a.rationale, 'r0.8'); // text from the newest run
+  assert.ok(a.spread > UNSTABLE_SPREAD - 1e-9 && a.spread < 0.31);
+  assert.equal(a.unstable, true);
+  assert.equal(a.confidence, 'low');
+  // A market missing from the newest run is still carried from the earlier ones.
+  const b = out.find(x => x.marketId === 'b');
+  assert.ok(Math.abs(b.probability - (0.6 * 2 + 0.2 * 1) / 3) < 1e-9);
+  assert.equal(b.unstable, true);
+  // Agreeing runs keep their confidence.
+  const calm = blendEstimates([run(0, [e('c', 0.7, 'high')]), run(12, [e('c', 0.66, 'high')])], T)[0];
+  assert.equal(calm.unstable, false);
+  assert.equal(calm.confidence, 'high');
+});

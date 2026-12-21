@@ -63,7 +63,7 @@ export default function RankingsPage() {
 
   const events = useMemo(() => data?.events ?? [], [data]);
   const insights = useFeed<InsightsResponse>('/api/insights', 300_000);
-  const estimates = useMemo(() => new Map((insights.data?.run?.estimates ?? []).map(e => [e.marketId, e])), [insights.data]);
+  const estimates = useMemo(() => new Map((insights.data?.blended ?? insights.data?.run?.estimates ?? []).map(e => [e.marketId, e])), [insights.data]);
   const rows = useMemo(
     () =>
       rankAll(

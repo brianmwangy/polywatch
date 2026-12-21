@@ -5,7 +5,7 @@
 
 import { DOMParser, type Element as XmlElement } from '@xmldom/xmldom';
 import type { NewsFlag, NewsItem } from './types.ts';
-import { leakGrade, LEAK } from './leaks.ts';
+import { leakGrade, LEAK, type LeakSource } from './leaks.ts';
 import { X_OFFICIAL, type Source } from './sources.ts';
 import type { WatchlistId } from './watchlists.ts';
 
@@ -27,11 +27,11 @@ export function classifyNews(title: string, sourceWatchlists: WatchlistId[]): Wa
   return [...out];
 }
 
-export function flagsFor(title: string, official: boolean, publisher?: string): NewsFlag[] {
+export function flagsFor(title: string, official: boolean, publisher?: string, leaks?: LeakSource): NewsFlag[] {
   const f: NewsFlag[] = [];
   if (official) f.push('official');
   if (RELEASE.test(title)) f.push('release');
-  const leak = official ? (LEAK.test(title) ? 'weak' : null) : leakGrade(title, publisher);
+  const leak = official ? (LEAK.test(title) ? 'weak' : null) : leakGrade(title, publisher, leaks);
   if (leak) f.push('leak');
   if (leak === 'strong') f.push('leak-strong');
   return f;
@@ -51,7 +51,7 @@ function item(src: Source, raw: Omit<NewsItem, 'source' | 'sourceId' | 'watchlis
     source: src.name,
     sourceId: src.id,
     watchlists: classifyNews(raw.title, src.watchlists),
-    flags: flagsFor(raw.title, Boolean(src.official), raw.publisher),
+    flags: flagsFor(raw.title, Boolean(src.official), raw.publisher, src.leaks),
   };
 }
 
@@ -125,6 +125,73 @@ interface HfModel {
   modelId?: string;
   createdAt?: string;
   lastModified?: string;
+}
+
+const ENTITIES: Record<string, string> = { lt: '<', gt: '>', quot: '"', amp: '&', nbsp: ' ', rlm: '', lrm: '', '#39': "'" };
+function decodeEntities(text: string): string {
+  return text.replace(/&(?:#(\d{1,7})|#x([0-9a-f]{1,6})|([a-z]+));/gi, (entity, dec, hex, name) => {
+    if (name) return ENTITIES[name] ?? entity;
+    const code = dec ? Number(dec) : parseInt(hex, 16);
+    return code <= 0x10ffff ? String.fromCodePoint(code) : entity;
+  });
+}
+
+/**
+ * A public Telegram channel's preview page (t.me/s/<channel>): one request, no
+ * key, newest posts. Parser borrowed from IRONSIGHT (src/lib/telegramText.ts).
+ * Returns [] for a page with no posts; throws when it is not a preview page.
+ */
+export function parseTelegram(html: string, src: Source): NewsItem[] {
+  const blocks = html.split('class="tgme_widget_message_wrap').slice(1);
+  if (blocks.length === 0 && !/tgme_channel_info|tgme_page/.test(html)) throw new Error('not a Telegram preview page (channel gone, private or previews off)');
+  const out: NewsItem[] = [];
+  for (const block of blocks) {
+    const id = /data-post="([^"/]+)\/(\d+)"/.exec(block);
+    const date = [...block.matchAll(/<time[^>]*datetime="([^"]+)"/g)].at(-1)?.[1];
+    const m = block.match(/<div class="tgme_widget_message_text js-message_text"[^>]*>(.*?)<\/div>/s);
+    if (!id || !m) continue;
+    const textOut = clean(decodeEntities(m[1].replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, '')));
+    if (!textOut) continue;
+    out.push(
+      item(src, {
+        id: `tg:${id[1]}/${id[2]}`,
+        title: textOut.slice(0, 280),
+        url: `https://t.me/${id[1]}/${id[2]}`,
+        publisher: `t.me/${id[1]}`,
+        publishedAt: iso(date),
+      }),
+    );
+  }
+  return out.reverse(); // the page lists oldest first
+}
+
+interface OpenRouterModels {
+  data?: { id: string; name?: string; created?: number; description?: string }[];
+}
+
+/**
+ * Models OpenRouter added in the last `days` days. A new listing is often the
+ * launch itself; an unnamed "stealth" / "cloaked" model is usually an
+ * unreleased one being tested in public.
+ */
+export function parseOpenRouter(json: unknown, src: Source, now: number, days = 7): NewsItem[] {
+  const r = json as OpenRouterModels;
+  if (!r || !Array.isArray(r.data)) throw new Error('unexpected OpenRouter response');
+  const since = now / 1000 - days * 86_400;
+  return r.data
+    .filter(m => typeof m.id === 'string' && (m.created ?? 0) >= since)
+    .sort((a, b) => (b.created ?? 0) - (a.created ?? 0))
+    .slice(0, 20)
+    .map(m => {
+      const stealth = /\b(cloaked|stealth)\b/i.test(m.description ?? '') || /\b(cloaked|stealth)\b/i.test(m.name ?? '');
+      return item(src, {
+        id: `or:${m.id}`,
+        title: `OpenRouter lists ${stealth ? 'stealth model ' : ''}${clean(m.name ?? m.id)} (${m.id})`,
+        url: `https://openrouter.ai/${m.id}`,
+        publisher: 'openrouter.ai',
+        publishedAt: iso((m.created ?? 0) * 1000),
+      });
+    });
 }
 
 export function parseHuggingFace(json: unknown, src: Source): NewsItem[] {
@@ -299,6 +366,10 @@ export async function fetchSource(src: Source, opts: FetchOpts = {}): Promise<Ne
           : `https://huggingface.co/api/models?author=${encodeURIComponent(src.target)}&sort=createdAt&direction=-1&limit=5`;
       return parseHuggingFace(await (await get(url)).json(), src);
     }
+    case 'telegram':
+      return parseTelegram(await (await get(`https://t.me/s/${encodeURIComponent(src.target)}`)).text(), src);
+    case 'openrouter':
+      return parseOpenRouter(await (await get('https://openrouter.ai/api/v1/models')).json(), src, now);
     case 'x': {
       if (!opts.xToken) throw new Error('X_BEARER_TOKEN not set');
       const url =

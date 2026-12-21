@@ -58,3 +58,12 @@ test('leak watch: any open release market alerts on a hard leak only, once per h
   assert.equal(a.length, 1);
   assert.deepEqual([a[0].severity, a[0].hint.direction, a[0].reasons], ['high', 'yes', ['leak']]);
 });
+
+test('leak watch covers every market (here SpaceX): a NOTAM is a hard leak and alerts unstarred', () => {
+  const ship = mkt('9', 'Starship Flight 12 launches by December 31?');
+  const ev = { id: 'e9', slug: 'e9', title: 'Starship Flight 12 launches by December 31?', description: '', resolutionSource: '', watchlist: 'spacex', markets: [{ ...ship, label: 'Starship Flight 12 launches by December 31?' }], closesAt: '' };
+  const targets = buildTargets([ev], { focus: [], positions: [], picks: [], leaks: leakWatchIds([ev]) });
+  const a = alertsFor(targets, [item('Starship Flight 12 NOTAM issued for December 28', 2, ['leak', 'leak-strong'])], NOW);
+  assert.equal(a.length, 1);
+  assert.deepEqual([a[0].hint.direction, a[0].hint.strong, a[0].reasons], ['yes', true, ['leak']]);
+});

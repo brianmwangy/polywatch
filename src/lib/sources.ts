@@ -7,10 +7,10 @@
 // - Reddit refuses anonymous reads from servers, and since November 2025 new
 //   API credentials need Reddit's approval; REDDIT_CLIENT_ID / _SECRET turn it on.
 
-import { leakerHandles } from './leaks.ts';
+import { leakerHandles, type LeakSource } from './leaks.ts';
 import type { WatchlistId } from './watchlists.ts';
 
-export type SourceKind = 'rss' | 'google-news' | 'hn' | 'reddit' | 'huggingface' | 'x';
+export type SourceKind = 'rss' | 'google-news' | 'hn' | 'reddit' | 'huggingface' | 'x' | 'telegram' | 'openrouter';
 
 export interface Source {
   id: string;
@@ -24,6 +24,8 @@ export interface Source {
   official?: boolean;
   /** Minutes an answer is reused before asking the source again. */
   ttlMin: number;
+  /** A leak channel: `tracker` (a leak tracker's own feed) or `code` (commits, model catalogues). See leaks.ts. */
+  leaks?: LeakSource;
 }
 
 /** Kinds that need keys; without them the source is "off", never counted as a failure. */
@@ -131,6 +133,19 @@ export const SOURCES: Source[] = [
   reddit('spacex', ['spacex']),
   reddit('nvidia', ['jensen']),
   reddit('teslamotors', ['musk']),
+
+  // Leak channels, all free and keyless (X is the optional paid one, above).
+  // A leak tracker's own site and Telegram channel (same team as @testingcatalog on X).
+  { id: 'testingcatalog', name: 'TestingCatalog', kind: 'rss', target: 'https://www.testingcatalog.com/rss/', watchlists: ['releases'], leaks: 'tracker', ttlMin: 15 },
+  { id: 'tg-testingcatalog', name: 'Telegram · TestingCatalog', kind: 'telegram', target: 'testingcatalog', watchlists: ['releases'], leaks: 'tracker', ttlMin: 15 },
+  // Model catalogue: new and "stealth" models show up here, sometimes before the launch post.
+  { id: 'openrouter', name: 'OpenRouter · new models', kind: 'openrouter', target: 'models', watchlists: ['releases'], leaks: 'code', ttlMin: 30 },
+  // SDK commits: model IDs land in the official SDKs, sometimes before the announcement.
+  { id: 'gh-openai-sdk', name: 'GitHub · openai-python commits', kind: 'rss', target: 'https://github.com/openai/openai-python/commits/main.atom', watchlists: ['releases', 'openai'], leaks: 'code', ttlMin: 30 },
+  { id: 'gh-anthropic-sdk', name: 'GitHub · anthropic-sdk-python commits', kind: 'rss', target: 'https://github.com/anthropics/anthropic-sdk-python/commits/main.atom', watchlists: ['releases'], leaks: 'code', ttlMin: 30 },
+  { id: 'gh-google-genai', name: 'GitHub · google-genai commits', kind: 'rss', target: 'https://github.com/googleapis/python-genai/commits/main.atom', watchlists: ['releases'], leaks: 'code', ttlMin: 30 },
+  // Press scoops and filings for every watchlist: leaks are not only about models.
+  gn('gn-scoops', 'Google News · scoops & filings', '(exclusive OR "people familiar" OR "internal memo" OR trademark OR "FAA license" OR NOTAM) (OpenAI OR Anthropic OR Gemini OR xAI OR SpaceX OR Starship OR Nvidia OR Musk)', []),
 
   // Hugging Face: what is trending (new open models climb fast), and each lab's newest repos.
   { id: 'hf-trending', name: 'Hugging Face · trending', kind: 'huggingface', target: '*', watchlists: ['releases'], ttlMin: 30 },

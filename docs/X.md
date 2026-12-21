@@ -1,5 +1,7 @@
 # X (Twitter) news in PolyWatch
 
+> **Optional, paid, off by default.** The owner decided (2026-12-21) not to spend on X for now. Leaks come from free channels (TestingCatalog site and Telegram, OpenRouter, SDK commits, Google News scoops and filings; see README). Everything below is ready for when X is worth adding: without a key nothing is called and nothing is billed.
+
 X is where model releases leak first (leak trackers, lab staff, the labs' own accounts). PolyWatch reads it as one more news source. It is optional: without a key, X shows as `off` on the News page and everything else works.
 
 ## What PolyWatch reads

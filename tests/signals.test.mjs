@@ -86,3 +86,12 @@ test('matchNews keeps only related headlines, best first, de-duplicated, with a 
   assert.equal(m.length, 2); // generic "Claude usage" news names only half the subject: too loose
   assert.deepEqual(tally(m), { yes: 1, no: 1, context: 0 });
 });
+
+test('a hard leak with no clear direction is a strong CONTEXT hint on any market', () => {
+  const ev = { id: 'n1', slug: 'n1', title: 'Nvidia largest company in the world on December 31?', description: '', resolutionSource: '', watchlist: 'jensen', markets: [], closesAt: '' };
+  const m = { id: 'n1m', question: ev.title, slug: '', label: ev.title, outcomes: [], yes: 0.7, endDate: null, volume: 0, volume24hr: 0, liquidity: 0, change24h: null, change7d: null, bestBid: null, bestAsk: null, closed: false };
+  const t = marketTerms(ev, m);
+  const h = hintFor('Exclusive: Nvidia weighs Rubin price cut, people familiar say', t, ['leak', 'leak-strong']);
+  assert.deepEqual([h.direction, h.strong], ['context', true]);
+  assert.equal(hintFor('Exclusive: Nvidia weighs Rubin price cut, people familiar say', t, ['leak']).strong, false);
+});

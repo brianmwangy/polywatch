@@ -45,7 +45,10 @@ override the defaults without a code change: `INSIGHTS_MODEL`
 (default `claude-haiku-5-5`), `INSIGHTS_EFFORT` (`medium`), `INSIGHTS_MAX_SEARCHES` (`1`).
 To change the times, edit the two `cron` lines (they are in UTC: Nairobi is UTC+3).
 
-## X on the hosted site
+## X on the hosted site (optional, paid, off)
+
+Not needed: the free leak channels work on Vercel with no setup. X is a paid
+add-on; without the `X_BEARER_TOKEN` secret the job below skips and costs nothing.
 
 X is read by its own GitHub Actions job, `.github/workflows/x-news.yml`, every
 hour at :41. It keeps what it already read in `published/x/feed.json` (committed

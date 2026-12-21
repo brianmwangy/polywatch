@@ -105,7 +105,7 @@ For each market you are given, estimate the probability that it resolves YES und
 
 How to work:
 - Start from the market price as a prior; move away from it only for a reason you can name and cite.
-- Treat leaks and rumours as weak evidence unless they come from sources with a track record or are corroborated.
+- Treat leaks and rumours as weak evidence unless they come from sources with a track record or are corroborated. Headlines flagged leak-strong are concrete (a model ID found in code, an SDK or a catalogue; a leaked document; a filing or notice; a top-outlet exclusive; a known leak tracker): weigh them well above plain rumours, since such leaks have often come hours or days before the event.
 - Prefer few, targeted searches. Do not search for markets where nothing could plausibly have changed.
 - Confidence: high = strong, recent, citable evidence; medium = reasonable inference; low = little information beyond the price.
 - Probabilities between 0.01 and 0.99. Keep rationale to at most three sentences. Evidence must be real URLs you saw.

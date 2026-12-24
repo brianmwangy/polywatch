@@ -77,7 +77,7 @@ Working list for PolyWatch. Check items off with a date; add follow-ups as they 
 - [ ] Optional: a Haiku-written narrative of the lessons (costs a little per run); the rule-based draft is free.
 
 ## Breaking (2026-12-24, 0.12.0)
-- [x] 2026-12-24 `/breaking`: biggest 24h movers across all topics closing within 30 days, momentum, week trend, news check (NEWS-DRIVEN / HARD LEAK / NO NEWS FOUND), PolyWatch estimate where read; analysts read big tech movers first.
+- [x] 2026-12-24 `/breaking`: biggest 24h movers (tech and culture only, owner's choice) closing within 30 days, momentum, week trend, news check (NEWS-DRIVEN / HARD LEAK / NO NEWS FOUND), PolyWatch estimate where read; analysts read big tech movers first.
 - [ ] Alert on a NO NEWS FOUND move of 10+ points in a starred / held / pick market (the price-jump watch above).
 - [ ] Optional: analyst reads for non-tech breakers (costs more per run; the owner's watchlists are tech / AI).
 - [ ] Check the noise rules on a few days of real lists (are any sports futures or daily markets still crowding it?).

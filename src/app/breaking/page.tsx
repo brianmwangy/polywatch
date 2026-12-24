@@ -164,7 +164,7 @@ export default function BreakingPage() {
   return (
     <main className="p-3 flex flex-col gap-3 max-w-[1400px] mx-auto">
       <section className="panel px-3 py-2 text-[13px] text-(--text-secondary)">
-        <b className="text-(--text-primary)">BREAKING</b>: the markets that moved most in the last 24 hours, across every Polymarket topic, closing within {days} days. Up/down, temperature and single-game
+        <b className="text-(--text-primary)">BREAKING</b>: the tech and culture markets that moved most in the last 24 hours, closing within {days} days. Up/down, temperature and single-game
         markets are left out (they swing by design), as are moves on under {usd(5000)} of volume. Each move is checked against the news: <b>NEWS-DRIVEN</b> has a matching headline from the last 36 hours,{' '}
         <b>NO NEWS FOUND</b> is a move nobody has reported yet (a leak, informed money, or a thin book). Headline arrows are a keyword read, not a forecast.
       </section>

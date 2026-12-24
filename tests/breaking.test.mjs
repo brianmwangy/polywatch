@@ -37,13 +37,15 @@ test('momentum labels', () => {
 
 test('builds one mover per event, filtered and ranked by the size of the move', () => {
   const raw = [
-    ev('1', 'Will X happen?', ['politics'], [gm('a', 0.6, { oneDayPriceChange: 0.15 }), gm('b', 0.3, { oneDayPriceChange: -0.25 })]),
+    ev('1', 'Will X happen?', ['movies'], [gm('a', 0.6, { oneDayPriceChange: 0.15 }), gm('b', 0.3, { oneDayPriceChange: -0.25 })]),
+    ev('7', 'Election winner?', ['politics'], [gm('h', 0.5, { oneDayPriceChange: 0.4 })]),
+    ev('8', 'Big game futures?', ['nba'], [gm('i', 0.5, { oneDayPriceChange: 0.4 })]),
     ev('2', 'Thin market?', ['ai'], [gm('c', 0.5, { volume24hr: 100 })]),
     ev('3', 'Tiny move?', ['ai'], [gm('d', 0.5, { oneDayPriceChange: 0.01 })]),
     ev('4', 'Far away?', ['ai'], [gm('e', 0.5, { endDate: new Date(NOW + 60 * DAY).toISOString() })]),
     ev('5', 'Bitcoin above 50k on Dec 25?', ['crypto', 'recurring'], [gm('f', 0.5, { endDate: new Date(NOW + DAY).toISOString() })]),
     ev('6', 'GPT rental price in December?', ['ai', 'recurring'], [gm('g', 0.2, { oneDayPriceChange: -0.3 })]),
-    ev('1', 'Will X happen?', ['politics'], [gm('a', 0.6)]), // duplicate event
+    ev('1', 'Will X happen?', ['movies'], [gm('a', 0.6)]), // duplicate event
   ];
   const items = buildBreaking(raw, { now: NOW, days: 30 });
   assert.deepEqual(items.map(i => i.market.id), ['g', 'b']);
@@ -51,8 +53,11 @@ test('builds one mover per event, filtered and ranked by the size of the move', 
   assert.equal(items[0].category, 'tech');
   assert.equal(items[1].movedInEvent, 2);
   assert.ok(Math.abs(items[1].priceBefore - 0.55) < 1e-9);
-  const pol = topOf(items, 'politics');
-  assert.equal(pol[0].rank, 1);
+  const cul = topOf(items, 'culture');
+  assert.equal(cul[0].rank, 1);
+  assert.equal(cul[0].category, 'culture');
+  // Other topics only when asked for.
+  assert.equal(buildBreaking(raw, { now: NOW, days: 30, categories: ['politics'] })[0].market.id, 'h');
   assert.equal(countByCategory(items).tech, 1);
 });
 

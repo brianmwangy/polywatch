@@ -1,5 +1,5 @@
-// Breaking: the markets that moved most in the last 24 hours, across every
-// Polymarket topic (not only the tech / AI watchlists), closing within the
+// Breaking: the markets that moved most in the last 24 hours in tech (all of
+// it, not only the watchlists) and culture (owner's choice), closing within the
 // window. Like polymarket.com/breaking, but limited to markets that close
 // within a month and with PolyWatch's reading of each move. Pure: the route
 // (api/breaking) fetches Gamma, tests/breaking.test.mjs checks the rules.
@@ -26,13 +26,11 @@ export const TOP_N = 25;
 
 export type BreakingCategory = 'politics' | 'world' | 'sports' | 'crypto' | 'finance' | 'tech' | 'culture' | 'other';
 
+/** The topics Breaking shows (owner, 2026-12-24: tech and culture only). Every event is still classified so a politics or sports event is never filed under them by mistake. */
+export const SHOWN: BreakingCategory[] = ['tech', 'culture'];
+
 export const CATEGORIES: { id: BreakingCategory | 'all'; label: string }[] = [
   { id: 'all', label: 'ALL' },
-  { id: 'politics', label: 'POLITICS' },
-  { id: 'world', label: 'WORLD' },
-  { id: 'sports', label: 'SPORTS' },
-  { id: 'crypto', label: 'CRYPTO' },
-  { id: 'finance', label: 'FINANCE' },
   { id: 'tech', label: 'TECH' },
   { id: 'culture', label: 'CULTURE' },
 ];
@@ -119,6 +117,8 @@ export interface BreakingOptions {
   days: number;
   minVolume?: number;
   minMove?: number;
+  /** Topics to keep (default SHOWN). */
+  categories?: BreakingCategory[];
 }
 
 /** Events (any topic) -> the biggest mover of each event that qualifies, ranked by the size of its 24h move. */
@@ -132,7 +132,8 @@ export function buildBreaking(raw: GammaEvent[], o: BreakingOptions): BreakingIt
     if (!e || seen.has(String(e.id))) continue;
     seen.add(String(e.id));
     const slugs = (e.tags ?? []).map(t => t.slug ?? '').filter(Boolean);
-    if (isNoise(slugs, e.title)) continue;
+    const category = categoryOf(slugs);
+    if (!(o.categories ?? SHOWN).includes(category) || isNoise(slugs, e.title)) continue;
     const recurring = isRecurring(slugs);
     const movers: { m: PwMarket; g: GammaMarket; d24: number }[] = [];
     for (const g of e.markets ?? []) {
@@ -158,7 +159,7 @@ export function buildBreaking(raw: GammaEvent[], o: BreakingOptions): BreakingIt
       eventSlug: e.slug,
       eventTitle: e.title,
       image: e.icon || e.image || null,
-      category: categoryOf(slugs),
+      category,
       watchlist: wl === 'other' ? null : wl,
       tags: (e.tags ?? []).map(t => t.label ?? '').filter(Boolean),
       market: m,

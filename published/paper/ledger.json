@@ -24,7 +24,7 @@
   }
  ],
  "startedAt": "2026-12-24T05:38:21.064Z",
- "cash": 854.21,
+ "cash": 911.43,
  "open": [
   {
    "id": "2026-12-23T21-56-18-404Z:7182935",
@@ -44,8 +44,8 @@
    "confidence": "medium",
    "rationale": "Sol-line coverage this week is about GPT-6.2 Sol and retirements, with no leak of a 6.3 Sol. A 6.3 Sol by Dec 31 is possible given the cadence (6.2 Sol on Nov 17), but there is no concrete signal.",
    "endDate": "2027-01-01T04:59:00Z",
-   "mark": 0.785,
-   "markedAt": "2026-12-24T12:22:54.711Z"
+   "mark": 0.855,
+   "markedAt": "2026-12-24T21:59:26.095Z"
   },
   {
    "id": "2026-12-23T21-56-18-404Z:6530777",
@@ -65,8 +65,8 @@
    "confidence": "medium",
    "rationale": "OpenAI's price jumped 26 points on the new GPT launches, and it leads the LiveBench coding market at 82%. I trim it slightly because Claude Opus 5.6 posted a strong 73% coding score, so Anthropic is a real contender.",
    "endDate": "2027-01-01T04:59:00Z",
-   "mark": 0.165,
-   "markedAt": "2026-12-24T12:22:54.711Z"
+   "mark": 0.155,
+   "markedAt": "2026-12-24T21:59:26.095Z"
   },
   {
    "id": "2026-12-24T12-21-55-447Z:7687825",
@@ -86,9 +86,53 @@
    "confidence": "medium",
    "rationale": "This is the complement of the Dec 31 GPT Sol 6.3+ release market, with no leak-strong evidence pointing to a launch before year-end. The 79% price on No is directionally consistent with that.",
    "endDate": "2027-01-01T04:59:00Z",
-   "mark": 0.79,
-   "markedAt": "2026-12-24T12:22:54.711Z"
+   "mark": 0.85,
+   "markedAt": "2026-12-24T21:59:26.095Z"
   },
+  {
+   "id": "2026-12-24T21-58-16-600Z:6999516",
+   "marketId": "6999516",
+   "eventSlug": "how-many-jensen-huang-affairs-will-be-reported-by-december-31",
+   "eventTitle": "How many Jensen Huang affairs will be reported by December 31?",
+   "label": "4",
+   "watchlist": "jensen",
+   "side": "no",
+   "shares": 192.5172,
+   "entry": 0.29,
+   "cost": 55.83,
+   "openedAt": "2026-12-24T21:59:26.095Z",
+   "runId": "2026-12-24T21-58-16-600Z",
+   "p": 0.45,
+   "edge": 0.16,
+   "confidence": "medium",
+   "rationale": "Fresh reports on Dec 24 (Mashable, Bloomberg) describe further affairs beyond the initial three, so the count may already be at four. The exact-4 bracket can still fail if the count rises to five or more by Dec 31.",
+   "endDate": "2027-01-01T04:59:00Z",
+   "mark": 0.285,
+   "markedAt": "2026-12-24T21:59:26.095Z"
+  },
+  {
+   "id": "2026-12-24T21-58-16-600Z:5176871",
+   "marketId": "5176871",
+   "eventSlug": "best-chinese-ai-company-end-of-december-2026",
+   "eventTitle": "Best Chinese AI Company end of December?",
+   "label": "Xiaomi",
+   "watchlist": "best-model",
+   "side": "no",
+   "shares": 172.7692,
+   "entry": 0.13,
+   "cost": 22.46,
+   "openedAt": "2026-12-24T21:59:26.095Z",
+   "runId": "2026-12-24T21-58-16-600Z",
+   "p": 0.2,
+   "edge": 0.07,
+   "confidence": "medium",
+   "rationale": "Xiaomi's price rose 17.5 points to 83%, which suggests a Xiaomi model now leads the Chinese models on the overall board. I trim a few points for the risk that a rival Chinese lab overtakes by the check.",
+   "endDate": "2027-01-01T04:59:00Z",
+   "mark": 0.125,
+   "markedAt": "2026-12-24T21:59:26.095Z"
+  }
+ ],
+ "closed": [
   {
    "id": "2026-12-24T12-21-55-447Z:7987148",
    "marketId": "7987148",
@@ -107,11 +151,14 @@
    "confidence": "medium",
    "rationale": "The bill passed both chambers on Dec 20-21, and Trump's 'We'll see' comment signals hesitation rather than a quick signing. Signature by Jan 8 would need prompt action, and the outcome also counts becoming law without signature as NO for signing.",
    "endDate": "2027-01-09T04:59:00Z",
-   "mark": 0.145,
-   "markedAt": "2026-12-24T12:22:54.711Z"
+   "mark": 0.86,
+   "markedAt": "2026-12-24T21:59:26.095Z",
+   "exit": 0.83,
+   "closedAt": "2026-12-24T21:59:26.095Z",
+   "reason": "thesis broke",
+   "pnl": 111.02
   }
  ],
- "closed": [],
  "equity": [
   {
    "at": "2026-12-24T05:38:21.064Z",
@@ -124,6 +171,12 @@
    "cash": 854.21,
    "value": 143.54,
    "equity": 997.75
+  },
+  {
+   "at": "2026-12-24T21:59:26.095Z",
+   "cash": 911.43,
+   "value": 203.44,
+   "equity": 1114.87
   }
  ],
  "runs": [
@@ -159,10 +212,35 @@
     "edge too small": 105
    },
    "unpriced": 0
+  },
+  {
+   "at": "2026-12-24T21:59:26.095Z",
+   "runId": "2026-12-24T21-58-16-600Z",
+   "opened": [
+    "2026-12-24T21-58-16-600Z:6999516",
+    "2026-12-24T21-58-16-600Z:5176871"
+   ],
+   "closed": [
+    {
+     "id": "2026-12-24T12-21-55-447Z:7987148",
+     "reason": "thesis broke",
+     "pnl": 111.02
+    }
+   ],
+   "skipped": {
+    "exited this run": 1,
+    "thin liquidity": 3,
+    "low confidence or unstable": 17,
+    "price out of range": 1,
+    "edge too small": 98,
+    "already held": 2
+   },
+   "unpriced": 0
   }
  ],
  "seenRuns": [
   "2026-12-23T21-56-18-404Z",
-  "2026-12-24T12-21-55-447Z"
+  "2026-12-24T12-21-55-447Z",
+  "2026-12-24T21-58-16-600Z"
  ]
 }

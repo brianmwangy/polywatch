@@ -24,7 +24,7 @@
   }
  ],
  "startedAt": "2026-12-24T05:38:21.064Z",
- "cash": 928.66,
+ "cash": 854.21,
  "open": [
   {
    "id": "2026-12-23T21-56-18-404Z:7182935",
@@ -44,8 +44,8 @@
    "confidence": "medium",
    "rationale": "Sol-line coverage this week is about GPT-6.2 Sol and retirements, with no leak of a 6.3 Sol. A 6.3 Sol by Dec 31 is possible given the cadence (6.2 Sol on Nov 17), but there is no concrete signal.",
    "endDate": "2027-01-01T04:59:00Z",
-   "mark": 0.765,
-   "markedAt": "2026-12-24T05:38:21.064Z"
+   "mark": 0.785,
+   "markedAt": "2026-12-24T12:22:54.711Z"
   },
   {
    "id": "2026-12-23T21-56-18-404Z:6530777",
@@ -65,8 +65,50 @@
    "confidence": "medium",
    "rationale": "OpenAI's price jumped 26 points on the new GPT launches, and it leads the LiveBench coding market at 82%. I trim it slightly because Claude Opus 5.6 posted a strong 73% coding score, so Anthropic is a real contender.",
    "endDate": "2027-01-01T04:59:00Z",
-   "mark": 0.17,
-   "markedAt": "2026-12-24T05:38:21.064Z"
+   "mark": 0.165,
+   "markedAt": "2026-12-24T12:22:54.711Z"
+  },
+  {
+   "id": "2026-12-24T12-21-55-447Z:7687825",
+   "marketId": "7687825",
+   "eventSlug": "next-gpt-sol-6pt3-released-on-20261208",
+   "eventTitle": "Next GPT Sol (6.3+) released on...?",
+   "label": "No release by December 31",
+   "watchlist": "releases",
+   "side": "yes",
+   "shares": 62.45,
+   "entry": 0.8,
+   "cost": 49.96,
+   "openedAt": "2026-12-24T12:22:54.711Z",
+   "runId": "2026-12-24T12-21-55-447Z",
+   "p": 0.9125,
+   "edge": 0.1125,
+   "confidence": "medium",
+   "rationale": "This is the complement of the Dec 31 GPT Sol 6.3+ release market, with no leak-strong evidence pointing to a launch before year-end. The 79% price on No is directionally consistent with that.",
+   "endDate": "2027-01-01T04:59:00Z",
+   "mark": 0.79,
+   "markedAt": "2026-12-24T12:22:54.711Z"
+  },
+  {
+   "id": "2026-12-24T12-21-55-447Z:7987148",
+   "marketId": "7987148",
+   "eventSlug": "when-will-trump-sign-the-chip-export-bill",
+   "eventTitle": "When will Trump sign the chip export bill?",
+   "label": "Not signed by January 8",
+   "watchlist": "jensen",
+   "side": "no",
+   "shares": 163.2667,
+   "entry": 0.15,
+   "cost": 24.49,
+   "openedAt": "2026-12-24T12:22:54.711Z",
+   "runId": "2026-12-24T12-21-55-447Z",
+   "p": 0.2333,
+   "edge": 0.0833,
+   "confidence": "medium",
+   "rationale": "The bill passed both chambers on Dec 20-21, and Trump's 'We'll see' comment signals hesitation rather than a quick signing. Signature by Jan 8 would need prompt action, and the outcome also counts becoming law without signature as NO for signing.",
+   "endDate": "2027-01-09T04:59:00Z",
+   "mark": 0.145,
+   "markedAt": "2026-12-24T12:22:54.711Z"
   }
  ],
  "closed": [],
@@ -76,6 +118,12 @@
    "cash": 928.66,
    "value": 69.83,
    "equity": 998.49
+  },
+  {
+   "at": "2026-12-24T12:22:54.711Z",
+   "cash": 854.21,
+   "value": 143.54,
+   "equity": 997.75
   }
  ],
  "runs": [
@@ -94,9 +142,27 @@
     "edge too small": 95
    },
    "unpriced": 0
+  },
+  {
+   "at": "2026-12-24T12:22:54.711Z",
+   "runId": "2026-12-24T12-21-55-447Z",
+   "opened": [
+    "2026-12-24T12-21-55-447Z:7687825",
+    "2026-12-24T12-21-55-447Z:7987148"
+   ],
+   "closed": [],
+   "skipped": {
+    "low confidence or unstable": 16,
+    "already held": 1,
+    "thin liquidity": 2,
+    "price out of range": 1,
+    "edge too small": 105
+   },
+   "unpriced": 0
   }
  ],
  "seenRuns": [
-  "2026-12-23T21-56-18-404Z"
+  "2026-12-23T21-56-18-404Z",
+  "2026-12-24T12-21-55-447Z"
  ]
 }

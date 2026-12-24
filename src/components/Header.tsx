@@ -8,6 +8,7 @@ import Logo from './Logo';
 
 const NAV = [
   { href: '/', label: 'MARKETS' },
+  { href: '/breaking', label: 'BREAKING' },
   { href: '/insights', label: 'INSIGHTS' },
   { href: '/rankings', label: 'RANKINGS' },
   { href: '/track', label: 'TRACK' },

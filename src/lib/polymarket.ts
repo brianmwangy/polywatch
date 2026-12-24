@@ -26,6 +26,7 @@ export interface GammaMarket {
   volumeNum?: number;
   volume24hr?: number;
   liquidityNum?: number;
+  oneHourPriceChange?: number;
   oneDayPriceChange?: number;
   oneWeekPriceChange?: number;
   bestBid?: number;
@@ -48,7 +49,7 @@ export interface GammaEvent {
   volume24hr?: number;
   liquidity?: number;
   negRisk?: boolean;
-  tags?: { id: string; label?: string }[];
+  tags?: { id: string; label?: string; slug?: string }[];
   markets?: GammaMarket[];
 }
 

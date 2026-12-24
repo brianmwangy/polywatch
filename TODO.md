@@ -68,3 +68,10 @@ Working list for PolyWatch. Check items off with a date; add follow-ups as they 
 - [x] Vercel-ready (0.8.0): hosted mode, Actions job publishing runs to `published/insights/`, docs/DEPLOY.md. Owner: merge PR 1, add the secret, import on Vercel.
 - [ ] Prune old published runs if the repo grows too much (track record needs them).
 - [ ] Portfolio value over time (needs saved snapshots).
+
+## Paper trade + scheduling (2026-12-24, 0.11.0)
+- [x] 2026-12-24 One-month paper trade (to 2027-01-24): rules-based $1,000 bankroll on blended estimates, `/paper` page, lessons draft after every run. First step published with this PR (2 positions).
+- [x] 2026-12-24 Vercel Cron dispatches the insights workflow on time; GitHub's late schedule is a fallback that skips itself. Owner: add `GH_DISPATCH_TOKEN` and `CRON_SECRET` on Vercel (docs/DEPLOY.md).
+- [ ] Weekly: read `published/paper/LESSONS.md`, decide which refinements to adopt; log each rule change in `rulesLog`.
+- [ ] 2027-01-24: final report (return, Brier vs market, what to change before real use of the advice).
+- [ ] Optional: a Haiku-written narrative of the lessons (costs a little per run); the rule-based draft is free.

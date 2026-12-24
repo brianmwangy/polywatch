@@ -39,6 +39,7 @@ const nextConfig: NextConfig = {
     "/api/track": ["./published/insights/**/*"],
     "/api/alerts": ["./published/insights/**/*", "./published/x/**/*"],
     "/api/news": ["./published/x/**/*"],
+    "/api/paper": ["./published/paper/**/*"],
   },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];

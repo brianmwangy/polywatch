@@ -31,6 +31,8 @@ Advisory dashboard for Polymarket tech/AI markets closing within a month (watchl
 - Top picks (`src/lib/shortlist.ts`, pure; `TopPicks` on the Markets page): favourites in `PICK_BAND` (60-80¢, owner's choice) with liquidity >= $5K; tiers backed / agrees / unread from the latest estimates; a market where PolyWatch is below the price is tier `against`: listed in the band table, never a pick; one per event, two per watchlist. `marketsFor` sends band markets to analysts first. Stability (0.9.0, owner asked for consistent picks): `incumbents` (last shown picks, `usePickMemory` in `hooks.ts`, key `polywatch-picks-v1` per band:window) keep their seat within their tier and get a `PICK_BUFFER` (3¢) band margin; every dropped incumbent gets a reason in `dropped`, shown as LAST CHANGE. The memory is only written when markets and insights have both loaded and the markets feed is not partial.
 - Blended estimates (`blendEstimates` in `insights.ts`, `blendedEstimates` in `insightsRun.ts`, `InsightsResponse.blended`): the last `BLEND_RUNS` (3) runs within 36h, weights 3:2:1 by run position; spread > 0.2 = `unstable`, confidence low. Every consumer (Insights, Top picks, Rankings, focus, alerts) uses `blended`, never a single run's numbers; the track record still scores each run's own calls.
 - Hosting (Vercel, `docs/DEPLOY.md`): `hosted()` (env `VERCEL` or `INSIGHTS_HOSTED=1`) turns off the in-app scheduler and RUN NOW and reads runs from `published/insights/` (committed by `.github/workflows/insights.yml`, Haiku twice daily; traced into the API routes in `next.config.ts`). Never write files on the hosted path. Vercel never calls X; X reaches it through the published X feed (below).
+- Paper trade (`src/lib/paper.ts`, pure; `scripts/paper.ts` = `npm run paper`, run by `insights.yml` after the analysts; route `api/paper`; page `/paper`): owner's one-month trial 2026-12-24 to 2027-01-24, $1,000 virtual, trades on `blended` estimates only. Rules in `PAPER`, fixed for the trial: a change needs the owner's yes and a `rulesLog` entry. Each run id trades once (`seenRuns`); unpriced positions stay out of value, never zero. `lessons()` rewrites `published/paper/LESSONS.md` every run; its refinements are drafts, never applied automatically. Paper money only.
+- Scheduling: Vercel Cron (`vercel.json`) hits `api/cron/insights` (Bearer `CRON_SECRET`), which dispatches `insights.yml` with `GH_DISPATCH_TOKEN` (fine-grained, Actions read/write, this repo only), both Vercel env vars. GitHub's own cron is the fallback and skips itself if a run finished <6h ago.
 - Rankings (`src/lib/rank.ts`) use Polymarket's numbers only and must say they are not a forecast; PolyWatch's own probability/edge is a separate, later ranking.
 
 ## Commands
@@ -38,6 +40,7 @@ Advisory dashboard for Polymarket tech/AI markets closing within a month (watchl
 npm run dev | build | start
 npm test          # node --test tests/*.test.mjs
 npm run lint
+npm run paper     # one paper-trade step into published/paper/ (after an analyst run)
 npm run xnews     # one X read into published/x/feed.json (needs X_BEARER_TOKEN)
 npm run insights  # one analyst run (needs Ollama running with OLLAMA_MODEL pulled; or INSIGHTS_PROVIDER=anthropic + `ant auth login` / ANTHROPIC_API_KEY)
 npm run typecheck # tsc 7 (@typescript/native); `typescript` is aliased to @typescript/typescript6 for typescript-eslint and next build
@@ -45,16 +48,18 @@ npm run typecheck # tsc 7 (@typescript/native); `typescript` is aliased to @type
 
 ## Structure
 ```
-src/app/            pages (/ markets, /insights, /rankings, /track, /news, /portfolio) and api/ (markets, prices, history, news, insights, track, alerts)
+src/app/            pages (/ markets, /insights, /rankings, /track, /paper, /news, /portfolio) and api/ (markets, prices, history, news, insights, track, alerts, paper, cron/insights)
 docs/X.md           X news: accounts, costs, setup
 docs/DEPLOY.md      Vercel + GitHub Actions setup
 published/insights/ analyst runs published by Actions for the hosted site (committed)
 published/x/         X feed published hourly by Actions (committed)
-.github/workflows/  ci.yml, insights.yml (twice-daily hosted run), x-news.yml (hourly X read)
+published/paper/    paper-trade ledger + LESSONS.md, stepped after each analyst run (committed)
+.github/workflows/  ci.yml, insights.yml (twice-daily hosted run + paper step; started by Vercel Cron), x-news.yml (hourly X read)
+vercel.json         Vercel Cron for api/cron/insights
 src/components/     Header, AlertBell, Logo, StarButton, LogForm, AddPosition, PriceTrend, FocusPanel, TopPicks, MarketNews, EventCard, EventDrawer, EstimateBadge, NewsList, ModeToggle
-src/lib/            polymarket.ts (Gamma client + pure helpers), watchlists.ts, rank.ts, insights.ts, insightsRun.ts, shortlist.ts, signals.ts, leaks.ts, xFeed.ts, alerts.ts, track.ts, history.ts, sources.ts, news.ts, newsCache.ts, query.ts, portfolio.ts, types.ts, hooks.ts, format.ts
+src/lib/            paper.ts, polymarket.ts (Gamma client + pure helpers), watchlists.ts, rank.ts, insights.ts, insightsRun.ts, shortlist.ts, signals.ts, leaks.ts, xFeed.ts, alerts.ts, track.ts, history.ts, sources.ts, news.ts, newsCache.ts, query.ts, portfolio.ts, types.ts, hooks.ts, format.ts
 tests/              node:test suites
-scripts/insights.ts `npm run insights`; scripts/xnews.ts `npm run xnews`
+scripts/insights.ts `npm run insights`; scripts/xnews.ts `npm run xnews`; scripts/paper.ts `npm run paper`
 data/               run output (git-ignored)
 ```
 

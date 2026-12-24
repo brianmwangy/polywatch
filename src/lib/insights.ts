@@ -5,6 +5,7 @@
 import type { Confidence, Estimate, NewsItem, PwEvent, PwMarket } from './types.ts';
 import { inBand, rankMarket } from './rank.ts';
 import { matchNews } from './signals.ts';
+import { MIN_VOLUME_24H } from './breaking.ts';
 import { watchlist as watchlistDef, type WatchlistId } from './watchlists.ts';
 
 /** Markets per analyst, highest priority first: keeps each read focused and its cost bounded. */
@@ -55,13 +56,17 @@ export function derive(probability: number, yesPrice: number, confidence: Confid
 /**
  * Markets an analyst gets: its watchlist's, capped. Markets whose favourite is
  * in the Top-picks band (PICK_BAND, 60-80¢) come first so they always get a
- * read; the rest follow by priority.
+ * read, then markets on the Breaking list (moved BREAKING_READ_MOVE+ in 24h
+ * on real volume: something happened), then the rest by priority.
  */
+export const BREAKING_READ_MOVE = 0.1;
+const breakingMove = (m: PwMarket) => Math.abs(m.change24h ?? 0) >= BREAKING_READ_MOVE && m.volume24hr >= MIN_VOLUME_24H;
+
 export function marketsFor(events: PwEvent[], wl: WatchlistId, now: number, days: number, cap = MAX_MARKETS_PER_ANALYST) {
   return events
     .filter(e => e.watchlist === wl)
-    .flatMap(e => e.markets.map(m => ({ event: e, market: m, priority: rankMarket(e, m, now, days).priority, band: inBand(m) })))
-    .sort((a, b) => Number(b.band) - Number(a.band) || b.priority - a.priority)
+    .flatMap(e => e.markets.map(m => ({ event: e, market: m, priority: rankMarket(e, m, now, days).priority, band: inBand(m), moved: breakingMove(m) })))
+    .sort((a, b) => Number(b.band) - Number(a.band) || Number(b.moved) - Number(a.moved) || b.priority - a.priority)
     .slice(0, cap)
     .map(({ event, market, priority }) => ({ event, market, priority }));
 }

@@ -1,0 +1,102 @@
+{
+ "rules": {
+  "start": "2026-12-24T00:00:00Z",
+  "end": "2027-01-24T00:00:00Z",
+  "bankroll": 1000,
+  "minEdge": 0.06,
+  "minPrice": 0.05,
+  "maxPrice": 0.95,
+  "minLiquidity": 5000,
+  "kellyFraction": 0.25,
+  "maxStakePct": 0.05,
+  "minStake": 5,
+  "maxExposurePct": 0.6,
+  "maxPerEvent": 2,
+  "exitEdge": 0.03,
+  "takeProfit": 0.97,
+  "slippage": 0.01,
+  "maxDays": 31
+ },
+ "rulesLog": [
+  {
+   "at": "2026-12-24T05:38:21.064Z",
+   "change": "v1 rules set before the first trade"
+  }
+ ],
+ "startedAt": "2026-12-24T05:38:21.064Z",
+ "cash": 928.66,
+ "open": [
+  {
+   "id": "2026-12-23T21-56-18-404Z:7182935",
+   "marketId": "7182935",
+   "eventSlug": "next-gpt-sol-6pt3-released-byptptpt",
+   "eventTitle": "Next GPT Sol (6.3+) released by...?",
+   "label": "December 31",
+   "watchlist": "releases",
+   "side": "no",
+   "shares": 64.9351,
+   "entry": 0.77,
+   "cost": 50,
+   "openedAt": "2026-12-24T05:38:21.064Z",
+   "runId": "2026-12-23T21-56-18-404Z",
+   "p": 0.9,
+   "edge": 0.13,
+   "confidence": "medium",
+   "rationale": "Sol-line coverage this week is about GPT-6.2 Sol and retirements, with no leak of a 6.3 Sol. A 6.3 Sol by Dec 31 is possible given the cadence (6.2 Sol on Nov 17), but there is no concrete signal.",
+   "endDate": "2027-01-01T04:59:00Z",
+   "mark": 0.765,
+   "markedAt": "2026-12-24T05:38:21.064Z"
+  },
+  {
+   "id": "2026-12-23T21-56-18-404Z:6530777",
+   "marketId": "6530777",
+   "eventSlug": "which-company-has-the-best-ai-model-on-livebench-coding-end-of-december-2026",
+   "eventTitle": "Which company has the best AI model on LiveBench (Coding) end of December?",
+   "label": "OpenAI",
+   "watchlist": "best-model",
+   "side": "no",
+   "shares": 118.5556,
+   "entry": 0.18,
+   "cost": 21.34,
+   "openedAt": "2026-12-24T05:38:21.064Z",
+   "runId": "2026-12-23T21-56-18-404Z",
+   "p": 0.25,
+   "edge": 0.07,
+   "confidence": "medium",
+   "rationale": "OpenAI's price jumped 26 points on the new GPT launches, and it leads the LiveBench coding market at 82%. I trim it slightly because Claude Opus 5.6 posted a strong 73% coding score, so Anthropic is a real contender.",
+   "endDate": "2027-01-01T04:59:00Z",
+   "mark": 0.17,
+   "markedAt": "2026-12-24T05:38:21.064Z"
+  }
+ ],
+ "closed": [],
+ "equity": [
+  {
+   "at": "2026-12-24T05:38:21.064Z",
+   "cash": 928.66,
+   "value": 69.83,
+   "equity": 998.49
+  }
+ ],
+ "runs": [
+  {
+   "at": "2026-12-24T05:38:21.064Z",
+   "runId": "2026-12-23T21-56-18-404Z",
+   "opened": [
+    "2026-12-23T21-56-18-404Z:7182935",
+    "2026-12-23T21-56-18-404Z:6530777"
+   ],
+   "closed": [],
+   "skipped": {
+    "low confidence or unstable": 20,
+    "closed": 2,
+    "price out of range": 2,
+    "edge too small": 95
+   },
+   "unpriced": 0
+  }
+ ],
+ "seenRuns": [
+  "2026-12-23T21-56-18-404Z"
+ ]
+}

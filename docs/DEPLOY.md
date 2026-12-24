@@ -28,6 +28,37 @@ The hosted site is the same app. Two things differ from running it on your PC:
    defaults (Next.js) → Deploy. No environment variables are needed.
 6. Open the `.vercel.app` link. Insights should show the run from step 4.
 
+## On-time runs (Vercel Cron)
+
+GitHub starts scheduled runs late, often by 4-7 hours. Vercel Cron calls
+`/api/cron/insights` at 05:00 and 17:00 UTC (about 08:00 and 20:00 Nairobi;
+Hobby crons fire within that hour), and that route asks GitHub to run the
+workflow. Two one-time steps:
+
+1. **GitHub token**: github.com → Settings → Developer settings → Personal access
+   tokens → Fine-grained tokens → Generate new token. Name it `polywatch-cron`,
+   Repository access → Only select repositories → `polywatch`, Permissions →
+   Repository → **Actions: Read and write** (nothing else), expiry up to a year.
+   Copy the token.
+2. **Vercel**: project polywatch → Settings → Environment Variables, for
+   Production: `GH_DISPATCH_TOKEN` = that token, and `CRON_SECRET` = any long
+   random string (Vercel sends it with each cron call, so nobody else can trigger
+   runs). Then Deployments → the latest → Redeploy, so the new values load.
+
+Check: Vercel → project → Settings → Cron Jobs lists `/api/cron/insights`; after
+the next 05:00 or 17:00 UTC the Actions tab shows a run started by
+`workflow_dispatch`. Without these two values the route answers 503 and only
+GitHub's schedule runs (it skips itself when a run finished in the last 6 hours,
+so the two never pay twice).
+
+## Paper trade
+
+The insights workflow runs `npm run paper` after the analysts: it steps
+`published/paper/ledger.json` (marks, settlements, exits, new entries) and
+rewrites `published/paper/LESSONS.md`, committed with the run. A paper-trade
+error never blocks the analyst run (`continue-on-error`). To run it locally:
+`INSIGHTS_DIR=published/insights PAPER_DIR=/tmp/paper npm run paper`.
+
 ## Costs
 
 | Item | Cost |

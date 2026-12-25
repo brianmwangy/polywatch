@@ -24,7 +24,7 @@
   }
  ],
  "startedAt": "2026-12-24T05:38:21.064Z",
- "cash": 812.46,
+ "cash": 755.4,
  "open": [
   {
    "id": "2026-12-23T21-56-18-404Z:7182935",
@@ -44,8 +44,8 @@
    "confidence": "medium",
    "rationale": "Sol-line coverage this week is about GPT-6.2 Sol and retirements, with no leak of a 6.3 Sol. A 6.3 Sol by Dec 31 is possible given the cadence (6.2 Sol on Nov 17), but there is no concrete signal.",
    "endDate": "2027-01-01T04:59:00Z",
-   "mark": 0.865,
-   "markedAt": "2026-12-25T12:09:05.384Z"
+   "mark": 0.9,
+   "markedAt": "2026-12-25T21:58:12.181Z"
   },
   {
    "id": "2026-12-23T21-56-18-404Z:6530777",
@@ -65,29 +65,8 @@
    "confidence": "medium",
    "rationale": "OpenAI's price jumped 26 points on the new GPT launches, and it leads the LiveBench coding market at 82%. I trim it slightly because Claude Opus 5.6 posted a strong 73% coding score, so Anthropic is a real contender.",
    "endDate": "2027-01-01T04:59:00Z",
-   "mark": 0.19,
-   "markedAt": "2026-12-25T12:09:05.384Z"
-  },
-  {
-   "id": "2026-12-24T12-21-55-447Z:7687825",
-   "marketId": "7687825",
-   "eventSlug": "next-gpt-sol-6pt3-released-on-20261208",
-   "eventTitle": "Next GPT Sol (6.3+) released on...?",
-   "label": "No release by December 31",
-   "watchlist": "releases",
-   "side": "yes",
-   "shares": 62.45,
-   "entry": 0.8,
-   "cost": 49.96,
-   "openedAt": "2026-12-24T12:22:54.711Z",
-   "runId": "2026-12-24T12-21-55-447Z",
-   "p": 0.9125,
-   "edge": 0.1125,
-   "confidence": "medium",
-   "rationale": "This is the complement of the Dec 31 GPT Sol 6.3+ release market, with no leak-strong evidence pointing to a launch before year-end. The 79% price on No is directionally consistent with that.",
-   "endDate": "2027-01-01T04:59:00Z",
-   "mark": 0.875,
-   "markedAt": "2026-12-25T12:09:05.384Z"
+   "mark": 0.175,
+   "markedAt": "2026-12-25T21:58:12.181Z"
   },
   {
    "id": "2026-12-24T21-58-16-600Z:6999516",
@@ -107,8 +86,8 @@
    "confidence": "medium",
    "rationale": "Fresh reports on Dec 24 (Mashable, Bloomberg) describe further affairs beyond the initial three, so the count may already be at four. The exact-4 bracket can still fail if the count rises to five or more by Dec 31.",
    "endDate": "2027-01-01T04:59:00Z",
-   "mark": 0.29,
-   "markedAt": "2026-12-25T12:09:05.384Z"
+   "mark": 0.31,
+   "markedAt": "2026-12-25T21:58:12.181Z"
   },
   {
    "id": "2026-12-24T21-58-16-600Z:5176871",
@@ -128,8 +107,8 @@
    "confidence": "medium",
    "rationale": "Xiaomi's price rose 17.5 points to 83%, which suggests a Xiaomi model now leads the Chinese models on the overall board. I trim a few points for the risk that a rival Chinese lab overtakes by the check.",
    "endDate": "2027-01-01T04:59:00Z",
-   "mark": 0.08,
-   "markedAt": "2026-12-25T12:09:05.384Z"
+   "mark": 0.095,
+   "markedAt": "2026-12-25T21:58:12.181Z"
   },
   {
    "id": "2026-12-25T12-07-51-851Z:7504242",
@@ -149,8 +128,8 @@
    "confidence": "medium",
    "rationale": "Musk says Grok 4.8 (1.8T looped model) gets a beta shortly after Christmas, which points to a late-December public beta. Musk timelines often slip, and the rules require open or public access rather than a closed test, so I stay below the 26.5% to 35% range only slightly.",
    "endDate": "2027-01-01T04:59:00Z",
-   "mark": 0.265,
-   "markedAt": "2026-12-25T12:09:05.384Z"
+   "mark": 0.31,
+   "markedAt": "2026-12-25T21:58:12.181Z"
   },
   {
    "id": "2026-12-25T12-07-51-851Z:7394331",
@@ -170,8 +149,50 @@
    "confidence": "medium",
    "rationale": "The matched headlines report GLM-5.4 weights and availability on Dec 23-24, which is the already-released model the rules exclude. A GLM 5.5+ public launch within about a week of 5.4 is unlikely, and no model-ID leak for 5.5 appears in the headlines, so I move well below the 28% price.",
    "endDate": "2027-01-01T04:59:00Z",
-   "mark": 0.805,
-   "markedAt": "2026-12-25T12:09:05.384Z"
+   "mark": 0.815,
+   "markedAt": "2026-12-25T21:58:12.181Z"
+  },
+  {
+   "id": "2026-12-25T21-57-03-095Z:1370609",
+   "marketId": "1370609",
+   "eventSlug": "which-companys-ai-will-first-hit-1550-on-chatbot-arena-in-2026",
+   "eventTitle": "Which company's AI will first hit 1550 on Chatbot Arena in 2026?",
+   "label": "OpenAI",
+   "watchlist": "best-model",
+   "side": "yes",
+   "shares": 327.4419,
+   "entry": 0.172,
+   "cost": 56.32,
+   "openedAt": "2026-12-25T21:58:12.181Z",
+   "runId": "2026-12-25T21-57-03-095Z",
+   "p": 0.55,
+   "edge": 0.378,
+   "confidence": "medium",
+   "rationale": "OpenAI's GPT-6.3 Astra appears to be the first model at about 1550 on the Text board (reported Dec 15 to 21), so OpenAI is the likely first-to-1550 company. The low crowd price (21.8%) implies the official figure may not have cleared 1550, so I shade toward it rather than the aggregators.",
+   "endDate": "2027-01-01T04:59:00Z",
+   "mark": 0.161,
+   "markedAt": "2026-12-25T21:58:12.181Z"
+  },
+  {
+   "id": "2026-12-25T21-57-03-095Z:7987141",
+   "marketId": "7987141",
+   "eventSlug": "when-will-trump-sign-the-chip-export-bill",
+   "eventTitle": "When will Trump sign the chip export bill?",
+   "label": "December 29-31",
+   "watchlist": "jensen",
+   "side": "no",
+   "shares": 89.3968,
+   "entry": 0.63,
+   "cost": 56.32,
+   "openedAt": "2026-12-25T21:58:12.181Z",
+   "runId": "2026-12-25T21-57-03-095Z",
+   "p": 0.73,
+   "edge": 0.1,
+   "confidence": "medium",
+   "rationale": "Signing in the Dec 29-31 window requires the bill to slip past the Dec 25-28 window, which the 38.5% price looks too high for. I put it lower than market, given signature could fall in any of several windows.",
+   "endDate": "2027-01-09T04:59:00Z",
+   "mark": 0.615,
+   "markedAt": "2026-12-25T21:58:12.181Z"
   }
  ],
  "closed": [
@@ -199,6 +220,31 @@
    "closedAt": "2026-12-24T21:59:26.095Z",
    "reason": "thesis broke",
    "pnl": 111.02
+  },
+  {
+   "id": "2026-12-24T12-21-55-447Z:7687825",
+   "marketId": "7687825",
+   "eventSlug": "next-gpt-sol-6pt3-released-on-20261208",
+   "eventTitle": "Next GPT Sol (6.3+) released on...?",
+   "label": "No release by December 31",
+   "watchlist": "releases",
+   "side": "yes",
+   "shares": 62.45,
+   "entry": 0.8,
+   "cost": 49.96,
+   "openedAt": "2026-12-24T12:22:54.711Z",
+   "runId": "2026-12-24T12-21-55-447Z",
+   "p": 0.9125,
+   "edge": 0.1125,
+   "confidence": "medium",
+   "rationale": "This is the complement of the Dec 31 GPT Sol 6.3+ release market, with no leak-strong evidence pointing to a launch before year-end. The 79% price on No is directionally consistent with that.",
+   "endDate": "2027-01-01T04:59:00Z",
+   "mark": 0.905,
+   "markedAt": "2026-12-25T21:58:12.181Z",
+   "exit": 0.89,
+   "closedAt": "2026-12-25T21:58:12.181Z",
+   "reason": "thesis broke",
+   "pnl": 5.62
   }
  ],
  "equity": [
@@ -225,6 +271,12 @@
    "cash": 812.46,
    "value": 298.21,
    "equity": 1110.67
+  },
+  {
+   "at": "2026-12-25T21:58:12.181Z",
+   "cash": 755.4,
+   "value": 366.06,
+   "equity": 1121.46
   }
  ],
  "runs": [
@@ -302,12 +354,37 @@
     "edge too small": 99
    },
    "unpriced": 0
+  },
+  {
+   "at": "2026-12-25T21:58:12.181Z",
+   "runId": "2026-12-25T21-57-03-095Z",
+   "opened": [
+    "2026-12-25T21-57-03-095Z:1370609",
+    "2026-12-25T21-57-03-095Z:7987141"
+   ],
+   "closed": [
+    {
+     "id": "2026-12-24T12-21-55-447Z:7687825",
+     "reason": "thesis broke",
+     "pnl": 5.62
+    }
+   ],
+   "skipped": {
+    "exited this run": 1,
+    "closed": 2,
+    "low confidence or unstable": 9,
+    "already held": 5,
+    "thin liquidity": 1,
+    "edge too small": 104
+   },
+   "unpriced": 0
   }
  ],
  "seenRuns": [
   "2026-12-23T21-56-18-404Z",
   "2026-12-24T12-21-55-447Z",
   "2026-12-24T21-58-16-600Z",
-  "2026-12-25T12-07-51-851Z"
+  "2026-12-25T12-07-51-851Z",
+  "2026-12-25T21-57-03-095Z"
  ]
 }

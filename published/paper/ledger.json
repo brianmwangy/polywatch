@@ -24,7 +24,7 @@
   }
  ],
  "startedAt": "2026-12-24T05:38:21.064Z",
- "cash": 911.43,
+ "cash": 812.46,
  "open": [
   {
    "id": "2026-12-23T21-56-18-404Z:7182935",
@@ -44,8 +44,8 @@
    "confidence": "medium",
    "rationale": "Sol-line coverage this week is about GPT-6.2 Sol and retirements, with no leak of a 6.3 Sol. A 6.3 Sol by Dec 31 is possible given the cadence (6.2 Sol on Nov 17), but there is no concrete signal.",
    "endDate": "2027-01-01T04:59:00Z",
-   "mark": 0.855,
-   "markedAt": "2026-12-24T21:59:26.095Z"
+   "mark": 0.865,
+   "markedAt": "2026-12-25T12:09:05.384Z"
   },
   {
    "id": "2026-12-23T21-56-18-404Z:6530777",
@@ -65,8 +65,8 @@
    "confidence": "medium",
    "rationale": "OpenAI's price jumped 26 points on the new GPT launches, and it leads the LiveBench coding market at 82%. I trim it slightly because Claude Opus 5.6 posted a strong 73% coding score, so Anthropic is a real contender.",
    "endDate": "2027-01-01T04:59:00Z",
-   "mark": 0.155,
-   "markedAt": "2026-12-24T21:59:26.095Z"
+   "mark": 0.19,
+   "markedAt": "2026-12-25T12:09:05.384Z"
   },
   {
    "id": "2026-12-24T12-21-55-447Z:7687825",
@@ -86,8 +86,8 @@
    "confidence": "medium",
    "rationale": "This is the complement of the Dec 31 GPT Sol 6.3+ release market, with no leak-strong evidence pointing to a launch before year-end. The 79% price on No is directionally consistent with that.",
    "endDate": "2027-01-01T04:59:00Z",
-   "mark": 0.85,
-   "markedAt": "2026-12-24T21:59:26.095Z"
+   "mark": 0.875,
+   "markedAt": "2026-12-25T12:09:05.384Z"
   },
   {
    "id": "2026-12-24T21-58-16-600Z:6999516",
@@ -107,8 +107,8 @@
    "confidence": "medium",
    "rationale": "Fresh reports on Dec 24 (Mashable, Bloomberg) describe further affairs beyond the initial three, so the count may already be at four. The exact-4 bracket can still fail if the count rises to five or more by Dec 31.",
    "endDate": "2027-01-01T04:59:00Z",
-   "mark": 0.285,
-   "markedAt": "2026-12-24T21:59:26.095Z"
+   "mark": 0.29,
+   "markedAt": "2026-12-25T12:09:05.384Z"
   },
   {
    "id": "2026-12-24T21-58-16-600Z:5176871",
@@ -128,8 +128,50 @@
    "confidence": "medium",
    "rationale": "Xiaomi's price rose 17.5 points to 83%, which suggests a Xiaomi model now leads the Chinese models on the overall board. I trim a few points for the risk that a rival Chinese lab overtakes by the check.",
    "endDate": "2027-01-01T04:59:00Z",
-   "mark": 0.125,
-   "markedAt": "2026-12-24T21:59:26.095Z"
+   "mark": 0.08,
+   "markedAt": "2026-12-25T12:09:05.384Z"
+  },
+  {
+   "id": "2026-12-25T12-07-51-851Z:7504242",
+   "marketId": "7504242",
+   "eventSlug": "next-grok-model-4pt8-released-by",
+   "eventTitle": "Next Grok Model (4.8+) released by...?",
+   "label": "December 31",
+   "watchlist": "releases",
+   "side": "yes",
+   "shares": 160.1852,
+   "entry": 0.27,
+   "cost": 43.25,
+   "openedAt": "2026-12-25T12:09:05.384Z",
+   "runId": "2026-12-25T12-07-51-851Z",
+   "p": 0.3833,
+   "edge": 0.1133,
+   "confidence": "medium",
+   "rationale": "Musk says Grok 4.8 (1.8T looped model) gets a beta shortly after Christmas, which points to a late-December public beta. Musk timelines often slip, and the rules require open or public access rather than a closed test, so I stay below the 26.5% to 35% range only slightly.",
+   "endDate": "2027-01-01T04:59:00Z",
+   "mark": 0.265,
+   "markedAt": "2026-12-25T12:09:05.384Z"
+  },
+  {
+   "id": "2026-12-25T12-07-51-851Z:7394331",
+   "marketId": "7394331",
+   "eventSlug": "next-zptai-glm-5pt5-released-byptptpt",
+   "eventTitle": "Next Z.ai GLM (5.5+) released by...?",
+   "label": "December 31",
+   "watchlist": "releases",
+   "side": "no",
+   "shares": 65.5529,
+   "entry": 0.85,
+   "cost": 55.72,
+   "openedAt": "2026-12-25T12:09:05.384Z",
+   "runId": "2026-12-25T12-07-51-851Z",
+   "p": 0.94,
+   "edge": 0.09,
+   "confidence": "medium",
+   "rationale": "The matched headlines report GLM-5.4 weights and availability on Dec 23-24, which is the already-released model the rules exclude. A GLM 5.5+ public launch within about a week of 5.4 is unlikely, and no model-ID leak for 5.5 appears in the headlines, so I move well below the 28% price.",
+   "endDate": "2027-01-01T04:59:00Z",
+   "mark": 0.805,
+   "markedAt": "2026-12-25T12:09:05.384Z"
   }
  ],
  "closed": [
@@ -177,6 +219,12 @@
    "cash": 911.43,
    "value": 203.44,
    "equity": 1114.87
+  },
+  {
+   "at": "2026-12-25T12:09:05.384Z",
+   "cash": 812.46,
+   "value": 298.21,
+   "equity": 1110.67
   }
  ],
  "runs": [
@@ -236,11 +284,30 @@
     "already held": 2
    },
    "unpriced": 0
+  },
+  {
+   "at": "2026-12-25T12:09:05.384Z",
+   "runId": "2026-12-25T12-07-51-851Z",
+   "opened": [
+    "2026-12-25T12-07-51-851Z:7504242",
+    "2026-12-25T12-07-51-851Z:7394331"
+   ],
+   "closed": [],
+   "skipped": {
+    "thin liquidity": 3,
+    "low confidence or unstable": 14,
+    "closed": 1,
+    "already held": 4,
+    "price out of range": 1,
+    "edge too small": 99
+   },
+   "unpriced": 0
   }
  ],
  "seenRuns": [
   "2026-12-23T21-56-18-404Z",
   "2026-12-24T12-21-55-447Z",
-  "2026-12-24T21-58-16-600Z"
+  "2026-12-24T21-58-16-600Z",
+  "2026-12-25T12-07-51-851Z"
  ]
 }

@@ -35,7 +35,7 @@ Working list for PolyWatch. Check items off with a date; add follow-ups as they 
 ## Leaks and X
 - [x] 2026-12-21 Hard vs weak leak grading, HARD LEAK badge, LEAK WATCH alerts on every open release market, `x-leaks` query, X on the hosted site via the hourly X news Action (0.10.0). Owner: add the `X_BEARER_TOKEN` Actions secret and run the workflow once.
 - [x] 2026-12-21 Free leak channels (TestingCatalog RSS + Telegram, OpenRouter, SDK commits, Google News scoops & filings) and leak grading/alerts for every market. X stays an optional paid add-on (owner: no spend for now).
-- [ ] Price-jump watch: a market moving 10+ points in an hour with no matching headline is often a leak trading ahead of the news (Polymarket data API, free).
+- [x] 2026-12-27 Price-jump watch (move alerts, 0.13.0): a market moving 10+ points in an hour with no matching headline is often a leak trading ahead of the news (Polymarket data API, free).
 - [ ] More free channels to try: Bluesky public search (no key), more leak-tracker Telegram channels, LMArena's model list for anonymous models, app-store / changelog pages.
 - [ ] Later, if worth paying: X (`docs/X.md`), extra leak accounts via `X_LEAKERS`.
 - [ ] Check after a week whether hard-leak alerts fire too often on busy watchlists (Musk, NVIDIA).
@@ -78,6 +78,7 @@ Working list for PolyWatch. Check items off with a date; add follow-ups as they 
 
 ## Breaking (2026-12-24, 0.12.0)
 - [x] 2026-12-24 `/breaking`: biggest 24h movers (tech and culture only, owner's choice) closing within 30 days, momentum, week trend, news check (NEWS-DRIVEN / HARD LEAK / NO NEWS FOUND), PolyWatch estimate where read; analysts read big tech movers first.
-- [ ] Alert on a NO NEWS FOUND move of 10+ points in a starred / held / pick market (the price-jump watch above).
+- [x] 2026-12-27 Price-move alerts (0.13.0): 10+ pts in an hour / 20+ in a day on any tech or culture market (5 / 10 on ★ / held), with the headline behind it when found.
+- [ ] Alerts only reach the owner while a PolyWatch tab is open (the bell polls every 3 min). For alerts with the site closed: web push (service worker + VAPID keys) or a free Telegram bot message from the hourly Action.
 - [ ] Optional: analyst reads for non-tech breakers (costs more per run; the owner's watchlists are tech / AI).
 - [ ] Check the noise rules on a few days of real lists (are any sports futures or daily markets still crowding it?).

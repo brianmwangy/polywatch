@@ -11,7 +11,14 @@ const SEEN_KEY = 'polywatch-alerts-seen';
 const NOTIFY_KEY = 'polywatch-alerts-notify';
 const POLL_MS = 180_000;
 
-const REASON: Record<string, string> = { focus: '★ focus', position: 'position', pick: 'top pick', leak: 'LEAK WATCH' };
+const REASON: Record<string, string> = { focus: '★ focus', position: 'position', pick: 'top pick', leak: 'LEAK WATCH', move: 'PRICE MOVE' };
+const READ: Record<string, { label: string; color: string }> = {
+  news: { label: 'NEWS FOUND', color: 'var(--green)' },
+  leak: { label: 'HARD LEAK', color: 'var(--red)' },
+  'no news': { label: 'NO NEWS YET', color: 'var(--amber)' },
+  unchecked: { label: 'NEWS NOT CHECKED', color: 'var(--text-secondary)' },
+};
+const marketName = (a: NewsAlert) => (a.label === a.eventTitle ? a.eventTitle : `${a.label} · ${a.eventTitle}`);
 
 function readSeen(): Set<string> {
   try {
@@ -84,8 +91,12 @@ export default function AlertBell() {
     fresh.forEach(a => notified.current.add(a.id));
     const a = fresh[0];
     try {
-      new Notification(`PolyWatch: ${a.hint.direction === 'yes' ? '→ YES' : '→ NO'} · ${a.label === a.eventTitle ? a.eventTitle : a.label}`, {
-        body: `${a.item.title}${fresh.length > 1 ? ` (+${fresh.length - 1} more)` : ''}`,
+      const title =
+        a.kind === 'move'
+          ? `PolyWatch: ${a.label === a.eventTitle ? a.eventTitle : a.label} ${a.hint.reason.split(' (')[0]} → ${pct(a.yes)}`
+          : `PolyWatch: ${a.hint.direction === 'yes' ? '→ YES' : '→ NO'} · ${a.label === a.eventTitle ? a.eventTitle : a.label}`;
+      new Notification(title, {
+        body: `${a.item?.title ?? (a.kind === 'move' ? `${a.eventTitle}: no headline yet, check the news` : '')}${fresh.length > 1 ? ` (+${fresh.length - 1} more)` : ''}`,
         tag: 'polywatch-alert',
       });
     } catch {
@@ -162,7 +173,7 @@ export default function AlertBell() {
             </div>
           )}
           <div className="px-3 py-1.5 text-[12px] text-(--text-secondary) border-b border-(--border-color)">
-            Strong, direct headlines from the last 24h on your ★ focus markets, paper positions and Top picks, plus hard leaks (a model found in code, an API or a catalogue; leaked documents; filings; top-outlet scoops; leak trackers) on any market. Direction is a keyword read.{' '}
+            Strong, direct headlines from the last 24h on your ★ focus markets, paper positions and Top picks; hard leaks (a model found in code, an API or a catalogue; leaked documents; filings; top-outlet scoops; leak trackers) on any market; and <b>price moves</b>: any tech or culture market that jumps 10+ points in an hour (HIGH) or 20+ in a day (5 / 10 on your ★ and held markets), with the headline behind it when the news has it. Direction is a keyword read.{' '}
             <button type="button" onClick={toggleNotify} className="underline hover:text-(--accent)">
               Desktop alerts: {notify ? 'ON' : 'OFF'}
             </button>
@@ -181,16 +192,40 @@ export default function AlertBell() {
                     </span>
                     <DirChip dir={a.hint.direction} strong={a.hint.strong} />
                     <span className="text-(--text-secondary) truncate">{a.reasons.map(r => REASON[r]).join(' · ')}</span>
-                    <span className="ml-auto text-(--text-secondary) shrink-0">{ago(a.item.publishedAt, now)}</span>
+                    {a.move && (
+                      <span className="font-bold shrink-0" style={{ color: READ[a.move.read].color }}>
+                        {READ[a.move.read].label}
+                      </span>
+                    )}
+                    <span className="ml-auto text-(--text-secondary) shrink-0">{a.item ? ago(a.item.publishedAt, now) : 'now'}</span>
                   </div>
-                  <Link href={`/?open=${a.eventId}`} onClick={() => setOpen(false)} className="block text-[13px] font-bold hover:text-(--accent)">
-                    {a.label === a.eventTitle ? a.eventTitle : `${a.label} · ${a.eventTitle}`} <span className="font-normal">({pct(a.yes)} Yes)</span>
-                  </Link>
-                  <a href={a.item.url} target="_blank" rel="noopener noreferrer" className="block text-[13px] leading-snug hover:text-(--accent)">
-                    {a.item.title}
-                  </a>
+                  {a.href.startsWith('/') ? (
+                    <Link href={a.href} onClick={() => setOpen(false)} className="block text-[13px] font-bold hover:text-(--accent)">
+                      {marketName(a)} <span className="font-normal">({pct(a.yes)} Yes)</span>
+                    </Link>
+                  ) : (
+                    <a href={a.href} target="_blank" rel="noopener noreferrer" className="block text-[13px] font-bold hover:text-(--accent)">
+                      {marketName(a)} <span className="font-normal">({pct(a.yes)} Yes)</span>
+                    </a>
+                  )}
+                  {a.move && (
+                    <div className="text-[12px]">
+                      {pct(a.move.priceBefore)} → <b>{pct(a.yes)}</b>: {a.hint.reason}
+                    </div>
+                  )}
+                  {a.item && (
+                    <a href={a.item.url} target="_blank" rel="noopener noreferrer" className="block text-[13px] leading-snug hover:text-(--accent)">
+                      {a.item.title}
+                    </a>
+                  )}
                   <div className="text-[11px] text-(--text-secondary)">
-                    {a.hint.reason} · {a.item.publisher ?? a.item.source}
+                    {a.kind === 'move'
+                      ? a.item
+                        ? `${a.item.publisher ?? a.item.source} · ${ago(a.item.publishedAt, now)}`
+                        : a.move?.read === 'no news'
+                          ? 'No matching headline yet: the price may be moving ahead of the news (a leak, informed money, or a thin book).'
+                          : 'The news search failed or was skipped for this move.'
+                      : `${a.hint.reason} · ${a.item?.publisher ?? a.item?.source ?? ''}`}
                   </div>
                 </li>
               ))}

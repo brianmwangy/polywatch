@@ -5,6 +5,7 @@ import { useFeed } from '@/lib/hooks';
 import { cents, pct, polymarketUrl } from '@/lib/format';
 import { watchlist, type WatchlistId } from '@/lib/watchlists';
 import type { TrackResponse, TrackRow, TrackSummary } from '@/lib/track';
+import type { ScoreStat } from '@/lib/scorecard';
 
 type Filter = 'all' | 'resolved' | 'open' | 'leans';
 
@@ -67,9 +68,106 @@ function SummaryTable({ title, rows, nameOf }: { title: string; rows: [string, T
 }
 
 function outcomeText(r: TrackRow) {
-  if (r.outcome === 1) return 'YES';
-  if (r.outcome === 0) return 'NO';
-  return 'open';
+  const how = r.settlement === 'official' ? '' : r.settlement === 'automatic' ? ' (auto)' : '';
+  if (r.outcome === 1) return `YES${how}`;
+  if (r.outcome === 0) return `NO${how}`;
+  return r.settlement === 'proposed' ? 'proposed' : r.settlement === 'disputed' ? 'DISPUTED' : r.settlement === 'closed, not settled' ? 'closed, unsettled' : 'open';
+}
+
+const TIER_NAME: Record<string, string> = { official: 'Official', data: 'Code / data', reporting: 'Credible reporting', tracker: 'Leak tracker', general: 'General', none: 'No evidence cited' };
+const CHECKS_NAME: Record<string, string> = { passed: 'Passed checks', failed: 'Failed checks', unchecked: 'Before the checks' };
+const adv = (v: number | null) => (v === null ? '—' : `${v >= 0 ? '+' : ''}${v.toFixed(3)}`);
+
+function StatRow({ name, s }: { name: string; s: ScoreStat }) {
+  return (
+    <tr className="data-row">
+      <td className="px-3 py-1.5 font-bold">{name}</td>
+      <td className="px-3 py-1.5 text-right">
+        {s.n}
+        {s.small && s.n > 0 && <span className="text-(--amber)"> small</span>}
+      </td>
+      <td className="px-3 py-1.5 text-right">{num(s.brier)}</td>
+      <td className="px-3 py-1.5 text-right text-(--text-secondary)">{num(s.marketBrier)}</td>
+      <td className="px-3 py-1.5 text-right font-bold" style={{ color: s.range && s.range[0] > 0 ? 'var(--green)' : s.range && s.range[1] < 0 ? 'var(--red)' : undefined }}>
+        {adv(s.advantage)}
+      </td>
+      <td className="px-3 py-1.5 text-right text-(--text-secondary)">{s.range ? `${adv(s.range[0])} to ${adv(s.range[1])}` : '—'}</td>
+    </tr>
+  );
+}
+
+/** The report card: shown forecasts vs the market at the same moment, by horizon (scorecard.ts). */
+function ReportCard({ data }: { data: TrackResponse }) {
+  const c = data.scorecard;
+  const [h, setH] = useState<string>('24h');
+  const [by, setBy] = useState<'byWatchlist' | 'byTier' | 'byConfidence' | 'byChecks'>('byTier');
+  const hz = c.horizons.find(x => x.id === h) ?? c.horizons[0];
+  const nameOf = (k: string) => (by === 'byWatchlist' ? (watchlist(k as WatchlistId)?.label ?? k) : by === 'byTier' ? (TIER_NAME[k] ?? k) : by === 'byChecks' ? (CHECKS_NAME[k] ?? k) : k);
+  return (
+    <section className="panel overflow-x-auto">
+      <div className="px-3 py-2 border-b border-(--border-color) flex flex-wrap items-center gap-2">
+        <span className="text-[13px] font-bold tracking-[1px]">REPORT CARD · DOES POLYWATCH BEAT THE MARKET?</span>
+        <span className="text-[12px] text-(--text-secondary)">
+          {c.entries} forecasts shown on {c.markets} markets{c.first ? ` since ${new Date(c.first).toLocaleDateString()}` : ''} · {c.resolved} resolved
+          {data.forecastLog.ok ? ' · log intact' : ''}
+        </span>
+      </div>
+      <p className="px-3 py-2 text-[13px] text-(--text-secondary)">
+        Scored only from the shown-forecast log: the estimate the site showed, saved once with the market price at that same moment and never edited, against Polymarket&apos;s official result.
+        ADVANTAGE is the market&apos;s Brier minus PolyWatch&apos;s (above 0 = PolyWatch was closer); it counts only when the whole 95% range is above 0.
+        Under 30 markets the sample is small.
+      </p>
+      {!data.forecastLog.ok && (
+        <div role="alert" className="px-3 pb-2 text-[13px]" style={{ color: 'var(--red)' }}>
+          LOG PROBLEM: {data.forecastLog.error}. Nothing from the log is scored until it is fixed.
+        </div>
+      )}
+      {c.entries === 0 ? (
+        <div className="px-3 pb-3 text-[14px] text-(--text-secondary)">The log starts with the next analyst run. Markets are scored here as they resolve.</div>
+      ) : (
+        <>
+          <div className="px-3 pb-2 flex flex-wrap gap-1 text-[12px] font-bold">
+            {c.horizons.map(x => (
+              <button key={x.id} type="button" onClick={() => setH(x.id)} className="px-2 py-1 rounded border" style={{ borderColor: h === x.id ? 'var(--accent)' : 'var(--border-color)', color: h === x.id ? 'var(--accent)' : 'var(--text-secondary)' }}>
+                {x.label.toUpperCase()} ({x.overall.n})
+              </button>
+            ))}
+            <span className="mx-2" />
+            {(
+              [
+                ['byTier', 'EVIDENCE TIER'],
+                ['byConfidence', 'CONFIDENCE'],
+                ['byWatchlist', 'WATCHLIST'],
+                ['byChecks', 'CHECKS'],
+              ] as const
+            ).map(([k, label]) => (
+              <button key={k} type="button" onClick={() => setBy(k)} className="px-2 py-1 rounded border" style={{ borderColor: by === k ? 'var(--accent)' : 'var(--border-color)', color: by === k ? 'var(--accent)' : 'var(--text-secondary)' }}>
+                {label}
+              </button>
+            ))}
+          </div>
+          <table className="w-full text-[14px]">
+            <thead className="text-[12px] text-(--text-secondary) text-left">
+              <tr className="border-b border-(--border-color)">
+                <th className="px-3 py-1.5 font-normal" />
+                <th className="px-3 py-1.5 font-normal text-right">MARKETS</th>
+                <th className="px-3 py-1.5 font-normal text-right">BRIER</th>
+                <th className="px-3 py-1.5 font-normal text-right">MARKET</th>
+                <th className="px-3 py-1.5 font-normal text-right">ADVANTAGE</th>
+                <th className="px-3 py-1.5 font-normal text-right">95% RANGE</th>
+              </tr>
+            </thead>
+            <tbody>
+              <StatRow name={`All · ${hz.label.toLowerCase()}`} s={hz.overall} />
+              {Object.entries(hz[by]).map(([k, s]) => (
+                <StatRow key={k} name={nameOf(k)} s={s} />
+              ))}
+            </tbody>
+          </table>
+        </>
+      )}
+    </section>
+  );
 }
 
 export default function TrackPage() {
@@ -111,6 +209,8 @@ export default function TrackPage() {
           FEED PROBLEM: {error}. {data ? 'Scores may be incomplete.' : 'No track record data.'}
         </div>
       )}
+
+      {data?.scorecard && <ReportCard data={data} />}
 
       {data && data.runs === 0 && (
         <div className="panel px-3 py-3 text-[14px] text-(--text-secondary)">

@@ -68,6 +68,31 @@ export function tierOf(src: Pick<Source, 'kind' | 'official' | 'leaks'>, publish
   return 'general';
 }
 
+// Tier of a cited link that is not in the news pool (an analyst's web search), by its site.
+const URL_TIERS: [RegExp, SourceTier][] = [
+  [/(^|\.)(openai\.com|anthropic\.com|x\.ai|spacex\.com|nvidia\.com|blog\.google|deepmind\.google|ai\.google\.dev|ai\.meta\.com|mistral\.ai|lmarena\.ai|livebench\.ai|faa\.gov|sec\.gov|uspto\.gov|fcc\.gov|polymarket\.com)$/i, 'official'],
+  [/(^|\.)(github\.com|huggingface\.co|openrouter\.ai|thespacedevs\.com|nextspaceflight\.com|artificialanalysis\.ai)$/i, 'data'],
+  [/(^|\.)(reuters\.com|bloomberg\.com|theinformation\.com|ft\.com|wsj\.com|theverge\.com|axios\.com|semafor\.com|cnbc\.com|businessinsider\.com|techcrunch\.com|nytimes\.com|apnews\.com|arstechnica\.com|wired\.com)$/i, 'reporting'],
+  [/(^|\.)(testingcatalog\.com)$/i, 'tracker'],
+];
+
+/** Tier of a link by its site: official, data, reporting, tracker, else general. Pure. */
+export function tierOfUrl(url: string): SourceTier {
+  let host = '';
+  try {
+    host = new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return 'general';
+  }
+  if (host === 'x.com' || host === 'twitter.com') {
+    const handle = (url.split('/')[3] ?? '').toLowerCase();
+    if (X_OFFICIAL.has(handle)) return 'official';
+    if (leakerHandles().includes(handle)) return 'tracker';
+    return 'general';
+  }
+  return URL_TIERS.find(([re]) => re.test(host))?.[1] ?? 'general';
+}
+
 /** Kinds that need keys; without them the source is "off", never counted as a failure. */
 export const KEYED_KINDS: Partial<Record<SourceKind, string>> = {
   x: 'X_BEARER_TOKEN not set',

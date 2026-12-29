@@ -1,8 +1,8 @@
 name: PolyWatch insights
 
 # The analyst run for the hosted (Vercel) site, twice a day, then one step of
-# PolyWatch's paper trade (npm run paper). Results are committed to
-# published/insights/ and published/paper/ on main, whichever branch started
+# PolyWatch's paper trade (npm run paper) and the shown-forecast log (npm run forecasts). Results are committed to
+# published/insights/, published/paper/ and published/forecasts/ on main, whichever branch started
 # the run, and that push makes Vercel redeploy production with them.
 #
 # What starts it:
@@ -76,12 +76,21 @@ jobs:
           INSIGHTS_DIR: published/insights
         run: npm run paper
 
+      - name: Shown-forecast log
+        if: steps.gate.outputs.go == 'true'
+        # Appends what the site now shows, with the live price, to published/forecasts/ (never edits a line).
+        continue-on-error: true
+        env:
+          INSIGHTS_DIR: published/insights
+        run: npm run forecasts
+
       - name: Publish
         if: steps.gate.outputs.go == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add published/insights published/paper
+          if [ -d published/forecasts ]; then git add published/forecasts; fi
           if git diff --cached --quiet; then echo "Nothing new to publish."; exit 0; fi
           git commit -m "insights: run $(date -u +%Y-%m-%dT%H:%MZ)"
           git pull --rebase --autostash origin main

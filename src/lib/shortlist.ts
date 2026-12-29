@@ -13,9 +13,11 @@
 //                  consistent with related markets.
 //   watch          current and consistent, PolyWatch at or above the price but
 //                  by less than 3 points.
-//   insufficient   no read yet, or low confidence / unstable runs.
+//   insufficient   no read yet, low confidence / unstable runs, or the read
+//                  failed the validator (validator.ts, Step 6).
 //   contradictory  PolyWatch below the price, or its estimate contradicts a
-//                  related market (see consistency.ts).
+//                  related market (see consistency.ts, or the validator's
+//                  consistent check).
 //   stale          the read is stale, invalidated or pending review.
 // At most one pick per event and two per watchlist, so five picks are five
 // different bets, not five outcomes of one question.
@@ -27,6 +29,7 @@
 
 import { CONF_WEIGHT } from './insights.ts';
 import { inconsistencies } from './consistency.ts';
+import { passedChecks, validationNote } from './validator.ts';
 import { favourite, inBand, PICK_BAND, rankMarket, type Band } from './rank.ts';
 import type { Confidence, Estimate, PwEvent, PwMarket } from './types.ts';
 import { freshnessOf, type FreshnessInfo } from './insights.ts';
@@ -122,6 +125,10 @@ export function shortlist(
         if (fresh.status !== 'current') {
           tier = 'stale';
           reason = `PolyWatch's read is ${fresh.status === 'review' ? 'pending review' : fresh.status}: ${fresh.reason}`;
+        } else if (!passedChecks(est)) {
+          // Step 6 validator: published and shown, but never a pick.
+          tier = est.validation?.failed.some(f => f.check === 'consistent') ? 'contradictory' : 'insufficient';
+          reason = `failed PolyWatch's checks: ${validationNote(est.validation)}`;
         } else if (edge < 0) {
           against++;
           tier = 'contradictory';

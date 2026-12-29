@@ -28,6 +28,12 @@ export interface PwMarket {
   bestBid: number | null;
   bestAsk: number | null;
   closed: boolean;
+  /**
+   * Polymarket's own resolution status (Gamma umaResolutionStatus): resolved =
+   * officially settled; proposed / disputed = a result is pending on UMA; null =
+   * none reported (open, or settled automatically). Absent on data saved before 0.20.
+   */
+  settlement?: 'resolved' | 'proposed' | 'disputed' | null;
 }
 
 export interface PwEvent {
@@ -136,7 +142,7 @@ export interface Estimate {
   rationale: string;
   keyRisk: string;
   /** Sources the analyst cites; pointsTo / why say what each implies for this market (absent in runs before 2026-12-19). */
-  evidence: { title: string; url: string; pointsTo?: 'yes' | 'no' | 'context'; why?: string; publishedAt?: string }[];
+  evidence: { title: string; url: string; pointsTo?: 'yes' | 'no' | 'context'; why?: string; publishedAt?: string; tier?: SourceTier }[];
   /** Polymarket's Yes price when the estimate was made (for the track record). */
   priceAtRun: number;
   endDate: string | null;
@@ -149,6 +155,19 @@ export interface Estimate {
   unstable?: boolean;
   /** Set by withTriggers (triggers.ts) when news since the analysis overturns it: official news or a hard leak (invalidated), or strong news against it (review). */
   trigger?: EstimateTrigger;
+  /** The forecast validator's verdict at the run (validator.ts). Absent on runs before 0.20, which count as unchecked, not failed. */
+  validation?: Validation;
+}
+
+export type CheckId = 'fresh' | 'consistent' | 'evidence' | 'source' | 'uncertainty';
+
+/** One pass/fail per estimate from validator.ts: a failed estimate is published and shown, marked, but never a pick or an Advisor suggestion. */
+export interface Validation {
+  ok: boolean;
+  at: string;
+  failed: { check: CheckId; why: string }[];
+  /** Checks that could not be run (a price lookup failed): said so, never read as passed. */
+  unchecked: CheckId[];
 }
 
 export interface EstimateTrigger {

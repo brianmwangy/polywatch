@@ -26,6 +26,8 @@ Reddit works the same way, with `REDDIT_CLIENT_ID` and `REDDIT_CLIENT_SECRET`. R
 
 Deployed on Vercel, with the twice-daily analyst runs and the paper trade in GitHub Actions: see [docs/DEPLOY.md](docs/DEPLOY.md). On the hosted site there is no RUN NOW; runs arrive from Actions. Vercel Cron (`vercel.json`) starts the workflow at about 08:00 and 20:00 Nairobi through `/api/cron/insights`, because GitHub's own schedule often starts hours late; GitHub's schedule stays as a fallback and skips itself when a run finished in the last 6 hours.
 
+Database (optional): after each run, `npm run db:sync` copies the runs, every estimate, the shown-forecast log and the paper books into Supabase Postgres, so history can be queried. The site still reads `published/`. Setup and tables: [docs/DATABASE.md](docs/DATABASE.md).
+
 ## What it does today
 
 | Page | What you get |
@@ -152,6 +154,7 @@ Shapes are in `src/lib/types.ts`.
 4. ✅ Track record: every call and its resolution, calibration score.
 5. ✅ Paper trade: a one-month, rules-based paper bankroll on PolyWatch's own estimates, with a lessons draft after every run (from 2026-12-24).
 6. ✅ Advisor: a capital-first plan for the owner's principal: 2-3 sized 60-84¢ suggestions, book analytics, and a paper advisor book (from 2026-12-29).
+7. ✅ Database: a Supabase mirror of runs, estimates, the shown-forecast log and the paper books (0.22.0). Next: read the report card from it.
 
 See `TODO.md` for the working list.
 

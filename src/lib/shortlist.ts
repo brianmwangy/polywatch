@@ -24,10 +24,11 @@
 import { CONF_WEIGHT, MIN_EDGE } from './insights.ts';
 import { favourite, inBand, PICK_BAND, rankMarket, type Band } from './rank.ts';
 import type { Confidence, Estimate, PwEvent, PwMarket } from './types.ts';
+import { freshnessOf, type FreshnessInfo } from './insights.ts';
 
 export type PickTier = 'backed' | 'agrees' | 'unread';
-/** `against` rows are listed in the full band table, never picked. */
-export type RowTier = PickTier | 'against';
+/** `against` and `stale` rows are listed in the full band table, never picked. */
+export type RowTier = PickTier | 'against' | 'stale';
 
 export const MIN_PICK_LIQUIDITY = 5_000;
 /** Extra price room for a current pick before it leaves the band (3¢ each side). */
@@ -50,6 +51,8 @@ export interface Pick {
   ev: number | null;
   confidence: Confidence | null;
   rationale: string | null;
+  /** Freshness of PolyWatch's read (null when unread). */
+  fresh: FreshnessInfo | null;
   daysLeft: number;
   priority: number;
   score: number;
@@ -68,7 +71,7 @@ export interface Shortlist {
   dropped: { marketId: string; reason: string }[];
 }
 
-const TIER_RANK: Record<RowTier, number> = { backed: 3, agrees: 2, unread: 1, against: 0 };
+const TIER_RANK: Record<RowTier, number> = { backed: 3, agrees: 2, unread: 1, stale: 0, against: 0 };
 
 export function shortlist(
   events: PwEvent[],
@@ -101,7 +104,13 @@ export function shortlist(
       let tier: RowTier = 'unread';
       let edge: number | null = null;
       let ev: number | null = null;
-      if (est && pwChance !== null) {
+      const fresh = est ? freshnessOf(est, market.yes, now) : null;
+      if (est && pwChance !== null && fresh && fresh.status !== 'current') {
+        // Stale, invalidated or pending review: shown in the band table with why, never a pick.
+        edge = pwChance - fav.price;
+        ev = pwChance / fav.price - 1;
+        tier = 'stale';
+      } else if (est && pwChance !== null) {
         edge = pwChance - fav.price;
         ev = pwChance / fav.price - 1;
         if (edge < 0) {
@@ -123,6 +132,7 @@ export function shortlist(
         ev,
         confidence: est?.confidence ?? null,
         rationale: est?.rationale || null,
+        fresh,
         daysLeft: r.daysLeft,
         priority: r.priority,
         score,
@@ -135,7 +145,7 @@ export function shortlist(
   const perEvent = new Set<string>();
   const perList = new Map<string, number>();
   const take = (p: Pick) => {
-    if (picks.length >= n || p.tier === 'against' || picks.includes(p)) return;
+    if (picks.length >= n || p.tier === 'against' || p.tier === 'stale' || picks.includes(p)) return;
     if (perEvent.has(p.event.id)) return;
     if ((perList.get(p.event.watchlist) ?? 0) >= MAX_PER_WATCHLIST) return;
     picks.push(p);
@@ -163,6 +173,7 @@ function dropReason(id: string, all: Pick[], events: PwEvent[], minLiq: number):
   if (row?.tier === 'against') {
     return `PolyWatch now puts ${row.side} at ${Math.round((row.pwChance ?? 0) * 100)}%, below its ${Math.round(row.price * 100)}¢ price`;
   }
+  if (row?.tier === 'stale') return `PolyWatch's read is ${row.fresh?.status === 'invalidated' ? 'invalidated' : row.fresh?.status === 'review' ? 'pending review' : 'stale'}: ${row.fresh?.reason}`;
   if (row) return 'outranked: a market in a higher tier took its place';
   for (const e of events)
     for (const m of e.markets) {

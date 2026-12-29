@@ -126,6 +126,8 @@ export interface Estimate {
   /** Polymarket's Yes price when the estimate was made (for the track record). */
   priceAtRun: number;
   endDate: string | null;
+  /** When the newest run that read this market finished (set on blended estimates): the analysis time shown beside it. */
+  analysedAt?: string;
   /** Set on blended estimates (see blendEstimates): how many runs were averaged, their high-low range, the previous run's value, and whether they disagree too much to back a pick. */
   runs?: number;
   spread?: number;

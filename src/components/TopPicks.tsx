@@ -10,11 +10,13 @@ import { useFeed, usePickMemory, type PickChange } from '@/lib/hooks';
 import { matchNews, type MatchedNews } from '@/lib/signals';
 import { DirChip, TallyLine } from './MarketNews';
 import StarButton from './StarButton';
+import { nairobi } from './FreshnessNote';
 
 const TIER: Record<RowTier, { label: string; color: string; help: string }> = {
   backed: { label: 'BACKED', color: 'var(--green)', help: 'PolyWatch puts the favourite 5+ points above its price, with medium or high confidence.' },
   agrees: { label: 'AGREES', color: 'var(--amber)', help: 'PolyWatch is at or above the price, but by less than 5 points or with low confidence.' },
   against: { label: 'AGAINST', color: 'var(--red)', help: 'PolyWatch puts the favourite below its price: never a pick.' },
+  stale: { label: 'NOT CURRENT', color: 'var(--text-secondary)', help: 'PolyWatch\'s read is stale, invalidated by a price move, or pending review: never a pick until the next run.' },
   unread: { label: 'NO READ', color: 'var(--text-secondary)', help: 'No PolyWatch read for this market yet: market numbers only. Run the analysts first.' },
 };
 
@@ -56,6 +58,11 @@ function PickCard({ p, rank, now, onOpen, news }: { p: Pick; rank: number; now: 
           </>
         )}
       </div>
+      {p.fresh && (
+        <div className="text-[11px] text-(--text-secondary)">
+          Read {nairobi(p.fresh.analysedAt)} Nairobi, when {p.side} was {Math.round((p.side.toLowerCase() === 'no' ? 1 - p.fresh.priceAtRun : p.fresh.priceAtRun) * 100)}¢
+        </div>
+      )}
       {p.rationale && <div className="text-[12px] text-(--text-secondary) line-clamp-3">{p.rationale}</div>}
       <div className="text-[12px] border-t border-(--border-color) pt-1.5 mt-0.5">
         {lead ? (
@@ -203,6 +210,7 @@ export default function TopPicks({
                     <td className="px-3 py-1.5 text-[12px] font-bold" style={{ color: TIER[p.tier].color }} title={TIER[p.tier].help}>
                       {TIER[p.tier].label}
                       {s.picks.includes(p) && <span className="text-(--accent)"> · PICK</span>}
+                      {p.tier === 'stale' && p.fresh && <div className="font-normal">{p.fresh.reason}</div>}
                     </td>
                     <td className="px-3 py-1.5 max-w-[460px] truncate">
                       {p.event.markets.length > 1 ? <b>{p.market.label}</b> : null}

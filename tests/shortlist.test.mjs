@@ -4,6 +4,12 @@ import { shortlist } from '../src/lib/shortlist.ts';
 import { marketsFor } from '../src/lib/insights.ts';
 
 const NOW = Date.parse('2026-12-19T12:00:00Z');
+// Estimates as a fresh run would write them: analysed an hour ago at today's price (freshness is tested in freshness.test.mjs).
+const freshFor = (events, ests) => {
+  const yes = new Map(events.flatMap(e => e.markets.map(m => [m.id, m.yes])));
+  return new Map([...ests].map(([id, e]) => [id, { ...e, analysedAt: new Date(NOW - 3_600_000).toISOString(), priceAtRun: yes.get(id) ?? e.priceAtRun }]));
+};
+
 const mkt = (id, yes, over = {}) => ({
   id, question: `Q${id}?`, slug: `q${id}`, label: `M${id}`,
   outcomes: [{ label: 'Yes', price: yes }, { label: 'No', price: 1 - yes }],
@@ -23,7 +29,7 @@ test('only favourites in the band, liquid enough; No favourites use 1 - p', () =
     ev('c', 'openai', [mkt('5', 0.7, { liquidity: 100 })]), // illiquid
   ];
   const ests = new Map([['4', est('4', 0.2)]]); // PolyWatch: No at 80% vs 70¢ → backed
-  const s = shortlist(events, ests, NOW, 30);
+  const s = shortlist(events, freshFor(events, ests), NOW, 30);
   assert.equal(s.candidates, 2);
   assert.deepEqual(s.picks.map(p => p.market.id), ['4', '1']); // backed first, then unread
   const p4 = s.picks[0];
@@ -37,7 +43,7 @@ test('only favourites in the band, liquid enough; No favourites use 1 - p', () =
 test('PolyWatch below the price drops the market and counts it; low confidence only agrees', () => {
   const events = [ev('a', 'releases', [mkt('1', 0.7)]), ev('b', 'spacex', [mkt('2', 0.65)]), ev('c', 'musk', [mkt('3', 0.62)])];
   const ests = new Map([['1', est('1', 0.6)], ['2', est('2', 0.9, 'low')], ['3', est('3', 0.64)]]);
-  const s = shortlist(events, ests, NOW, 30);
+  const s = shortlist(events, freshFor(events, ests), NOW, 30);
   assert.equal(s.against, 1);
   assert.deepEqual(s.picks.map(p => [p.market.id, p.tier]), [['2', 'agrees'], ['3', 'agrees']]);
   assert.deepEqual(s.all.map(p => p.tier), ['agrees', 'agrees', 'against']); // listed, never picked
@@ -85,6 +91,6 @@ test('a current pick keeps its seat inside a 3c buffer and every drop says why',
   assert.match(gone.dropped[0].reason, /favourite now Yes at 85/);
   // PolyWatch turning against it is named too.
   events[0].markets[0] = mkt('1', 0.7);
-  const against = shortlist(events, new Map([['1', est('1', 0.5)]]), NOW, 30, { incumbents: ['1'] });
+  const against = shortlist(events, freshFor(events, new Map([['1', est('1', 0.5)]])), NOW, 30, { incumbents: ['1'] });
   assert.match(against.dropped[0].reason, /PolyWatch now puts Yes at 50%, below its 70/);
 });

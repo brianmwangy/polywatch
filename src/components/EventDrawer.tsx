@@ -11,6 +11,7 @@ import StarButton from './StarButton';
 import { matchNews } from '@/lib/signals';
 import type { Estimate, NewsResponse } from '@/lib/types';
 import EstimateBadge from './EstimateBadge';
+import FreshnessNote from './FreshnessNote';
 import LogForm from './LogForm';
 import PriceTrend from './PriceTrend';
 
@@ -121,6 +122,7 @@ export default function EventDrawer({
                 <div className="mt-1.5 text-[13px] leading-snug">
                   <EstimateBadge est={estimates.get(m.id) as Estimate} yes={m.yes} />
                   <span className="ml-2 text-(--text-secondary)">{estimates.get(m.id)?.rationale}</span>
+                  <FreshnessNote est={estimates.get(m.id) as Estimate} live={m.yes} now={now} />
                 </div>
               )}
               {logging === m.id && (

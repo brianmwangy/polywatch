@@ -3,7 +3,8 @@
 import { DirChip } from '@/components/MarketNews';
 import { useMemo, useState } from 'react';
 import { useFeed, useNow } from '@/lib/hooks';
-import { derive, STALE_AFTER_MS, type Derived } from '@/lib/insights';
+import { derive, freshnessOf, STALE_AFTER_MS, type Derived } from '@/lib/insights';
+import FreshnessNote, { FreshnessChip, nairobi } from '@/components/FreshnessNote';
 import { WATCHLISTS, watchlist } from '@/lib/watchlists';
 import type { Estimate, InsightsResponse, MarketsResponse } from '@/lib/types';
 import { ago, cents, closesIn, pct, polymarketUrl } from '@/lib/format';
@@ -257,6 +258,7 @@ export default function InsightsPage() {
 }
 
 function FragmentRow({ e, live, d, dRun, now, open, onToggle }: Row & { now: number; open: boolean; onToggle: () => void }) {
+  const f = freshnessOf(e, live, now);
   return (
     <>
       <tr className="data-row cursor-pointer" onClick={onToggle} aria-expanded={open}>
@@ -265,10 +267,17 @@ function FragmentRow({ e, live, d, dRun, now, open, onToggle }: Row & { now: num
           {e.label !== e.eventTitle && <span className="text-(--text-secondary)"> · {e.eventTitle}</span>}
           <div className="text-[12px] text-(--accent)">{watchlist(e.watchlist)?.label}</div>
         </td>
-        <td className="px-3 py-2 font-bold whitespace-nowrap" style={{ color: SIGNAL_COLOR[d.signal] }}>
-          {d.signal}
-          {d.signal !== 'PASS' && <div className="text-[12px] font-normal text-(--text-secondary)">{d.side} at {cents(d.sidePrice)}</div>}
-        </td>
+        {f.status === 'current' ? (
+          <td className="px-3 py-2 font-bold whitespace-nowrap" style={{ color: SIGNAL_COLOR[d.signal] }}>
+            {d.signal}
+            {d.signal !== 'PASS' && <div className="text-[12px] font-normal text-(--text-secondary)">{d.side} at {cents(d.sidePrice)}</div>}
+          </td>
+        ) : (
+          <td className="px-3 py-2 whitespace-nowrap" title={f.reason}>
+            <FreshnessChip f={f} />
+            <div className="text-[12px] text-(--text-secondary)">was {d.signal}</div>
+          </td>
+        )}
         <td className="px-3 py-2 text-right">
           {pct(live ?? e.priceAtRun)}
           {live === null ? (
@@ -303,7 +312,11 @@ function FragmentRow({ e, live, d, dRun, now, open, onToggle }: Row & { now: num
       {open && (
         <tr className="border-b border-(--border-color)">
           <td colSpan={8} className="px-3 py-2 text-[13px] leading-relaxed bg-(--bg-raised)">
-            <p>{e.rationale}</p>
+            <FreshnessNote est={e} live={live} now={now} f={f} />
+            <p className="mt-1">
+              <span className="text-(--text-secondary)">Written {nairobi(f.analysedAt)} Nairobi, when Yes was {Math.round(f.priceAtRun * 100)}¢: </span>
+              {e.rationale}
+            </p>
             {e.keyRisk && <p className="mt-1" style={{ color: 'var(--amber)' }}>Risk: {e.keyRisk}</p>}
             {e.evidence.length > 0 && (
               <ul className="mt-1 flex flex-col gap-0.5">

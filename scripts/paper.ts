@@ -34,7 +34,13 @@ const books = [
 ];
 const ledgers = books.map(b => {
   const f = path.join(dir, b.file);
-  return existsSync(f) ? (JSON.parse(readFileSync(f, 'utf8')) as Ledger) : newLedger(now, b.rules);
+  const L = existsSync(f) ? (JSON.parse(readFileSync(f, 'utf8')) as Ledger) : newLedger(now, b.rules);
+  // Rule added during the books with the owner's yes (2026-12-29, refinements Step 1): logged once.
+  if (!L.rules.freshOnly) {
+    L.rules = { ...L.rules, freshOnly: true };
+    L.rulesLog.push({ at: new Date(now).toISOString(), change: 'freshOnly: trade only on current estimates (not stale, not invalidated by a 15+ pt price move, not pending review); owner approved 2026-12-29' });
+  }
+  return L;
 });
 const ids = [...new Set([...ledgers.flatMap(l => l.open.map(p => p.marketId)), ...estimates.map(e => e.marketId)])];
 const markets: PwMarket[] = [];

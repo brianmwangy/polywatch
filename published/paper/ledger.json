@@ -16,7 +16,9 @@
   "takeProfit": 0.97,
   "slippage": 0.01,
   "maxDays": 31,
-  "freshOnly": true
+  "freshOnly": true,
+  "checkedOnly": true,
+  "officialSettle": true
  },
  "rulesLog": [
   {
@@ -26,6 +28,14 @@
   {
    "at": "2026-12-29T13:28:58.966Z",
    "change": "freshOnly: trade only on current estimates (not stale, not invalidated by a 15+ pt price move, not pending review); owner approved 2026-12-29"
+  },
+  {
+   "at": "2026-12-29T22:44:10.783Z",
+   "change": "checkedOnly: skip estimates that fail the forecast validator (fresh, consistent, evidence, fits the market, risk stated); owner approved 2026-12-29"
+  },
+  {
+   "at": "2026-12-29T22:44:10.783Z",
+   "change": "officialSettle: settle only on Polymarket's own result; a proposed or disputed result waits; owner approved 2026-12-29"
   }
  ],
  "startedAt": "2026-12-24T05:38:21.064Z",
@@ -49,8 +59,8 @@
    "confidence": "medium",
    "rationale": "Sol-line coverage this week is about GPT-6.2 Sol and retirements, with no leak of a 6.3 Sol. A 6.3 Sol by Dec 31 is possible given the cadence (6.2 Sol on Nov 17), but there is no concrete signal.",
    "endDate": "2027-01-01T04:59:00Z",
-   "mark": 0.935,
-   "markedAt": "2026-12-29T13:28:58.966Z"
+   "mark": 0.955,
+   "markedAt": "2026-12-29T22:44:10.783Z"
   },
   {
    "id": "2026-12-23T21-56-18-404Z:6530777",
@@ -70,8 +80,8 @@
    "confidence": "medium",
    "rationale": "OpenAI's price jumped 26 points on the new GPT launches, and it leads the LiveBench coding market at 82%. I trim it slightly because Claude Opus 5.6 posted a strong 73% coding score, so Anthropic is a real contender.",
    "endDate": "2027-01-01T04:59:00Z",
-   "mark": 0.155,
-   "markedAt": "2026-12-29T13:28:58.966Z"
+   "mark": 0.12,
+   "markedAt": "2026-12-29T22:44:10.783Z"
   },
   {
    "id": "2026-12-24T21-58-16-600Z:6999516",
@@ -91,8 +101,8 @@
    "confidence": "medium",
    "rationale": "Fresh reports on Dec 24 (Mashable, Bloomberg) describe further affairs beyond the initial three, so the count may already be at four. The exact-4 bracket can still fail if the count rises to five or more by Dec 31.",
    "endDate": "2027-01-01T04:59:00Z",
-   "mark": 0.235,
-   "markedAt": "2026-12-29T13:28:58.966Z"
+   "mark": 0.24,
+   "markedAt": "2026-12-29T22:44:10.783Z"
   },
   {
    "id": "2026-12-24T21-58-16-600Z:5176871",
@@ -112,8 +122,8 @@
    "confidence": "medium",
    "rationale": "Xiaomi's price rose 17.5 points to 83%, which suggests a Xiaomi model now leads the Chinese models on the overall board. I trim a few points for the risk that a rival Chinese lab overtakes by the check.",
    "endDate": "2027-01-01T04:59:00Z",
-   "mark": 0.06,
-   "markedAt": "2026-12-29T13:28:58.966Z"
+   "mark": 0.08,
+   "markedAt": "2026-12-29T22:44:10.783Z"
   },
   {
    "id": "2026-12-25T12-07-51-851Z:7394331",
@@ -133,8 +143,8 @@
    "confidence": "medium",
    "rationale": "The matched headlines report GLM-5.4 weights and availability on Dec 23-24, which is the already-released model the rules exclude. A GLM 5.5+ public launch within about a week of 5.4 is unlikely, and no model-ID leak for 5.5 appears in the headlines, so I move well below the 28% price.",
    "endDate": "2027-01-01T04:59:00Z",
-   "mark": 0.974,
-   "markedAt": "2026-12-29T13:28:58.966Z"
+   "mark": 0.95,
+   "markedAt": "2026-12-29T22:44:10.783Z"
   },
   {
    "id": "2026-12-25T21-57-03-095Z:1370609",
@@ -154,8 +164,8 @@
    "confidence": "medium",
    "rationale": "OpenAI's GPT-6.3 Astra appears to be the first model at about 1550 on the Text board (reported Dec 15 to 21), so OpenAI is the likely first-to-1550 company. The low crowd price (21.8%) implies the official figure may not have cleared 1550, so I shade toward it rather than the aggregators.",
    "endDate": "2027-01-01T04:59:00Z",
-   "mark": 0.04,
-   "markedAt": "2026-12-29T13:28:58.966Z"
+   "mark": 0.042,
+   "markedAt": "2026-12-29T22:44:10.783Z"
   },
   {
    "id": "2026-12-27T11-44-28-180Z:7988664",
@@ -175,8 +185,8 @@
    "confidence": "medium",
    "rationale": "Jensen's CES keynotes are AI-centric and the Dec 2026 coverage shows him pushing Nvidia as a frontier AI model company, which makes AI heavy repetition likely. The 30+ threshold is high, so I stay below the 63.5% market level only slightly.",
    "endDate": "2027-01-06T04:59:00Z",
-   "mark": 0.59,
-   "markedAt": "2026-12-29T13:28:58.966Z"
+   "mark": 0.725,
+   "markedAt": "2026-12-29T22:44:10.783Z"
   },
   {
    "id": "2026-12-27T11-44-28-180Z:7988672",
@@ -196,8 +206,8 @@
    "confidence": "medium",
    "rationale": "Blackwell remains Nvidia's current-generation product in many contexts, and Huang has repeated it in past keynotes; the market at 68% looks reasonable. I shade slightly lower given Rubin-era messaging may take more airtime.",
    "endDate": "2027-01-06T04:59:00Z",
-   "mark": 0.515,
-   "markedAt": "2026-12-29T13:28:58.966Z"
+   "mark": 0.535,
+   "markedAt": "2026-12-29T22:44:10.783Z"
   },
   {
    "id": "2026-12-27T21-26-57-378Z:7346341",
@@ -217,8 +227,8 @@
    "confidence": "medium",
    "rationale": "The Labs view ranks each lab by its best model, and OpenAI's 22.6-point lead on Dec 18 suggests OpenAI is the top lab, with Google second. The 36% price looks high against that lead, so I shade it down, though the Jan 15 date leaves room for a new Gemini release.",
    "endDate": "2027-01-16T04:59:00Z",
-   "mark": 0.705,
-   "markedAt": "2026-12-29T13:28:58.966Z"
+   "mark": 0.675,
+   "markedAt": "2026-12-29T22:44:10.783Z"
   },
   {
    "id": "2026-12-27T21-26-57-378Z:7987138",
@@ -238,8 +248,8 @@
    "confidence": "medium",
    "rationale": "Trump said on Dec 24 he will sign S. 6088 and the bill was reportedly delivered that day, but no signing date was given. The 'December 25-28' window is only three days, and Trump has been at Mar-a-Lago, so I shade below the 20.6% market price.",
    "endDate": "2027-01-09T04:59:00Z",
-   "mark": 0.002,
-   "markedAt": "2026-12-29T13:28:58.966Z"
+   "mark": 0.0015,
+   "markedAt": "2026-12-29T22:44:10.783Z"
   },
   {
    "id": "2026-12-28T14-08-51-622Z:1370614",
@@ -259,8 +269,8 @@
    "confidence": "medium",
    "rationale": "Reported text board scores put GPT-6.3 Astra at 1550 to 1552 by Dec 17–21, which would satisfy the 1550 threshold before Dec 31, so 'None in 2026' should be low. The 87% price looks inconsistent with those reports, which may reflect a different board or data gap.",
    "endDate": "2027-01-01T04:59:00Z",
-   "mark": 0.105,
-   "markedAt": "2026-12-29T13:28:58.966Z"
+   "mark": 0.075,
+   "markedAt": "2026-12-29T22:44:10.783Z"
   }
  ],
  "closed": [
@@ -487,6 +497,12 @@
    "cash": 746.31,
    "value": 441.53,
    "equity": 1187.84
+  },
+  {
+   "at": "2026-12-29T22:44:10.783Z",
+   "cash": 746.31,
+   "value": 446.01,
+   "equity": 1192.32
   }
  ],
  "runs": [
@@ -725,6 +741,22 @@
     "edge too small": 86
    },
    "unpriced": 0
+  },
+  {
+   "at": "2026-12-29T22:44:10.783Z",
+   "runId": "2026-12-29T22-42-51-184Z",
+   "opened": [],
+   "closed": [],
+   "skipped": {
+    "already held": 6,
+    "estimate not current": 24,
+    "low confidence or unstable": 3,
+    "thin liquidity": 1,
+    "edge too small": 83,
+    "closed": 2,
+    "failed forecast checks": 7
+   },
+   "unpriced": 0
   }
  ],
  "seenRuns": [
@@ -739,6 +771,7 @@
   "2026-12-27T21-26-57-378Z",
   "2026-12-28T14-08-51-622Z",
   "2026-12-29T01-05-23-926Z",
-  "2026-12-29T13-27-58-774Z"
+  "2026-12-29T13-27-58-774Z",
+  "2026-12-29T22-42-51-184Z"
  ]
 }

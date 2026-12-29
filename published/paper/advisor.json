@@ -19,7 +19,9 @@
   "maxOpen": 3,
   "sideInBand": true,
   "maxSpread": 0.04,
-  "freshOnly": true
+  "freshOnly": true,
+  "checkedOnly": true,
+  "officialSettle": true
  },
  "rulesLog": [
   {
@@ -29,10 +31,18 @@
   {
    "at": "2026-12-29T13:28:58.966Z",
    "change": "freshOnly: trade only on current estimates (not stale, not invalidated by a 15+ pt price move, not pending review); owner approved 2026-12-29"
+  },
+  {
+   "at": "2026-12-29T22:44:10.783Z",
+   "change": "checkedOnly: skip estimates that fail the forecast validator (fresh, consistent, evidence, fits the market, risk stated); owner approved 2026-12-29"
+  },
+  {
+   "at": "2026-12-29T22:44:10.783Z",
+   "change": "officialSettle: settle only on Polymarket's own result; a proposed or disputed result waits; owner approved 2026-12-29"
   }
  ],
  "startedAt": "2026-12-29T10:14:20.266Z",
- "cash": 469.13,
+ "cash": 437.34,
  "open": [
   {
    "id": "2026-12-29T01-05-23-926Z:2431414",
@@ -52,8 +62,29 @@
    "confidence": "medium",
    "rationale": "OpenAI's GPT-6.3 Astra has led the LMArena text board since mid-December, with reported leads of roughly 22 points over Google's Gemini 4 Carbon. The check is Dec 31 at 12:00 PM ET, so a ranking change would need a new top model in under two days.",
    "endDate": "2027-01-01T04:59:00Z",
-   "mark": 0.8595,
-   "markedAt": "2026-12-29T13:28:58.966Z"
+   "mark": 0.865,
+   "markedAt": "2026-12-29T22:44:10.783Z"
+  },
+  {
+   "id": "2026-12-29T22-42-51-184Z:6999517",
+   "marketId": "6999517",
+   "eventSlug": "how-many-jensen-huang-affairs-will-be-reported-by-december-31",
+   "eventTitle": "How many Jensen Huang affairs will be reported by December 31?",
+   "label": "5",
+   "watchlist": "jensen",
+   "side": "no",
+   "shares": 39.7872,
+   "entry": 0.799,
+   "cost": 31.79,
+   "openedAt": "2026-12-29T22:44:10.783Z",
+   "runId": "2026-12-29T22-42-51-184Z",
+   "p": 0.85,
+   "edge": 0.051,
+   "confidence": "medium",
+   "rationale": "The count starts at three and the 5-bracket needs two additional new qualifying reports by Dec 31, including the Dec 28 Mashable item on additional affairs and recent coverage that adds detail. Each new qualifying report beyond the one already counted is less likely, so 5 sits below the 4-bracket.",
+   "endDate": "2027-01-01T04:59:00Z",
+   "mark": 0.793,
+   "markedAt": "2026-12-29T22:44:10.783Z"
   }
  ],
  "closed": [],
@@ -69,6 +100,12 @@
    "cash": 469.13,
    "value": 31.81,
    "equity": 500.94
+  },
+  {
+   "at": "2026-12-29T22:44:10.783Z",
+   "cash": 437.34,
+   "value": 63.57,
+   "equity": 500.91
   }
  ],
  "runs": [
@@ -104,10 +141,30 @@
     "already held": 1
    },
    "unpriced": 0
+  },
+  {
+   "at": "2026-12-29T22:44:10.783Z",
+   "runId": "2026-12-29T22-42-51-184Z",
+   "opened": [
+    "2026-12-29T22-42-51-184Z:6999517"
+   ],
+   "closed": [],
+   "skipped": {
+    "estimate not current": 26,
+    "low confidence or unstable": 7,
+    "price out of range": 4,
+    "thin liquidity": 3,
+    "edge too small": 75,
+    "closed": 2,
+    "failed forecast checks": 7,
+    "already held": 1
+   },
+   "unpriced": 0
   }
  ],
  "seenRuns": [
   "2026-12-29T01-05-23-926Z",
-  "2026-12-29T13-27-58-774Z"
+  "2026-12-29T13-27-58-774Z",
+  "2026-12-29T22-42-51-184Z"
  ]
 }

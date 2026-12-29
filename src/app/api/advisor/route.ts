@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { rankCandidates, type Candidate, type Rejection } from '@/lib/advisor';
 import { STALE_AFTER_MS } from '@/lib/insights';
-import { blendedEstimates, latestRun } from '@/lib/insightsRun';
+import { latestRun, triggeredBlend } from '@/lib/insightsRun';
 import { buildEvents, fetchEvents } from '@/lib/polymarket';
 import type { Estimate } from '@/lib/types';
 import { allTagIds } from '@/lib/watchlists';
@@ -32,9 +32,13 @@ export async function GET() {
     const stale = !run || now - Date.parse(run.finishedAt) > STALE_AFTER_MS;
     if (!run) problems.push('no analyst run yet: no suggestions');
     else if (stale) problems.push(`the latest analyst run is from ${run.finishedAt.slice(0, 16).replace('T', ' ')} UTC (over 14h old): no new suggestions until a fresh run`);
-    const blended = run ? await blendedEstimates(run) : [];
+    const events = buildEvents(raw, now, 30);
+    // News since the analysis can overturn a read (Step 4): those are rejected as not current.
+    const t = await triggeredBlend(run, events);
+    if (!t.triggers.checked) problems.push(`news triggers unchecked (${t.triggers.error}): reads may be overtaken by news`);
+    const blended = t.blended;
     const map = new Map(blended.map(e => [e.marketId, e]));
-    const ranked = rankCandidates(buildEvents(raw, now, 30), map, now);
+    const ranked = rankCandidates(events, map, now);
     const candidates = stale ? [] : ranked.candidates;
     const rejected = ranked.rejected;
     const estimates: AdvisorResponse['estimates'] = {};

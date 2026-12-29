@@ -55,10 +55,18 @@ export interface FreshnessInfo {
   runs: number;
   /** Hours from the newest dated evidence to the analysis (null when no cited item is dated). */
   evidenceAgeH: number | null;
+  /** The headline that overturned the read, when news did (Step 4). */
+  trigger?: Estimate['trigger'];
 }
 
 /** Freshness of one estimate against the live Yes price (null = not priced now). Pure. */
-export function freshnessOf(est: Pick<Estimate, 'analysedAt' | 'priceAtRun' | 'endDate' | 'spread' | 'runs'> & { evidence?: Estimate['evidence'] }, live: number | null, now: number, rules = FRESHNESS): FreshnessInfo {
+export function freshnessOf(
+  est: Pick<Estimate, 'analysedAt' | 'priceAtRun' | 'endDate' | 'spread' | 'runs'> & { evidence?: Estimate['evidence']; trigger?: Estimate['trigger'] },
+  live: number | null,
+  now: number,
+  rules = FRESHNESS,
+  opts: { ignoreAge?: boolean } = {},
+): FreshnessInfo {
   const at = est.analysedAt ? Date.parse(est.analysedAt) : NaN;
   const ageH = Number.isFinite(at) ? (now - at) / 3_600_000 : null;
   const newest = Math.max(...(est.evidence ?? []).map(e => (e.publishedAt ? Date.parse(e.publishedAt) : NaN)).filter(Number.isFinite));
@@ -67,9 +75,12 @@ export function freshnessOf(est: Pick<Estimate, 'analysedAt' | 'priceAtRun' | 'e
   const base = { analysedAt: est.analysedAt ?? null, ageH, priceAtRun: est.priceAtRun, live, move, spread: (est.runs ?? 1) > 1 ? (est.spread ?? null) : null, runs: est.runs ?? 1, evidenceAgeH };
   const pts = (v: number) => `${Math.round(Math.abs(v) * 100)} pts`;
   if (ageH === null) return { ...base, status: 'stale', reason: 'analysis time unknown' };
-  if (ageH > rules.staleH) return { ...base, status: 'stale', reason: `analysed ${Math.round(ageH)}h ago` };
+  if (ageH > rules.staleH && !opts.ignoreAge) return { ...base, status: 'stale', reason: `analysed ${Math.round(ageH)}h ago` };
   if (move !== null && Math.abs(move) >= rules.invalidateMove) return { ...base, status: 'invalidated', reason: `the price moved ${pts(move)} ${move > 0 ? 'up' : 'down'} since the analysis` };
+  // News since the analysis (Step 4, set by withTriggers in triggers.ts).
+  if (est.trigger?.status === 'invalidated') return { ...base, status: 'invalidated', reason: est.trigger.reason, trigger: est.trigger };
   if (move !== null && Math.abs(move) >= rules.reviewMove) return { ...base, status: 'review', reason: `the price moved ${pts(move)} since the analysis` };
+  if (est.trigger?.status === 'review') return { ...base, status: 'review', reason: est.trigger.reason, trigger: est.trigger };
   const end = est.endDate ? Date.parse(est.endDate) : NaN;
   if (Number.isFinite(end) && end > now && end - now < rules.reviewCloseH * 3_600_000 && ageH > rules.reviewAgeH)
     return { ...base, status: 'review', reason: `closes within ${rules.reviewCloseH}h and the analysis is ${Math.round(ageH)}h old` };
@@ -77,7 +88,7 @@ export function freshnessOf(est: Pick<Estimate, 'analysedAt' | 'priceAtRun' | 'e
 }
 
 /** True when an estimate may be acted on (picks, Advisor, paper trades). */
-export const isCurrent = (est: Pick<Estimate, 'analysedAt' | 'priceAtRun' | 'endDate' | 'spread' | 'runs'>, live: number | null, now: number) => freshnessOf(est, live, now).status === 'current';
+export const isCurrent = (est: Pick<Estimate, 'analysedAt' | 'priceAtRun' | 'endDate' | 'spread' | 'runs' | 'trigger'>, live: number | null, now: number) => freshnessOf(est, live, now).status === 'current';
 
 /** Edge needed before PolyWatch leans either way: smaller gaps are noise at these spreads. */
 export const MIN_EDGE = 0.05;
@@ -122,11 +133,14 @@ export function derive(probability: number, yesPrice: number, confidence: Confid
 export const BREAKING_READ_MOVE = 0.1;
 const breakingMove = (m: PwMarket) => Math.abs(m.change24h ?? 0) >= BREAKING_READ_MOVE && m.volume24hr >= MIN_VOLUME_24H;
 
-export function marketsFor(events: PwEvent[], wl: WatchlistId, now: number, days: number, cap = MAX_MARKETS_PER_ANALYST) {
+export function marketsFor(events: PwEvent[], wl: WatchlistId, now: number, days: number, cap = MAX_MARKETS_PER_ANALYST, flagged: Set<string> = new Set()) {
   return events
     .filter(e => e.watchlist === wl)
-    .flatMap(e => e.markets.map(m => ({ event: e, market: m, priority: rankMarket(e, m, now, days).priority, band: inBand(m, READ_BAND), moved: breakingMove(m) })))
-    .sort((a, b) => Number(b.band) - Number(a.band) || Number(b.moved) - Number(a.moved) || b.priority - a.priority)
+    .flatMap(e =>
+      e.markets.map(m => ({ event: e, market: m, priority: rankMarket(e, m, now, days).priority, flag: flagged.has(m.id), band: inBand(m, READ_BAND), moved: breakingMove(m) })),
+    )
+    // Flagged reads (invalidated or pending review since the last run, triggers.ts) first, then the band, then big movers.
+    .sort((a, b) => Number(b.flag) - Number(a.flag) || Number(b.band) - Number(a.band) || Number(b.moved) - Number(a.moved) || b.priority - a.priority)
     .slice(0, cap)
     .map(({ event, market, priority }) => ({ event, market, priority }));
 }

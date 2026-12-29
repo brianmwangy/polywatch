@@ -49,7 +49,12 @@ export default function FreshnessNote({ est, live, now, f: given }: { est: Estim
         {f.spread !== null ? ` · ${f.runs} runs within ${Math.round(f.spread * 100)} pts` : ' · 1 run'}
         {f.evidenceAgeH !== null ? ` · newest evidence ${age(f.evidenceAgeH)} old when analysed` : ' · evidence undated'}
       </span>
-      {f.reason && <span style={{ color: FRESH_COLOR[f.status] }}>{f.reason}: not used for picks, the Advisor or paper trades until the next run.</span>}
+      {f.reason && <span style={{ color: FRESH_COLOR[f.status] }}>{f.reason}: not used for picks, the Advisor or paper trades until the next run, which reads it first.</span>}
+      {f.trigger && (
+        <a href={f.trigger.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-(--accent)">
+          {f.trigger.title} ({nairobi(f.trigger.at)})
+        </a>
+      )}
     </div>
   );
 }

@@ -92,8 +92,9 @@ Working list for PolyWatch. Check items off with a date; add follow-ups as they 
 - [x] 2026-12-29 Step 1 (0.15.0): freshness line and status on every estimate; only current reads feed picks, the Advisor and paper books; rationales labelled with their time and price; analysts told not to quote live prices.
 - [x] 2026-12-29 Step 2 (0.16.0): qualified opportunities (evidence-backed / watch / insufficient / contradictory / stale) instead of a compulsory Top 5; consistency checks for one-winner events and "by" ladders, also used by the Advisor.
 - [ ] Consistency: complement pairs across events ("by Dec 31" vs "no release by Dec 31") are not checked yet; needs a reliable way to pair them.
-- [ ] Step 3 (0.17): source tiers, crypto/version/resolution context checks, hedged leaks downgraded, syndicated duplicates merged.
+- [x] 2026-12-29 Step 3 (0.17.0): source tiers on every headline (official / data / reporting / tracker / general); hard leaks only from data or unhedged trackers, or confirmed by a second independent outlet; hedged leaks weak; crypto, model-version and status-page context checks; same-story clustering; rate limits on /api/* (`src/proxy.ts`); evidence dates kept on new runs.
+- [ ] Rate limits are in memory per server instance (a guard, not a quota); move to a shared store only if abuse shows up.
+- [ ] Resolution-source fit covers status-page and price markets only; add others as markets need them.
 - [ ] Step 4 (0.18): free event-driven flags (moves, official news, hard leaks, deadlines, contradicting news) and flagged markets read first in the next run; optional capped single-market re-read off.
 - [ ] Step 5 (0.19): authoritative data cards (leaderboards, GPU indices, catalogues, launch schedules), free sources only.
 - [ ] Step 6 (0.20): code forecast validator, immutable shown-forecast log, scoring vs market at the same timestamp by horizon / tier / confidence.
-- [ ] Evidence age in the freshness line: evidence items carry no dates yet; add with Step 3.

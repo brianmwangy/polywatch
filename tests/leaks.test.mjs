@@ -25,9 +25,9 @@ test('leakerHandles adds X_LEAKERS-style extras, cleaned', () => {
 });
 
 test('flagsFor marks hard leaks, and never grades an official post as a leak tracker would', () => {
-  assert.deepEqual(flagsFor('GPT-6.4 shows up on Azure model catalog', false), ['leak', 'leak-strong']);
-  assert.deepEqual(flagsFor('Insiders say GPT-6 could arrive soon', false), ['leak']);
-  assert.deepEqual(flagsFor('Gemini 4 is coming to AI Studio', true), ['official']);
+  assert.deepEqual(flagsFor('GPT-6.4 shows up on Azure model catalog', 'data'), ['leak', 'leak-strong']);
+  assert.deepEqual(flagsFor('Insiders say GPT-6 could arrive soon', 'general'), ['leak']);
+  assert.deepEqual(flagsFor('Gemini 4 is coming to AI Studio', 'official'), ['official']);
 });
 
 test('leakGrade beyond model releases: filings, stealth models, top-outlet scoops; code sources need a model name', () => {

@@ -53,14 +53,18 @@ export interface FreshnessInfo {
   /** High-low range of the blended runs (stability), when blended over 2+. */
   spread: number | null;
   runs: number;
+  /** Hours from the newest dated evidence to the analysis (null when no cited item is dated). */
+  evidenceAgeH: number | null;
 }
 
 /** Freshness of one estimate against the live Yes price (null = not priced now). Pure. */
-export function freshnessOf(est: Pick<Estimate, 'analysedAt' | 'priceAtRun' | 'endDate' | 'spread' | 'runs'>, live: number | null, now: number, rules = FRESHNESS): FreshnessInfo {
+export function freshnessOf(est: Pick<Estimate, 'analysedAt' | 'priceAtRun' | 'endDate' | 'spread' | 'runs'> & { evidence?: Estimate['evidence'] }, live: number | null, now: number, rules = FRESHNESS): FreshnessInfo {
   const at = est.analysedAt ? Date.parse(est.analysedAt) : NaN;
   const ageH = Number.isFinite(at) ? (now - at) / 3_600_000 : null;
+  const newest = Math.max(...(est.evidence ?? []).map(e => (e.publishedAt ? Date.parse(e.publishedAt) : NaN)).filter(Number.isFinite));
+  const evidenceAgeH = Number.isFinite(newest) ? Math.max(0, ((Number.isFinite(at) ? at : now) - newest) / 3_600_000) : null;
   const move = live === null ? null : live - est.priceAtRun;
-  const base = { analysedAt: est.analysedAt ?? null, ageH, priceAtRun: est.priceAtRun, live, move, spread: (est.runs ?? 1) > 1 ? (est.spread ?? null) : null, runs: est.runs ?? 1 };
+  const base = { analysedAt: est.analysedAt ?? null, ageH, priceAtRun: est.priceAtRun, live, move, spread: (est.runs ?? 1) > 1 ? (est.spread ?? null) : null, runs: est.runs ?? 1, evidenceAgeH };
   const pts = (v: number) => `${Math.round(Math.abs(v) * 100)} pts`;
   if (ageH === null) return { ...base, status: 'stale', reason: 'analysis time unknown' };
   if (ageH > rules.staleH) return { ...base, status: 'stale', reason: `analysed ${Math.round(ageH)}h ago` };
@@ -136,7 +140,7 @@ function marketBlock(e: PwEvent, m: PwMarket, news: NewsItem[], now: number, use
   const newsLines = matched.length
     ? matched.map(
         x =>
-          `    - [${x.item.publishedAt ?? 'undated'}] ${x.item.title} (${x.item.publisher ?? x.item.source}) ${x.item.url} {keyword hint: ${x.hint.direction}${x.hint.direction !== 'context' ? `, ${x.hint.reason}` : ''}}`,
+          `    - [${x.item.publishedAt ?? 'undated'}] ${x.item.title} (${x.item.publisher ?? x.item.source}${srcNote(x.item)}) ${x.item.url} {keyword hint: ${x.hint.direction}${x.hint.direction !== 'context' ? `, ${x.hint.reason}` : ''}}`,
       )
     : ['    (none matched in the feeds)'];
   return [
@@ -152,10 +156,15 @@ function marketBlock(e: PwEvent, m: PwMarket, news: NewsItem[], now: number, use
   ].join('\n');
 }
 
+/** "; tier reporting; 5 reports, 2 independent sources" for the prompt. */
+function srcNote(n: NewsItem): string {
+  return `${n.tier ? `; tier ${n.tier}` : ''}${n.cluster ? `; ${n.cluster.reports} reports, ${n.cluster.sources} independent sources` : ''}`;
+}
+
 function newsBlock(items: NewsItem[]): string {
   if (!items.length) return '(no headlines from the feeds in the last two days)';
   return items
-    .map(n => `- [${n.publishedAt ?? 'undated'}] ${n.title} (${n.publisher ?? n.source}${n.flags.length ? `; ${n.flags.join(', ')}` : ''}) ${n.url}`)
+    .map(n => `- [${n.publishedAt ?? 'undated'}] ${n.title} (${n.publisher ?? n.source}${n.flags.length ? `; ${n.flags.join(', ')}` : ''}${srcNote(n)}) ${n.url}`)
     .join('\n');
 }
 
@@ -166,7 +175,7 @@ For each market you are given, estimate the probability that it resolves YES und
 
 How to work:
 - Start from the market price as a prior; move away from it only for a reason you can name and cite.
-- Treat leaks and rumours as weak evidence unless they come from sources with a track record or are corroborated. Headlines flagged leak-strong are concrete (a model ID found in code, an SDK or a catalogue; a leaked document; a filing or notice; a top-outlet exclusive; a known leak tracker): weigh them well above plain rumours, since such leaks have often come hours or days before the event.
+- Treat leaks and rumours as weak evidence unless they come from sources with a track record or are corroborated. Headlines flagged leak-strong are concrete and come from a source that can stand alone (code or a catalogue, an unhedged leak tracker) or were confirmed by a second independent outlet: weigh them well above plain rumours, since such leaks have often come hours or days before the event. leak-claim means concrete wording that no second source has confirmed yet. Each headline carries its source tier (official > data > reporting > tracker > general); general items are context only. Several reports from one outlet are one source.
 - Prefer few, targeted searches. Do not search for markets where nothing could plausibly have changed.
 - Confidence: high = strong, recent, citable evidence; medium = reasonable inference; low = little information beyond the price.
 - Probabilities between 0.01 and 0.99. Keep rationale to at most three sentences. Evidence must be real URLs you saw.
@@ -274,8 +283,10 @@ const clampP = (p: number) => Math.min(0.99, Math.max(0.01, p));
  * market ids, non-numeric probabilities and non-web evidence links are dropped,
  * never trusted.
  */
-export function readSubmission(raw: unknown, picks: { event: PwEvent; market: PwMarket }[]) {
+export function readSubmission(raw: unknown, picks: { event: PwEvent; market: PwMarket }[], news: NewsItem[] = []) {
   const r = (raw ?? {}) as RawSubmit;
+  // Cited headlines keep their publication time, so the freshness line can say how old the newest evidence is.
+  const dated = new Map(news.filter(n => n.publishedAt).map(n => [n.url, n.publishedAt as string]));
   const byId = new Map(picks.map(p => [p.market.id, p]));
   const estimates: Estimate[] = [];
   const seen = new Set<string>();
@@ -295,6 +306,7 @@ export function readSubmission(raw: unknown, picks: { event: PwEvent; market: Pw
           url: str(o.url),
           pointsTo: (dir === 'yes' || dir === 'no' ? dir : 'context') as 'yes' | 'no' | 'context',
           why: str(o.why).slice(0, 240),
+          ...(dated.has(str(o.url)) ? { publishedAt: dated.get(str(o.url)) } : {}),
         };
       })
       .filter(x => /^https?:\/\//i.test(x.url))

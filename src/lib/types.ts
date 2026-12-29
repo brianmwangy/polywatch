@@ -69,8 +69,16 @@ export interface PricesResponse {
   error?: string;
 }
 
-/** leak = sounds like a leak; leak-strong = a concrete artefact or a known leaker (see leakGrade in news.ts). */
-export type NewsFlag = 'official' | 'release' | 'leak' | 'leak-strong';
+/**
+ * leak = sounds like a leak; leak-strong = a HARD LEAK: a concrete artefact from
+ * a source tier that may stand alone, or a claim confirmed by a second
+ * independent source; leak-claim = concrete wording from a reporting or general
+ * source, not yet confirmed (shown UNCONFIRMED). See leakGrade, flagsFor, clusterNews.
+ */
+export type NewsFlag = 'official' | 'release' | 'leak' | 'leak-strong' | 'leak-claim';
+
+/** Where a headline comes from, by trust (sources.ts tierOf explains each). */
+export type SourceTier = 'official' | 'data' | 'reporting' | 'tracker' | 'general';
 
 export interface NewsItem {
   id: string;
@@ -84,6 +92,10 @@ export interface NewsItem {
   publishedAt: string | null;
   watchlists: WatchlistId[];
   flags: NewsFlag[];
+  /** How far it can be trusted on its own (sources.ts tierOf). Absent on items saved before 0.17. */
+  tier?: SourceTier;
+  /** Set when other reports of the same story were folded into this one (clusterNews): reports in all, independent sources, their names. */
+  cluster?: { reports: number; sources: number; names: string[] };
   /** Engagement where the source gives one: HN points, Reddit score, X likes. */
   score?: number;
 }
@@ -124,7 +136,7 @@ export interface Estimate {
   rationale: string;
   keyRisk: string;
   /** Sources the analyst cites; pointsTo / why say what each implies for this market (absent in runs before 2026-12-19). */
-  evidence: { title: string; url: string; pointsTo?: 'yes' | 'no' | 'context'; why?: string }[];
+  evidence: { title: string; url: string; pointsTo?: 'yes' | 'no' | 'context'; why?: string; publishedAt?: string }[];
   /** Polymarket's Yes price when the estimate was made (for the track record). */
   priceAtRun: number;
   endDate: string | null;

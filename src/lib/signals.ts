@@ -26,6 +26,18 @@ export interface MarketTerms {
   negated: boolean;
   /** "Above $8.40" style outcome: up-moves point to Yes. */
   above: boolean | null;
+  /** Model versions the market names, per family ("grok" -> 5), with `plus` for "5.6+" (that version or later). */
+  versions: ModelVersion[];
+  /** The market itself is about crypto: crypto headlines are allowed. */
+  crypto: boolean;
+  /** Wording a headline must have to fit the market's resolution source (status-page markets take outage news only). */
+  needs: RegExp | null;
+}
+
+export interface ModelVersion {
+  family: string;
+  version: number[];
+  plus: boolean;
 }
 
 export interface NewsHint {
@@ -73,6 +85,57 @@ const DOWN = /\b(fall\w*|fell|drop\w*|plung\w*|slump\w*|glut|cheaper|cuts?|slash
 const CONFIRM = /\b(confirm\w*|announc\w*|approv\w*|success\w*|complet\w*|signs?|signed|wins?|won|achiev\w*)\b/i;
 const NEGATIVE = /\b(fail\w*|scrub\w*|abort\w*|explod\w*|reject\w*|denied|blocked|lawsuit|investigat\w*)\b/i;
 
+// Context checks (refinements Step 3): a headline that names the subject can
+// still be about something else.
+/** Crypto and token talk: "$GROK", memecoins, airdrops, price predictions. Blocks a match unless the market is about crypto. */
+export const CRYPTO = /\b(memecoins?|meme ?coins?|crypto\w*|airdrops?|price predictions?|presales?|altcoins?|pump\.fun|tokenomics|on-?chain|blockchain|binance|solana|ethereum|bitcoin|\w+coin|(coin|token) (price|sale|launch|holders?|rall\w+|pump\w*))\b/i;
+/** A ticker such as $GROK (capitals only, so "$5" and "$8.40" don't count). */
+const TICKER = /\$[A-Z]{3,}\b/;
+const OUTAGE = /\b(outages?|down|downtime|degraded|disruption|incidents?|status page|not working|errors?|went offline|offline|restored|back up)\b/i;
+const STATUS_MARKET = /\b(status\.|statuspage|outages?|downtime|go(es)? down)\b/i;
+const PRICE_WORDS = /\b(price|prices|pricing|cost|costs|rent\w*|per hour|\/hr|index|spot|cheaper|expensive)\b|\$\d/i;
+
+const FAMILIES = 'gpt|grok|claude|opus|sonnet|haiku|gemini|gemma|llama|deepseek|qwen|kimi|glm|mistral|sora|veo';
+const VERSION_RE = new RegExp(`\\b(${FAMILIES})[\\s-]{0,2}v?(\\d+(?:\\.\\d+)?)(\\+)?`, 'gi');
+
+/** Model (or product) versions named in a text, e.g. "Claude Opus (5.6+)" -> opus 5.6 plus. Pure. */
+export function versionsIn(text: string): ModelVersion[] {
+  const t = text.replace(/\(\s*(\d+(?:\.\d+)?\+?)\s*\)/g, ' $1');
+  const out: ModelVersion[] = [];
+  for (const m of t.matchAll(VERSION_RE)) out.push({ family: m[1].toLowerCase(), version: m[2].split('.').map(Number), plus: Boolean(m[3]) });
+  return out;
+}
+
+/** True when the headline names a family the market versions, but only with other versions ("Grok 4.8" for a "Grok 5" market). */
+export function versionMismatch(market: ModelVersion[], title: string): boolean {
+  if (!market.length) return false;
+  const seen = versionsIn(title);
+  for (const fam of new Set(market.map(v => v.family))) {
+    const theirs = seen.filter(v => v.family === fam);
+    if (!theirs.length) continue;
+    const ours = market.filter(v => v.family === fam);
+    const fits = theirs.some(h =>
+      ours.some(o => {
+        // Compare at the market's precision: "Grok 5" takes 5.1, not 4.8; "Gemini 3.5" refuses a bare "Gemini 3".
+        const n = o.version.length;
+        const hv = [...h.version, 0, 0].slice(0, n);
+        const cmp = hv.reduce((c, x, i) => c || Math.sign(x - o.version[i]), 0);
+        return cmp === 0 || (o.plus && cmp > 0);
+      }),
+    );
+    if (!fits) return true;
+  }
+  return false;
+}
+
+/** Why a headline that names the market still doesn't fit it, or null when it fits. Pure. */
+export function contextMiss(title: string, t: MarketTerms): string | null {
+  if (!t.crypto && (CRYPTO.test(title) || TICKER.test(title))) return 'crypto or token talk';
+  if (versionMismatch(t.versions, title)) return 'another model version';
+  if (t.needs && !t.needs.test(title)) return "doesn't fit the resolution source";
+  return null;
+}
+
 function escape(s: string) {
   return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
@@ -104,10 +167,15 @@ export function marketTerms(event: PwEvent, market: PwMarket): MarketTerms {
     const key = label.toLowerCase().trim();
     entity = ALIASES[key] ?? [key];
   }
+  const text = `${title} ${market.question ?? ''} ${label}`;
+  const resolution = `${event.resolutionSource ?? ''} ${title}`;
   return {
     kind,
     subject,
     entity,
+    versions: versionsIn(title),
+    crypto: CRYPTO.test(text) || TICKER.test(text),
+    needs: STATUS_MARKET.test(resolution) ? OUTAGE : kind === 'price' ? PRICE_WORDS : null,
     negated: /^\s*no\b|\bnot\b/i.test(label),
     above: /\babove\b|\bover\b|\bmore than\b|>/i.test(label) ? true : /\bbelow\b|\bunder\b|\bless than\b|</i.test(label) ? false : null,
   };
@@ -165,6 +233,7 @@ export function relevance(item: NewsItem, t: MarketTerms, now: number): number {
   const entityHit = t.entity.length > 0 && hasAny(title, t.entity);
   const board = t.kind === 'best-model' && BOARD.test(title);
   if (!subjHits && !entityHit && !board) return 0;
+  if (contextMiss(title, t)) return 0;
   // A multi-outcome market about one company needs that company named.
   if (t.entity.length && !entityHit && t.kind !== 'best-model') return 0;
   let s = 0.55 * subj + (entityHit ? 0.35 : 0) + (board ? 0.25 : 0);

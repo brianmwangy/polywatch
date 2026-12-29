@@ -19,7 +19,7 @@
 export const LEAK =
   /\bleak|\bspotted\b|\brumou?r|\binsider|\breportedly\b|\bimminent\b|\bhidden\b|\bstrings?\b.*\b(code|app)\b|\bcode (reveals|suggests|shows)\b|\bteas(e|es|ed|er)\b|\bcoming soon\b|\bsources say\b|\bexclusive\b|\bscoop\b|\bpeople familiar\b|\baccording to (people|sources|a person|documents)\b|\bmystery model\b|\bstealth model\b/i;
 
-const LEAKER_NAMES = /\b(testingcatalog|testing catalog|tibor blaho|btibor91)\b/i;
+export const LEAKER_NAMES = /\b(testingcatalog|testing catalog|tibor blaho|btibor91)\b/i;
 // Where an unreleased model's name turns up: found there = strong.
 const PLACE =
   /\b(model (ids?|names?|strings?|identifiers?|slugs?)|codenames?|code ?base|source code|code|builds?|strings?|changelogs?|config|console|endpoints?|sdk|playground|ai studio|bedrock|vertex( ai)?|azure|openrouter|app (update|teardown)|teardown|apk)\b/i;
@@ -35,9 +35,18 @@ const FILING =
   /\b(trademark (filing|application)s?|files? (a )?trademark|filed (a )?trademark|notams?|marine (hazard|notice)s?|airspace (closure|warning)s?|faa (license|licence|approval|mishap|filing)s?|fcc (filing|application)s?|sec filing|8-k|s-1|court (filing|documents?)|job (listing|posting)s?|documents? (show|reveal|seen|reviewed)|filing (shows|reveals))\b/i;
 // A scoop counts as strong only from an outlet with a record of breaking real ones.
 const SCOOP = /\b(exclusive|scoop|people familiar|according to (people|sources|a person|documents)|sources (say|said|tell|told)|seen by|told (staff|employees))\b/i;
-const TOP_OUTLETS = /\b(reuters|bloomberg|the information|financial times|ft\.com|wall street journal|wsj|the verge|axios|semafor|cnbc|business insider|techcrunch|nytimes|new york times)\b/i;
+/** Outlets with a record of breaking real stories: their items are tier `reporting` (sources.ts tierOf). */
+export const CREDIBLE_OUTLETS = /\b(reuters|bloomberg|the information|financial times|ft\.com|wall street journal|wsj|the verge|axios|semafor|cnbc|business insider|techcrunch|nytimes|new york times)\b/i;
 // A model-ish name: what a commit or a catalogue entry must mention to count.
 const MODEL_NAME = /\b(gpt[- ]?\d|o\d\b|claude|opus|sonnet|haiku|gemini|grok|llama|deepseek|qwen|mistral|kimi|glm|sora|veo|imagen)\b/i;
+// Hedging: a post that only hopes or hears is not a hard leak, whoever posts it.
+// HARD hedges ("hearing", "rumour", "unconfirmed", "allegedly") downgrade every
+// rule. SOFT ones (a question mark, "could", "might", "possibly") downgrade the
+// tracker and scoop rules, where the post itself is the only evidence; a model
+// ID found in a build stays concrete even if the post asks "launch soon?".
+// "may" is left out: it is also a month.
+export const HEDGE_HARD = /\b(hearing|heard|rumou?r\w*|allegedly|unconfirmed|speculat\w*|not confirmed)\b/i;
+export const HEDGE_SOFT = /\?|\b(could|might|possibly|maybe|perhaps|likely|reportedly|expected to|would|wonder\w*|guess\w*)\b/i;
 const SOON = /\b(soon|imminent|coming|incoming|this week|tomorrow|today|tonight|hours?|any (day|moment)|preparing|prepar\w+ to)\b/i;
 
 /** Known leak trackers on X, lower case, without "@". Add more with X_LEAKERS (comma list) in the environment. */
@@ -64,13 +73,17 @@ export function leakGrade(title: string, publisher?: string, source?: LeakSource
   const fromLeaker = source === 'tracker' || LEAKER_NAMES.test(title) || (pub !== '' && leakerHandles().includes(pub));
   const leakWords = LEAK.test(title);
   if (source === 'code') return MODEL_NAME.test(title) || STEALTH.test(title) ? 'strong' : null;
+  const hard = HEDGE_HARD.test(title);
+  const soft = HEDGE_SOFT.test(title);
+  // A concrete rule matched: strong unless the wording hedges (then a weak leak).
+  const concrete = (hedgedBy: boolean): LeakGrade => (hedgedBy ? 'weak' : 'strong');
   // "Claude Code" is a product, not source code.
   const bare = title.replace(/\bclaude code\b/gi, 'claude-cli');
-  if (PLACE.test(bare) && FOUND.test(bare)) return 'strong';
-  if (DOCUMENT.test(title) && LEAKED.test(title)) return 'strong';
-  if (STEALTH.test(title)) return 'strong';
-  if (FILING.test(title)) return 'strong';
-  if (SCOOP.test(title) && (TOP_OUTLETS.test(title) || TOP_OUTLETS.test(publisher ?? ''))) return 'strong';
-  if (fromLeaker && (leakWords || FOUND.test(title) || SOON.test(title))) return 'strong';
-  return leakWords ? 'weak' : null;
+  if (PLACE.test(bare) && FOUND.test(bare)) return concrete(hard);
+  if (DOCUMENT.test(title) && LEAKED.test(title)) return concrete(hard);
+  if (STEALTH.test(title)) return concrete(hard);
+  if (FILING.test(title)) return concrete(hard);
+  if (SCOOP.test(title) && (CREDIBLE_OUTLETS.test(title) || CREDIBLE_OUTLETS.test(publisher ?? ''))) return concrete(hard || soft);
+  if (fromLeaker && (leakWords || FOUND.test(title) || SOON.test(title))) return concrete(hard || soft);
+  return leakWords || ((hard || soft) && fromLeaker) ? 'weak' : null;
 }

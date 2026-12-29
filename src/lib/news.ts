@@ -4,9 +4,9 @@
 // tests/news.test.mjs; fetchSource does the network call.
 
 import { DOMParser, type Element as XmlElement } from '@xmldom/xmldom';
-import type { NewsFlag, NewsItem } from './types.ts';
+import type { NewsFlag, NewsItem, SourceTier } from './types.ts';
 import { leakGrade, LEAK, type LeakSource } from './leaks.ts';
-import { X_OFFICIAL, type Source } from './sources.ts';
+import { TIER_RANK, tierOf, X_OFFICIAL, type Source } from './sources.ts';
 import type { WatchlistId } from './watchlists.ts';
 
 /** Keywords that put an item on a watchlist, whatever source it came from. */
@@ -27,13 +27,19 @@ export function classifyNews(title: string, sourceWatchlists: WatchlistId[]): Wa
   return [...out];
 }
 
-export function flagsFor(title: string, official: boolean, publisher?: string, leaks?: LeakSource): NewsFlag[] {
+/**
+ * Flags for one headline. A concrete leak is HARD (leak-strong) only from a
+ * tier that may stand alone (data, tracker); from reporting or general it is a
+ * leak-claim until a second independent source confirms it (clusterNews). An
+ * official post is never graded as a leak tracker would.
+ */
+export function flagsFor(title: string, tier: SourceTier, publisher?: string, leaks?: LeakSource): NewsFlag[] {
   const f: NewsFlag[] = [];
-  if (official) f.push('official');
+  if (tier === 'official') f.push('official');
   if (RELEASE.test(title)) f.push('release');
-  const leak = official ? (LEAK.test(title) ? 'weak' : null) : leakGrade(title, publisher, leaks);
+  const leak = tier === 'official' ? (LEAK.test(title) ? 'weak' : null) : leakGrade(title, publisher, leaks);
   if (leak) f.push('leak');
-  if (leak === 'strong') f.push('leak-strong');
+  if (leak === 'strong') f.push(tier === 'data' || tier === 'tracker' ? 'leak-strong' : 'leak-claim');
   return f;
 }
 
@@ -45,13 +51,15 @@ function iso(d: string | number | undefined | null): string | null {
 
 const clean = (s: string) => s.replace(/\s+/g, ' ').trim();
 
-function item(src: Source, raw: Omit<NewsItem, 'source' | 'sourceId' | 'watchlists' | 'flags'>): NewsItem {
+function item(src: Source, raw: Omit<NewsItem, 'source' | 'sourceId' | 'watchlists' | 'flags' | 'tier'>): NewsItem {
+  const tier = tierOf(src, raw.publisher);
   return {
     ...raw,
     source: src.name,
     sourceId: src.id,
     watchlists: classifyNews(raw.title, src.watchlists),
-    flags: flagsFor(raw.title, Boolean(src.official), raw.publisher, src.leaks),
+    flags: flagsFor(raw.title, tier, raw.publisher, src.leaks),
+    tier,
   };
 }
 
@@ -260,20 +268,108 @@ export function parseX(json: unknown, src: Source): NewsItem[] {
   });
 }
 
-/** Newest first, near-duplicate headlines (same first 60 characters) kept once with their watchlists merged. */
+/** Newest first: exact repeats (same first 60 characters) kept once with their watchlists merged, then same-story reports clustered (clusterNews). */
 export function mergeNews(lists: NewsItem[][]): NewsItem[] {
   const byKey = new Map<string, NewsItem>();
   for (const n of lists.flat()) {
     const key = n.title.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().slice(0, 60);
     const had = byKey.get(key);
-    if (!had) byKey.set(key, n);
+    if (!had) byKey.set(key, { ...n });
     else {
       had.watchlists = [...new Set([...had.watchlists, ...n.watchlists])];
       had.flags = [...new Set([...had.flags, ...n.flags])];
+      if (n.tier && (!had.tier || TIER_RANK[n.tier] > TIER_RANK[had.tier])) had.tier = n.tier;
     }
   }
   const t = (n: NewsItem) => (n.publishedAt ? Date.parse(n.publishedAt) : 0);
-  return [...byKey.values()].sort((a, b) => t(b) - t(a));
+  return clusterNews([...byKey.values()]).sort((a, b) => t(b) - t(a));
+}
+
+// Same-story clustering (refinements Step 3). Syndicated and rewritten
+// headlines share most of their distinctive words; version numbers must agree
+// ("GPT-6" and "GPT-5.5" stories stay apart).
+const STOP = new Set(
+  'the a an and or of to in on for with from by at as is are was be its it this that new after over into amid says say report reports via just now more than first ahead about will has have'.split(' '),
+);
+export const CLUSTER_WINDOW_H = 24;
+
+/** The distinctive words of a headline (publisher suffix already removed by the parsers). */
+export function storyWords(title: string): Set<string> {
+  return new Set(
+    title
+      .toLowerCase()
+      .replace(/[^a-z0-9.+ -]+/g, ' ')
+      .split(/[\s-]+/)
+      .map(w => w.replace(/^\.+|\.+$/g, ''))
+      .filter(w => w.length >= 3 || /\d/.test(w))
+      .filter(w => !STOP.has(w)),
+  );
+}
+
+/** True when two headlines tell the same story (pure). */
+export function sameStory(a: string, b: string): boolean {
+  return sameWords(storyWords(a), storyWords(b));
+}
+
+function sameWords(A: Set<string>, B: Set<string>): boolean {
+  if (!A.size || !B.size) return false;
+  const nums = (s: Set<string>) => [...s].filter(w => /\d/.test(w));
+  const na = nums(A);
+  const nb = nums(B);
+  if (na.length && nb.length && !na.some(x => nb.includes(x))) return false;
+  let both = 0;
+  for (const w of A) if (B.has(w)) both++;
+  const jaccard = both / (A.size + B.size - both);
+  const overlap = both / Math.min(A.size, B.size);
+  return jaccard >= 0.5 || (both >= 4 && overlap >= 0.8);
+}
+
+/** Who published it: the outlet inside an aggregator or the X handle, else the source, normalised. */
+const outlet = (n: NewsItem) => (n.publisher ?? n.source).toLowerCase().replace(/^the\s+|[^a-z0-9@]+/g, '');
+
+/**
+ * Folds reports of the same story (within CLUSTER_WINDOW_H of each other) into
+ * one item: the most trusted tier leads, `cluster` counts reports and
+ * independent sources (distinct outlets), and watchlists and flags are merged.
+ * A leak-claim becomes leak-strong once two independent sources make it and at
+ * least one is credible reporting, or when the story also has a hard leak.
+ */
+export function clusterNews(items: NewsItem[], windowH = CLUSTER_WINDOW_H): NewsItem[] {
+  const at = (n: NewsItem) => (n.publishedAt ? Date.parse(n.publishedAt) : NaN);
+  const words = new Map(items.map(n => [n, storyWords(n.title)]));
+  const groups: NewsItem[][] = [];
+  for (const n of items) {
+    const w = words.get(n) as Set<string>;
+    const g = groups.find(g =>
+      g.some(m => {
+        const dt = Math.abs(at(m) - at(n));
+        return (!Number.isFinite(dt) || dt <= windowH * 3_600_000) && sameWords(words.get(m) as Set<string>, w);
+      }),
+    );
+    if (g) g.push(n);
+    else groups.push([n]);
+  }
+  return groups.map(g => {
+    if (g.length === 1) return g[0];
+    const rank = (n: NewsItem) => (n.tier ? TIER_RANK[n.tier] : -1);
+    const lead = [...g].sort((a, b) => rank(b) - rank(a) || (at(b) || 0) - (at(a) || 0))[0];
+    const names = [...new Map(g.map(n => [outlet(n), n.publisher ?? n.source])).values()];
+    const flags = new Set(g.flatMap(n => n.flags));
+    const claimers = g.filter(n => n.flags.includes('leak-claim'));
+    const claimOutlets = new Set(claimers.map(outlet));
+    if (flags.has('leak-strong') || (claimOutlets.size >= 2 && claimers.some(n => n.tier === 'reporting'))) {
+      if (flags.has('leak-claim') || flags.has('leak-strong')) {
+        flags.add('leak-strong');
+        flags.delete('leak-claim');
+      }
+    }
+    return {
+      ...lead,
+      watchlists: [...new Set(g.flatMap(n => n.watchlists))],
+      flags: [...flags],
+      cluster: { reports: g.length, sources: names.length, names: names.slice(0, 6) },
+    };
+  });
 }
 
 export interface RedditCreds {

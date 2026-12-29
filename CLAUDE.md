@@ -5,7 +5,7 @@ Advisory dashboard for Polymarket tech/AI markets closing within a month (watchl
 
 ## Tech Stack
 - Next.js 16 + TypeScript + Tailwind 4, Space Mono via `next/font` (self-hosted)
-- No database, no separate backend: upstream calls are proxied by Next API routes (`src/app/api/*/route.ts`)
+- No separate backend: upstream calls are proxied by Next API routes (`src/app/api/*/route.ts`). The site reads `published/` files; Supabase Postgres is a mirror of them (see Database below)
 - Portfolio lives in `localStorage` (`src/lib/portfolio.ts`, key `polywatch-portfolio-v1`) with JSON export/import. A position is open, sold (`exitPrice` set by the owner) or won / lost (market closed at >=99¢ / <=1¢); sold and settled P&L is realized, open P&L is marked to the live price. `LogForm` is the one logging form (drawer and Portfolio page).
 - Colours are CSS variables in `src/app/globals.css` (dark default, `[data-mode="light"]`); `--accent` is chrome only, green/red/amber carry meaning
 
@@ -40,6 +40,7 @@ Advisory dashboard for Polymarket tech/AI markets closing within a month (watchl
 - Event-driven triggers (refinements Step 4, 0.18.0, owner approved 2026-12-29; `src/lib/triggers.ts`, pure): `newsTrigger` sets `Estimate.trigger` from news published after `analysedAt` and matched with `matchNews` (score >= `TRIGGER_MIN_SCORE`): official news or `leak-strong` = invalidated, a strong hint against the estimate = review. `freshnessOf` reads it (after the 15-pt move check), so triggered reads leave picks, the Advisor and paper books. `triggeredBlend` in `insightsRun.ts` applies it on `/api/insights` and `/api/advisor` within `TRIGGER_WAIT_MS`; `InsightsResponse.triggers.checked = false` must be shown, never read as "nothing new". At each run `flaggedMarkets` (invalidated / review, ignoring age) go first in `marketsFor`. `REREAD` (paid single-market re-read) stays `enabled: false` until the owner says yes. No extra AI spend.
 - Data cards (refinements Step 5, 0.19.0, owner approved 2026-12-29; `src/lib/dataCards.ts` pure, `src/lib/dataFeeds.ts` server, route `api/data`, `DataCards` in the drawer): Arena rows from `lmarena-ai/leaderboard-dataset` via datasets-server `/filter` (`ARENA_VARIANTS`: text overall / math, text_style_control overall; `arenaVariant` picks the table from the market rules), SpaceX from Launch Library 2 (15 req/h keyless, so `FEED_TTL_MIN` 30), releases from `data`-tier news. `cardsFor` returns cards plus named failures; a failed feed keeps its last rows marked failing and is shown as FEED PROBLEM and named in the prompt ("source data" lines in `marketBlock`). Free sources only; paid ones (GPU indices) are left out and listed in TODO.
 - Validator + report card (refinements Step 6, 0.20.0, owner approved 2026-12-29): `validateRun` (`src/lib/validator.ts`, pure) runs at the end of `doRun` on prices read then, and sets `Estimate.validation` (checks fresh / consistent / evidence / source / uncertainty; a check that couldn't run is `unchecked`, never passed). `passedChecks` gates Top picks, the Advisor and both paper books (`checkedOnly`, owner approved 2026-12-29, logged once in each `rulesLog`); runs before 0.20 have no verdict and are not blocked. Paper books also settle only on the official result (`officialSettle`: proposed / disputed waits). Evidence keeps a `tier` (`tierOfUrl` in `sources.ts` for links outside the news pool). `ANALYST_ROLE` gives each of the six analysts a specialist line, same calls. Shown-forecast log (`src/lib/forecastLog.ts`; `scripts/forecasts.ts` = `npm run forecasts`, in `insights.yml` after the paper step): one entry per shown blended estimate with the live price at that moment, appended to `published/forecasts/<YYYY-MM>.jsonl`, sha256-chained (`prev` / `hash`); never edit or delete a line (tests check the committed chain). `src/lib/scorecard.ts` scores only that log against official results: horizons 7d / 3d / 24h (newest entry in the 48h before) and last shown, by watchlist / tier / confidence / checks, advantage = market Brier - PolyWatch Brier with a 95% range, small under 30.
+- Database (0.22.0, owner chose Supabase 2026-12-29; `docs/DATABASE.md`): schema in `supabase/migrations/`, rows in `src/lib/dbRows.ts` (pure), REST client `src/lib/db.ts` (server-only, fetch to PostgREST, no driver; `SUPABASE_URL` + `SUPABASE_SECRET_KEY`, never `NEXT_PUBLIC_`, never on Vercel yet), `npm run db:sync` (`scripts/dbsync.ts`) copies runs, estimates, the forecast log (only when its chain verifies; `forecasts` is insert-only by trigger) and paper books after each run in `insights.yml`. Without the secrets the database is `off`, not a failure; a sync problem never blocks publishing. RLS on with no policies. Change the schema with a new migration file, never by editing an applied one.
 - Rankings (`src/lib/rank.ts`) use Polymarket's numbers only and must say they are not a forecast; PolyWatch's own probability/edge is a separate, later ranking.
 
 ## Commands
@@ -49,6 +50,7 @@ npm test          # node --test tests/*.test.mjs
 npm run lint
 npm run paper     # one paper-trade step into published/paper/ (after an analyst run)
 npm run forecasts # append what the site shows now to the shown-forecast log (published/forecasts/)
+npm run db:sync   # copy published/ into Supabase (needs SUPABASE_URL + SUPABASE_SECRET_KEY; else says off)
 npm run xnews     # one X read into published/x/feed.json (needs X_BEARER_TOKEN)
 npm run insights  # one analyst run (needs Ollama running with OLLAMA_MODEL pulled; or INSIGHTS_PROVIDER=anthropic + `ant auth login` / ANTHROPIC_API_KEY)
 npm run typecheck # tsc 7 (@typescript/native); `typescript` is aliased to @typescript/typescript6 for typescript-eslint and next build
@@ -60,16 +62,18 @@ src/proxy.ts        rate limits for /api/* (Next 16 proxy)
 src/app/            pages (/ markets, /breaking, /insights, /rankings, /track, /paper, /news, /portfolio) and api/ (markets, data, revisions, book, advisor, breaking, prices, history, news, insights, track, alerts, paper, cron/insights)
 docs/X.md           X news: accounts, costs, setup
 docs/DEPLOY.md      Vercel + GitHub Actions setup
+docs/DATABASE.md    Supabase setup and tables
+supabase/migrations/ database schema (SQL, applied in order)
 published/insights/ analyst runs published by Actions for the hosted site (committed)
 published/x/         X feed published hourly by Actions (committed)
 published/forecasts/ shown-forecast log, hash-chained JSONL appended after each analyst run (committed, never edited)
 published/paper/    paper-trade ledger + LESSONS.md, advisor book (advisor.json, ADVISOR-LESSONS.md), stepped after each analyst run (committed)
-.github/workflows/  ci.yml, insights.yml (twice-daily hosted run + paper step + forecast log; started by Vercel Cron), x-news.yml (hourly X read)
+.github/workflows/  ci.yml, insights.yml (twice-daily hosted run + paper step + forecast log + database copy; started by Vercel Cron), x-news.yml (hourly X read)
 vercel.json         Vercel Cron for api/cron/insights
 src/components/     Header, AdvisorPanel, DataCards, FreshnessNote, AlertBell, Logo, StarButton, LogForm, AddPosition, PriceTrend, FocusPanel, TopPicks, MarketNews, EventCard, EventDrawer, EstimateBadge, NewsList, ModeToggle
-src/lib/            revisions.ts, book.ts, validator.ts, forecastLog.ts, scorecard.ts, advisor.ts, consistency.ts, rateLimit.ts, triggers.ts, dataCards.ts, dataFeeds.ts (server), breaking.ts, breakingScan.ts (server), paper.ts, polymarket.ts (Gamma client + pure helpers), watchlists.ts, rank.ts, insights.ts, insightsRun.ts, shortlist.ts, signals.ts, leaks.ts, xFeed.ts, alerts.ts, track.ts, history.ts, sources.ts, news.ts, newsCache.ts, query.ts, portfolio.ts, types.ts, hooks.ts, format.ts
+src/lib/            db.ts (server), dbRows.ts, revisions.ts, book.ts, validator.ts, forecastLog.ts, scorecard.ts, advisor.ts, consistency.ts, rateLimit.ts, triggers.ts, dataCards.ts, dataFeeds.ts (server), breaking.ts, breakingScan.ts (server), paper.ts, polymarket.ts (Gamma client + pure helpers), watchlists.ts, rank.ts, insights.ts, insightsRun.ts, shortlist.ts, signals.ts, leaks.ts, xFeed.ts, alerts.ts, track.ts, history.ts, sources.ts, news.ts, newsCache.ts, query.ts, portfolio.ts, types.ts, hooks.ts, format.ts
 tests/              node:test suites
-scripts/insights.ts `npm run insights`; scripts/xnews.ts `npm run xnews`; scripts/paper.ts `npm run paper`; scripts/forecasts.ts `npm run forecasts`
+scripts/insights.ts `npm run insights`; scripts/xnews.ts `npm run xnews`; scripts/paper.ts `npm run paper`; scripts/forecasts.ts `npm run forecasts`; scripts/dbsync.ts `npm run db:sync`
 data/               run output (git-ignored)
 ```
 

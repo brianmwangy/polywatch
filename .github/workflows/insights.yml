@@ -12,7 +12,7 @@ name: PolyWatch insights
 # - GitHub's own schedule below, as a fallback: GitHub often starts it hours
 #   late, so a scheduled start skips itself when a run finished in the last 6 hours.
 # - "Run workflow" by hand (always runs).
-# Needs the repository secret ANTHROPIC_API_KEY. Model and budget can be changed
+# Needs the repository secret ANTHROPIC_API_KEY (and SUPABASE_URL + SUPABASE_SECRET_KEY for the database copy, optional). Model and budget can be changed
 # with repository variables (Settings > Secrets and variables > Actions > Variables).
 # X is left out on purpose: each run starts cold, so it would re-buy the same posts.
 
@@ -83,6 +83,17 @@ jobs:
         env:
           INSIGHTS_DIR: published/insights
         run: npm run forecasts
+
+      - name: Copy to the database
+        if: steps.gate.outputs.go == 'true'
+        # Mirrors published/ into Supabase (scripts/dbsync.ts). Off without the two secrets;
+        # a database problem never stops the run from publishing.
+        continue-on-error: true
+        env:
+          INSIGHTS_DIR: published/insights
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: npm run db:sync
 
       - name: Publish
         if: steps.gate.outputs.go == 'true'

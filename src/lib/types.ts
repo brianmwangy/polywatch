@@ -147,6 +147,17 @@ export interface Estimate {
   spread?: number;
   previous?: number;
   unstable?: boolean;
+  /** Set by withTriggers (triggers.ts) when news since the analysis overturns it: official news or a hard leak (invalidated), or strong news against it (review). */
+  trigger?: EstimateTrigger;
+}
+
+export interface EstimateTrigger {
+  status: 'invalidated' | 'review';
+  kind: 'official' | 'hard-leak' | 'against';
+  reason: string;
+  title: string;
+  url: string;
+  at: string;
 }
 
 export interface NextMonthForecast {
@@ -194,6 +205,8 @@ export interface InsightsResponse {
   /** Which engine runs the analysts. */
   engine?: { provider: 'anthropic' | 'ollama'; model: string; webSearch: boolean };
   schedule: { times: string[]; timeZone: string; enabled: boolean; next: string | null };
+  /** News triggers on `blended` (triggers.ts): whether they could be checked now. Unchecked must say so, never read as "nothing new". */
+  triggers?: { checked: boolean; count: number; error?: string };
   error?: string;
 }
 

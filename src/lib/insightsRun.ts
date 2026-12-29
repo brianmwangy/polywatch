@@ -22,7 +22,8 @@ import { buildEvents, fetchEvents } from './polymarket.ts';
 import { newsFor, newsForQuery } from './newsCache.ts';
 import { eventQuery } from './query.ts';
 import { allTagIds, WATCHLISTS, type WatchlistId } from './watchlists.ts';
-import type { AnalystReport, Estimate, InsightsResponse, InsightsRun } from './types.ts';
+import type { AnalystReport, Estimate, InsightsResponse, InsightsRun, PwEvent } from './types.ts';
+import { flaggedMarkets, withTriggers } from './triggers.ts';
 
 const WINDOW_DAYS = 30;
 /** Targeted news searches per analyst (Google News + HN, cached 15 min). */
@@ -337,8 +338,9 @@ async function runAnalyst(
   events: ReturnType<typeof buildEvents>,
   usage: Usage,
   now: Date,
+  flagged: Set<string> = new Set(),
 ): Promise<{ report: AnalystReport; estimates: Estimate[] }> {
-  const picks = marketsFor(events, wl, now.getTime(), WINDOW_DAYS);
+  const picks = marketsFor(events, wl, now.getTime(), WINDOW_DAYS, undefined, flagged);
   if (!picks.length) return { report: { watchlist: wl, summary: 'No markets closing in the window.', ok: true, marketsSent: 0 }, estimates: [] };
   try {
     const news = await newsFor(wl);
@@ -426,12 +428,14 @@ async function doRun(trigger: InsightsRun['trigger']): Promise<InsightsRun> {
   const { events: raw, failedTags } = await fetchEvents(allTagIds());
   if (failedTags.length) problems.push(`Polymarket: ${failedTags.length} section(s) failed to load`);
   const events = buildEvents(raw, started.getTime(), WINDOW_DAYS);
+  // Step 4: reads overturned since the last run (price moves, deadlines, news) go first in their analyst's list.
+  const flagged = await flaggedSinceLastRun(events, started.getTime()).catch(() => new Set<string>());
 
   const wls = WATCHLISTS.map(w => w.id).filter(id => id !== 'other');
   // A local model serves one request at a time well; Claude takes the six at once.
   const results: Awaited<ReturnType<typeof runAnalyst>>[] = [];
-  if (local) for (const wl of wls) results.push(await runAnalyst(client, wl, events, usage, started));
-  else results.push(...(await Promise.all(wls.map(wl => runAnalyst(client, wl, events, usage, started)))));
+  if (local) for (const wl of wls) results.push(await runAnalyst(client, wl, events, usage, started, flagged));
+  else results.push(...(await Promise.all(wls.map(wl => runAnalyst(client, wl, events, usage, started, flagged)))));
   const estimates = results.flatMap(r => r.estimates);
   const analysts = results.map(r => r.report);
   for (const a of analysts) if (a.error) problems.push(`${a.watchlist}: ${a.error}`);
@@ -504,14 +508,50 @@ export async function blendedEstimates(run: InsightsRun | null): Promise<Estimat
   return blendEstimates(recent, Date.parse(run.finishedAt));
 }
 
+/** How long a page waits for news triggers before saying they are unchecked. */
+const TRIGGER_WAIT_MS = 8_000;
+
+/**
+ * Blended estimates with their news triggers (Step 4, triggers.ts), against
+ * the markets (fetched unless given) and the cached news. If either can't be
+ * read in time the estimates come back untouched and `triggers.checked` is
+ * false with the reason: unchecked never reads as "nothing new".
+ */
+export async function triggeredBlend(run: InsightsRun | null, events?: PwEvent[]): Promise<{ blended: Estimate[]; triggers: NonNullable<InsightsResponse['triggers']> }> {
+  const blended = await blendedEstimates(run);
+  if (!blended.length) return { blended, triggers: { checked: true, count: 0 } };
+  const now = Date.now();
+  const work = (async () => {
+    const evs = events ?? buildEvents((await fetchEvents(allTagIds())).events, now, WINDOW_DAYS);
+    const news = await newsFor(null);
+    const out = withTriggers(blended, evs, news.items, now);
+    const count = out.filter(e => e.trigger).length;
+    return { blended: out, triggers: { checked: true, count, ...(news.sourceOk ? {} : { error: `checked with partial news: ${news.error}` }) } };
+  })();
+  const timeout = new Promise<never>((_, reject) => setTimeout(() => reject(new Error('news triggers timed out')), TRIGGER_WAIT_MS));
+  try {
+    return await Promise.race([work, timeout]);
+  } catch (err) {
+    return { blended, triggers: { checked: false, count: 0, error: err instanceof Error ? err.message : 'news triggers unavailable' } };
+  }
+}
+
+/** Markets whose last read is invalidated or pending review now: read them first this run. */
+async function flaggedSinceLastRun(events: PwEvent[], now: number): Promise<Set<string>> {
+  const { blended } = await triggeredBlend(await latestRun(), events);
+  return flaggedMarkets(blended, events, now);
+}
+
 export async function insightsStatus(): Promise<InsightsResponse> {
   const times = config.times();
   const timeZone = config.timeZone();
   if (hosted()) {
     const run = await latestRun();
+    const t = await triggeredBlend(run);
     return {
       run,
-      blended: await blendedEstimates(run),
+      blended: t.blended,
+      triggers: t.triggers,
       running: false,
       hosted: HOSTED_NOTE,
       ...(run
@@ -522,9 +562,11 @@ export async function insightsStatus(): Promise<InsightsResponse> {
   }
   const disabled = await credentialsProblem();
   const run = await latestRun();
+  const t = await triggeredBlend(run);
   return {
     run,
-    blended: await blendedEstimates(run),
+    blended: t.blended,
+    triggers: t.triggers,
     running: isRunning(),
     ...(disabled ? { disabled } : {}),
     engine: { provider: config.provider(), model: config.model(), webSearch: searchAvailable() },

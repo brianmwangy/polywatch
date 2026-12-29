@@ -110,6 +110,13 @@ export default function InsightsPage() {
       </div>
 
       {ins.data?.hosted && <div className="panel px-3 py-2 text-[13px] text-(--text-secondary)">{ins.data.hosted}</div>}
+      {ins.data?.triggers && (
+        <div className="panel px-3 py-2 text-[13px]" style={{ color: ins.data.triggers.checked && !ins.data.triggers.error ? 'var(--text-secondary)' : 'var(--amber)' }}>
+          {ins.data.triggers.checked
+            ? `News since each analysis checked: ${ins.data.triggers.count} read${ins.data.triggers.count === 1 ? '' : 's'} overturned by official news, a hard leak or news against it${ins.data.triggers.error ? ` (${ins.data.triggers.error})` : ''}. Those reads are left out of picks, the Advisor and paper trades, and go first in the next run.`
+            : `NEWS TRIGGERS UNCHECKED: ${ins.data.triggers.error}. A read may already be overtaken by news.`}
+        </div>
+      )}
 
       {ins.data?.disabled && (
         <div role="alert" className="panel px-3 py-2 text-[13px]" style={{ color: 'var(--amber)' }}>

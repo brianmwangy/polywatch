@@ -95,6 +95,8 @@ Working list for PolyWatch. Check items off with a date; add follow-ups as they 
 - [x] 2026-12-29 Step 3 (0.17.0): source tiers on every headline (official / data / reporting / tracker / general); hard leaks only from data or unhedged trackers, or confirmed by a second independent outlet; hedged leaks weak; crypto, model-version and status-page context checks; same-story clustering; rate limits on /api/* (`src/proxy.ts`); evidence dates kept on new runs.
 - [ ] Rate limits are in memory per server instance (a guard, not a quota); move to a shared store only if abuse shows up.
 - [ ] Resolution-source fit covers status-page and price markets only; add others as markets need them.
-- [ ] Step 4 (0.18): free event-driven flags (moves, official news, hard leaks, deadlines, contradicting news) and flagged markets read first in the next run; optional capped single-market re-read off.
+- [x] 2026-12-29 Step 4 (0.18.0): news triggers on every read (official news or hard leak after the analysis = invalidated; strong news against it = review), checked on /api/insights and /api/advisor (unchecked says so); invalidated / review reads go first in the next run (`flaggedMarkets`, `marketsFor`).
+- [ ] Optional paid single-market re-read between runs (`REREAD` in `triggers.ts`, about $0.005-0.01 each, cap 5 a day): off; needs the owner's yes.
+- [ ] Triggered reads have no alert of their own: hard leaks, strong news on starred / held / pick markets and price moves already alert. Add a "read overturned" alert kind if the owner wants one.
 - [ ] Step 5 (0.19): authoritative data cards (leaderboards, GPU indices, catalogues, launch schedules), free sources only.
 - [ ] Step 6 (0.20): code forecast validator, immutable shown-forecast log, scoring vs market at the same timestamp by horizon / tier / confidence.

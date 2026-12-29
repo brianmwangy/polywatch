@@ -146,7 +146,7 @@ export default function PaperPage() {
         {(
           [
             ['trial', 'ONE-MONTH TRIAL ($1,000)'],
-            ['advisor', 'ADVISOR BOOK (KSH 50K PLAN)'],
+            ['advisor', 'ADVISOR BOOK ($500 PLAN)'],
           ] as const
         ).map(([id, name]) => (
           <button

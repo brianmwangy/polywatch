@@ -6,14 +6,15 @@ import EventDrawer from '@/components/EventDrawer';
 import NewsList from '@/components/NewsList';
 import TopPicks from '@/components/TopPicks';
 import FocusPanel from '@/components/FocusPanel';
+import DeskStatus from '@/components/DeskStatus';
 import { STALE_AFTER_MS } from '@/lib/insights';
 import Link from 'next/link';
-import { useFeed, useNow, usePortfolio } from '@/lib/hooks';
+import { useFeed, useFocus, useNow, usePortfolio } from '@/lib/hooks';
 import { countByWatchlist, sortEvents, type SortKey } from '@/lib/polymarket';
 import { WATCHLISTS, type WatchlistId } from '@/lib/watchlists';
 import { eventPriority } from '@/lib/rank';
 import type { InsightsResponse, MarketsResponse, NewsResponse, PwEvent } from '@/lib/types';
-import { closesIn, pct, pts, usd } from '@/lib/format';
+import { closesIn, pct, pts } from '@/lib/format';
 
 const WINDOWS = [7, 14, 30];
 type GridSort = SortKey | 'priority';
@@ -23,17 +24,6 @@ const SORTS: { id: GridSort; label: string }[] = [
   { id: 'closing', label: 'Closing soonest' },
   { id: 'mover', label: 'Biggest 24h move' },
 ];
-
-function Metric({ label, value, tone }: { label: string; value: string; tone?: string }) {
-  return (
-    <div className="panel px-3 py-2 min-w-0">
-      <div className="text-[11px] tracking-[1.5px] text-(--text-secondary)">{label}</div>
-      <div className="text-[17px] font-bold truncate" style={tone ? { color: tone } : undefined}>
-        {value}
-      </div>
-    </div>
-  );
-}
 
 export default function MarketsPage() {
   const now = useNow(30_000);
@@ -46,6 +36,7 @@ export default function MarketsPage() {
   const [openId, setOpenId] = useState<string | null>(() => (typeof window === 'undefined' ? null : new URLSearchParams(window.location.search).get('open')));
   const { data, loading, error, lastUpdated } = useFeed<MarketsResponse>(`/api/markets?days=${days}`, 120_000);
   const { positions } = usePortfolio();
+  const focus = useFocus();
   const newsUrl = tab === 'all' || tab === 'other' ? '/api/news' : `/api/news?watchlist=${tab}`;
   const news = useFeed<NewsResponse>(newsUrl, 120_000);
 
@@ -84,26 +75,29 @@ export default function MarketsPage() {
 
   return (
     <main className="p-3 flex flex-col gap-3 max-w-[1800px] mx-auto">
-      {/* Metrics strip */}
-      <section className="grid grid-cols-2 md:grid-cols-5 gap-2" aria-label="Summary">
-        <Metric label={`EVENTS ≤${days}D`} value={loading ? '…' : String(events.length)} />
-        <Metric label="MARKETS" value={loading ? '…' : String(events.reduce((s, e) => s + e.markets.length, 0))} />
-        <Metric label="CLOSING ≤7D" value={loading ? '…' : String(closingWeek.length)} tone="var(--amber)" />
-        <Metric label="24H VOLUME" value={loading ? '…' : usd(volume24)} />
-        <Metric label="OPEN POSITIONS" value={String(positions.length)} tone="var(--accent)" />
-      </section>
+      {/* 1. Is PolyWatch's read fresh and are the feeds whole; the few numbers that matter today. */}
+      <DeskStatus
+        insights={insights.data ?? null}
+        insightsError={insights.error ?? null}
+        marketsOk={data ? data.sourceOk !== false : null}
+        marketsError={
+          error ? `${error}. ${data ? `Showing markets from ${lastUpdated?.toLocaleTimeString() ?? 'earlier'}; they may be stale or incomplete` : 'No market data'}` : null
+        }
+        now={now}
+        positions={positions.length}
+        focus={focus.items.length}
+        closingWeek={closingWeek.length}
+        volume24={volume24}
+        loading={loading}
+        onClosing={() => {
+          setSort('closing');
+          setReversed(false);
+          setTab('all');
+          document.getElementById('all-markets')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }}
+      />
 
-      {error && (
-        <div role="alert" className="panel px-3 py-2 text-[13px]" style={{ color: 'var(--red)' }}>
-          FEED PROBLEM: {error}.{' '}
-          {data ? `Showing data from ${lastUpdated?.toLocaleTimeString() ?? 'earlier'}; it may be stale or incomplete.` : 'No market data.'}
-        </div>
-      )}
-
-      {!loading && events.length > 0 && (
-        <FocusPanel events={events} estimates={estimates} now={now} onOpen={(ev: PwEvent) => setOpenId(ev.id)} />
-      )}
-
+      {/* 2. What qualifies: zero is a valid answer. */}
       {!loading && events.length > 0 && (
         <TopPicks
           events={events}
@@ -115,6 +109,19 @@ export default function MarketsPage() {
           onOpen={(ev: PwEvent) => setOpenId(ev.id)}
         />
       )}
+
+      {/* 3. The markets you starred. */}
+      {!loading && events.length > 0 && (
+        <FocusPanel events={events} estimates={estimates} now={now} onOpen={(ev: PwEvent) => setOpenId(ev.id)} />
+      )}
+
+      {/* 4. Everything else, to browse. */}
+      <div id="all-markets" className="flex items-baseline gap-2 pt-2 border-t border-(--border-color) scroll-mt-28">
+        <h2 className="text-[14px] font-bold tracking-[2px]">ALL MARKETS</h2>
+        <span className="text-[12px] text-(--text-secondary)">
+          {loading ? '…' : `${events.length} events · ${events.reduce((n, e) => n + e.markets.length, 0)} markets closing within ${days} days`}
+        </span>
+      </div>
 
       {/* Watchlist tabs, Polymarket-style */}
       <nav className="flex gap-1 overflow-x-auto pb-1" aria-label="Watchlists">

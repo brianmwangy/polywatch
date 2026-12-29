@@ -18,7 +18,7 @@ and the run publishes as before.
 | `paper_books` | paper book (`trial`, `advisor`, the whole ledger as jsonb) | update |
 | `paper_equity` | equity point per book | insert only |
 
-The schema is `supabase/migrations/20261229000000_polywatch.sql`. Row level security is on
+The schema is the files in `supabase/migrations/`, applied in name order (a change is always a new file). Row level security is on
 with no policies, so the publishable (anon) key can read nothing; only the secret key,
 which never leaves GitHub Actions or your `.env.local`, can write or read.
 
@@ -30,8 +30,8 @@ is also the backfill. The forecast log is copied only when its hash chain checks
 1. **Create the project.** In Supabase, in your organization, choose **New project**. Name
    it `polywatch`, pick a region near you (for example Frankfurt `eu-central-1`), let it
    generate a database password (you won't need it), and keep the **Free** plan.
-2. **Create the tables.** Open **SQL Editor**, paste the whole of
-   `supabase/migrations/20261229000000_polywatch.sql`, and press **Run**. It is safe to run again.
+2. **Create the tables.** Open **SQL Editor**, paste each file in `supabase/migrations/` in
+   name order, and press **Run** for each. They are safe to run again.
 3. **Copy two values** from **Project Settings > API Keys** (and **Data API** for the URL):
    - the project URL, `https://<project>.supabase.co`
    - a **secret key** (`sb_secret_...`; create one if the list is empty). Keep it secret:

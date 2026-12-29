@@ -233,12 +233,16 @@ export default function TopPicks({
           </div>
         </details>
       )}
-      <p className="text-[12px] text-(--text-secondary)">
+      <details className="text-[12px] text-(--text-secondary)">
+        <summary className="cursor-pointer font-bold tracking-[1px]">HOW AN OPPORTUNITY QUALIFIES</summary>
+        <p className="pt-1">
         The band is a filter, not evidence. An opportunity is a favourite in the band with at least {usd(MIN_PICK_LIQUIDITY)} liquidity and a current
         PolyWatch read (blended over the last 3 runs) that puts it 3+ points above its price with medium or high confidence, consistent with related
         markets; ranked by expected return per $1, weighted by confidence. The list can be empty. One you have seen keeps its seat until it leaves the
-        band by more than {Math.round(PICK_BUFFER * 100)}¢ or stops qualifying, and the reason is shown. Advisory only: PolyWatch never places bets.
-      </p>
+        band by more than {Math.round(PICK_BUFFER * 100)}¢ or stops qualifying, and the reason is shown.
+        </p>
+      </details>
+      <p className="text-[12px] text-(--text-secondary)">Advisory only: PolyWatch never places bets.</p>
     </section>
   );
 }

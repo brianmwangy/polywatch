@@ -45,6 +45,8 @@ export interface PwEvent {
   /** Earliest close among the markets shown. */
   closesAt: string;
   binary: boolean;
+  /** One winner among its markets (Gamma negRisk): their Yes prices add up to about 100%. */
+  exclusive?: boolean;
   /** Only the markets that close inside the window, highest Yes first. */
   markets: PwMarket[];
 }

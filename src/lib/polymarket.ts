@@ -142,6 +142,7 @@ export function buildEvents(raw: GammaEvent[], now: number, days: number): PwEve
       closesAt: new Date(firstClose).toISOString(),
       // A single Yes/No market is the simplest thing to research and to track.
       binary: markets.length === 1 && markets[0].outcomes.length === 2,
+      exclusive: e.negRisk === true,
       markets,
     });
   }

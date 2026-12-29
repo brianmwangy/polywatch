@@ -13,11 +13,11 @@ import StarButton from './StarButton';
 import { nairobi } from './FreshnessNote';
 
 const TIER: Record<RowTier, { label: string; color: string; help: string }> = {
-  backed: { label: 'BACKED', color: 'var(--green)', help: 'PolyWatch puts the favourite 5+ points above its price, with medium or high confidence.' },
-  agrees: { label: 'AGREES', color: 'var(--amber)', help: 'PolyWatch is at or above the price, but by less than 5 points or with low confidence.' },
-  against: { label: 'AGAINST', color: 'var(--red)', help: 'PolyWatch puts the favourite below its price: never a pick.' },
-  stale: { label: 'NOT CURRENT', color: 'var(--text-secondary)', help: 'PolyWatch\'s read is stale, invalidated by a price move, or pending review: never a pick until the next run.' },
-  unread: { label: 'NO READ', color: 'var(--text-secondary)', help: 'No PolyWatch read for this market yet: market numbers only. Run the analysts first.' },
+  backed: { label: 'EVIDENCE-BACKED', color: 'var(--green)', help: 'A current PolyWatch read puts the favourite 3+ points above its price, with medium or high confidence, consistent with related markets.' },
+  watch: { label: 'WATCH', color: 'var(--amber)', help: 'PolyWatch agrees with the price, but by less than 3 points: not enough edge to act on.' },
+  insufficient: { label: 'INSUFFICIENT EVIDENCE', color: 'var(--text-secondary)', help: 'No PolyWatch read yet, low confidence, or runs that disagree.' },
+  contradictory: { label: 'CONTRADICTORY', color: 'var(--red)', help: 'PolyWatch is below the price, or its estimate contradicts a related market.' },
+  stale: { label: 'STALE ANALYSIS', color: 'var(--text-secondary)', help: "PolyWatch's read is stale, invalidated by a price move, or pending review." },
 };
 
 function PickCard({ p, rank, now, onOpen, news }: { p: Pick; rank: number; now: number; onOpen: () => void; news: MatchedNews[] }) {
@@ -124,7 +124,7 @@ export default function TopPicks({
     save({ ids: s.picks.map(p => p.market.id), labels, at, change: added.length || dropped.length ? { at, added, dropped } : memory.change });
   }, [ready, events.length, memory, pickIds, s, save]);
   const change = memory?.change;
-  const backed = s.picks.filter(p => p.tier === 'backed').length;
+  const counts = s.all.reduce<Partial<Record<RowTier, number>>>((c, p) => ({ ...c, [p.tier]: (c[p.tier] ?? 0) + 1 }), {});
   const feed = useFeed<NewsResponse>('/api/news', 300_000);
   const pickNews = useMemo(
     () => new Map(s.picks.map(p => [p.market.id, matchNews(feed.data?.items ?? [], p.event, p.market, now, 6)])),
@@ -134,7 +134,7 @@ export default function TopPicks({
   return (
     <section className="flex flex-col gap-2" aria-label="Top picks">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-[14px] font-bold tracking-[2px]">TOP {s.picks.length || ''} PICKS</span>
+        <span className="text-[14px] font-bold tracking-[2px]">QUALIFIED OPPORTUNITIES ({s.picks.length})</span>
         <select
           value={bandId}
           onChange={e => setBandId(e.target.value)}
@@ -148,13 +148,12 @@ export default function TopPicks({
           ))}
         </select>
         <span className="text-[12px] text-(--text-secondary)">
-          {s.candidates} favourites in the band · {backed} backed by PolyWatch · {s.against} against (PolyWatch below the price, never picked) · one per event, two
-          per watchlist
+          {s.candidates} favourites in the band · {counts.backed ?? 0} evidence-backed · {counts.watch ?? 0} watch · {counts.insufficient ?? 0} insufficient · {counts.contradictory ?? 0} contradictory · {counts.stale ?? 0} stale · one per event, two per watchlist
         </span>
       </div>
       {stale && (
         <div role="alert" className="panel px-3 py-1.5 text-[13px]" style={{ color: 'var(--amber)' }}>
-          PolyWatch&apos;s read is older than one schedule cycle: BACKED / AGREES use stale estimates against live prices.
+          PolyWatch&apos;s latest run is older than one schedule cycle: every read is stale, so nothing qualifies until the next run.
         </div>
       )}
       {change && (change.added.length > 0 || change.dropped.length > 0) && (
@@ -176,7 +175,7 @@ export default function TopPicks({
       )}
       {s.picks.length === 0 ? (
         <div className="panel px-3 py-3 text-[14px] text-(--text-secondary)">
-          No favourite in this band passes the filters right now. Try another band, or a longer window.
+          No qualified opportunity right now: no favourite in this band has a current, evidence-backed PolyWatch read with 3+ points of edge. That is a valid answer; the band table below shows where each market stands.
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5 gap-2">
@@ -188,13 +187,13 @@ export default function TopPicks({
       {s.all.length > 0 && (
         <details className="panel" open={showAll} onToggle={e => setShowAll((e.target as HTMLDetailsElement).open)}>
           <summary className="px-3 py-2 text-[13px] font-bold tracking-[1px] cursor-pointer">
-            ALL {s.all.length} FAVOURITES IN THE BAND, TIERED
+            ALL {s.all.length} FAVOURITES IN THE BAND, BY CLASS
           </summary>
           <div className="overflow-x-auto">
             <table className="w-full text-[14px]">
               <thead className="text-[12px] text-(--text-secondary) text-left">
                 <tr className="border-y border-(--border-color)">
-                  <th className="px-3 py-1.5 font-normal">TIER</th>
+                  <th className="px-3 py-1.5 font-normal">CLASS</th>
                   <th className="px-3 py-1.5 font-normal">MARKET</th>
                   <th className="px-3 py-1.5 font-normal text-right">FAVOURITE</th>
                   <th className="px-3 py-1.5 font-normal text-right">PAYS</th>
@@ -210,7 +209,7 @@ export default function TopPicks({
                     <td className="px-3 py-1.5 text-[12px] font-bold" style={{ color: TIER[p.tier].color }} title={TIER[p.tier].help}>
                       {TIER[p.tier].label}
                       {s.picks.includes(p) && <span className="text-(--accent)"> · PICK</span>}
-                      {p.tier === 'stale' && p.fresh && <div className="font-normal">{p.fresh.reason}</div>}
+                      <div className="font-normal text-(--text-secondary) max-w-[260px] whitespace-normal">{p.reason}</div>
                     </td>
                     <td className="px-3 py-1.5 max-w-[460px] truncate">
                       {p.event.markets.length > 1 ? <b>{p.market.label}</b> : null}
@@ -235,10 +234,10 @@ export default function TopPicks({
         </details>
       )}
       <p className="text-[12px] text-(--text-secondary)">
-        Picks are favourites priced in the band with at least {usd(MIN_PICK_LIQUIDITY)} liquidity, ranked BACKED first, then AGREES, then NO READ, and within
-        each by expected return per $1 at PolyWatch&apos;s probability, weighted by confidence. PolyWatch&apos;s probability is a blend of the last 3
-        analyst runs, so one noisy read can&apos;t flip a pick, and a pick you have seen keeps its seat until it leaves the band by more than{' '}
-        {Math.round(PICK_BUFFER * 100)}¢, PolyWatch turns against it, or a higher tier outranks it. Advisory only: PolyWatch never places bets.
+        The band is a filter, not evidence. An opportunity is a favourite in the band with at least {usd(MIN_PICK_LIQUIDITY)} liquidity and a current
+        PolyWatch read (blended over the last 3 runs) that puts it 3+ points above its price with medium or high confidence, consistent with related
+        markets; ranked by expected return per $1, weighted by confidence. The list can be empty. One you have seen keeps its seat until it leaves the
+        band by more than {Math.round(PICK_BUFFER * 100)}¢ or stops qualifying, and the reason is shown. Advisory only: PolyWatch never places bets.
       </p>
     </section>
   );

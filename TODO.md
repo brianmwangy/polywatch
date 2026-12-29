@@ -90,7 +90,8 @@ Working list for PolyWatch. Check items off with a date; add follow-ups as they 
 
 ## Refinements plan (2026-12-29, from the owner's outside review)
 - [x] 2026-12-29 Step 1 (0.15.0): freshness line and status on every estimate; only current reads feed picks, the Advisor and paper books; rationales labelled with their time and price; analysts told not to quote live prices.
-- [ ] Step 2 (0.16): qualified opportunities (evidence-backed / watch / insufficient / contradictory / stale) instead of a compulsory Top 5; probability consistency checks.
+- [x] 2026-12-29 Step 2 (0.16.0): qualified opportunities (evidence-backed / watch / insufficient / contradictory / stale) instead of a compulsory Top 5; consistency checks for one-winner events and "by" ladders, also used by the Advisor.
+- [ ] Consistency: complement pairs across events ("by Dec 31" vs "no release by Dec 31") are not checked yet; needs a reliable way to pair them.
 - [ ] Step 3 (0.17): source tiers, crypto/version/resolution context checks, hedged leaks downgraded, syndicated duplicates merged.
 - [ ] Step 4 (0.18): free event-driven flags (moves, official news, hard leaks, deadlines, contradicting news) and flagged markets read first in the next run; optional capped single-market re-read off.
 - [ ] Step 5 (0.19): authoritative data cards (leaderboards, GPU indices, catalogues, launch schedules), free sources only.

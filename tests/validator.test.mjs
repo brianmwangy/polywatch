@@ -196,3 +196,24 @@ test('report card: PolyWatch vs the market at the same moment, grouped, with sam
   assert.equal(stat([]).advantage, null);
   assert.equal(stat([{ pw: 0.1, mkt: 0.2 }]).range, null, 'one market gives no range');
 });
+
+// ---- paper books (owner approved 2026-12-29) ----
+import { newLedger, PAPER, settlement, stepLedger } from '../src/lib/paper.ts';
+
+test('paper: officialSettle waits on a proposed or disputed result', () => {
+  const m = { ...mkt('s', 'x', 1, { closed: true }), settlement: 'proposed' };
+  assert.equal(settlement(m, 'yes'), 1, 'old rule');
+  assert.equal(settlement(m, 'yes', true), null);
+  assert.equal(settlement({ ...m, settlement: 'resolved' }, 'yes', true), 1);
+});
+
+test('paper: checkedOnly skips a read that failed the validator', () => {
+  const m = mkt('c', 'January 31', 0.5);
+  const e = est('c', 0.7, { priceAtRun: 0.5, analysedAt: new Date(NOW).toISOString(), runs: 1, validation: { ok: false, at: '', failed: [{ check: 'evidence', why: 'x' }], unchecked: [] } });
+  const rules = { ...PAPER, start: '2026-12-01T00:00:00Z', checkedOnly: true };
+  const L = stepLedger(newLedger(NOW, rules), { id: 'r1', estimates: [e] }, [m], NOW);
+  assert.equal(L.open.length, 0);
+  assert.equal(L.runs.at(-1).skipped['failed forecast checks'], 1);
+  const L2 = stepLedger(newLedger(NOW, { ...rules, checkedOnly: false }), { id: 'r1', estimates: [e] }, [m], NOW);
+  assert.equal(L2.open.length, 1);
+});

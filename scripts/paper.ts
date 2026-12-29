@@ -40,6 +40,15 @@ const ledgers = books.map(b => {
     L.rules = { ...L.rules, freshOnly: true };
     L.rulesLog.push({ at: new Date(now).toISOString(), change: 'freshOnly: trade only on current estimates (not stale, not invalidated by a 15+ pt price move, not pending review); owner approved 2026-12-29' });
   }
+  // Refinements Step 6 rules, owner approved 2026-12-29 (decision card): logged once each.
+  if (!L.rules.checkedOnly) {
+    L.rules = { ...L.rules, checkedOnly: true };
+    L.rulesLog.push({ at: new Date(now).toISOString(), change: 'checkedOnly: skip estimates that fail the forecast validator (fresh, consistent, evidence, fits the market, risk stated); owner approved 2026-12-29' });
+  }
+  if (!L.rules.officialSettle) {
+    L.rules = { ...L.rules, officialSettle: true };
+    L.rulesLog.push({ at: new Date(now).toISOString(), change: "officialSettle: settle only on Polymarket's own result; a proposed or disputed result waits; owner approved 2026-12-29" });
+  }
   return L;
 });
 const ids = [...new Set([...ledgers.flatMap(l => l.open.map(p => p.marketId)), ...estimates.map(e => e.marketId)])];

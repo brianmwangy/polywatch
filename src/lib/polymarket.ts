@@ -96,6 +96,7 @@ export function normalizeMarket(m: GammaMarket): PwMarket | null {
     volume: num(m.volumeNum) ?? 0,
     volume24hr: num(m.volume24hr) ?? 0,
     liquidity: num(m.liquidityNum) ?? 0,
+    change1h: num(m.oneHourPriceChange),
     change24h: num(m.oneDayPriceChange),
     change7d: num(m.oneWeekPriceChange),
     bestBid: num(m.bestBid),

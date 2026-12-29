@@ -108,5 +108,6 @@ Working list for PolyWatch. Check items off with a date; add follow-ups as they 
 - [x] 2026-12-29 Database (0.22.0): Supabase mirror of runs, estimates, the shown-forecast log (insert-only) and paper books, copied by `npm run db:sync` after each run (`docs/DATABASE.md`).
 - [ ] Owner: create the Supabase project, run the migration, add `SUPABASE_URL` + `SUPABASE_SECRET_KEY` as Actions secrets (`docs/DATABASE.md`).
 - [ ] The shown-forecast log grows about 70 KB a run (about 4 MB a month): once the database copy has run for a while, read the report card from it on the site and stop committing the log.
+- [x] 2026-12-29 Homepage + menu (0.23.0): Today leads with a status line, qualified opportunities and focus; the menu is four sections with a page row.
 - [ ] Order-book depth history in the database (a snapshot per logged market per run).
 - [ ] The log is written twice a day, after each run; horizons use the newest entry in the 48h before them. Log more often (an hourly job) if the 24h horizon needs it.

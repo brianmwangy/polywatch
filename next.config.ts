@@ -33,10 +33,10 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // Emit a self-contained server bundle for a slim Docker runtime image
   output: "standalone",
-  // The hosted copy reads published analyst runs and the published X feed from disk: ship them with the routes that read them.
+  // The hosted copy reads published analyst runs, the shown-forecast log and the published X feed from disk: ship them with the routes that read them.
   outputFileTracingIncludes: {
     "/api/insights": ["./published/insights/**/*"],
-    "/api/track": ["./published/insights/**/*"],
+    "/api/track": ["./published/insights/**/*", "./published/forecasts/**/*"],
     "/api/alerts": ["./published/insights/**/*", "./published/x/**/*"],
     "/api/news": ["./published/x/**/*"],
     "/api/paper": ["./published/paper/**/*"],

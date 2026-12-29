@@ -34,6 +34,7 @@ export interface GammaMarket {
   lastTradePrice?: number;
   description?: string;
   resolutionSource?: string;
+  umaResolutionStatus?: string | null;
 }
 
 export interface GammaEvent {
@@ -67,6 +68,12 @@ const num = (v: unknown): number | null => {
   return Number.isFinite(n) ? n : null;
 };
 
+/** Gamma's umaResolutionStatus, kept only when it is one PolyWatch reads. */
+export function settlementOf(s: unknown): PwMarket['settlement'] {
+  const v = typeof s === 'string' ? s.toLowerCase() : '';
+  return v === 'resolved' || v === 'proposed' || v === 'disputed' ? v : null;
+}
+
 /** One Gamma market as PolyWatch shows it. Prices are probabilities 0..1. */
 export function normalizeMarket(m: GammaMarket): PwMarket | null {
   const outcomes = parseList(m.outcomes);
@@ -94,6 +101,7 @@ export function normalizeMarket(m: GammaMarket): PwMarket | null {
     bestBid: num(m.bestBid),
     bestAsk: num(m.bestAsk),
     closed: Boolean(m.closed),
+    settlement: settlementOf(m.umaResolutionStatus),
   };
 }
 

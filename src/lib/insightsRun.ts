@@ -18,7 +18,8 @@ import { mkdir, readdir, readFile, rename, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { ANALYST_SYSTEM, analystPrompt, BLEND_RUNS, blendEstimates, derive, localMinutes, marketsFor, nextSlot, readSubmission, slotKey, SUBMIT_SCHEMA } from './insights.ts';
-import { buildEvents, fetchEvents } from './polymarket.ts';
+import { buildEvents, fetchEvents, fetchMarketsById } from './polymarket.ts';
+import { validateRun } from './validator.ts';
 import { newsFor, newsForQuery } from './newsCache.ts';
 import { eventQuery } from './query.ts';
 import { allTagIds, WATCHLISTS, type WatchlistId } from './watchlists.ts';
@@ -442,8 +443,20 @@ async function doRun(trigger: InsightsRun['trigger']): Promise<InsightsRun> {
   const results: Awaited<ReturnType<typeof runAnalyst>>[] = [];
   if (local) for (const wl of wls) results.push(await runAnalyst(client, wl, events, usage, started, flagged, data));
   else results.push(...(await Promise.all(wls.map(wl => runAnalyst(client, wl, events, usage, started, flagged, data)))));
-  const estimates = results.flatMap(r => r.estimates);
   const analysts = results.map(r => r.report);
+  // Step 6: the validator, on prices read now (the run took minutes), before anything is written.
+  const live = new Map<string, number>();
+  const ids = [...new Set(results.flatMap(r => r.estimates.map(e => e.marketId)))];
+  try {
+    for (let i = 0; i < ids.length; i += 40) for (const m of await fetchMarketsById(ids.slice(i, i + 40))) live.set(m.id, m.yes);
+  } catch (err) {
+    problems.push(`validator: live prices failed (${err instanceof Error ? err.message : 'error'}); freshness left unchecked`);
+  }
+  const estimates = validateRun(
+    results.flatMap(r => r.estimates),
+    events,
+    { live, now: Date.now(), data },
+  );
   for (const a of analysts) if (a.error) problems.push(`${a.watchlist}: ${a.error}`);
 
   let brief: InsightsRun['brief'] = null;

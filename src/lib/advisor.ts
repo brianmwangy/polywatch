@@ -12,6 +12,7 @@
 
 import { freshnessOf } from './insights.ts';
 import { inconsistencies } from './consistency.ts';
+import { passedChecks, validationNote } from './validator.ts';
 import { sidePrices, type PaperRules, type Side, PAPER } from './paper.ts';
 import type { Valued } from './portfolio.ts';
 import type { Confidence, Estimate, PwEvent, PwMarket } from './types.ts';
@@ -120,6 +121,7 @@ export function rankCandidates(events: PwEvent[], estimates: Map<string, Estimat
         const edge = p - ask;
         const fresh = freshnessOf(est, m.yes, now);
         if (fresh.status !== 'current') reject(`PolyWatch's read is not current: ${fresh.reason}`);
+        else if (!passedChecks(est)) reject(`failed PolyWatch's checks: ${validationNote(est.validation)}`);
         else if (clashes.has(m.id)) reject(`contradicts a related market: ${clashes.get(m.id)}`);
         else if (est.confidence === 'low' || est.unstable) reject('low confidence, or the analysts disagree between runs');
         else if (edge < rules.minEdge) reject(edge < 0 ? `PolyWatch (${Math.round(p * 100)}%) is below the price` : `edge only ${Math.round(edge * 100)} point(s)`);

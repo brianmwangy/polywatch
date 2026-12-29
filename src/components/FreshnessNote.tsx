@@ -2,6 +2,7 @@
 
 import { FRESHNESS_LABEL, freshnessOf, type Freshness, type FreshnessInfo } from '@/lib/insights';
 import type { Estimate } from '@/lib/types';
+import { validationNote } from '@/lib/validator';
 
 export const FRESH_COLOR: Record<Freshness, string> = {
   current: 'var(--green)',
@@ -50,6 +51,12 @@ export default function FreshnessNote({ est, live, now, f: given }: { est: Estim
         {f.evidenceAgeH !== null ? ` · newest evidence ${age(f.evidenceAgeH)} old when analysed` : ' · evidence undated'}
       </span>
       {f.reason && <span style={{ color: FRESH_COLOR[f.status] }}>{f.reason}: not used for picks, the Advisor or paper trades until the next run, which reads it first.</span>}
+      {validationNote(est.validation) && (
+        <span style={{ color: 'var(--red)' }}>
+          <b>FAILED CHECKS</b> ({validationNote(est.validation)}): shown, but not a pick or an Advisor suggestion.
+        </span>
+      )}
+      {est.validation?.unchecked.length ? <span>Not checked at the run: {est.validation.unchecked.join(', ')}.</span> : null}
       {f.trigger && (
         <a href={f.trigger.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-(--accent)">
           {f.trigger.title} ({nairobi(f.trigger.at)})

@@ -2,7 +2,8 @@
 // must answer in, and how its probability turns into an edge and a signal.
 // No network or SDK here, so tests/insights.test.mjs can load it directly.
 
-import type { Confidence, Estimate, NewsItem, PwEvent, PwMarket } from './types.ts';
+import type { Confidence, Estimate, NewsItem, PwEvent, PwMarket, SourceTier } from './types.ts';
+import { tierOfUrl } from './sources.ts';
 import { inBand, rankMarket, READ_BAND } from './rank.ts';
 import { matchNews } from './signals.ts';
 import { cardsFor, cardText, type DataSnapshot } from './dataCards.ts';
@@ -204,9 +205,24 @@ How to work:
 - Probabilities between 0.01 and 0.99. Keep rationale to at most three sentences. Evidence must be real URLs you saw.
 - "source data" lines are read straight from the source a market settles on (the Arena leaderboard dataset, the Launch Library 2 schedule) or from model catalogues and code: prefer them to news about the same thing, and say in the rationale when they decide it.
 - Don't quote the market's current price or say your estimate is "close to the price" in the rationale: prices move after you write, and the app shows the live price beside it. Explain the evidence and the reasoning instead.
+- PolyWatch's checks mark an estimate that fails these, and it can't become a pick: key_risk names what would make it wrong; high confidence cites at least one official, data or credible-reporting source (or rests on source data); a probability 10+ points away from the price cites evidence pointing that way that fits this market.
 - Each market comes with the headlines matched to it. Their "keyword hint" is a rough guess from wording; judge each yourself against the resolution rules. In evidence, cite the one to three items that most move the market, each with points_to (yes, no or context for this market's YES) and why: one line on what it implies for the outcome (a launch already out, a delay, a leaderboard lead, a schedule). Prefer first-party and dated sources; skip items that do not bear on the outcome.
 
 When you are done, call submit_estimates exactly once with one estimate for every market_id you were given.`;
+
+/**
+ * Each of the six analysts reads as a specialist (refinements Step 6): the same
+ * six calls as before, so the cost is unchanged. News checking is done in code
+ * (Step 3), not by another agent.
+ */
+export const ANALYST_ROLE: Partial<Record<WatchlistId, string>> = {
+  'best-model': 'You are the benchmark analyst: leaderboards settle these markets, so read the exact table, its rating gaps and confidence intervals, vote counts, and which models are new or about to be added.',
+  releases: 'You are the model-release analyst: release markets settle on a public launch, so weigh official announcements, model IDs in code, SDKs and catalogues, and track record on dates; a rumoured date is weak.',
+  openai: 'You are the corporate analyst for OpenAI: weigh official posts, filings, executive statements and credible reporting; product launch and business markets each turn on exact wording.',
+  musk: 'You are the corporate analyst for Elon Musk and his companies: weigh official posts and filings over his stated timelines, which often slip.',
+  spacex: 'You are the space and regulatory analyst: weigh the launch schedule, FAA licences and notices, static fires and vehicle readiness; scheduled dates often move right.',
+  jensen: 'You are the compute analyst for NVIDIA and GPUs: weigh official announcements, event schedules, filings and market data; for price markets, read the exact index and threshold.',
+};
 
 export function analystPrompt(wl: WatchlistId, picks: { event: PwEvent; market: PwMarket }[], news: NewsItem[], now: Date, data: DataSnapshot | null = null): string {
   const def = watchlistDef(wl);
@@ -221,7 +237,7 @@ export function analystPrompt(wl: WatchlistId, picks: { event: PwEvent; market: 
       ? `\nAlso give next_month_forecast: which company is most likely to hold #1 on the LMArena text leaderboard (style control on) at the end of ${nextMonth}, as up to four companies with probabilities that sum to at most 1. Check the current leaderboard and the trend of recent scores and releases.`
       : '\nSet next_month_forecast to null.';
   return `Today is ${now.toISOString()}. Watchlist: ${def?.label ?? wl} (${def?.blurb ?? ''}).
-
+${ANALYST_ROLE[wl] ? `${ANALYST_ROLE[wl]}\n` : ''}
 Markets (${picks.length}):
 ${picks.map(p => marketBlock(p.event, p.market, news, now.getTime(), used, data)).join('\n')}
 
@@ -311,6 +327,8 @@ export function readSubmission(raw: unknown, picks: { event: PwEvent; market: Pw
   const r = (raw ?? {}) as RawSubmit;
   // Cited headlines keep their publication time, so the freshness line can say how old the newest evidence is.
   const dated = new Map(news.filter(n => n.publishedAt).map(n => [n.url, n.publishedAt as string]));
+  // And their source tier (Step 6 validator): from the headline when it was in the pool, else by the link's site.
+  const tiers = new Map(news.filter(n => n.tier).map(n => [n.url, n.tier as SourceTier]));
   const byId = new Map(picks.map(p => [p.market.id, p]));
   const estimates: Estimate[] = [];
   const seen = new Set<string>();
@@ -331,6 +349,7 @@ export function readSubmission(raw: unknown, picks: { event: PwEvent; market: Pw
           pointsTo: (dir === 'yes' || dir === 'no' ? dir : 'context') as 'yes' | 'no' | 'context',
           why: str(o.why).slice(0, 240),
           ...(dated.has(str(o.url)) ? { publishedAt: dated.get(str(o.url)) } : {}),
+          tier: tiers.get(str(o.url)) ?? tierOfUrl(str(o.url)),
         };
       })
       .filter(x => /^https?:\/\//i.test(x.url))

@@ -3,8 +3,11 @@
 // state from Gamma. Used by /api/track and tested in tests/track.test.mjs.
 //
 // Rules:
-// - A market counts as resolved only when it is closed and its Yes price has
-//   settled to 1 or 0 (>= 0.99 / <= 0.01). Closed but unsettled is pending.
+// - A market counts as resolved only when it is closed, Polymarket's own
+//   resolution status is not still pending (proposed or disputed on UMA), and
+//   its Yes price has settled to 1 or 0 (>= 0.99 / <= 0.01). "resolved" is the
+//   official result; a closed market with no status settled automatically.
+//   Anything else is pending, labelled with why (settlementLabel).
 // - Each market is scored once, on its FINAL call (the last estimate before it
 //   resolved), against the market's own price at that run (priceAtRun). So the
 //   comparison is "PolyWatch vs the crowd at the same moment".
@@ -13,6 +16,7 @@
 //   lean is left out of the value, never counted as zero.
 
 import { derive } from './insights.ts';
+import type { Scorecard } from './scorecard.ts';
 import type { Confidence, InsightsRun, PwMarket } from './types.ts';
 import type { WatchlistId } from './watchlists.ts';
 
@@ -24,9 +28,21 @@ export const SETTLED_LOW = 0.01;
 /** 1 = resolved Yes, 0 = resolved No, null = still open or not settled. */
 export function resolution(m: PwMarket | undefined): Outcome {
   if (!m || !m.closed) return null;
+  if (m.settlement === 'proposed' || m.settlement === 'disputed') return null;
   if (m.yes >= SETTLED_HIGH) return 1;
   if (m.yes <= SETTLED_LOW) return 0;
   return null;
+}
+
+export type SettlementLabel = 'official' | 'automatic' | 'proposed' | 'disputed' | 'closed, not settled' | 'open' | 'unknown';
+
+/** How a market stands on settlement, for the track record's rows. */
+export function settlementLabel(m: PwMarket | undefined): SettlementLabel {
+  if (!m) return 'unknown';
+  if (!m.closed) return m.settlement === 'proposed' || m.settlement === 'disputed' ? m.settlement : 'open';
+  if (m.settlement === 'proposed' || m.settlement === 'disputed') return m.settlement;
+  if (resolution(m) === null) return 'closed, not settled';
+  return m.settlement === 'resolved' ? 'official' : 'automatic';
 }
 
 export interface TrackLean {
@@ -53,6 +69,7 @@ export interface TrackRow {
   priceAtRun: number;
   livePrice: number | null;
   outcome: Outcome;
+  settlement: SettlementLabel;
   /** Squared error of the final call / of the market price at that run (resolved only). */
   brier: number | null;
   marketBrier: number | null;
@@ -123,6 +140,7 @@ export function buildRows(runs: InsightsRun[], markets: PwMarket[]): TrackRow[] 
         priceAtRun: e.priceAtRun,
         livePrice: m ? m.yes : null,
         outcome: null,
+        settlement: 'unknown',
         brier: null,
         marketBrier: null,
         lean,
@@ -132,6 +150,7 @@ export function buildRows(runs: InsightsRun[], markets: PwMarket[]): TrackRow[] 
   for (const r of rows.values()) {
     const outcome = resolution(byId.get(r.marketId));
     r.outcome = outcome;
+    r.settlement = settlementLabel(byId.get(r.marketId));
     if (outcome !== null) {
       r.brier = sq(r.probability - outcome);
       r.marketBrier = sq(r.priceAtRun - outcome);
@@ -204,6 +223,9 @@ export function estimatedIds(runs: InsightsRun[]): string[] {
 }
 
 export interface TrackResponse extends ReturnType<typeof scoreTrack> {
+  /** The report card from the shown-forecast log (scorecard.ts), and whether the log passed its chain check. */
+  scorecard: Scorecard;
+  forecastLog: { ok: boolean; entries: number; error?: string };
   runs: number;
   firstRun: string | null;
   updated: string;

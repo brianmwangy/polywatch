@@ -18,6 +18,7 @@
 
 import type { Confidence, Estimate, PwMarket } from './types.ts';
 import { freshnessOf } from './insights.ts';
+import { passedChecks } from './validator.ts';
 import type { WatchlistId } from './watchlists.ts';
 
 export const PAPER = {
@@ -42,6 +43,10 @@ export const PAPER = {
 export type PaperRules = typeof PAPER & {
   /** Only trade on estimates that are still current (see freshnessOf in insights.ts): added 2026-12-29 with the owner's yes. */
   freshOnly?: boolean;
+  /** Skip estimates that failed the forecast validator (validator.ts): added 2026-12-29 with the owner's yes. */
+  checkedOnly?: boolean;
+  /** Settle only on Polymarket's own result: a proposed or disputed one waits (track.ts resolution): added 2026-12-29 with the owner's yes. */
+  officialSettle?: boolean;
   /** At most this many open positions (the advisor book: 3). Unset = no limit. */
   maxOpen?: number;
   /** Judge the side priced inside minPrice..maxPrice (the advisor book), not only the side with the bigger edge. */
@@ -134,8 +139,9 @@ export function sidePrices(m: PwMarket, side: Side, slip = PAPER.slippage): { as
 }
 
 /** Settled: closed and at (or within a cent of) $1 / $0. Returns the side's payout per share, or null. */
-export function settlement(m: PwMarket, side: Side): number | null {
+export function settlement(m: PwMarket, side: Side, official = false): number | null {
   if (!m.closed) return null;
+  if (official && (m.settlement === 'proposed' || m.settlement === 'disputed')) return null;
   if (m.yes >= 0.99) return side === 'yes' ? 1 : 0;
   if (m.yes <= 0.01) return side === 'yes' ? 0 : 1;
   return null;
@@ -188,7 +194,7 @@ export function stepLedger(prev: Ledger, run: { id: string; estimates: Estimate[
       keep.push(pos);
       continue;
     }
-    const paid = settlement(m, pos.side);
+    const paid = settlement(m, pos.side, rules.officialSettle);
     if (paid !== null) {
       close(pos, paid, paid === 1 ? 'won' : 'lost');
       continue;
@@ -244,6 +250,7 @@ export function stepLedger(prev: Ledger, run: { id: string; estimates: Estimate[
       else if (L.open.some(p => p.marketId === m.id)) skip('already held');
       else if (log.closed.some(x => x.id.endsWith(`:${m.id}`))) skip('exited this run');
       else if (rules.freshOnly && freshnessOf(e, m.yes, now).status !== 'current') skip('estimate not current');
+      else if (rules.checkedOnly && !passedChecks(e)) skip('failed forecast checks');
       else if (c.edge < rules.minEdge) skip('edge too small');
       else if (e.confidence === 'low' || e.unstable) skip('low confidence or unstable');
       else if (c.price < rules.minPrice || c.price > rules.maxPrice) skip('price out of range');

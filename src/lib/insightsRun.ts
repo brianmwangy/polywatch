@@ -373,7 +373,7 @@ async function runAnalyst(
       },
       usage,
     );
-    const r = readSubmission(input, picks);
+    const r = readSubmission(input, picks, pool);
     const notes = [r.missing.length ? `${r.missing.length} market(s) not estimated` : '', news.sourceOk ? '' : `news: ${news.error}`]
       .filter(Boolean)
       .join('; ');

@@ -7,7 +7,8 @@
 // - Reddit refuses anonymous reads from servers, and since November 2025 new
 //   API credentials need Reddit's approval; REDDIT_CLIENT_ID / _SECRET turn it on.
 
-import { leakerHandles, type LeakSource } from './leaks.ts';
+import { CREDIBLE_OUTLETS, LEAKER_NAMES, leakerHandles, type LeakSource } from './leaks.ts';
+import type { SourceTier } from './types.ts';
 import type { WatchlistId } from './watchlists.ts';
 
 export type SourceKind = 'rss' | 'google-news' | 'hn' | 'reddit' | 'huggingface' | 'x' | 'telegram' | 'openrouter';
@@ -26,6 +27,45 @@ export interface Source {
   ttlMin: number;
   /** A leak channel: `tracker` (a leak tracker's own feed) or `code` (commits, model catalogues). See leaks.ts. */
   leaks?: LeakSource;
+}
+
+/**
+ * How far a headline can be trusted on its own, by where it came from
+ * (refinements Step 3). Every NewsItem carries one.
+ * - official: the company itself (newsrooms, first-party X accounts, its Hugging Face org).
+ * - data: code and catalogues (SDK commits, OpenRouter, Hugging Face trending): a model name there is a fact.
+ * - reporting: a credible outlet (CREDIBLE_OUTLETS) inside Google News or an RSS feed.
+ * - tracker: a leak tracker's own channel or post.
+ * - general: everything else (other outlets, Hacker News, Reddit, other X accounts): context only.
+ * Only official, data and unhedged tracker items can be a HARD LEAK alone; a
+ * reporting or general claim needs a second, independent source (clusterNews in news.ts).
+ */
+export type { SourceTier };
+
+export const TIER_RANK: Record<SourceTier, number> = { official: 4, data: 3, reporting: 2, tracker: 1, general: 0 };
+
+export const TIER_LABEL: Record<SourceTier, string> = {
+  official: 'Official',
+  data: 'Code / data',
+  reporting: 'Credible reporting',
+  tracker: 'Leak tracker',
+  general: 'General / social',
+};
+
+/** The tier of one item from this source (`publisher` = the outlet inside Google News, or the X handle). Pure. */
+export function tierOf(src: Pick<Source, 'kind' | 'official' | 'leaks'>, publisher?: string): SourceTier {
+  const pub = (publisher ?? '').trim();
+  const handle = pub.replace(/^@/, '').toLowerCase();
+  if (src.official) return 'official';
+  if (src.kind === 'x') {
+    if (X_OFFICIAL.has(handle)) return 'official';
+    if (leakerHandles().includes(handle)) return 'tracker';
+    return 'general';
+  }
+  if (src.leaks === 'code' || src.kind === 'openrouter' || src.kind === 'huggingface') return 'data';
+  if (src.leaks === 'tracker' || LEAKER_NAMES.test(pub)) return 'tracker';
+  if ((src.kind === 'google-news' || src.kind === 'rss') && CREDIBLE_OUTLETS.test(pub)) return 'reporting';
+  return 'general';
 }
 
 /** Kinds that need keys; without them the source is "off", never counted as a failure. */

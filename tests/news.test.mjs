@@ -108,7 +108,7 @@ test('classifyNews and flagsFor', () => {
   assert.deepEqual(classifyNews('Gemini 4 tops LMArena leaderboard', []).sort(), ['best-model']);
   assert.ok(classifyNews('Google releases Gemini 4', []).includes('releases'));
   assert.deepEqual(classifyNews('Weather today', ['spacex']), ['spacex']);
-  assert.deepEqual(flagsFor('Weather today', false), []);
+  assert.deepEqual(flagsFor('Weather today', 'general'), []);
 });
 
 test('mergeNews de-duplicates near-identical headlines and sorts newest first', () => {

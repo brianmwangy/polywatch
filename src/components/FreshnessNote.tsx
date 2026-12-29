@@ -16,6 +16,8 @@ export function nairobi(iso: string | null): string {
   return new Date(iso).toLocaleString('en-GB', { timeZone: 'Africa/Nairobi', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false });
 }
 
+const age = (h: number) => (h < 1 ? '<1h' : h < 48 ? `${Math.round(h)}h` : `${Math.round(h / 24)}d`);
+
 export function FreshnessChip({ f }: { f: FreshnessInfo }) {
   return (
     <span className="text-[11px] font-bold tracking-[1px] whitespace-nowrap" style={{ color: FRESH_COLOR[f.status] }} title={f.reason || 'Analysed recently, and the price has not moved much since'}>
@@ -45,6 +47,7 @@ export default function FreshnessNote({ est, live, now, f: given }: { est: Estim
           </>
         )}
         {f.spread !== null ? ` · ${f.runs} runs within ${Math.round(f.spread * 100)} pts` : ' · 1 run'}
+        {f.evidenceAgeH !== null ? ` · newest evidence ${age(f.evidenceAgeH)} old when analysed` : ' · evidence undated'}
       </span>
       {f.reason && <span style={{ color: FRESH_COLOR[f.status] }}>{f.reason}: not used for picks, the Advisor or paper trades until the next run.</span>}
     </div>

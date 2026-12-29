@@ -23,6 +23,8 @@ export interface PwMarket {
   volume: number;
   volume24hr: number;
   liquidity: number;
+  /** Yes price change over the last hour (Gamma oneHourPriceChange); absent on data saved before 0.21. */
+  change1h?: number | null;
   change24h: number | null;
   change7d: number | null;
   bestBid: number | null;
@@ -226,6 +228,23 @@ export interface InsightsResponse {
   schedule: { times: string[]; timeZone: string; enabled: boolean; next: string | null };
   /** News triggers on `blended` (triggers.ts): whether they could be checked now. Unchecked must say so, never read as "nothing new". */
   triggers?: { checked: boolean; count: number; error?: string };
+  error?: string;
+}
+
+/** GET /api/revisions?id= : every run's read on one market (revisions.ts). */
+export interface RevisionsResponse {
+  marketId: string;
+  revisions: import('./revisions.ts').Revision[];
+  updated: string;
+  sourceOk: boolean;
+  error?: string;
+}
+
+/** GET /api/book?token= : order-book depth for one outcome (book.ts). */
+export interface BookResponse {
+  depth: import('./book.ts').BookDepth | null;
+  updated: string;
+  sourceOk: boolean;
   error?: string;
 }
 

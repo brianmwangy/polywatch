@@ -1,6 +1,7 @@
 'use client';
 
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
+import AdvisorPanel from '@/components/AdvisorPanel';
 import { useFeed } from '@/lib/hooks';
 import { cents, closesIn, polymarketUrl, usd } from '@/lib/format';
 import { watchlist } from '@/lib/watchlists';
@@ -129,7 +130,8 @@ function Trades({ title, children, closed }: { title: string; children: React.Re
 }
 
 export default function PaperPage() {
-  const { data, error, loading } = useFeed<PaperResponse>('/api/paper', 120_000);
+  const [book, setBook] = useState<'trial' | 'advisor'>('trial');
+  const { data, error, loading } = useFeed<PaperResponse>(`/api/paper?book=${book}`, 120_000);
   const L = data?.ledger ?? null;
   const s = data?.liveStats ?? data?.stats ?? null;
   const open = useMemo(() => [...(L?.open ?? [])].sort((a, b) => Date.parse(b.openedAt) - Date.parse(a.openedAt)), [L]);
@@ -138,7 +140,35 @@ export default function PaperPage() {
 
   return (
     <main className="p-3 flex flex-col gap-3 max-w-[1400px] mx-auto">
+      <AdvisorPanel title="ADVISOR PICKS" />
+
+      <div className="flex gap-2 text-[13px]" role="tablist" aria-label="Paper book">
+        {(
+          [
+            ['trial', 'ONE-MONTH TRIAL ($1,000)'],
+            ['advisor', 'ADVISOR BOOK (KSH 50K PLAN)'],
+          ] as const
+        ).map(([id, name]) => (
+          <button
+            key={id}
+            type="button"
+            role="tab"
+            aria-selected={book === id}
+            onClick={() => setBook(id)}
+            className={`px-3 py-1 rounded border border-(--border-color) ${book === id ? 'bg-(--accent) text-(--on-accent) font-bold' : 'text-(--text-secondary) hover:text-(--accent)'}`}
+          >
+            {name}
+          </button>
+        ))}
+      </div>
+
       <section className="panel px-3 py-2 text-[13px] text-(--text-secondary)">
+        {book === 'advisor' ? (
+          <>
+            The <b>advisor book</b> trades the advisor&apos;s own plan on paper, so you can see how it does before trusting it with money: {Math.round((L?.rules.minPrice ?? 0.6) * 100)}-
+            {Math.round((L?.rules.maxPrice ?? 0.84) * 100)}¢ favourites only, at most {L?.rules.maxOpen ?? 3} open, at least half kept in cash.{' '}
+          </>
+        ) : null}
         PolyWatch&apos;s own <b>paper trade</b>: a virtual {usd(L?.rules.bankroll ?? 1000, false)} that follows the blended analyst estimates by fixed rules, from{' '}
         {L?.rules.start.slice(0, 10) ?? '2026-12-24'} to {L?.rules.end.slice(0, 10) ?? '2027-01-24'}. It enters where PolyWatch beats the ask by{' '}
         {Math.round((L?.rules.minEdge ?? 0.06) * 100)}+ points (medium or high confidence), sizes at quarter Kelly (max {Math.round((L?.rules.maxStakePct ?? 0.05) * 100)}% a trade), and is

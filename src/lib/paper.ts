@@ -38,7 +38,14 @@ export const PAPER = {
   slippage: 0.01,
   maxDays: 31,
 };
-export type PaperRules = typeof PAPER;
+export type PaperRules = typeof PAPER & {
+  /** At most this many open positions (the advisor book: 3). Unset = no limit. */
+  maxOpen?: number;
+  /** Judge the side priced inside minPrice..maxPrice (the advisor book), not only the side with the bigger edge. */
+  sideInBand?: boolean;
+  /** Skip a book wider than this (ask - bid on the side). */
+  maxSpread?: number;
+};
 
 export type Side = 'yes' | 'no';
 
@@ -215,8 +222,14 @@ export function stepLedger(prev: Ledger, run: { id: string; estimates: Estimate[
         const no = sidePrices(m, 'no', rules.slippage);
         const eYes = e.probability - yes.ask;
         const eNo = 1 - e.probability - no.ask;
-        const side: Side = eYes >= eNo ? 'yes' : 'no';
-        return { e, m, side, price: side === 'yes' ? yes.ask : no.ask, p: side === 'yes' ? e.probability : 1 - e.probability, edge: Math.max(eYes, eNo) };
+        let side: Side = eYes >= eNo ? 'yes' : 'no';
+        // A band book (the advisor's 60-84¢) judges the side that is in its band, not just the bigger edge.
+        if (rules.sideInBand) {
+          const inBand = (x: number) => x >= rules.minPrice && x <= rules.maxPrice;
+          if (inBand(yes.ask) && !inBand(no.ask)) side = 'yes';
+          else if (inBand(no.ask) && !inBand(yes.ask)) side = 'no';
+        }
+        return { e, m, side, price: side === 'yes' ? yes.ask : no.ask, p: side === 'yes' ? e.probability : 1 - e.probability, edge: side === 'yes' ? eYes : eNo };
       })
       .filter((c): c is NonNullable<typeof c> => c !== null)
       .sort((a, b) => b.edge - a.edge);
@@ -231,8 +244,10 @@ export function stepLedger(prev: Ledger, run: { id: string; estimates: Estimate[
       else if (e.confidence === 'low' || e.unstable) skip('low confidence or unstable');
       else if (c.price < rules.minPrice || c.price > rules.maxPrice) skip('price out of range');
       else if (m.liquidity < rules.minLiquidity) skip('thin liquidity');
+      else if (rules.maxSpread !== undefined && c.price - sidePrices(m, c.side, rules.slippage).bid > rules.maxSpread) skip('wide spread');
       else if (!(days > 0 && days <= rules.maxDays)) skip('closes outside the window');
       else if (L.open.filter(p => p.eventSlug === e.eventSlug).length >= rules.maxPerEvent) skip('event limit');
+      else if (rules.maxOpen !== undefined && L.open.length >= rules.maxOpen) skip('position limit');
       else {
         const stake = r2(Math.min(kellyStake(c.p, c.price, equityNow, rules), L.cash, equityNow * rules.maxExposurePct - exposure));
         if (stake < rules.minStake) {
@@ -365,12 +380,12 @@ const pc = (n: number) => `${(n * 100).toFixed(1)}%`;
  * the money was made and lost, and rule changes worth trying. Suggestions are
  * drafts for the owner to accept; the rules only change through `rulesLog`.
  */
-export function lessons(L: Ledger, now: number): string {
+export function lessons(L: Ledger, now: number, title = 'PolyWatch paper trade'): string {
   const s = paperStats(L);
   const day = Math.max(0, Math.floor((now - Date.parse(L.rules.start)) / 86_400_000)) + 1;
   const total = Math.round((Date.parse(L.rules.end) - Date.parse(L.rules.start)) / 86_400_000);
   const out: string[] = [];
-  out.push(`# PolyWatch paper trade: lessons draft`);
+  out.push(`# ${title}: lessons draft`);
   out.push('');
   out.push(`Day ${Math.min(day, total)} of ${total} (${L.rules.start.slice(0, 10)} to ${L.rules.end.slice(0, 10)}). Updated ${new Date(now).toISOString().slice(0, 16).replace('T', ' ')} UTC. Paper money only.`);
   out.push('');

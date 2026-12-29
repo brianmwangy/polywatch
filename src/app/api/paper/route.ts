@@ -21,14 +21,18 @@ export interface PaperResponse {
 
 const dir = () => path.resolve(/* turbopackIgnore: true */ process.cwd(), process.env.PAPER_DIR || 'published/paper');
 
-// GET /api/paper: PolyWatch's paper trade as last published, re-marked to live prices.
-export async function GET() {
+const BOOKS = { trial: ['ledger.json', 'LESSONS.md'], advisor: ['advisor.json', 'ADVISOR-LESSONS.md'] } as const;
+
+// GET /api/paper?book=trial|advisor: a paper book as last published, re-marked to live prices.
+// trial = the one-month PolyWatch trial; advisor = the owner's 60-84¢ capital-first plan.
+export async function GET(req: Request) {
   const updated = new Date().toISOString();
+  const [ledgerFile, lessonsFile] = BOOKS[new URL(req.url).searchParams.get('book') === 'advisor' ? 'advisor' : 'trial'];
   let ledger: Ledger | null = null;
   let lessons: string | null = null;
   try {
-    ledger = JSON.parse(await readFile(path.join(dir(), 'ledger.json'), 'utf8')) as Ledger;
-    lessons = await readFile(path.join(dir(), 'LESSONS.md'), 'utf8').catch(() => null);
+    ledger = JSON.parse(await readFile(path.join(dir(), ledgerFile), 'utf8')) as Ledger;
+    lessons = await readFile(path.join(dir(), lessonsFile), 'utf8').catch(() => null);
   } catch (e) {
     if ((e as NodeJS.ErrnoException).code !== 'ENOENT') {
       return NextResponse.json({ ledger: null, stats: null, live: {}, liveStats: null, lessons: null, updated, sourceOk: false, error: `Paper ledger unreadable: ${(e as Error).message}` } satisfies PaperResponse, { status: 500 });

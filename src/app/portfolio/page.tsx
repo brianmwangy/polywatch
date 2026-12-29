@@ -4,6 +4,7 @@ import { useMemo, useRef, useState } from 'react';
 import { useFeed, usePortfolio } from '@/lib/hooks';
 import { closePosition, parsePositions, reopenPosition, totals, valuePosition, type Valued } from '@/lib/portfolio';
 import AddPosition from '@/components/AddPosition';
+import AdvisorPanel from '@/components/AdvisorPanel';
 import type { PricesResponse } from '@/lib/types';
 import { cents, polymarketUrl, usd } from '@/lib/format';
 
@@ -202,6 +203,8 @@ export default function PortfolioPage() {
           {t.unpriced > 0 && `${t.unpriced} position(s) could not be priced and are left out of value and P&L.`}
         </div>
       )}
+
+      <AdvisorPanel rows={rows} />
 
       {added && (
         <div className="text-[13px] px-3 py-2 rounded-md chip-yes" role="status">

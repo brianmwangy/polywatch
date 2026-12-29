@@ -1,0 +1,84 @@
+{
+ "rules": {
+  "start": "2026-12-29T00:00:00Z",
+  "end": "2027-01-29T00:00:00Z",
+  "bankroll": 384.62,
+  "minEdge": 0.03,
+  "minPrice": 0.6,
+  "maxPrice": 0.84,
+  "minLiquidity": 10000,
+  "kellyFraction": 0.25,
+  "maxStakePct": 0.1,
+  "minStake": 2,
+  "maxExposurePct": 0.5,
+  "maxPerEvent": 1,
+  "exitEdge": 0.05,
+  "takeProfit": 0.97,
+  "slippage": 0.01,
+  "maxDays": 30,
+  "maxOpen": 3,
+  "sideInBand": true,
+  "maxSpread": 0.04
+ },
+ "rulesLog": [
+  {
+   "at": "2026-12-29T09:49:01.859Z",
+   "change": "v1 rules set before the first trade"
+  }
+ ],
+ "startedAt": "2026-12-29T09:49:01.859Z",
+ "cash": 362.2,
+ "open": [
+  {
+   "id": "2026-12-29T01-05-23-926Z:2431414",
+   "marketId": "2431414",
+   "eventSlug": "which-company-has-best-ai-model-end-of-2026",
+   "eventTitle": "Which company has best AI model end of 2026?",
+   "label": "OpenAI",
+   "watchlist": "best-model",
+   "side": "yes",
+   "shares": 26.7861,
+   "entry": 0.837,
+   "cost": 22.42,
+   "openedAt": "2026-12-29T09:49:01.859Z",
+   "runId": "2026-12-29T01-05-23-926Z",
+   "p": 0.875,
+   "edge": 0.038,
+   "confidence": "medium",
+   "rationale": "OpenAI's GPT-6.3 Astra has led the LMArena text board since mid-December, with reported leads of roughly 22 points over Google's Gemini 4 Carbon. The check is Dec 31 at 12:00 PM ET, so a ranking change would need a new top model in under two days.",
+   "endDate": "2027-01-01T04:59:00Z",
+   "mark": 0.8365,
+   "markedAt": "2026-12-29T09:49:01.859Z"
+  }
+ ],
+ "closed": [],
+ "equity": [
+  {
+   "at": "2026-12-29T09:49:01.859Z",
+   "cash": 362.2,
+   "value": 22.41,
+   "equity": 384.61
+  }
+ ],
+ "runs": [
+  {
+   "at": "2026-12-29T09:49:01.859Z",
+   "runId": "2026-12-29T01-05-23-926Z",
+   "opened": [
+    "2026-12-29T01-05-23-926Z:2431414"
+   ],
+   "closed": [],
+   "skipped": {
+    "price out of range": 8,
+    "low confidence or unstable": 25,
+    "closed": 10,
+    "wide spread": 1,
+    "edge too small": 93
+   },
+   "unpriced": 0
+  }
+ ],
+ "seenRuns": [
+  "2026-12-29T01-05-23-926Z"
+ ]
+}

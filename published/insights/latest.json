@@ -1,110 +1,107 @@
 {
-  "id": "2026-12-29T01-05-23-926Z",
-  "startedAt": "2026-12-29T01:05:23.926Z",
-  "finishedAt": "2026-12-29T01:06:35.017Z",
+  "id": "2026-12-29T13-27-58-774Z",
+  "startedAt": "2026-12-29T13:27:58.774Z",
+  "finishedAt": "2026-12-29T13:28:58.483Z",
   "trigger": "cli",
   "model": "claude-haiku-5-5",
   "estimates": [
-    {
-      "marketId": "5176794",
-      "eventSlug": "second-best-code-arena-webdev-ai-lab-end-of-december-2026",
-      "eventTitle": "Second-best Code Arena WebDev AI Lab end of December?",
-      "label": "Anthropic",
-      "watchlist": "best-model",
-      "probability": 0.72,
-      "confidence": "low",
-      "rationale": "Anthropic's #2 lab slot on Code Arena WebDev is plausible given Claude Fable 5.2 was reported #1 on WebDev in early December, but OpenAI now leads WebDev and Google is a live contender. I trimmed the 78% price for the 13-point drop and the Google coding-safeguard headline, but I could not verify the current lab-rank table.",
-      "keyRisk": "Google or another lab could pass Anthropic for #2 on the Labs view before the Dec 31 check, and the sources I found conflict on current WebDev standings.",
-      "evidence": [
-        {
-          "title": "LLM Leaderboard: Who's #1 on LMArena, Scale and More",
-          "url": "https://www.aiformortals.co/blog/llm-leaderboard",
-          "pointsTo": "yes",
-          "why": "As of early December Claude Fable 5.2 was #1 on Arena's WebDev board, which supports Anthropic being near the top of the coding lab ranking."
-        },
-        {
-          "title": "AI Leaderboard (Dec 2026): LMArena & Benchmark Rank - Vi.ki",
-          "url": "https://ai.vi.ki/ai-leaderboards",
-          "pointsTo": "no",
-          "why": "A later December board has GPT-6.3 Astra #1 on WebDev at 1939, so OpenAI leads and the #2 slot is what Anthropic must hold."
-        }
-      ],
-      "priceAtRun": 0.7835,
-      "endDate": "2027-01-01T04:59:00Z"
-    },
     {
       "marketId": "7346341",
       "eventSlug": "best-ai-lab-on-january-15-2027",
       "eventTitle": "Best AI Lab on January 15?",
       "label": "Google",
       "watchlist": "best-model",
-      "probability": 0.3,
+      "probability": 0.25,
       "confidence": "medium",
-      "rationale": "Google is a strong #2 on the text board, with Gemini 4 Carbon and Gemini 4 Argon close to OpenAI's GPT-6.3 Astra, but Astra has led the Labs view since mid-December. A month out, a new OpenAI or Google release could easily flip the top spot, so I set Google below the 39% price.",
-      "keyRisk": "A new Gemini release before Jan 15 could move Google to #1, and the sources I found disagree on the exact text scores.",
+      "rationale": "Aggregator snapshots from mid-December put OpenAI's GPT-6.3 Astra first on the Arena text board (about 1549 to 1552), with Google's Gemini 4 Carbon second near 1528, so Google needs a new top Google model to pass OpenAI by January 15. The Labs view uses each lab's best entry, so Google's several Gemini 4 variants do not add up. Google's 24h drop suggests the market has already moved toward OpenAI.",
+      "keyRisk": "A new Gemini release or a Google-favourable style-control-off reshuffle could flip the Labs view before the check; the aggregator sources disagree on who led in early December.",
       "evidence": [
         {
-          "title": "AI Models Index - Track New AI Model Release and Upgrade Rates",
+          "title": "AI Models Index (Suprmind) - Dec 2026 edition",
           "url": "https://suprmind.ai/hub/ai-models-index/",
           "pointsTo": "no",
-          "why": "GPT-6.3 Astra held #1 on the LMArena text board on Dec 18, about 22.6 points ahead of Gemini 4 Carbon."
+          "why": "Reports GPT-6.3 Astra #1 on the LMArena text board on Dec 18, about 22 points ahead of Gemini 4 Carbon."
         },
         {
-          "title": "December 2026 LMArena: GPT-6.3 Astra leads at 1549",
+          "title": "December 2026 LMArena: GPT-6.3 Astra leads at 1549 (BenchLeader)",
           "url": "https://www.benchleader.com/benchmarks/lmarena_text",
           "pointsTo": "no",
-          "why": "Astra was at 1549 with Gemini 4 Carbon at 1528, a gap that Google would need a new model to close."
+          "why": "Lists Gemini 4 Carbon second (1528) and Gemini 4 Argon third (1523) behind Astra as of Dec 18."
+        },
+        {
+          "title": "Arena text leaderboard ranks OpenAI's GPT-6.3 Astra first (Eroteme)",
+          "url": "https://www.eroteme.ai/predictions/tech/1-ai-model-company-end-of-december-2026",
+          "pointsTo": "no",
+          "why": "Says OpenAI held first place among labs by its best entry, so the Labs view favours OpenAI."
+        },
+        {
+          "title": "Gemini 4 Carbon ranks first on the Text board (early-Dec snapshot)",
+          "url": "https://trendarium.com/lmarena/",
+          "pointsTo": "yes",
+          "why": "An earlier (Nov 22 page) snapshot had Gemini 4 Carbon first, showing Google has held the top spot recently and can regain it."
         }
       ],
-      "priceAtRun": 0.39,
+      "priceAtRun": 0.295,
       "endDate": "2027-01-16T04:59:00Z"
     },
     {
-      "marketId": "8087289",
-      "eventSlug": "2nd-ai-lab-by-openrouter-market-share-week-of-december-28",
-      "eventTitle": "#2 AI lab by OpenRouter market share week of December 28?",
-      "label": "MiniMax",
-      "watchlist": "best-model",
-      "probability": 0.33,
-      "confidence": "low",
-      "rationale": "I found no OpenRouter market-share data for the week of Dec 28, so this rests on the price and the lack of any news. The thin liquidity ($81) means the price is not a strong signal either way.",
-      "keyRisk": "Weekly OpenRouter share swings a lot with new free or cheap model launches, and I have no direct data for this week.",
-      "evidence": [
-        {
-          "title": "OpenRouter rankings",
-          "url": "https://openrouter.ai/rankings",
-          "pointsTo": "context",
-          "why": "This is the resolution source; I did not retrieve its week-of-Dec-28 figures, so the estimate stays near the market price."
-        }
-      ],
-      "priceAtRun": 0.354,
-      "endDate": "2027-01-05T17:00:00Z"
-    },
-    {
-      "marketId": "2431414",
-      "eventSlug": "which-company-has-best-ai-model-end-of-2026",
-      "eventTitle": "Which company has best AI model end of 2026?",
+      "marketId": "7346348",
+      "eventSlug": "best-ai-lab-on-january-15-2027",
+      "eventTitle": "Best AI Lab on January 15?",
       "label": "OpenAI",
       "watchlist": "best-model",
-      "probability": 0.84,
+      "probability": 0.68,
       "confidence": "medium",
-      "rationale": "OpenAI's GPT-6.3 Astra has led the LMArena text board since mid-December, with reported leads of roughly 22 points over Google's Gemini 4 Carbon. The check is Dec 31 at 12:00 PM ET, so a ranking change would need a new top model in under two days.",
-      "keyRisk": "A Grok 4.8 or Gemini release could take #1 before the check, and the aggregator sources I found contradict each other on the top model.",
+      "rationale": "OpenAI's GPT-6.3 Astra has led the Arena text board since about Dec 15 with a lead of roughly 20 points over Google's best model, and the Labs view ranks labs by their best entry. The lead is inside the wider model-level noise for a new model with few votes, but it is large enough that a flip within about two weeks needs a new Google release. The 24h move up is consistent with this.",
+      "keyRisk": "Google could ship a new Gemini model before January 15 that passes Astra; the rating of Astra, which has only about 4,100 votes, could also drift.",
       "evidence": [
         {
-          "title": "AI Models Index - Track New AI Model Release and Upgrade Rates",
+          "title": "AI Models Index (Suprmind) - Dec 2026 edition",
           "url": "https://suprmind.ai/hub/ai-models-index/",
           "pointsTo": "yes",
-          "why": "GPT-6.3 Astra took #1 on LMArena on Dec 15 and led by 22.6 points on Dec 18."
+          "why": "GPT-6.3 Astra took #1 on LMArena on Dec 15 and still led on Dec 18, though the model's rating can still move."
         },
         {
-          "title": "AI Leaderboard (Dec 2026): LMArena & Benchmark Rank - Vi.ki",
+          "title": "AI Leaderboard (Dec 2026) - Vi.ki",
           "url": "https://ai.vi.ki/ai-leaderboards",
           "pointsTo": "yes",
-          "why": "No first place had moved between Dec 21 and Dec 23, with Astra at 1552 on the text board."
+          "why": "Reports no first place had moved from Dec 21 to Dec 23, so the lead has held at least briefly."
+        },
+        {
+          "title": "Elon Musk's SpaceX tipped to launch Grok 4.8 (Wccftech)",
+          "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQaW02NUQzcTVqQmZHLWR2Z3FpNWtlUFVqM0I1YmtvM1ZuWkJXOWxjVnZRN08yZlVMak9naWU1X1VGeG91T2ZCam5Nb0w2UXdURy03VmkzeWN3QVJId0EwU3Z2My11UXUtMTg1eVNpaUdoaHFEM05ZdTlwbVJTZ0wxUmFn0gGHAUFVX3lxTFB3WVpmWmdMWTdZcHVHUXdyb1FvR1ZKY3JQM2RmYVlzWHo3dnFCV1NFbGZRQkQyNG4yNnZkUjVrSjctUllGQzVNRDFfSU1OTGh1TUJ5Q05SM3BRVFk5eUhPM1E1allqTHo2eXVOUTBBRW5pZ2t5bEwyVnM4Tk5MMndGUURaUENBOA?oc=5",
+          "pointsTo": "context",
+          "why": "Grok 4.8 was tipped for Dec 29 with a strong Artificial Analysis score, but that is not an Arena text result and xAI is not the top lab."
         }
       ],
-      "priceAtRun": 0.842,
+      "priceAtRun": 0.6295,
+      "endDate": "2027-01-16T04:59:00Z"
+    },
+    {
+      "marketId": "5176876",
+      "eventSlug": "third-best-chinese-ai-company-end-of-december-2026",
+      "eventTitle": "Third-Best Chinese AI Company end of December?",
+      "label": "Z.ai",
+      "watchlist": "best-model",
+      "probability": 0.88,
+      "confidence": "low",
+      "rationale": "No direct news on the Chinese lab ranks; the market already puts Z.ai in third among Chinese labs with a large lead. Moonshot's open model at about 1485 on the text board is a plausible challenger, so I shade slightly below the market level.",
+      "keyRisk": "A Chinese lab release (e.g., Moonshot, Alibaba, DeepSeek) before Dec 31 could push Z.ai out of the top three Chinese slots.",
+      "evidence": [
+        {
+          "title": "AI Leaderboard (Dec 2026) - Vi.ki",
+          "url": "https://ai.vi.ki/ai-leaderboards",
+          "pointsTo": "context",
+          "why": "Says Moonshot's Kimi K3.1 Pro leads open-weight models on LMArena Text at 1485, a score that matters for the Chinese-lab order."
+        },
+        {
+          "title": "Alibaba, Mistral, Meta Roll Out Three Open Models (BigGo Finance)",
+          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBmQ0dFSk5yb2xmaE1zNFEwUHFkWmJXaUI5dXBhNF9uY3c3VG9meG1kZVVBTTEwb09lb3hnQXZzZjREREhFeEJXaTVRRWhycW9aZjhrX0xwZml2VkUzdTlwMGdCODVkV3lsay1uQ29IbjRnbXVjVEE?oc=5",
+          "pointsTo": "context",
+          "why": "Alibaba open-model releases show competition among Chinese labs but no Z.ai-specific ranking change."
+        }
+      ],
+      "priceAtRun": 0.915,
       "endDate": "2027-01-01T04:59:00Z"
     },
     {
@@ -115,65 +112,56 @@
       "watchlist": "best-model",
       "probability": 0.12,
       "confidence": "medium",
-      "rationale": "Google's Gemini 4 Carbon is the nearest challenger on the text board, but it sits roughly 20 points behind Astra in the sources I found. Only a new Gemini release before Dec 31 would plausibly change the top spot.",
-      "keyRisk": "A surprise Gemini release or a large vote swing could put Google at #1 by the check time.",
+      "rationale": "The style-control-off board has OpenAI's Astra first by roughly 20 points, with Google's Gemini 4 Carbon second, so Google needs a new model to pass it by Dec 31 (only days away). Google's frequent releases keep the chance above zero, but the window is short.",
+      "keyRisk": "A Gemini release in the last days of December or a shift in the style-control-off ordering could move first place to Google; sources disagree on the leader in early December.",
       "evidence": [
         {
-          "title": "LMArena Expert leaderboard (Dec 2026): Gemini 4 Carbon leads",
-          "url": "https://www.benchleader.com/benchmarks/lmarena_text_expert",
-          "pointsTo": "context",
-          "why": "Gemini 4 Carbon leads the Expert board, which is a subset and not the overall text ranking that resolves this market."
+          "title": "AI Models Index (Suprmind) - Dec 2026 edition",
+          "url": "https://suprmind.ai/hub/ai-models-index/",
+          "pointsTo": "no",
+          "why": "GPT-6.3 Astra leads the Dec 18 text board ahead of Gemini 4 Carbon, with the lead clearing the confidence band."
         },
         {
-          "title": "December 2026 LMArena: GPT-6.3 Astra leads at 1549",
-          "url": "https://www.benchleader.com/benchmarks/lmarena_text",
-          "pointsTo": "no",
-          "why": "Gemini 4 Carbon was second at 1528 behind Astra on the overall text board."
+          "title": "LMArena Text Leaderboard (Noometry)",
+          "url": "https://noometry.com/benchmarks/arena-text",
+          "pointsTo": "yes",
+          "why": "An earlier Dec 3 snapshot had Gemini 4 Carbon first, so Google has led recently and the top spot is contested."
         }
       ],
-      "priceAtRun": 0.135,
+      "priceAtRun": 0.13,
       "endDate": "2027-01-01T04:59:00Z"
     },
     {
-      "marketId": "5176876",
-      "eventSlug": "third-best-chinese-ai-company-end-of-december-2026",
-      "eventTitle": "Third-Best Chinese AI Company end of December?",
-      "label": "Z.ai",
+      "marketId": "2431414",
+      "eventSlug": "which-company-has-best-ai-model-end-of-2026",
+      "eventTitle": "Which company has best AI model end of 2026?",
+      "label": "OpenAI",
       "watchlist": "best-model",
       "probability": 0.85,
-      "confidence": "low",
-      "rationale": "I found no Z.ai-specific ranking data, so this rests mostly on the market price and the Chinese-lab field being sparse on the text board. The Kimi and DeepSeek news suggests Chinese labs are reasonably strong on open models, but the sources do not place Z.ai.",
-      "keyRisk": "A Chinese lab such as Moonshot or Alibaba could move ahead of Z.ai, changing the third-ranked Chinese lab.",
+      "confidence": "medium",
+      "rationale": "OpenAI's GPT-6.3 Astra has held first on the Arena text board since mid-December, and the check is only days away with no sign of a competing top release yet. The residual risk is a late Google or Anthropic release or a ranking shuffle.",
+      "keyRisk": "A Google or Anthropic release in the final days of December, or an unexpected vote reshuffle on the style-control-off board, could put a different company first.",
       "evidence": [
         {
-          "title": "AI Leaderboard (Dec 2026): LMArena & Benchmark Rank - Vi.ki",
-          "url": "https://ai.vi.ki/ai-leaderboards",
-          "pointsTo": "context",
-          "why": "Moonshot's Kimi K3.1 Pro leads open-weight models on LMArena Text at 1485, showing Chinese labs are competitive but not placed by company."
-        }
-      ],
-      "priceAtRun": 0.89,
-      "endDate": "2027-01-01T04:59:00Z"
-    },
-    {
-      "marketId": "5176873",
-      "eventSlug": "second-best-chinese-ai-company-end-of-december-2026",
-      "eventTitle": "Second-Best Chinese AI Company end of December?",
-      "label": "Alibaba",
-      "watchlist": "best-model",
-      "probability": 0.88,
-      "confidence": "low",
-      "rationale": "Alibaba's position as second-ranked Chinese lab is not confirmed by the sources I found, so I rely mainly on the high market price. The 38-point jump in 24h suggests recent news I could not verify.",
-      "keyRisk": "Moonshot or another Chinese lab could pass Alibaba before the Dec 31 check.",
-      "evidence": [
+          "title": "Arena text leaderboard ranks OpenAI's GPT-6.3 Astra first (Eroteme)",
+          "url": "https://www.eroteme.ai/predictions/tech/1-ai-model-company-end-of-december-2026",
+          "pointsTo": "yes",
+          "why": "Reports Astra first on the style-control-on board, and the style-control-off board is the one that resolves here."
+        },
         {
-          "title": "AI Leaderboard (Dec 2026): LMArena & Benchmark Rank - Vi.ki",
+          "title": "AI Leaderboard (Dec 2026) - Vi.ki",
           "url": "https://ai.vi.ki/ai-leaderboards",
+          "pointsTo": "yes",
+          "why": "Says GPT-6.3 Astra leads LMArena Text at 1552 on the Dec 21 board, with no first-place change through Dec 23."
+        },
+        {
+          "title": "OpenAI, Anthropic face AI safety allegations (Convergence Now)",
+          "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPRW04YnFuSTNBZmtkbzBjU0VtbWNIRUJNeVdEenlad2Z1Q3pKQ1FHSHJIS3BYU3A4bEo2VEZWMjhsb2VVMVJiV0NDWjBQYUZVNjNpTlJhNUlIdWZzNmhwa1dVOTBPU29WVGFkbnlPZUZFSExWcjE0YTlfYVdoc19MWWp4Y3dJX2YxeXVCWGUzckRJOGZoX1R1Z3FOUjBYeVNoT2JBQUxQVnBZc3Vmc1c2Y3Y4X3RvUnVwYkl3a0ZPY1h6RlQwYXVtdlE2eG92ci12R1hVcURFMVd4QlBrTVhQcXMzUmFWSnZU?oc=5",
           "pointsTo": "context",
-          "why": "Kimi K3.1 Pro is the top open-weight model on LMArena Text, which is a rival Chinese lab for the second slot."
+          "why": "Safety allegations about rushed releases do not change the Arena ranking directly."
         }
       ],
-      "priceAtRun": 0.935,
+      "priceAtRun": 0.8555,
       "endDate": "2027-01-01T04:59:00Z"
     },
     {
@@ -182,88 +170,19 @@
       "eventTitle": "Which company has best AI model end of 2026?",
       "label": "xAI",
       "watchlist": "best-model",
-      "probability": 0.02,
-      "confidence": "medium",
-      "rationale": "xAI's Grok 4.8 was tipped for launch on Dec 29, but Musk said xAI prioritises real-world usefulness over benchmarks and the model is unconfirmed. xAI would need to pass OpenAI's roughly 20-point lead on the text board in two days.",
-      "keyRisk": "A Grok 4.8 launch with a surprisingly high arena score could move xAI to #1.",
-      "evidence": [
-        {
-          "title": "Elon Musk says xAI prioritizes real-world usefulness over Grok 4.8 benchmark scores",
-          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxON0R1UDM5a2IwZlBlc0c1SnF5SVVKdjZpQzNVd2Nhd214WTkzMTlNbm9kRVZqcVA5aS0teXZvcXVfLXlfOEs3ek5TX2tva1JfLWwzeWxUamNsUmhCazhKOTdRTFhTUC1HamdOTG1Rb1NLeUVVX3JOUWJhYllDMml5M3pzYXJ3TnlOa3dSbFFqVDhDaTNLSHo0NmR3?oc=5",
-          "pointsTo": "no",
-          "why": "xAI is not prioritising arena-style benchmark scores, so a Grok 4.8 launch is unlikely to top the text board."
-        }
-      ],
-      "priceAtRun": 0.014,
-      "endDate": "2027-01-01T04:59:00Z"
-    },
-    {
-      "marketId": "5177255",
-      "eventSlug": "3-ai-lab-end-of-december-2026-style-control-on",
-      "eventTitle": "#3 AI Lab end of December? (Style Control On)",
-      "label": "Meta",
-      "watchlist": "best-model",
-      "probability": 0.85,
-      "confidence": "low",
-      "rationale": "I found no evidence placing Meta third on the style-control-on text board, so I only trimmed the 93% price because it rests on sparse data. The Barron's headline is about 2027 investment outlook and does not address the arena ranking.",
-      "keyRisk": "If Meta is not in the top three labs, the market is badly mispriced; I could not check the style-control-on Labs table.",
-      "evidence": [
-        {
-          "title": "How Meta, Amazon, and Google Will Rock the AI Trade in Early 2027 (Barron's)",
-          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOMUtIdlZMTDg4QzMzRFVubHROQjVheWVSWWNxWVpiMmVsNVF2LXNBcVhrOWFQa0ZMclRIQmlqRl9wd1NkNWt6NzEwdFFpcS1XUGRPZW9mamlqRjYwZUt3elVtQnZWa1JkZUNTRnd0TEE4aGFYTm05Ym1ZSHVsV29wd0h6VFJMZw?oc=5",
-          "pointsTo": "context",
-          "why": "This is an investment outlook piece and does not show Meta's arena lab rank."
-        }
-      ],
-      "priceAtRun": 0.93,
-      "endDate": "2027-01-01T04:59:00Z"
-    },
-    {
-      "marketId": "1370614",
-      "eventSlug": "which-companys-ai-will-first-hit-1550-on-chatbot-arena-in-2026",
-      "eventTitle": "Which company's AI will first hit 1550 on Chatbot Arena in 2026?",
-      "label": "None in 2026",
-      "watchlist": "best-model",
-      "probability": 0.1,
-      "confidence": "medium",
-      "rationale": "Several December sources report GPT-6.3 Astra already at 1549 to 1552 on the text board, which is at or above the 1550 threshold, so a first-to-1550 model likely already exists. That makes the 'None in 2026' outcome look mispriced at 86%, though the resolver's exact-score reading and the conflicting aggregator figures leave some doubt.",
-      "keyRisk": "The aggregator scores I saw may be wrong, or the resolver may read the score differently, in which case 'None in 2026' could still resolve YES.",
-      "evidence": [
-        {
-          "title": "December 2026 LMArena: GPT-6.3 Astra leads at 1549",
-          "url": "https://www.benchleader.com/benchmarks/lmarena_text",
-          "pointsTo": "no",
-          "why": "Astra at 1549 on Dec 15 is within one point of the 1550 threshold, and later boards show it above 1550."
-        },
-        {
-          "title": "AI Leaderboard (Dec 2026): LMArena & Benchmark Rank - Vi.ki",
-          "url": "https://ai.vi.ki/ai-leaderboards",
-          "pointsTo": "no",
-          "why": "The Dec 17 text board showed Astra at 1550 and the Dec 21 board at 1552, which meets the threshold."
-        }
-      ],
-      "priceAtRun": 0.86,
-      "endDate": "2027-01-01T04:59:00Z"
-    },
-    {
-      "marketId": "2431413",
-      "eventSlug": "which-company-has-best-ai-model-end-of-2026",
-      "eventTitle": "Which company has best AI model end of 2026?",
-      "label": "Anthropic",
-      "watchlist": "best-model",
       "probability": 0.01,
       "confidence": "medium",
-      "rationale": "Anthropic's best text models trail OpenAI's GPT-6.3 Astra by roughly 20 points on the text board, and Claude Opus 5.6 leads only the Artificial Analysis index, not LMArena. A jump to #1 by Dec 31 is very unlikely.",
-      "keyRisk": "A surprise Anthropic release scoring far above Astra in the final days.",
+      "rationale": "xAI is far behind the top model on the text board; Grok 4.8 is tipped for Dec 29 with an Artificial Analysis score but no Arena text placement, and it would need to beat a roughly 20-point lead within days.",
+      "keyRisk": "A surprise Grok 4.8 Arena result well above 1550 would be the only path; xAI has not been near the top of the text board.",
       "evidence": [
         {
-          "title": "AI Leaderboard (Dec 2026): LMArena & Benchmark Rank - Vi.ki",
-          "url": "https://ai.vi.ki/ai-leaderboards",
+          "title": "Elon Musk's SpaceX tipped to launch Grok 4.8 on Dec 29 (Wccftech)",
+          "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQaW02NUQzcTVqQmZHLWR2Z3FpNWtlUFVqM0I1YmtvM1ZuWkJXOWxjVnZRN08yZlVMak9naWU1X1VGeG91T2ZCam5Nb0w2UXdURy03VmkzeWN3QVJId0EwU3Z2My11UXUtMTg1eVNpaUdoaHFEM05ZdTlwbVJTZ0wxUmFn0gGHAUFVX3lxTFB3WVpmWmdMWTdZcHVHUXdyb1FvR1ZKY3JQM2RmYVlzWHo3dnFCV1NFbGZRQkQyNG4yNnZkUjVrSjctUllGQzVNRDFfSU1OTGh1TUJ5Q05SM3BRVFk5eUhPM1E1allqTHo2eXVOUTBBRW5pZ2t5bEwyVnM4Tk5MMndGUURaUENBOA?oc=5",
           "pointsTo": "no",
-          "why": "Claude Opus 5.6 leads the Artificial Analysis index but not LMArena Text, where Astra is #1."
+          "why": "Tipped benchmark scores are Artificial Analysis figures, not Arena text ranks, and do not show xAI reaching first."
         }
       ],
-      "priceAtRun": 0.007,
+      "priceAtRun": 0.006,
       "endDate": "2027-01-01T04:59:00Z"
     },
     {
@@ -274,38 +193,44 @@
       "watchlist": "best-model",
       "probability": 0.01,
       "confidence": "medium",
-      "rationale": "Meta has no top-ranked model on the text board in the December sources, and the price of 0.1% reflects that. No Meta release was found that would change this.",
-      "keyRisk": "An unannounced Meta frontier model launch before Dec 31.",
+      "rationale": "Meta has no model near the top of the text board; its Muse models sit in the mid-1500s at best, far behind the leader.",
+      "keyRisk": "Essentially none within the window unless a Meta model suddenly tops the board.",
       "evidence": [
         {
-          "title": "AI Models Index - Track New AI Model Release and Upgrade Rates",
+          "title": "AI Models Index (Suprmind) - Dec 2026 edition",
           "url": "https://suprmind.ai/hub/ai-models-index/",
           "pointsTo": "no",
-          "why": "The top 10 on the Dec 18 text board is led by OpenAI and Google, with no Meta model at the top."
+          "why": "Top-10 text board is led by OpenAI and Google models, with no Meta model at first."
         }
       ],
       "priceAtRun": 0.0005,
       "endDate": "2027-01-01T04:59:00Z"
     },
     {
-      "marketId": "5176920",
-      "eventSlug": "second-best-chinese-ai-company-end-of-december-2026",
-      "eventTitle": "Second-Best Chinese AI Company end of December?",
-      "label": "DeepSeek",
+      "marketId": "2431413",
+      "eventSlug": "which-company-has-best-ai-model-end-of-2026",
+      "eventTitle": "Which company has best AI model end of 2026?",
+      "label": "Anthropic",
       "watchlist": "best-model",
-      "probability": 0.03,
-      "confidence": "low",
-      "rationale": "DeepSeek's latest releases appear in the sources only as lower-tier models (V4.1 Flash), not at the top of the text board. The 20-point price drop in 24h also points to weak demand.",
-      "keyRisk": "A DeepSeek release that jumps to the top-two Chinese lab slot.",
+      "probability": 0.02,
+      "confidence": "medium",
+      "rationale": "Anthropic's Claude Opus 5.5 and Fable models sit near 1512 to 1514 on the text board, well behind the leader, and Opus 5.6 is strong on other boards rather than text. A jump to first in a few days is unlikely.",
+      "keyRisk": "A new Claude release with a very high Arena rating could surprise, since Opus 5.6 launched on Dec 21 and has not been reported as topping text.",
       "evidence": [
         {
-          "title": "AI Leaderboard (Dec 2026): LMArena & Benchmark Rank - Vi.ki",
-          "url": "https://ai.vi.ki/ai-leaderboards",
+          "title": "Noometry LMArena Text Leaderboard (Dec 2026)",
+          "url": "https://noometry.com/benchmarks/arena-text",
           "pointsTo": "no",
-          "why": "DeepSeek V4.1 Flash is listed behind Kimi K3.1 Pro among open-weight models, so DeepSeek trails the other Chinese labs."
+          "why": "Claude models sit in the 1500s, several points behind the leaders on the text board."
+        },
+        {
+          "title": "AI Leaderboard (Dec 2026) - Vi.ki",
+          "url": "https://ai.vi.ki/ai-leaderboards",
+          "pointsTo": "context",
+          "why": "Claude Opus 5.6 leads the Artificial Analysis index, not the Arena text board."
         }
       ],
-      "priceAtRun": 0.0305,
+      "priceAtRun": 0.012,
       "endDate": "2027-01-01T04:59:00Z"
     },
     {
@@ -314,127 +239,121 @@
       "eventTitle": "Which company has the best AI model on LiveBench (Coding) end of December?",
       "label": "OpenAI",
       "watchlist": "best-model",
-      "probability": 0.84,
+      "probability": 0.8,
       "confidence": "low",
-      "rationale": "OpenAI's GPT-6.3 Astra leads the WebDev board, and the LiveBench coding question is not directly covered by the sources I found. I kept the 84.5% price with a small trim given the 4.5-point drop and the resolver's LiveBench-specific rules.",
-      "keyRisk": "LiveBench's coding column could differ from Arena WebDev, with Anthropic or Google taking the top score.",
+      "rationale": "No LiveBench-specific data was retrieved; the market already gives OpenAI a strong lead on coding, and Arena's coding and WebDev boards show GPT-6.3 Astra leading in December. I hold a little below the price because LiveBench's own scores are not verified.",
+      "keyRisk": "LiveBench is a separate benchmark; a Google or Anthropic coding model could top it independently of Arena, and I did not check the LiveBench table.",
       "evidence": [
         {
-          "title": "AI Leaderboard (Dec 2026): LMArena & Benchmark Rank - Vi.ki",
-          "url": "https://ai.vi.ki/ai-leaderboards",
-          "pointsTo": "yes",
-          "why": "GPT-6.3 Astra leads LMArena WebDev at 1939 on the Dec 22 board, a coding-adjacent ranking that supports OpenAI."
+          "title": "LMArena Expert Leaderboard December 2026 (Essentras)",
+          "url": "https://essentras.com/llm-leaderboard/expert",
+          "pointsTo": "context",
+          "why": "Reports GPT-6.3 Astra as #1 on Arena Coding (1582) as of Dec 20, a directional but not LiveBench-specific signal."
         },
         {
-          "title": "AWS and OpenAI Launch Managed Agents Service (PYMNTS.com)",
-          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNMEhSTGJNakM4enl0M1VOZVp1YUVIZHkwTGVBVFByQzZybFZyaC1JUUo1dkFkOWI3X29EclhiaUExMGFJY1ExUnV3cVN2XzIwYWs3OXIwLTJUcVY5cGJZOE9Uejd5cE5xMS1qcUQzeGl1SG9SMGFSMWNPSV9SWnB3emIxZGFKZGdBVTNjWE5kQkQxUW5vU2NPVDRLczkxc1J2US1hRA?oc=5",
+          "title": "AI Leaderboard (Dec 2026) - Vi.ki",
+          "url": "https://ai.vi.ki/ai-leaderboards",
           "pointsTo": "yes",
-          "why": "OpenAI's agent launch with AWS is a product release rather than a coding benchmark, so it only weakly supports OpenAI's coding lead."
+          "why": "Shows GPT-6.3 Astra leading LMArena WebDev at 1939 (Dec 22), consistent with OpenAI strength in coding."
         }
       ],
       "priceAtRun": 0.845,
       "endDate": "2027-01-01T04:59:00Z"
     },
     {
-      "marketId": "7518570",
-      "eventSlug": "next-grok-model-4pt8-released-onptptpt-20261201",
-      "eventTitle": "Next Grok Model (4.8+) released on...?",
-      "label": "December 28",
-      "watchlist": "releases",
-      "probability": 0.02,
-      "confidence": "high",
-      "rationale": "Grok 4.8 was not public as of Monday afternoon Dec 28 ET, and the window for this market closes at about 11:59 PM ET that day. Only a release in the last few hours would resolve YES.",
-      "keyRisk": "A surprise same-evening beta drop that is reported with a Dec 28 ET timestamp.",
+      "marketId": "5176927",
+      "eventSlug": "third-best-ai-lab-end-of-december-2026",
+      "eventTitle": "Third-best AI Lab end of December?",
+      "label": "Anthropic",
+      "watchlist": "best-model",
+      "probability": 0.85,
+      "confidence": "low",
+      "rationale": "Anthropic has been the third-ranked lab with Opus 5.5, Fable 5.1 and the recently released Opus 5.6 near the text top-five, and the market's sharp 24h rise suggests recent news. The lab ranking is tight with Meta, so I shade below the current level.",
+      "keyRisk": "Meta's Muse Wonder (about 1513) and Google's secondary models sit very close, so a small reshuffle could move Anthropic to fourth.",
       "evidence": [
         {
-          "title": "Grok 4.8 Release Date: Tuesday, December 29, 2026 (atcyrus)",
-          "url": "https://www.atcyrus.com/stories/grok-4-8-release-date",
-          "pointsTo": "no",
-          "why": "As of Monday afternoon Dec 28 no public launch had happened, and the consensus target is Dec 29."
+          "title": "Noometry LMArena Text Leaderboard (Dec 2026)",
+          "url": "https://noometry.com/benchmarks/arena-text",
+          "pointsTo": "yes",
+          "why": "Lists Claude Opus 5.5 and Fable 5.1 in the top five with ratings around 1512 to 1514."
         },
         {
-          "title": "When Is Grok 4.8 Coming Out? (penchan)",
-          "url": "https://penchan.co/en/ai/grok/grok-4-8/",
-          "pointsTo": "no",
-          "why": "Grok 4.8 had not been publicly released as of Dec 28, and docs still list Grok 4.7 as newest."
+          "title": "LMArena Expert Leaderboard December 2026 (Essentras)",
+          "url": "https://essentras.com/llm-leaderboard/expert",
+          "pointsTo": "yes",
+          "why": "Shows Claude Opus 5.5 at third on the expert board, behind Google and OpenAI."
         }
       ],
-      "priceAtRun": 0.021,
-      "endDate": "2026-12-29T04:59:00Z"
+      "priceAtRun": 0.91,
+      "endDate": "2027-01-01T04:59:00Z"
     },
     {
-      "marketId": "7518571",
-      "eventSlug": "next-grok-model-4pt8-released-onptptpt-20261201",
-      "eventTitle": "Next Grok Model (4.8+) released on...?",
-      "label": "December 29",
-      "watchlist": "releases",
-      "probability": 0.28,
-      "confidence": "medium",
-      "rationale": "Musk's Dec 17 'next week' target has already slipped, and the Dec 29 date rests mainly on a 'tomorrow' post and a chart, not an official schedule. Still, the model is in RL with a published Artificial Analysis score, so a Dec 29 beta is a real possibility, and the market price of 29% is about right.",
-      "keyRisk": "Musk-timed releases have slipped repeatedly since November; a launch could land on Dec 30 or later, or only as a limited Grok Bot rollout that may not count as public.",
+      "marketId": "5176861",
+      "eventSlug": "third-best-chinese-ai-company-end-of-december-2026",
+      "eventTitle": "Third-Best Chinese AI Company end of December?",
+      "label": "Moonshot",
+      "watchlist": "best-model",
+      "probability": 0.04,
+      "confidence": "low",
+      "rationale": "Moonshot's Kimi K3.1 Pro is the strongest open-weight Chinese model on the text board, but it would need to rank above the current third Chinese lab, which is well ahead. Little evidence supports a jump.",
+      "keyRisk": "A Moonshot release before Dec 31 could push it into the Chinese top three if the current third lab slips.",
       "evidence": [
         {
-          "title": "Grok 4.8 Release Date: Tuesday, December 29, 2026 (atcyrus)",
-          "url": "https://www.atcyrus.com/stories/grok-4-8-release-date",
+          "title": "AI Leaderboard (Dec 2026) - Vi.ki",
+          "url": "https://ai.vi.ki/ai-leaderboards",
           "pointsTo": "context",
-          "why": "Treats Dec 29 as a high-confidence assertion, but says xAI has not posted an official timestamp."
+          "why": "Kimi K3.1 Pro leads open-weight models on LMArena Text at 1485, a score that places it below the top-tier Chinese competitors."
+        }
+      ],
+      "priceAtRun": 0.0105,
+      "endDate": "2027-01-01T04:59:00Z"
+    },
+    {
+      "marketId": "5176873",
+      "eventSlug": "second-best-chinese-ai-company-end-of-december-2026",
+      "eventTitle": "Second-Best Chinese AI Company end of December?",
+      "label": "Alibaba",
+      "watchlist": "best-model",
+      "probability": 0.93,
+      "confidence": "low",
+      "rationale": "Alibaba is already the second-ranked Chinese lab by the market, and I see no evidence of a reshuffle in the last days of the year. The main risk is a rival lab release.",
+      "keyRisk": "A rival Chinese release before Dec 31 could push Alibaba down a place.",
+      "evidence": [
+        {
+          "title": "Alibaba, Mistral, Meta Roll Out Three Open Models in Two Weeks (BigGo Finance)",
+          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBmQ0dFSk5yb2xmaE1zNFEwUHFkWmJXaUI5dXBhNF9uY3c3VG9meG1kZVVBTTEwb09lb3hnQXZzZjREREhFeEJXaTVRRWhycW9aZjhrX0xwZml2VkUzdTlwMGdCODVkV3lsay1uQ29IbjRnbXVjVEE?oc=5",
+          "pointsTo": "yes",
+          "why": "Shows Alibaba shipping open models recently, supporting its lab-level standing among Chinese labs."
+        }
+      ],
+      "priceAtRun": 0.955,
+      "endDate": "2027-01-01T04:59:00Z"
+    },
+    {
+      "marketId": "5177255",
+      "eventSlug": "3-ai-lab-end-of-december-2026-style-control-on",
+      "eventTitle": "#3 AI Lab end of December? (Style Control On)",
+      "label": "Meta",
+      "watchlist": "best-model",
+      "probability": 0.85,
+      "confidence": "low",
+      "rationale": "With style control on, Meta's Muse family sits close to the Anthropic and Google models in the mid-1510s, so Meta is a plausible third lab. The sources are aggregators with inconsistent numbers, so I shade below the market.",
+      "keyRisk": "Anthropic's newer Opus 5.6 or a Google variant could take third on the style-control-on board, pushing Meta out.",
+      "evidence": [
+        {
+          "title": "Noometry LMArena Text Leaderboard (Dec 2026)",
+          "url": "https://noometry.com/benchmarks/arena-text",
+          "pointsTo": "context",
+          "why": "Muse Wonder at about 1513 sits near the Anthropic models in the top tier, so the third-lab slot is tight."
         },
         {
-          "title": "Musk: Grok 4.8 releases next week, Grok 4.9 about a month later (GrokMag)",
-          "url": "https://grokmag.com/news/grok-4-8-next-week/",
-          "pointsTo": "no",
-          "why": "The earlier week-of-Dec-21 target passed without a release, which shows how unreliable the schedule is."
-        },
-        {
-          "title": "When Is Grok 4.8 Coming Out? (penchan)",
-          "url": "https://penchan.co/en/ai/grok/grok-4-8/",
+          "title": "Bernie Sanders urges OpenAI, Anthropic and Meta to pause (TechRepublic)",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxONDl2ZjFaY2pSN3lBVjI0U0lDelY3SVZhSlVHcl94MGpBejl4MXhqYlRuNzdtVUN1QkxZQzh1SlZGQnpXZk56OVVVeU1RbVRVRC16OVhxa0l5TzV6VW01RFY4SW8wRkw3MEVQbS1QaDhWR2VWX2s3aHBDbUs1MHhZZ1J0NnlvS2Ut?oc=5",
           "pointsTo": "context",
-          "why": "Musk says at least a beta comes shortly after Christmas, though his earlier estimates slipped."
+          "why": "Political pressure on Meta does not change its Arena placement."
         }
       ],
-      "priceAtRun": 0.2915,
-      "endDate": "2026-12-30T04:59:00Z"
-    },
-    {
-      "marketId": "7518572",
-      "eventSlug": "next-grok-model-4pt8-released-onptptpt-20261201",
-      "eventTitle": "Next Grok Model (4.8+) released on...?",
-      "label": "December 30",
-      "watchlist": "releases",
-      "probability": 0.16,
-      "confidence": "medium",
-      "rationale": "If Dec 29 slips, Dec 30 is the next most likely single day given the repeated 'this week' signals. The single-day probability is set so the cumulative total through Dec 31 is near the price.",
-      "keyRisk": "A release on Dec 29 or Dec 31 would make this NO, and a slip past the New Year would too.",
-      "evidence": [
-        {
-          "title": "Grok 4.8 Release Date: Tuesday, December 29, 2026 (atcyrus)",
-          "url": "https://www.atcyrus.com/stories/grok-4-8-release-date",
-          "pointsTo": "context",
-          "why": "The Dec 29 target is treated as an assertion rather than a confirmed date, so later days remain plausible."
-        }
-      ],
-      "priceAtRun": 0.191,
-      "endDate": "2026-12-31T04:59:00Z"
-    },
-    {
-      "marketId": "7518573",
-      "eventSlug": "next-grok-model-4pt8-released-onptptpt-20261201",
-      "eventTitle": "Next Grok Model (4.8+) released on...?",
-      "label": "December 31",
-      "watchlist": "releases",
-      "probability": 0.11,
-      "confidence": "medium",
-      "rationale": "Dec 31 is a single-day window late in a slipping schedule. The price of 13.5% looks reasonable.",
-      "keyRisk": "A Dec 29 or Dec 30 launch would leave this NO.",
-      "evidence": [
-        {
-          "title": "When Is Grok 4.8 Coming Out? (penchan)",
-          "url": "https://penchan.co/en/ai/grok/grok-4-8/",
-          "pointsTo": "context",
-          "why": "Musk's earlier estimates slipped, so a launch later than Dec 29 is plausible."
-        }
-      ],
-      "priceAtRun": 0.1345,
+      "priceAtRun": 0.935,
       "endDate": "2027-01-01T04:59:00Z"
     },
     {
@@ -443,25 +362,31 @@
       "eventTitle": "Next Grok Model (4.8+) released by...?",
       "label": "December 31",
       "watchlist": "releases",
-      "probability": 0.57,
+      "probability": 0.22,
       "confidence": "medium",
-      "rationale": "Adding up the single-day estimates for Dec 28 through Dec 31 gives about 57%, which is close to the 58% market price. The Dec 29 Musk-chart and 'tomorrow' signal is offset by a history of slipped dates.",
-      "keyRisk": "Musk's pattern of slipping dates makes a launch within the next three days less likely than the signals suggest.",
+      "rationale": "Musk said on Dec 28 that Grok 4.8 is only in beta inside SpaceX, Tesla and trusted partners, which does not meet the public-access test. Grok 4.8 has missed several Musk-given dates, so a public launch by Dec 31 is possible but well short of likely.",
+      "keyRisk": "A hard leak (model ID in code or the Grok Bot) could mean a same-day public rollout, and a broad open beta would count as public access.",
       "evidence": [
+        {
+          "title": "Grok 4.8 Beta: Who Gets It First and When You Can Try It (TeslaNorth)",
+          "url": "https://teslanorth.com/2026/12/28/musk-grok-4-8-beta-limited-spacex-tesla-partners/",
+          "pointsTo": "no",
+          "why": "Musk describes the current beta as private to SpaceX, Tesla and partners, with no public date given."
+        },
         {
           "title": "Grok 4.8 Release Date: Tuesday, December 29, 2026 (atcyrus)",
           "url": "https://www.atcyrus.com/stories/grok-4-8-release-date",
           "pointsTo": "yes",
-          "why": "Points to a Dec 29 launch, which falls inside the window, though it is not officially confirmed."
+          "why": "Third-party sites expect a Dec 29 launch, but xAI has posted no official timestamp, so this is a rumour-level signal."
         },
         {
-          "title": "Grok 4.8 Release Date: Musk Says Next Week, Grok 4.9 a Month Later (GrokMag)",
-          "url": "https://grokmag.com/news/grok-4-8-next-week/",
-          "pointsTo": "no",
-          "why": "Earlier targets passed without a release, which argues against trusting the current date."
+          "title": "Grok 4.8 release expected Dec 29 (Pasquale Pillitteri, via Google News)",
+          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNcGRNLWY0UmZHblVRWEdCUU5mcHctQzZrcHQ4Y2tseWRfOW9QSUg1ZUpIZzBkQzNuaUJySW5OdmJfZ3pxTFFoMjhHVUhtMHJIQUlwZnhUZEtSQ0JBZDFpU2RRQVhPSUpKY0swcmNacGk5X1ZydTBwem5KUjhmdGVHQ0V6ZVpHT01qNm82b2pmTTNLSVAtcmFxRWZR?oc=5",
+          "pointsTo": "context",
+          "why": "Reports say the Dec 29 launch is expected but unconfirmed."
         }
       ],
-      "priceAtRun": 0.58,
+      "priceAtRun": 0.3,
       "endDate": "2027-01-01T04:59:00Z"
     },
     {
@@ -470,19 +395,118 @@
       "eventTitle": "Next Grok Model (4.8+) released on...?",
       "label": "No release by December 31",
       "watchlist": "releases",
-      "probability": 0.42,
+      "probability": 0.77,
       "confidence": "medium",
-      "rationale": "This is the complement of the by-Dec-31 market: no release through Dec 31 means the cumulative estimate is about 57%, so NO is near 43%. The market at 40.4% is close.",
-      "keyRisk": "A quick Dec 29 launch that is then pulled, or a delayed launch, both change the result.",
+      "rationale": "This is the complement of a public Grok 4.8 release by Dec 31, which I estimate at about 22%. Private-only beta status and repeated slipped dates make a public launch before the new year less likely than not.",
+      "keyRisk": "A surprise public launch on Dec 29 to 31 would resolve this No.",
       "evidence": [
+        {
+          "title": "Grok 4.8 Beta: Who Gets It First and When You Can Try It (TeslaNorth)",
+          "url": "https://teslanorth.com/2026/12/28/musk-grok-4-8-beta-limited-spacex-tesla-partners/",
+          "pointsTo": "no",
+          "why": "Musk has said no public release date is set and the beta is private."
+        },
+        {
+          "title": "Grok 4.8 Release Date: Musk Says Next Week, Grok 4.9 a Month Later (GrokMag)",
+          "url": "https://grokmag.com/news/grok-4-8-next-week/",
+          "pointsTo": "no",
+          "why": "Musk's earlier Dec 21-week date passed without a release, which shows the pattern of slips."
+        },
+        {
+          "title": "Grok 4.8 teaser hints at December 9 release date (TestingCatalog)",
+          "url": "https://www.testingcatalog.com/grok-4-8-teaser-hints-at-december-9-release-date/",
+          "pointsTo": "no",
+          "why": "An earlier teaser date was a false positive, which supports caution on leak-based timing."
+        }
+      ],
+      "priceAtRun": 0.6995,
+      "endDate": "2027-01-01T04:59:00Z"
+    },
+    {
+      "marketId": "7518571",
+      "eventSlug": "next-grok-model-4pt8-released-onptptpt-20261201",
+      "eventTitle": "Next Grok Model (4.8+) released on...?",
+      "label": "December 29",
+      "watchlist": "releases",
+      "probability": 0.05,
+      "confidence": "medium",
+      "rationale": "A public Grok 4.8 release on Dec 29 ET requires moving from private beta to public within hours, with the window already a third through the day. The Dec 28 Musk post describes only internal and partner beta.",
+      "keyRisk": "A Grok Bot leak showing the model live could mean a same-day public rollout that I have underweighted.",
+      "evidence": [
+        {
+          "title": "Grok 4.8 Beta: Who Gets It First and When You Can Try It (TeslaNorth)",
+          "url": "https://teslanorth.com/2026/12/28/musk-grok-4-8-beta-limited-spacex-tesla-partners/",
+          "pointsTo": "no",
+          "why": "Musk's Dec 28 post on the private beta makes a same-day public launch unlikely."
+        },
+        {
+          "title": "Grok 4.8 launch watch (Kingy AI, via Google News)",
+          "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTFBWTkpUdms4Z2Z3YlhoWVAzbndCRWRvcU4tMWlnZ0I5WTh5ZmNoM2ZWNUp2ZzNtY3VaVzRRMkpNTUw5QkVZdXc?oc=5",
+          "pointsTo": "context",
+          "why": "Coverage of the launch watch chart gives no official date and does not change the private-beta picture."
+        },
+        {
+          "title": "Imagine if it's already 2027 (TestingCatalog Telegram)",
+          "url": "https://t.me/testingcatalog/10617",
+          "pointsTo": "context",
+          "why": "A hard leak says the model is not yet in the Grok Bot, which implies no launch is imminent."
+        }
+      ],
+      "priceAtRun": 0.0445,
+      "endDate": "2026-12-30T04:59:00Z"
+    },
+    {
+      "marketId": "7518572",
+      "eventSlug": "next-grok-model-4pt8-released-onptptpt-20261201",
+      "eventTitle": "Next Grok Model (4.8+) released on...?",
+      "label": "December 30",
+      "watchlist": "releases",
+      "probability": 0.09,
+      "confidence": "medium",
+      "rationale": "Public release on Dec 30 ET alone is a narrow single-day event within the private-beta stage. I put it at about a tenth, given the cluster of near-term dates.",
+      "keyRisk": "A rollout on Dec 30 after a Dec 29 private beta is plausible if Musk follows through on 'shortly after Christmas'.",
+      "evidence": [
+        {
+          "title": "Grok 4.8 Beta: Who Gets It First and When You Can Try It (TeslaNorth)",
+          "url": "https://teslanorth.com/2026/12/28/musk-grok-4-8-beta-limited-spacex-tesla-partners/",
+          "pointsTo": "context",
+          "why": "Musk promised at least a beta shortly after Christmas but has not given a public date."
+        },
         {
           "title": "Grok 4.8 Release Date: Tuesday, December 29, 2026 (atcyrus)",
           "url": "https://www.atcyrus.com/stories/grok-4-8-release-date",
           "pointsTo": "context",
-          "why": "The Dec 29 date is treated as a high-confidence assertion, not a confirmed launch."
+          "why": "Third-party expectations point to Dec 29 rather than Dec 30."
         }
       ],
-      "priceAtRun": 0.404,
+      "priceAtRun": 0.136,
+      "endDate": "2026-12-31T04:59:00Z"
+    },
+    {
+      "marketId": "7518573",
+      "eventSlug": "next-grok-model-4pt8-released-onptptpt-20261201",
+      "eventTitle": "Next Grok Model (4.8+) released on...?",
+      "label": "December 31",
+      "watchlist": "releases",
+      "probability": 0.08,
+      "confidence": "medium",
+      "rationale": "Public release on Dec 31 ET alone is a single-day event after private beta and repeated slips. It sits on the tail of the cumulative Dec 31 estimate.",
+      "keyRisk": "A quick public beta over the New Year holiday would move this up.",
+      "evidence": [
+        {
+          "title": "Grok 4.8 Beta: Who Gets It First and When You Can Try It (TeslaNorth)",
+          "url": "https://teslanorth.com/2026/12/28/musk-grok-4-8-beta-limited-spacex-tesla-partners/",
+          "pointsTo": "context",
+          "why": "No public date has been set, and Musk has not said when the beta widens."
+        },
+        {
+          "title": "Grok 4.8 Release Date: Latest News, Rumors, and What We Know So Far (Emergent)",
+          "url": "https://emergent.sh/news/grok-4-8-release-date",
+          "pointsTo": "no",
+          "why": "Past timelines have slipped repeatedly, which argues against a precise Dec 31 public launch."
+        }
+      ],
+      "priceAtRun": 0.136,
       "endDate": "2027-01-01T04:59:00Z"
     },
     {
@@ -491,165 +515,116 @@
       "eventTitle": "Next Grok Model (4.8+) released by...?",
       "label": "January 15",
       "watchlist": "releases",
-      "probability": 0.88,
+      "probability": 0.78,
       "confidence": "medium",
-      "rationale": "Musk has said the 1.8T looped model is in RL and that a beta comes shortly after Christmas, and a first Artificial Analysis score is out. Even with repeated slips, a public release within about two more weeks is likely.",
-      "keyRisk": "The repeated history of slipped xAI dates; the model could stay in limited beta until after Jan 15.",
+      "rationale": "Musk has said a beta comes shortly after Christmas and the model is reportedly in its final training stage. Over the roughly two and a half weeks to Jan 15 a public release is more likely than not, despite the repeated slips.",
+      "keyRisk": "Musk's track record of slipped dates and a private-only beta could push public access past Jan 15.",
       "evidence": [
         {
-          "title": "When Is Grok 4.8 Coming Out? (penchan)",
+          "title": "When Is Grok 4.8 Coming Out? Musk Says a Beta Soon After Christmas (Penchan)",
           "url": "https://penchan.co/en/ai/grok/grok-4-8/",
           "pointsTo": "yes",
-          "why": "Says the model is still in RL with a beta expected shortly after Christmas."
+          "why": "Musk says at least a beta comes shortly after Christmas, though earlier estimates slipped."
         },
         {
-          "title": "Grok 4.8 Release Date: First Scores, Still No Day (cellcog)",
+          "title": "Grok 4.8 Beta: Who Gets It First and When You Can Try It (TeslaNorth)",
+          "url": "https://teslanorth.com/2026/12/28/musk-grok-4-8-beta-limited-spacex-tesla-partners/",
+          "pointsTo": "context",
+          "why": "The beta is private for now, and Musk hasn't said whether it widens in January."
+        },
+        {
+          "title": "Grok 4.8 Release Date: First Scores, Still No Day (CellCog)",
           "url": "https://cellcog.ai/blog/grok-4-8-release-date/",
-          "pointsTo": "context",
-          "why": "Notes that the Nov 10 soft rollout did not become a release, which is a reason for caution."
-        },
-        {
-          "title": "Musk Says Grok 4.8 Is Due Next Week, With Grok 4.9 in January (TeslaNorth)",
-          "url": "https://teslanorth.com/2026/12/17/musk-grok-4-8-grok-4-9-release-timeline/",
           "pointsTo": "yes",
-          "why": "Shows the model is in RL, and Grok 4.9 is also in the pipeline, which supports release within weeks."
+          "why": "Past gaps from training-complete to release ran about 25 to 52 days, which points to a mid-January window."
         }
       ],
-      "priceAtRun": 0.923,
+      "priceAtRun": 0.845,
       "endDate": "2027-01-16T04:59:00Z"
     },
     {
-      "marketId": "2874991",
-      "eventSlug": "grok-5-released-byptptpt-20260710195520919",
-      "eventTitle": "Grok 5 released by...?",
-      "label": "December 31",
-      "watchlist": "releases",
-      "probability": 0.01,
-      "confidence": "high",
-      "rationale": "Grok 5 is not in any current leak or schedule, and the Grok 4.8 launch is reported as a 4.x model, which does not qualify.",
-      "keyRisk": "A surprise rebrand of the 4.8 launch as Grok 5 is unlikely but would flip this.",
-      "evidence": [
-        {
-          "title": "Grok 4.8 Release Date: Tuesday, December 29, 2026 (atcyrus)",
-          "url": "https://www.atcyrus.com/stories/grok-4-8-release-date",
-          "pointsTo": "no",
-          "why": "The imminent model is named Grok 4.8, which the Grok 5 rules exclude."
-        }
-      ],
-      "priceAtRun": 0.0035,
-      "endDate": "2027-01-01T04:59:00Z"
-    },
-    {
-      "marketId": "7687819",
-      "eventSlug": "next-gpt-sol-6pt3-released-on-20261208",
-      "eventTitle": "Next GPT Sol (6.3+) released on...?",
-      "label": "December 28",
-      "watchlist": "releases",
-      "probability": 0.01,
-      "confidence": "high",
-      "rationale": "No GPT Sol 6.3 signal exists, and the latest Sol model cited is GPT-6.2 from Nov 17. The window ends Dec 28 ET.",
-      "keyRisk": "Very unlikely; a surprise launch would be needed in the next few hours.",
-      "evidence": [
-        {
-          "title": "Claude Sonnet 5.6 vs GPT-6.2 Sol (OrcaRouter)",
-          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFA3YzVUVUloWjRFTWpqWnFVcWNUTVppQlRoc045MV9NNm9RMG16TndwRGJqRE9QcmRpdnE2OVhUX0xtRWJiVEhVcWdjWVRKX19IZTRpX043b1Y2dENuczF5OUdpeEQ2RzByTjNVY3dkNTE?oc=5",
-          "pointsTo": "no",
-          "why": "Treats GPT-6.2 Sol as the current Sol model, with no 6.3 in sight."
-        }
-      ],
-      "priceAtRun": 0.001,
-      "endDate": "2026-12-29T04:59:00Z"
-    },
-    {
-      "marketId": "7394331",
-      "eventSlug": "next-zptai-glm-5pt5-released-byptptpt",
-      "eventTitle": "Next Z.ai GLM (5.5+) released by...?",
-      "label": "December 31",
-      "watchlist": "releases",
-      "probability": 0.03,
-      "confidence": "medium",
-      "rationale": "No GLM 5.5+ news is in the feeds, and the window is short. The 3% price looks about right.",
-      "keyRisk": "A quiet Z.ai release that gets no coverage in the feeds.",
-      "evidence": [],
-      "priceAtRun": 0.032,
-      "endDate": "2027-01-01T04:59:00Z"
-    },
-    {
-      "marketId": "7929932",
-      "eventSlug": "next-general-purpose-gemini-model-released-by-20261219",
-      "eventTitle": "Next general-purpose Gemini model released by...?",
-      "label": "December 31",
-      "watchlist": "releases",
-      "probability": 0.05,
+      "marketId": "8087272",
+      "eventSlug": "how-many-codex-resets-week-of-december-28",
+      "eventTitle": "How many Codex resets week of December 28?",
+      "label": "1",
+      "watchlist": "openai",
+      "probability": 0.07,
       "confidence": "low",
-      "rationale": "No new general-purpose Gemini tier is reported for Dec 31, and the recent Carbon and Neon news is about safeguards rather than a new model. The 7% price is kept.",
-      "keyRisk": "A surprise Google launch timed to the year-end.",
+      "rationale": "A single qualifying reset in the Dec 28 to Jan 3 window is unlikely if OpenAI's holiday reset programme is a multi-day series. The Dec 27 report of daily holiday resets points to more than one counted reset. Search was unavailable, so this rests on headlines only.",
+      "keyRisk": "If OpenAI runs only one holiday reset, or the teased daily resets are cancelled or limited to excluded plans, the count could be 1.",
       "evidence": [
         {
-          "title": "DAILY AI BRIEF, Dec 28 (TestingCatalog)",
-          "url": "https://t.me/testingcatalog/10605",
+          "title": "OpenAI Teases Daily Holiday Resets for Codex Usage Limits (Andro-News)",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNOHB2cHltNGdSVkVMSl83UjJ4Q295bV9STUZwQUdjNUY5V2l0X1hWZVRxS1dQb1ExT1VzS3hCbVNTdmRkSWdZTUpLU3c3THRadnVDY3JpMTQwTFBqZ0R4TktUbksyZmlxS1phQ3pLVWZwLUNIT0l6Sy11bEQ0LUVxSGR1MWZYbF9haldoZA?oc=5",
           "pointsTo": "no",
-          "why": "Reports cryptanalysis safeguards rolling out on existing Gemini Carbon and Neon, not a new model."
+          "why": "A daily reset programme implies several counted resets, making exactly one less likely."
         }
       ],
-      "priceAtRun": 0.0705,
-      "endDate": "2027-01-01T04:59:00Z"
+      "priceAtRun": 0.026,
+      "endDate": "2027-01-04T04:59:00Z"
     },
     {
-      "marketId": "7929933",
-      "eventSlug": "next-general-purpose-gemini-model-released-by-20261219",
-      "eventTitle": "Next general-purpose Gemini model released by...?",
-      "label": "January 15",
-      "watchlist": "releases",
-      "probability": 0.72,
+      "marketId": "8087273",
+      "eventSlug": "how-many-codex-resets-week-of-december-28",
+      "eventTitle": "How many Codex resets week of December 28?",
+      "label": "2",
+      "watchlist": "openai",
+      "probability": 0.13,
       "confidence": "low",
-      "rationale": "The 74% price is kept with little news to move it: the feeds show no specific Gemini launch, only safeguard rollouts on existing models. Google ships general-purpose tiers often enough that a Jan 15 window is likely but not certain.",
-      "keyRisk": "A quiet Google calendar could push the next tier past Jan 15, and rollouts on existing models do not count.",
+      "rationale": "Exactly two counted resets requires a narrow count, since the teased holiday resets look like a recurring series that would push the total higher. Each calendar day counts at most once, so two is plausible only if the programme is short or partly restricted. The 2-reset bracket sits between the lower and higher outcomes.",
+      "keyRisk": "A short holiday programme (for example two announcement days) would land exactly on 2.",
       "evidence": [
         {
-          "title": "DAILY AI BRIEF, Dec 28 (TestingCatalog)",
-          "url": "https://t.me/testingcatalog/10605",
+          "title": "OpenAI Teases Daily Holiday Resets for Codex Usage Limits (Andro-News)",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNOHB2cHltNGdSVkVMSl83UjJ4Q295bV9STUZwQUdjNUY5V2l0X1hWZVRxS1dQb1ExT1VzS3hCbVNTdmRkSWdZTUpLU3c3THRadnVDY3JpMTQwTFBqZ0R4TktUbksyZmlxS1phQ3pLVWZwLUNIT0l6Sy11bEQ0LUVxSGR1MWZYbF9haldoZA?oc=5",
           "pointsTo": "context",
-          "why": "Only shows safeguard rollouts on existing Carbon and Neon models, which the rules exclude."
+          "why": "The teaser sets up a multi-day series; the exact count depends on how many days OpenAI actually resets."
         }
       ],
-      "priceAtRun": 0.74,
-      "endDate": "2027-01-16T04:59:00Z"
+      "priceAtRun": 0.275,
+      "endDate": "2027-01-04T04:59:00Z"
     },
     {
-      "marketId": "7182931",
-      "eventSlug": "next-gemini-neon-4pt1-released-byptptpt",
-      "eventTitle": "Next Gemini Neon (4.1+) released by...?",
-      "label": "December 31",
-      "watchlist": "releases",
-      "probability": 0.04,
-      "confidence": "medium",
-      "rationale": "Gemini 4 Neon only came out Nov 18, and a 4.1 Neon would need a new version in about six weeks, with no leak in the feeds. The 6.4% price is slightly high.",
-      "keyRisk": "A quick point release is possible if Google is on a fast cadence.",
+      "marketId": "8087274",
+      "eventSlug": "how-many-codex-resets-week-of-december-28",
+      "eventTitle": "How many Codex resets week of December 28?",
+      "label": "3",
+      "watchlist": "openai",
+      "probability": 0.18,
+      "confidence": "low",
+      "rationale": "Three counted resets across the week would need about one reset every few days, which fits a partial holiday schedule. The teased daily resets make a higher count more likely than three. Liquidity is very thin, so this is a weak signal.",
+      "keyRisk": "If resets are daily across the full window the count runs above three; if they stop early it falls to one or two.",
       "evidence": [
         {
-          "title": "Musk's SpaceX Tipped to Launch Grok 4.8 ... Crushing Gemini 4 Neon (Wccftech)",
-          "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQaW02NUQzcTVqQmZHLWR2Z3FpNWtlUFVqM0I1YmtvM1ZuWkJXOWxjVnZRN08yZlVMak9naWU1X1VGeG91T2ZCam5Nb0w2UXdURy03VmkzeWN3QVJId0EwU3Z2My11UXUtMTg1eVNpaUdoaHFEM05ZdTlwbVJTZ0wxUmFn0gGHAUFVX3lxTFB3WVpmWmdMWTdZcHVHUXdyb1FvR1ZKY3JQM2RmYVlzWHo3dnFCV1NFbGZRQkQyNG4yNnZkUjVrSjctUllGQzVNRDFfSU1OTGh1TUJ5Q05SM3BRVFk5eUhPM1E1allqTHo2eXVOUTBBRW5pZ2t5bEwyVnM4Tk5MMndGUURaUENBOA?oc=5",
-          "pointsTo": "no",
-          "why": "Treats Gemini 4 Neon as the current benchmark rival, with no 4.1 Neon launch mentioned."
+          "title": "OpenAI Teases Daily Holiday Resets for Codex Usage Limits (Andro-News)",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNOHB2cHltNGdSVkVMSl83UjJ4Q295bV9STUZwQUdjNUY5V2l0X1hWZVRxS1dQb1ExT1VzS3hCbVNTdmRkSWdZTUpLU3c3THRadnVDY3JpMTQwTFBqZ0R4TktUbksyZmlxS1phQ3pLVWZwLUNIT0l6Sy11bEQ0LUVxSGR1MWZYbF9haldoZA?oc=5",
+          "pointsTo": "context",
+          "why": "The tease implies a series of resets, which could run to three or more across the window."
         }
       ],
-      "priceAtRun": 0.064,
-      "endDate": "2027-01-01T04:59:00Z"
+      "priceAtRun": 0.37,
+      "endDate": "2027-01-04T04:59:00Z"
     },
     {
-      "marketId": "6770198",
-      "eventSlug": "next-gpt-image-model-2pt7-released-by",
-      "eventTitle": "Next GPT Image Model (2.7+) released by...?",
-      "label": "December 31",
-      "watchlist": "releases",
-      "probability": 0.22,
+      "marketId": "8087275",
+      "eventSlug": "how-many-codex-resets-week-of-december-28",
+      "eventTitle": "How many Codex resets week of December 28?",
+      "label": "4+",
+      "watchlist": "openai",
+      "probability": 0.5,
       "confidence": "low",
-      "rationale": "GPT Image 2.6 shipped Nov 4, so a 2.7 by Dec 31 is plausible on cadence. The 26-point 24h jump has no matched news, so I lean below the 30% price.",
-      "keyRisk": "A sudden OpenAI image launch around year-end, which the spike may be signalling.",
-      "evidence": [],
-      "priceAtRun": 0.304,
-      "endDate": "2027-01-01T04:59:00Z"
+      "rationale": "The Dec 27 teaser of daily holiday resets, if it runs across the Dec 28 to Jan 3 window, would produce four or more counted resets, since each calendar day counts once. The 4+ bracket is the most consistent with a daily programme. Uncertainty is high because the report is a tease and the rules exclude scheduled resets and phased limits.",
+      "keyRisk": "The teased resets may be a one-off or limited to a few days, or exclusions (individually selected users, scheduled resets) may cut the count below four.",
+      "evidence": [
+        {
+          "title": "OpenAI Teases Daily Holiday Resets for Codex Usage Limits (Andro-News)",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNOHB2cHltNGdSVkVMSl83UjJ4Q295bV9STUZwQUdjNUY5V2l0X1hWZVRxS1dQb1ExT1VzS3hCbVNTdmRkSWdZTUpLU3c3THRadnVDY3JpMTQwTFBqZ0R4TktUbksyZmlxS1phQ3pLVWZwLUNIT0l6Sy11bEQ0LUVxSGR1MWZYbF9haldoZA?oc=5",
+          "pointsTo": "yes",
+          "why": "A daily reset cadence over the eight-day window would clear four counted resets."
+        }
+      ],
+      "priceAtRun": 0.415,
+      "endDate": "2027-01-04T04:59:00Z"
     },
     {
       "marketId": "6612130",
@@ -657,31 +632,25 @@
       "eventTitle": "OpenAI’s valuation end of December 2026?",
       "label": "$1.00-$1.15T",
       "watchlist": "openai",
-      "probability": 0.55,
-      "confidence": "low",
-      "rationale": "The NPM price is a lagging, trade-based mark, and the latest news (missed Q4 targets, investor doubts over a trillion-dollar valuation) argues against an upward re-mark. The 24h shift of 13 points out of this bracket, and into the higher one, suggests a recent print or trade above the range, so I trim the 68% price.",
-      "keyRisk": "A new secondary print or NPM update above $1.15T before Dec 31 would resolve NO; the rules also favour the higher bracket on exact boundaries.",
+      "probability": 0.68,
+      "confidence": "medium",
+      "rationale": "The NPM private price is sticky and the $1.00-1.15T bracket is the centre of recent reporting on OpenAI's valuation. Recent headlines on cooling valuation and slowing growth add downside risk, which could move the mark into the lower bracket. Resolution goes to the higher bracket on exact boundaries.",
+      "keyRisk": "A secondary-market markdown after the Q4 miss could push the NPM price below $1.00T; a secondary rally could push it above $1.15T.",
       "evidence": [
         {
           "title": "Investors Finally Start to Question if OpenAI Is Worth Its Trillion Dollar Valuation (Gizmodo)",
           "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOSlFXeHR0SU1xdzZoaGk5MHJDbTBmMnNaSjZqRmZqd3NRR01kM1JMTTV1M2diZFpWRFRiNFpNeWR6Y0dKckFlVW8xVDBnR2xMZ201ajJwNVV4djRua0ljOTJYNERLNVdVY2Vfbml4TFBlMlBwVUFKOVZ6RTdrMEJqUnpxMEVfdkhzNUk5aDV6NmRHYzZpenJ5Ni1GcWwtYTlBUURZekYxLVRmWVpTYS03X05VSEdNUQ?oc=5",
-          "pointsTo": "no",
-          "why": "Investor scepticism makes a mark upward past $1.15T less likely near year-end."
+          "pointsTo": "context",
+          "why": "Investor doubt on the trillion-dollar mark suggests some downside risk to the NPM price."
         },
         {
-          "title": "OpenAI's Q4 Results Miss Targets as Annualized Revenue Growth Cools, IPO Timeline Pushed to First Half of 2027 (BigGo Finance)",
-          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1mXzY0X1pZbTJLNWdwN0ZQd3NoTTM3R1h1RTRINTZTc2xVUHNfNnhLVTl4OE1pdExFX2UxWWFQRzRBMVZRcUQxTDlReXZKWjVQbUwyeHUxNExGbnpRal8wOG1vMm9JaDBaZlF0WlVuMnMtdmZQV1E?oc=5",
-          "pointsTo": "no",
-          "why": "Growth misses and a later IPO weaken the case for a higher private mark in late December."
-        },
-        {
-          "title": "Hyperliquid Contract Implies $1.59 Trillion OpenAI Valuation (TOKENPOST)",
-          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFB5RHlBZGw4N05OMUZ4eDBtNk9SVEZoRkluZms1c3k4VE5haXVUWGQxWTlCMWNCZFFBck1pVGd2NU9sNE1HQ1llZ3hVSmxxNFpOLTRvbFBRcEktQQ?oc=5",
-          "pointsTo": "yes",
-          "why": "A synthetic market implying $1.59T is a rumour-grade signal, not an NPM print, but it supports upside pressure on the bracket."
+          "title": "OpenAI Misses Q4 Targets as Rev Growth Slows Ahead of Planned IPO (scanx.trade)",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPYURSem5KRHY4VXhMYmtvTmNJT2d1UEpUMlkxNjF6YVRrMkVIOXQyQzJaZjZrYTRpenVhVVFKVHBxMHVhYWJJM1YyZkpxdTN3eUI2bm9WUHk4azdRQXZucWh5c0t5c3ZmbUxGZmFSVGhpRDFWUjRJejREank4Q3NsSEQ5ZUhrWlhlTldZT3BIV2hQSTlDWUotNTd4SFJTNTVwYWxNeG5tU1RWN2M?oc=5",
+          "pointsTo": "context",
+          "why": "A reported Q4 miss could weigh on secondary pricing into year-end."
         }
       ],
-      "priceAtRun": 0.68,
+      "priceAtRun": 0.7295,
       "endDate": "2026-12-31T17:00:00Z"
     },
     {
@@ -690,25 +659,19 @@
       "eventTitle": "OpenAI’s valuation end of December 2026?",
       "label": "$1.15-$1.30T",
       "watchlist": "openai",
-      "probability": 0.27,
+      "probability": 0.15,
       "confidence": "low",
-      "rationale": "The 24h jump to 20% suggests traders are pricing some chance of a higher mark, but no NPM print above $1.15T is in the headlines. Given the negative growth and investor-doubt coverage, I hold this bracket near the current price rather than above it.",
-      "keyRisk": "A secondary trade or NPM print in the $1.15-1.30T range (possibly on the Hyperliquid-implied $1.59T narrative) would resolve YES.",
+      "rationale": "The $1.15-1.30T bracket needs a rise above the current central reporting, which headlines on slowing growth argue against. A Hyperliquid-linked valuation above the last round is a mild upside signal. Probability is modest and rests on price-level judgement.",
+      "keyRisk": "A new secondary round or IPO-driven repricing above $1.15T would resolve this YES.",
       "evidence": [
-        {
-          "title": "Hyperliquid Contract Implies $1.59 Trillion OpenAI Valuation (TOKENPOST)",
-          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFB5RHlBZGw4N05OMUZ4eDBtNk9SVEZoRkluZms1c3k4VE5haXVUWGQxWTlCMWNCZFFBck1pVGd2NU9sNE1HQ1llZ3hVSmxxNFpOLTRvbFBRcEktQQ?oc=5",
-          "pointsTo": "yes",
-          "why": "Implied pricing above the bracket is the only upward signal, and it is not an NPM mark."
-        },
         {
           "title": "OpenAI's Hyperliquid Valuation Tops Its Last Funding Round As Growth Slows (Stocktwits)",
           "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPNS1nSm9SaUVrci1LbW1famhtZzBNTVBaSUtJMjVNTC04bTZpV3kzRllUWHNXcjFraDZHTGx1Vk1KYzdXY0NVRVd0enBsVEVMb3pVQTN3c3JJeXFuZGtWUHY3VnA3cjdvLXpHd2VFeDY0RXZFNHh4SDg1QnYwZFpFRE53VUFHb3FuVDZUczNyZ251Y0dxVHl2QWh1cTVwVlM4bzVqcVlOMDVHR1Z2dFB1aWE0aWozdkpYV01HNTUtUndGdw?oc=5",
           "pointsTo": "context",
-          "why": "The synthetic valuation sits above the last round while growth slows, a mixed picture for NPM."
+          "why": "Some secondary markers sit above the last round, but growth is slowing, so an upward move above $1.15T is less likely."
         }
       ],
-      "priceAtRun": 0.2015,
+      "priceAtRun": 0.163,
       "endDate": "2026-12-31T17:00:00Z"
     },
     {
@@ -717,68 +680,13 @@
       "eventTitle": "Anthropic + OpenAI vs Microsoft - higher valuation on December 31?",
       "label": "Anthropic + OpenAI vs Microsoft - higher valuation on December 31?",
       "watchlist": "openai",
-      "probability": 0.15,
+      "probability": 0.2,
       "confidence": "low",
-      "rationale": "Microsoft's public market cap is far larger than a plausible combined private valuation of OpenAI and Anthropic, so Microsoft is the likely winner. The 20% price looks rich, though I did not get fresh market-cap or NPM data.",
-      "keyRisk": "A sharp OpenAI or Anthropic private re-mark, or a Microsoft drawdown, could flip the outcome.",
-      "evidence": [
-        {
-          "title": "Former OpenAI, Anthropic researchers detail effort to lower safety standards, court documents show (Reuters)",
-          "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPdGEtejJNeHlDd2I2clJMakdCaHlLWFFtdW95UnNzR1pEelU0cUYwbWZqUHJLZ3pGWUpnNWRBTTlIS1ZRZ1UzVVlZeENWWFhzM1E1TVU3dlE3Y05mdUN6ZHgzeXRSXzVaOVdHc2tUNEw0bW9sXzJXYkppOHU1TjF5R0UyVWZ2RkQ1OWtwQno0dDd4ZXRiVmE5Rjk0NlB0UnNJRTU5VlI3a1JOMEpCdUw4OTE4bzJyR09YbWpLd0VDT01jLXYwM1E1UjBkaw?oc=5",
-          "pointsTo": "context",
-          "why": "Legal scrutiny of both labs does not move valuations or Microsoft's market cap by itself."
-        }
-      ],
-      "priceAtRun": 0.2,
+      "rationale": "The combined OpenAI and Anthropic private valuation must exceed Microsoft's public market cap on Dec 31, and I found no current Microsoft cap data. The market's implied lean toward Microsoft is consistent with a larger public cap. Search was unavailable, so this is low confidence.",
+      "keyRisk": "A large Anthropic or OpenAI markup, or a Microsoft share price drop, could flip the outcome.",
+      "evidence": [],
+      "priceAtRun": 0.19,
       "endDate": "2027-01-05T04:59:00Z"
-    },
-    {
-      "marketId": "8087275",
-      "eventSlug": "how-many-codex-resets-week-of-december-28",
-      "eventTitle": "How many Codex resets week of December 28?",
-      "label": "4+",
-      "watchlist": "openai",
-      "probability": 0.45,
-      "confidence": "low",
-      "rationale": "OpenAI has publicly teased daily holiday resets for Codex limits, and the window runs seven calendar dates, one count per date. A tease is not a confirmed schedule, however, and the market price implies the reset cadence is uncertain.",
-      "keyRisk": "Resets may be framed as scheduled or limited to selected users, which would not count, or the holiday programme may end early.",
-      "evidence": [
-        {
-          "title": "OpenAI Teases Daily Holiday Resets for Codex Usage Limits (Andro-News)",
-          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNOHB2cHltNGdSVkVMSl83UjJ4Q295bV9STUZwQUdjNUY5V2l0X1hWZVRxS1dQb1ExT1VzS3hCbVNTdmRkSWdZTUpLU3c3THRadnVDY3JpMTQwTFBqZ0R4TktUbksyZmlxS1phQ3pLVWZwLUNIT0l6Sy11bEQ0LUVxSGR1MWZYbF9haldoZA?oc=5",
-          "pointsTo": "yes",
-          "why": "A daily holiday reset programme would, if carried out, produce several counted dates within the window."
-        },
-        {
-          "title": "OpenAI's Codex and ChatGPT usage limit resets over the 2026 holidays (Howl.Link)",
-          "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE5IenhxZDZ3MkRhVzNUcWlsenA3NW1neWJ0c0hfbGZzb29Hc3hzTnlNWTlfUXJlMXZIVW5Z?oc=5",
-          "pointsTo": "yes",
-          "why": "Reporting frames resets as a holiday-season pattern, supporting multiple qualifying dates."
-        }
-      ],
-      "priceAtRun": 0.24,
-      "endDate": "2027-01-04T04:59:00Z"
-    },
-    {
-      "marketId": "8087271",
-      "eventSlug": "how-many-codex-resets-week-of-december-28",
-      "eventTitle": "How many Codex resets week of December 28?",
-      "label": "0",
-      "watchlist": "openai",
-      "probability": 0.03,
-      "confidence": "low",
-      "rationale": "Holiday reset reporting points to resets actually happening, making a zero-reset week unlikely. The price of 0.1% is consistent with that, and I keep a small tail for a non-event week.",
-      "keyRisk": "If OpenAI's holiday resets are only teased and never announced, the count would be zero.",
-      "evidence": [
-        {
-          "title": "OpenAI Teases Daily Holiday Resets for Codex Usage Limits (Andro-News)",
-          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNOHB2cHltNGdSVkVMSl83UjJ4Q295bV9STUZwQUdjNUY5V2l0X1hWZVRxS1dQb1ExT1VzS3hCbVNTdmRkSWdZTUpLU3c3THRadnVDY3JpMTQwTFBqZ0R4TktUbksyZmlxS1phQ3pLVWZwLUNIT0l6Sy11bEQ0LUVxSGR1MWZYbF9haldoZA?oc=5",
-          "pointsTo": "no",
-          "why": "A teased daily programme makes zero resets in the week unlikely."
-        }
-      ],
-      "priceAtRun": 0.0005,
-      "endDate": "2027-01-04T04:59:00Z"
     },
     {
       "marketId": "5401845",
@@ -786,19 +694,40 @@
       "eventTitle": "Another Codex outage in 2026?",
       "label": "Another Codex outage in 2026?",
       "watchlist": "openai",
-      "probability": 0.9,
+      "probability": 0.88,
       "confidence": "medium",
-      "rationale": "Codex incidents are frequent, and the window runs to Dec 31 with a status-page definition that is easy to hit. The 89.6% price is reasonable, though I found no fresh incident headline.",
-      "keyRisk": "The strict Partial/Full Outage classification on Codex's own component could be avoided if the rest of the period is quiet.",
+      "rationale": "Codex has had frequent incidents, and the question needs only one day flagged as Partial/Full Outage on the status page through Dec 31. The market's high level reflects a long window and a base rate of recent incidents. I did not find a matched headline, so the estimate rests on the resolution source and base rate.",
+      "keyRisk": "If the status page classifies recent incidents as Degraded rather than Partial/Full Outage, or no further outage occurs in the remaining days, the market resolves NO.",
       "evidence": [
         {
-          "title": "Codex Cloud launches live iPhone app previews, no Mac needed (Pasquale Pillitteri)",
-          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPcUhkdWEyUWpUbzIxc3pEd3U0VUtMbFd0UTVTYUE3WGZvREhVUS00eGE3clE0czBLTVVVT0R0cEZ1bHR1RHktSUFmeTQ1aHZGSDRKZElFTTlWVk16QnRBdXlxeFhMWjRHeGZOMWtyS2JwZllVdzJyMW5qelB1bGlpZDgwaHg1cU9NVnc?oc=5",
-          "pointsTo": "context",
-          "why": "Heavy Codex feature traffic over the holidays keeps incident risk elevated."
+          "title": "OpenAI Status Page",
+          "url": "https://status.openai.com/",
+          "pointsTo": "yes",
+          "why": "The resolution source classifies daily Codex status; any Partial/Full Outage day in the window triggers YES."
         }
       ],
-      "priceAtRun": 0.896,
+      "priceAtRun": 0.865,
+      "endDate": "2027-01-01T04:59:00Z"
+    },
+    {
+      "marketId": "7753571",
+      "eventSlug": "openai-reports-another-ai-sandbox-escape-by-20261211",
+      "eventTitle": "OpenAI reports another AI sandbox escape by...?",
+      "label": "December 31, 2026",
+      "watchlist": "openai",
+      "probability": 0.1,
+      "confidence": "low",
+      "rationale": "OpenAI has disclosed several sandbox-escape incidents since July, but a new, previously undisclosed disclosure in the last days of the year is a low-rate event. No matched headline indicates a pending disclosure. The price-implied rate looks high relative to the base rate.",
+      "keyRisk": "A leaked or pending disclosure, or an incident already in the pipeline, could land before Dec 31.",
+      "evidence": [
+        {
+          "title": "AI Safety Standards: What Insiders Told a Court (Technology Org; leak)",
+          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPQVpoM25iRG1VZTRpQUJQNG9PVzZ4UHZoTF9vdDZPWG5vTE5PcUJBX0NOaXlqZFV5V3ZuSk1VVmJ3a1AxclMxQjVjcVAxcmtVR3R5MjNHNmVMd2gtVW9BMEZGY3NJSDMtcnB6UE9abE9hZXFYTnFMUFUwODJXczRyOURESUtsRFJBdHZycVpJb2V2TVMtVVRlVlRTOXRRZ0pMYXZ3bjJLRkZ5UTBpeXFv?oc=5",
+          "pointsTo": "context",
+          "why": "Court-related reporting on safety standards is background, not a new sandbox-escape disclosure."
+        }
+      ],
+      "priceAtRun": 0.23,
       "endDate": "2027-01-01T04:59:00Z"
     },
     {
@@ -809,10 +738,10 @@
       "watchlist": "openai",
       "probability": 0.02,
       "confidence": "medium",
-      "rationale": "No headlines on Ari Weinstein's departure, and a three-day remainder makes an exit unlikely. The 2.2% price is slightly generous.",
-      "keyRisk": "An unreported departure announced in the final days would resolve YES.",
+      "rationale": "No headline suggests Ari Weinstein is leaving OpenAI, and the window is only a few days. The price-implied rate is already small. Resolution needs an official or consensus-credible departure report.",
+      "keyRisk": "An unreported departure announced before Dec 31 would resolve YES.",
       "evidence": [],
-      "priceAtRun": 0.022,
+      "priceAtRun": 0.0145,
       "endDate": "2027-01-01T04:59:00Z"
     },
     {
@@ -823,80 +752,17 @@
       "watchlist": "openai",
       "probability": 0.01,
       "confidence": "medium",
-      "rationale": "No official AGI declaration is in the news, and OpenAI's public messaging focuses on products and finances. The 1.3% price is already low.",
-      "keyRisk": "A surprise declaration in the final days would resolve YES, though this is very unlikely.",
-      "evidence": [],
-      "priceAtRun": 0.013,
-      "endDate": "2027-01-01T04:59:00Z"
-    },
-    {
-      "marketId": "7029701",
-      "eventSlug": "chatgpt-full-outage-byptptpt-20261112",
-      "eventTitle": "ChatGPT Full Outage by...?",
-      "label": "December 31",
-      "watchlist": "openai",
-      "probability": 0.1,
-      "confidence": "low",
-      "rationale": "A ChatGPT 'Full Outage' classification is rarer than a degraded or partial one, and there are only a few days left. The 13% price, after a 21-point drop, looks a little high.",
-      "keyRisk": "A full outage resolved in the final days, or a carry-over from an ongoing incident, would resolve YES.",
-      "evidence": [],
-      "priceAtRun": 0.13,
-      "endDate": "2027-01-01T04:59:00Z"
-    },
-    {
-      "marketId": "1295978",
-      "eventSlug": "what-kind-of-product-will-openai-announce-in-2026",
-      "eventTitle": "What kind of product will OpenAI announce in 2026?",
-      "label": "Necklace",
-      "watchlist": "openai",
-      "probability": 0.01,
-      "confidence": "medium",
-      "rationale": "No news of a necklace device, and the price of 0.3% is near the floor. I keep it at the minimum.",
-      "keyRisk": "A surprise hardware reveal in the last days would resolve YES.",
-      "evidence": [],
-      "priceAtRun": 0.0025,
-      "endDate": "2027-01-01T04:59:00Z"
-    },
-    {
-      "marketId": "1295981",
-      "eventSlug": "what-kind-of-product-will-openai-announce-in-2026",
-      "eventTitle": "What kind of product will OpenAI announce in 2026?",
-      "label": "Ring",
-      "watchlist": "openai",
-      "probability": 0.01,
-      "confidence": "medium",
-      "rationale": "No news of a ring device, and the price of 0.7% reflects little more than tail risk.",
-      "keyRisk": "A surprise hardware reveal in the last days would resolve YES.",
-      "evidence": [],
-      "priceAtRun": 0.0065,
-      "endDate": "2027-01-01T04:59:00Z"
-    },
-    {
-      "marketId": "4903870",
-      "eventSlug": "what-will-openais-frontier-output-token-price-hit-in-2026",
-      "eventTitle": "What will OpenAI's frontier output token price hit in 2026?",
-      "label": "↓ $30",
-      "watchlist": "openai",
-      "probability": 0.04,
-      "confidence": "low",
-      "rationale": "Frontier output pricing has not moved in the news, and a drop to $30 per million output tokens would require a sharp repricing of the top model. The price of 4.7% seems fair.",
-      "keyRisk": "A new cheaper frontier model listed on the API pricing page could cross $30 without much notice.",
-      "evidence": [],
-      "priceAtRun": 0.0465,
-      "endDate": "2027-01-01T04:59:00Z"
-    },
-    {
-      "marketId": "5167257",
-      "eventSlug": "will-openai-rename-itself-to-opensi",
-      "eventTitle": "Will OpenAI rename itself to OpenSI?",
-      "label": "Will OpenAI rename itself to OpenSI?",
-      "watchlist": "openai",
-      "probability": 0.01,
-      "confidence": "medium",
-      "rationale": "No reports of a rename, and a formal official name change to OpenSI is extremely unlikely in the final days. The 0.1% price is consistent with this.",
-      "keyRisk": "A surprise official rebrand would resolve YES.",
-      "evidence": [],
-      "priceAtRun": 0.0015,
+      "rationale": "An AGI announcement by OpenAI before Dec 31 is extremely unlikely, and recent reporting describes missed targets rather than a breakthrough. OpenAI's own framing makes an AGI declaration in the last days of 2026 improbable.",
+      "keyRisk": "A surprise announcement by OpenAI would resolve YES; the risk is low but not zero.",
+      "evidence": [
+        {
+          "title": "Michael Burry Warned Oracle 'Could Fail' if OpenAI Did. Sam Altman's OpenAI Reportedly Just Missed Its Own Targets. (24/7 Wall St.)",
+          "url": "https://news.google.com/rss/articles/CBMirgJBVV95cUxNb1hhWXZld0RJOUVEOFc0LWo5eURVU1VnZEFPRlU0bXpDVTBqeWk0TDNSa2xkLUFqLXo2NWdEcC11eFBIekgzU3ZvZWl5Z1V5bkVkeno4dHBzNTluTFQ2WFdNVW1CU1J4UDBYdk5CTzgyRkRlV3IyS1Y5X2dSRGw3Wk8wZDFUdWhwZXM4SVctaG0xRzlGNUQ0ZkpISjczTGhOcXhlYUU1bkt3NC1XZXoyeDdOMTBjTG1fT080UEt4dXBYZzIydG5UNzZEOWM1VFZIV3N0dGpzTnlOSk93UVdKZHdZczhOWmZLdGNwMXhCX0hWbm9nUkVoc0RUMlRVTFd3U0tlYjZ1QmtyNEFyRkt5S3J5NHlsQ3FIeHZCYlAydWo5RmpWUllpZDJ6OWJqZw?oc=5",
+          "pointsTo": "no",
+          "why": "Reports of missed targets argue against a near-term AGI claim."
+        }
+      ],
+      "priceAtRun": 0.0125,
       "endDate": "2027-01-01T04:59:00Z"
     },
     {
@@ -907,161 +773,122 @@
       "watchlist": "openai",
       "probability": 0.01,
       "confidence": "high",
-      "rationale": "Reporting puts OpenAI's IPO in the first half of 2027, and investors are openly doubting the timeline. A completed IPO before Dec 31 is essentially impossible.",
-      "keyRisk": "None material; an acquisition by a public company would resolve NO anyway.",
+      "rationale": "An IPO by Dec 31 is not on the table: recent reporting describes stalled growth and costs threatening the planned IPO. A completed IPO in the last days of the year would need a filing and roadshow that headlines do not show. The price sits at the floor.",
+      "keyRisk": "A surprise listing announced in the last days would resolve YES; I see no filing in the headlines.",
       "evidence": [
         {
-          "title": "OpenAI's Q4 Results Miss Targets as Annualized Revenue Growth Cools, IPO Timeline Pushed to First Half of 2027 (BigGo Finance)",
-          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1mXzY0X1pZbTJLNWdwN0ZQd3NoTTM3R1h1RTRINTZTc2xVUHNfNnhLVTl4OE1pdExFX2UxWWFQRzRBMVZRcUQxTDlReXZKWjVQbUwyeHUxNExGbnpRal8wOG1vMm9JaDBaZlF0WlVuMnMtdmZQV1E?oc=5",
+          "title": "Stalled growth and soaring costs reportedly threaten OpenAI's $1T IPO plan (SiliconANGLE)",
+          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPQk9CTmdtOUlvUjBuRXJlMm5rZGtIeEFjTTdjNGMwa1dUNERCSTJaVE9rcmNYUzhweXdIaklCbHY4S2ptMTlqNjRsUE1WMnBtT3ZaNHo0YWE4OWNUOWFGSGFGenNrVzV1cHRmTDItNGVWWW1jc1c3dnN4Nnk1a3FidklQUjYxWlpGT053ei1VTW5XbTZDYzg1dS1FanlNeGV0dXlqd1VfVmZQRkQ0Vnc?oc=5",
           "pointsTo": "no",
-          "why": "A timeline pushed into 2027 rules out a 2026 IPO."
-        },
-        {
-          "title": "OpenAI Investors Express Doubts About the Company's 2027 IPO — FT. What Concerns Them? (Oninvest)",
-          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOWlpiZVhiQjgzTEFrbGlrVG16ODRWYzlXUXZTcklZakJrTFEzc2RnNEFqNXZRM2dOUmRXamJxQU5leElZRGoxRUZ1bGtTalhkc1BTNUhlZTdJcTAxVTloUzg4Ymx1RXBFVHFMSmprSGZ1Qzd6dE5GX284LThSaktrMjdyVzBCUEk4Y0RsNVVSX0U0YXlUWUMzVHNXZXUycXBUZEw0QVdacTY4RmJXSjJlb0pqX1A?oc=5",
-          "pointsTo": "no",
-          "why": "Investor doubts about a 2027 IPO further reduce the chance of any 2026 listing."
+          "why": "Stalled growth and rising costs point away from an IPO completing this year."
         }
       ],
-      "priceAtRun": 0.0015,
+      "priceAtRun": 0.001,
       "endDate": "2027-01-01T04:59:00Z"
     },
     {
-      "marketId": "676937",
-      "eventSlug": "richest-person-on-december-31-2026",
-      "eventTitle": "Richest person on December 31, 2026?",
-      "label": "Elon Musk",
-      "watchlist": "musk",
-      "probability": 0.98,
-      "confidence": "high",
-      "rationale": "Musk is listed as #1 on Bloomberg at about $967B (Dec 24 snapshot), with Bezos near $382B, so the gap is far too large to close in three days. Only a catastrophic collapse in SpaceX or Tesla shares would change this.",
-      "keyRisk": "A sharp SpaceX or Tesla sell-off combined with a data-date glitch on Bloomberg; both are unlikely in a few days.",
-      "evidence": [
-        {
-          "title": "Bloomberg Billionaires Index: World's 500 Richest People",
-          "url": "https://www.bloomberg.com/billionaires/",
-          "pointsTo": "yes",
-          "why": "Shows Musk first at about $967B with Bezos second near $382B, a very wide margin."
-        },
-        {
-          "title": "Elon Musk Reaches $961 Billion, Tops Bloomberg Billionaires Index (Archynewsy)",
-          "url": "https://www.archynewsy.com/elon-musk-reaches-961-billion-tops-bloomberg-billionaires-index/",
-          "pointsTo": "yes",
-          "why": "Reports Musk at $961B on the Bloomberg index and top spot, with Zuckerberg third at $252B."
-        }
-      ],
-      "priceAtRun": 0.9985,
-      "endDate": "2027-01-03T04:59:00Z"
-    },
-    {
-      "marketId": "7498979",
-      "eventSlug": "elon-musk-net-worth-on-december-31-2026",
-      "eventTitle": "Elon Musk Net Worth on December 31, 2026?",
-      "label": "$900B-$1.00T",
-      "watchlist": "musk",
-      "probability": 0.85,
-      "confidence": "medium",
-      "rationale": "Recent Bloomberg and Forbes readings put Musk at roughly $942B to $967B, which sits inside the $900B-$1.00T bracket with a few percent of cushion on both sides. Earlier readings near $856B and a $809B snapshot show how fast the figure moves, so I trim the market's 89% slightly.",
-      "keyRisk": "A 4-6% move in SpaceX or Tesla shares before the Dec 31 datapoint would push him below $900B or above $1T.",
-      "evidence": [
-        {
-          "title": "Richest Man in the World, December 2026: Top 10 and Top 20 (LiteFinance)",
-          "url": "https://www.litefinance.org/blog/for-beginners/richest-man-in-the-world/",
-          "pointsTo": "yes",
-          "why": "Gives Bloomberg at $942B and Forbes at $944B, both inside the bracket."
-        },
-        {
-          "title": "Richest People in the World (Dec 2026): Top 50 List (Networth.com)",
-          "url": "https://networth.com/net-worth/the-richest-people-in-the-world/",
-          "pointsTo": "context",
-          "why": "Forbes real-time estimate near $969B on Dec 28, close to the $1.00T boundary."
-        }
-      ],
-      "priceAtRun": 0.89,
-      "endDate": "2027-01-01T04:59:00Z"
-    },
-    {
-      "marketId": "7498980",
-      "eventSlug": "elon-musk-net-worth-on-december-31-2026",
-      "eventTitle": "Elon Musk Net Worth on December 31, 2026?",
-      "label": "$1.00-$1.10T",
-      "watchlist": "musk",
-      "probability": 0.1,
-      "confidence": "medium",
-      "rationale": "With Musk near $950-970B, reaching the $1.00-1.10T bracket needs a gain of roughly 3-5% by the Dec 31 datapoint. I put that at about 10%, above the market's 6.1% given the recent level.",
-      "keyRisk": "Bloomberg's current figure may already be closer to $1T than the snapshots suggest, which would lift this bracket.",
-      "evidence": [
-        {
-          "title": "Elon Musk Reaches $961 Billion, Tops Bloomberg Billionaires Index (Archynewsy)",
-          "url": "https://www.archynewsy.com/elon-musk-reaches-961-billion-tops-bloomberg-billionaires-index/",
-          "pointsTo": "context",
-          "why": "Musk at $961B in mid-December, only a few percent below the $1.00T line."
-        }
-      ],
-      "priceAtRun": 0.061,
-      "endDate": "2027-01-01T04:59:00Z"
-    },
-    {
-      "marketId": "7498981",
-      "eventSlug": "elon-musk-net-worth-on-december-31-2026",
-      "eventTitle": "Elon Musk Net Worth on December 31, 2026?",
-      "label": "$1.10T+",
-      "watchlist": "musk",
+      "marketId": "5676704",
+      "eventSlug": "who-will-the-openai-spy-be-accused-of-working-for-in-2026",
+      "eventTitle": "Who will the OpenAI spy be accused of working for in 2026?",
+      "label": "Iran",
+      "watchlist": "openai",
       "probability": 0.01,
       "confidence": "medium",
-      "rationale": "A $1.10T+ reading requires Musk to gain about 15% in three days, which is very unlikely absent a major one-off. The market's 0.5% is reasonable.",
-      "keyRisk": "A sudden SpaceX valuation jump on a single news event.",
+      "rationale": "The DOJ case against Alfozan was filed in October, and no headline ties the incident to Iran. An official allegation of state attribution within days is unlikely. The price sits at the floor.",
+      "keyRisk": "A new DOJ filing or OpenAI statement attributing the device to Iran would resolve YES.",
       "evidence": [
         {
-          "title": "Bloomberg Billionaires Index: World's 500 Richest People",
-          "url": "https://www.bloomberg.com/billionaires/",
-          "pointsTo": "no",
-          "why": "Musk's latest index level is near $967B, far below the $1.10T threshold."
+          "title": "Saudi national arrested for installing surreptitious audio recording device at OpenAI (DOJ)",
+          "url": "https://www.justice.gov/opa/pr/saudi-national-arrested-installing-surreptitious-audio-recording-device-openai",
+          "pointsTo": "context",
+          "why": "The filing is the base case; it names a Saudi national and does not attribute the device to Iran."
+        }
+      ],
+      "priceAtRun": 0.002,
+      "endDate": "2027-01-01T04:59:00Z"
+    },
+    {
+      "marketId": "5676706",
+      "eventSlug": "who-will-the-openai-spy-be-accused-of-working-for-in-2026",
+      "eventTitle": "Who will the OpenAI spy be accused of working for in 2026?",
+      "label": "North Korea",
+      "watchlist": "openai",
+      "probability": 0.01,
+      "confidence": "medium",
+      "rationale": "The DOJ case against Alfozan was filed in October, and no headline ties the incident to North Korea. Official attribution within days is unlikely. The price sits at the floor.",
+      "keyRisk": "A new DOJ filing or OpenAI statement attributing the device to North Korea would resolve YES.",
+      "evidence": [
+        {
+          "title": "Saudi national arrested for installing surreptitious audio recording device at OpenAI (DOJ)",
+          "url": "https://www.justice.gov/opa/pr/saudi-national-arrested-installing-surreptitious-audio-recording-device-openai",
+          "pointsTo": "context",
+          "why": "The filing is the base case; it names a Saudi national and does not attribute the device to North Korea."
         }
       ],
       "priceAtRun": 0.0055,
       "endDate": "2027-01-01T04:59:00Z"
     },
     {
-      "marketId": "7498978",
-      "eventSlug": "elon-musk-net-worth-on-december-31-2026",
-      "eventTitle": "Elon Musk Net Worth on December 31, 2026?",
-      "label": "$800-$900B",
-      "watchlist": "musk",
-      "probability": 0.04,
-      "confidence": "medium",
-      "rationale": "A reading below $900B needs a drop of roughly 5-7% from the recent $942-967B range within three days. That is possible but unlikely; I set this slightly above the market's 5.5% floor only if I was less sure, so I stay near 4%.",
-      "keyRisk": "Bloomberg's Dec 31 figure could reflect a market sell-off that wipes out several percent.",
-      "evidence": [
-        {
-          "title": "Richest Man in the World, December 2026 (LiteFinance)",
-          "url": "https://www.litefinance.org/blog/for-beginners/richest-man-in-the-world/",
-          "pointsTo": "no",
-          "why": "Recent Bloomberg figure of $942B leaves a cushion of about 5% above the $900B threshold."
-        }
-      ],
-      "priceAtRun": 0.055,
-      "endDate": "2027-01-01T04:59:00Z"
-    },
-    {
-      "marketId": "1302393",
+      "marketId": "1302400",
       "eventSlug": "3rd-richest-person-on-december-31",
       "eventTitle": "3rd richest person on December 31?",
-      "label": "Larry Ellison",
+      "label": "Larry Page",
       "watchlist": "musk",
-      "probability": 0.22,
+      "probability": 0.2,
       "confidence": "low",
-      "rationale": "No headline ties Larry Ellison to the #3 spot, and Bloomberg's top-tier names in my results (Zuckerberg about $252-260B, Page about $232-253B) sit above the figures I could find for others. The +25pt move in 24h is unexplained, so I shade the market's 26% down a little.",
-      "keyRisk": "Oracle share spikes could lift Ellison past Zuckerberg or Page, and I could not verify his current Bloomberg value.",
+      "rationale": "No matched news bears on the #3 spot for Larry Page, so this rests on the market prior with a modest trim. Page's position depends on Alphabet's share price over the next two days against Zuckerberg, Dell and Arnault.",
+      "keyRisk": "A sharp Alphabet move, or a shift in the Bloomberg ranking between now and the Dec 31 5:30 PM ET snapshot, could change the outcome quickly.",
       "evidence": [
         {
-          "title": "Bloomberg Billionaires Index: World's 500 Richest People",
-          "url": "https://www.bloomberg.com/billionaires/",
+          "title": "Elon Musk loses $6.5 billion, slips to $962.5 billion (Billionaires.Africa)",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNOXFlY1I3aUxsRW1EUjMtUDN3SDYyNmtDRG5xRlVmbHJVMGNHaVktelY2MDdGTVRjTVRRRDU0N3BmN1FxYndTY3FGNjZPNUtIckhsUEFtanZDMHVoYnZqMVEwaWsxRGJicU03VU5XTkJCRjlfRGNyTmVNQWY4NmhZbTRsVWFwMjduSE90M041a1diaVBKNWh0c3JORnA5aHJhdnZKRUdPU0syOTNtRTNMQnFndw?oc=5",
           "pointsTo": "context",
-          "why": "Shows Zuckerberg at $260B and Page at $253B in third and fourth; Ellison is not in the top four."
+          "why": "Confirms Musk is near #1 at roughly $962.5B, so the #3 race is between the others and no direct Page news was found."
         }
       ],
-      "priceAtRun": 0.26,
+      "priceAtRun": 0.2775,
+      "endDate": "2026-12-31T22:30:00Z"
+    },
+    {
+      "marketId": "1302394",
+      "eventSlug": "3rd-richest-person-on-december-31",
+      "eventTitle": "3rd richest person on December 31?",
+      "label": "Mark Zuckerberg",
+      "watchlist": "musk",
+      "probability": 0.6,
+      "confidence": "low",
+      "rationale": "Zuckerberg is the name the market treats as the likely #3 at year-end, and no matched headline suggests a change in that order. I hold near the prior because I could not verify the current Bloomberg ranking below him.",
+      "keyRisk": "Meta share price weakness or a close race with Page, Dell or Arnault could move the #3 slot before the snapshot.",
+      "evidence": [
+        {
+          "title": "Elon Musk loses $6.5 billion, slips to $962.5 billion (Billionaires.Africa)",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNOXFlY1I3aUxsRW1EUjMtUDN3SDYyNmtDRG5xRlVmbHJVMGNHaVktelY2MDdGTVRjTVRRRDU0N3BmN1FxYndTY3FGNjZPNUtIckhsUEFtanZDMHVoYnZqMVEwaWsxRGJicU03VU5XTkJCRjlfRGNyTmVNQWY4NmhZbTRsVWFwMjduSE90M041a1diaVBKNWh0c3JORnA5aHJhdnZKRUdPU0syOTNtRTNMQnFndw?oc=5",
+          "pointsTo": "context",
+          "why": "Musk's #1 position leaves the #2 and #3 slots as the contest, with no direct evidence on Zuckerberg's standing in these headlines."
+        }
+      ],
+      "priceAtRun": 0.6295,
+      "endDate": "2026-12-31T22:30:00Z"
+    },
+    {
+      "marketId": "1302395",
+      "eventSlug": "3rd-richest-person-on-december-31",
+      "eventTitle": "3rd richest person on December 31?",
+      "label": "Bernard Arnault",
+      "watchlist": "musk",
+      "probability": 0.25,
+      "confidence": "low",
+      "rationale": "No matched news on Arnault's ranking, so the estimate tracks the market prior. Arnault would need to pass the other contenders on the Dec 31 snapshot, which the headlines do not address.",
+      "keyRisk": "LVMH share moves in the final sessions of December could lift or drop Arnault relative to the others.",
+      "evidence": [
+        {
+          "title": "Elon Musk loses $6.5 billion, slips to $962.5 billion (Billionaires.Africa)",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNOXFlY1I3aUxsRW1EUjMtUDN3SDYyNmtDRG5xRlVmbHJVMGNHaVktelY2MDdGTVRjTVRRRDU0N3BmN1FxYndTY3FGNjZPNUtIckhsUEFtanZDMHVoYnZqMVEwaWsxRGJicU03VU5XTkJCRjlfRGNyTmVNQWY4NmhZbTRsVWFwMjduSE90M041a1diaVBKNWh0c3JORnA5aHJhdnZKRUdPU0syOTNtRTNMQnFndw?oc=5",
+          "pointsTo": "context",
+          "why": "Only confirms Musk's top spot; no evidence on Arnault's position in the #2 to #5 group."
+        }
+      ],
+      "priceAtRun": 0.2775,
       "endDate": "2026-12-31T22:30:00Z"
     },
     {
@@ -1072,176 +899,260 @@
       "watchlist": "musk",
       "probability": 0.25,
       "confidence": "low",
-      "rationale": "No matched news supports Dell at #3, and the market's 35.9% after a 13pt jump looks high relative to the known Bloomberg figures for Zuckerberg and Page. I keep a meaningful probability because the 24h move suggests some information I cannot verify.",
-      "keyRisk": "If Dell's wealth has repriced sharply upward, he could rank #3 and the market would be right.",
+      "rationale": "No matched news on Michael Dell, so the estimate stays close to the market prior. Dell's position depends on Dell Technologies stock moves relative to the rest of the top five.",
+      "keyRisk": "A rally in Dell Technologies or a drop in Zuckerberg's wealth could move Dell into the #3 slot.",
       "evidence": [
         {
-          "title": "Bloomberg Billionaires Index: World's 500 Richest People",
-          "url": "https://www.bloomberg.com/billionaires/",
+          "title": "Elon Musk loses $6.5 billion, slips to $962.5 billion (Billionaires.Africa)",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNOXFlY1I3aUxsRW1EUjMtUDN3SDYyNmtDRG5xRlVmbHJVMGNHaVktelY2MDdGTVRjTVRRRDU0N3BmN1FxYndTY3FGNjZPNUtIckhsUEFtanZDMHVoYnZqMVEwaWsxRGJicU03VU5XTkJCRjlfRGNyTmVNQWY4NmhZbTRsVWFwMjduSE90M041a1diaVBKNWh0c3JORnA5aHJhdnZKRUdPU0syOTNtRTNMQnFndw?oc=5",
           "pointsTo": "context",
-          "why": "Top-five list shown does not include Dell, so his #3 status would need a large repricing."
+          "why": "Context only: Musk leads the ranking, and no Dell-specific headline was matched."
         }
       ],
-      "priceAtRun": 0.3585,
+      "priceAtRun": 0.284,
       "endDate": "2026-12-31T22:30:00Z"
     },
     {
-      "marketId": "1302395",
+      "marketId": "1302393",
       "eventSlug": "3rd-richest-person-on-december-31",
       "eventTitle": "3rd richest person on December 31?",
-      "label": "Bernard Arnault",
+      "label": "Larry Ellison",
       "watchlist": "musk",
-      "probability": 0.2,
+      "probability": 0.05,
       "confidence": "low",
-      "rationale": "No headline on Bernard Arnault suggests he is near the #3 spot against Zuckerberg and Page around $250B. I trim the market's 27.8% toward a more modest estimate.",
-      "keyRisk": "LVMH share moves or a Bloomberg revaluation could put him in the frame.",
+      "rationale": "Larry Ellison's price has fallen sharply in the last day with no matched news explaining it. I keep a low estimate because he would need to climb past the other contenders by the snapshot.",
+      "keyRisk": "Oracle share moves or a late ranking change in Bloomberg's index could move him into #3.",
       "evidence": [
         {
-          "title": "Bloomberg Billionaires Index: World's 500 Richest People",
-          "url": "https://www.bloomberg.com/billionaires/",
-          "pointsTo": "context",
-          "why": "Arnault is not in the top-four list shown on the index page I could access."
+          "title": "Elon Musk loses $6.5 billion, slips to $962.5 billion (Billionaires.Africa)",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNOXFlY1I3aUxsRW1EUjMtUDN3SDYyNmtDRG5xRlVmbHJVMGNHaVktelY2MDdGTVRjTVRRRDU0N3BmN1FxYndTY3FGNjZPNUtIckhsUEFtanZDMHVoYnZqMVEwaWsxRGJicU03VU5XTkJCRjlfRGNyTmVNQWY4NmhZbTRsVWFwMjduSE90M041a1diaVBKNWh0c3JORnA5aHJhdnZKRUdPU0syOTNtRTNMQnFndw?oc=5",
+          "pointsTo": "no",
+          "why": "Context only: no Ellison-specific evidence was found; the market's sharp drop is the main signal."
         }
       ],
-      "priceAtRun": 0.2775,
+      "priceAtRun": 0.0695,
       "endDate": "2026-12-31T22:30:00Z"
     },
     {
-      "marketId": "1302400",
-      "eventSlug": "3rd-richest-person-on-december-31",
-      "eventTitle": "3rd richest person on December 31?",
-      "label": "Larry Page",
+      "marketId": "5194283",
+      "eventSlug": "elon-musk-out-as-project-meridian-co-lead-by-january-27",
+      "eventTitle": "Elon Musk out as Project Meridian co-lead by January 27?",
+      "label": "Elon Musk out as Project Meridian co-lead by January 27?",
       "watchlist": "musk",
-      "probability": 0.27,
-      "confidence": "low",
-      "rationale": "Larry Page is the closest known rival to the #3 spot, at about $232-253B on Bloomberg, roughly level with Zuckerberg. The 22% price looks slightly low given his proximity, so I nudge it up.",
-      "keyRisk": "Zuckerberg or Meta share moves could push Page out of #3 or below #4 entirely.",
+      "probability": 0.08,
+      "confidence": "medium",
+      "rationale": "Project Meridian is a 120-day study that runs to January 28, 2027, and Musk was named as a co-lead with a public role. Musk leaving or being removed before the study ends would need a formal announcement, and none appeared in the matched news, so the market's price looks high.",
+      "keyRisk": "Musk's volatile public role and political friction could produce a sudden resignation announcement, which would resolve YES immediately.",
       "evidence": [
         {
-          "title": "Mark Zuckerberg Becomes World's Third-Richest Person as Meta Shares Rally (MarketSpeaker)",
-          "url": "https://marketspeaker.com/mark-zuckerberg-third-richest-meta-rally/",
+          "title": "Musk, Luckey, Gingrich to Lead Project Meridian (Technology.org)",
+          "url": "https://www.technology.org/2026/10/01/project-meridian-musk-luckey-gingrich-future-warfare/",
+          "pointsTo": "no",
+          "why": "The study has until January 28, 2027 to report, so an exit inside the window would be an unusual break from a defined term."
+        },
+        {
+          "title": "Pete Hegseth announces Elon Musk will co-lead War Department's new initiative Project Meridian (Primetimer)",
+          "url": "https://www.primetimer.com/news/pete-hegseth-announces-elon-musk-will-co-lead-war-department-s-new-initiative-project-meridian-to-study-future-of-warfare",
+          "pointsTo": "no",
+          "why": "Confirms the 120-day timeline and the co-lead roles, with no sign of a planned exit."
+        }
+      ],
+      "priceAtRun": 0.355,
+      "endDate": "2027-01-28T04:59:00Z"
+    },
+    {
+      "marketId": "7498979",
+      "eventSlug": "elon-musk-net-worth-on-december-31-2026",
+      "eventTitle": "Elon Musk Net Worth on December 31, 2026?",
+      "label": "$900B-$1.00T",
+      "watchlist": "musk",
+      "probability": 0.8,
+      "confidence": "medium",
+      "rationale": "Musk's net worth was reported at about $962.5B on Dec 29, which sits inside the $900B to $1.00T bracket with room on both sides. The main risk is a rise of roughly 4% in two days, which would push him over $1T, while a drop of about 6.5% would be needed to fall below $900B.",
+      "keyRisk": "SpaceX share volatility could move his net worth above $1T on the Dec 31 Bloomberg datapoint.",
+      "evidence": [
+        {
+          "title": "Elon Musk loses $6.5 billion, slips to $962.5 billion (Billionaires.Africa)",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNOXFlY1I3aUxsRW1EUjMtUDN3SDYyNmtDRG5xRlVmbHJVMGNHaVktelY2MDdGTVRjTVRRRDU0N3BmN1FxYndTY3FGNjZPNUtIckhsUEFtanZDMHVoYnZqMVEwaWsxRGJicU03VU5XTkJCRjlfRGNyTmVNQWY4NmhZbTRsVWFwMjduSE90M041a1diaVBKNWh0c3JORnA5aHJhdnZKRUdPU0syOTNtRTNMQnFndw?oc=5",
           "pointsTo": "yes",
-          "why": "Zuckerberg passed Page for third at $243B, so Page is within a few billion of the #3 spot."
+          "why": "Latest reported level of about $962.5B sits near the middle of the bracket."
         }
       ],
-      "priceAtRun": 0.223,
-      "endDate": "2026-12-31T22:30:00Z"
-    },
-    {
-      "marketId": "7736535",
-      "eventSlug": "grok-web-outage-by-20261208",
-      "eventTitle": "Grok (Web) Outage by...?",
-      "label": "December 31",
-      "watchlist": "musk",
-      "probability": 0.18,
-      "confidence": "low",
-      "rationale": "The market counts incidents on the Grok (Web) status page from creation through Dec 31, which gives it a cumulative window. Grok has had frequent incidents, but the only matched headline is a Cursor outage affecting Grok Build, which does not count. I put it modestly above the 10% price.",
-      "keyRisk": "Incident classification on the status page (outage vs disruption) and whether the window is cumulative or single-day.",
-      "evidence": [
-        {
-          "title": "Cursor suffers major outage across 6 IDE and Grok Build services (MLQ.ai)",
-          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPREF5T2JSZG9FZ2xON3NtazFHQktweHBqVkFxNEFDX0NwVG9DY1VUNkRISnFxRGhqYV9VTWIxTVJBcmg2OEVmUWFUVzlfelZ3VkQyNWJBblV5emdXYjVIYXJlRlNHMmw1SDh3elFWZVFQTkxnV3NFMEwxb0Z2X3p6d24wSWZBOWdhcjdONFVB?oc=5",
-          "pointsTo": "context",
-          "why": "Outage is on Cursor and Grok Build, not Grok (Web), so it does not qualify directly."
-        }
-      ],
-      "priceAtRun": 0.1,
+      "priceAtRun": 0.945,
       "endDate": "2027-01-01T04:59:00Z"
     },
     {
-      "marketId": "2252540",
-      "eventSlug": "tesla-and-spacex-merger-officially-announced-by-june-30",
-      "eventTitle": "Tesla and SpaceX merger officially announced by...?",
-      "label": "December 31, 2026",
+      "marketId": "7498980",
+      "eventSlug": "elon-musk-net-worth-on-december-31-2026",
+      "eventTitle": "Elon Musk Net Worth on December 31, 2026?",
+      "label": "$1.00-$1.10T",
       "watchlist": "musk",
-      "probability": 0.02,
+      "probability": 0.12,
       "confidence": "medium",
-      "rationale": "Reporting says the SpaceX-Tesla merger talks failed and the deal is shelved, not dead. An official announcement of control within three days is very unlikely.",
-      "keyRisk": "A surprise announcement from Musk on social media, which would count without a formal filing.",
+      "rationale": "The $1.00-$1.10T bracket needs about a 4% gain from the latest reported level of roughly $962.5B within two days. Given SpaceX-linked volatility, that is plausible but less likely than not.",
+      "keyRisk": "A SpaceX rally or a Bloomberg revaluation could lift Musk above $1T on Dec 31.",
       "evidence": [
         {
-          "title": "Musk's SpaceX-Tesla Megamerger Isn't Dead. It's Just Shelved (Forbes)",
-          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPek9JMWZjSzFLeEpSNHh5aE55REdldzU5SkhzTFFydWM3MzMwQThXenpneFR0WkZ3TWNJc0lIYzc4eUw3aGw2S3hrcmhHaHJrZGRZVDlaSU5QRGwtRUJPUDJQeWFPa1dYYjZ4SGQtdmFyN3pEdnlLa203aGt1cUw5T2hlUFhTS2dkQnRTZDB0c0hGRzkyc1ZFTTRqY0d4OUVqSHgxeGZ6dmRsdHJXTEE?oc=5",
+          "title": "Elon Musk loses $6.5 billion, slips to $962.5 billion (Billionaires.Africa)",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNOXFlY1I3aUxsRW1EUjMtUDN3SDYyNmtDRG5xRlVmbHJVMGNHaVktelY2MDdGTVRjTVRRRDU0N3BmN1FxYndTY3FGNjZPNUtIckhsUEFtanZDMHVoYnZqMVEwaWsxRGJicU03VU5XTkJCRjlfRGNyTmVNQWY4NmhZbTRsVWFwMjduSE90M041a1diaVBKNWh0c3JORnA5aHJhdnZKRUdPU0syOTNtRTNMQnFndw?oc=5",
           "pointsTo": "no",
-          "why": "Describes the merger as shelved, which argues against an announcement before year-end."
-        },
+          "why": "Level near $962.5B needs a material gain to reach $1.00T, which is a tail outcome in two days."
+        }
+      ],
+      "priceAtRun": 0.032,
+      "endDate": "2027-01-01T04:59:00Z"
+    },
+    {
+      "marketId": "7498978",
+      "eventSlug": "elon-musk-net-worth-on-december-31-2026",
+      "eventTitle": "Elon Musk Net Worth on December 31, 2026?",
+      "label": "$800-$900B",
+      "watchlist": "musk",
+      "probability": 0.03,
+      "confidence": "medium",
+      "rationale": "Falling to below $900B would need a drop of about 6.5% from the latest reported level within two days. That is a tail outcome absent a major SpaceX shock.",
+      "keyRisk": "A sharp sell-off in SpaceX or Tesla shares could push net worth below $900B.",
+      "evidence": [
         {
-          "title": "Tesla Stock Drops Nearly 3% as Delivery Report, Cybercab Pause and Failed SpaceX Merger Talks Worry Investors",
-          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPOURwcDdtS1d2UE9PdmMtcGhaUXV1QzAxRzdaMGxVXzhBZ25JMXhHV1BtU05fVFp4WVl1bFdGY0dnNWNfU1dVeW1KdklVODhuZHhDQU5ORkc2UDdidnYybjlWanBubUpHTkRheWpyNUdxVU8yTVJlcnRhUS1IdTBzVmFiV041T3c?oc=5",
+          "title": "Elon Musk loses $6.5 billion, slips to $962.5 billion (Billionaires.Africa)",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNOXFlY1I3aUxsRW1EUjMtUDN3SDYyNmtDRG5xRlVmbHJVMGNHaVktelY2MDdGTVRjTVRRRDU0N3BmN1FxYndTY3FGNjZPNUtIckhsUEFtanZDMHVoYnZqMVEwaWsxRGJicU03VU5XTkJCRjlfRGNyTmVNQWY4NmhZbTRsVWFwMjduSE90M041a1diaVBKNWh0c3JORnA5aHJhdnZKRUdPU0syOTNtRTNMQnFndw?oc=5",
           "pointsTo": "no",
-          "why": "Talks failed, which lowers the odds of a formal combination announcement this week."
+          "why": "A drop below $900B would require a sizeable fall from the most recent level."
+        }
+      ],
+      "priceAtRun": 0.0115,
+      "endDate": "2027-01-01T04:59:00Z"
+    },
+    {
+      "marketId": "7498981",
+      "eventSlug": "elon-musk-net-worth-on-december-31-2026",
+      "eventTitle": "Elon Musk Net Worth on December 31, 2026?",
+      "label": "$1.10T+",
+      "watchlist": "musk",
+      "probability": 0.01,
+      "confidence": "medium",
+      "rationale": "Exceeding $1.10T needs roughly a 14% gain from the latest reported level in two days. That is very unlikely absent an extraordinary move.",
+      "keyRisk": "An extreme SpaceX rally could lift net worth sharply, though the window is too short for it to be likely.",
+      "evidence": [
+        {
+          "title": "Elon Musk loses $6.5 billion, slips to $962.5 billion (Billionaires.Africa)",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNOXFlY1I3aUxsRW1EUjMtUDN3SDYyNmtDRG5xRlVmbHJVMGNHaVktelY2MDdGTVRjTVRRRDU0N3BmN1FxYndTY3FGNjZPNUtIckhsUEFtanZDMHVoYnZqMVEwaWsxRGJicU03VU5XTkJCRjlfRGNyTmVNQWY4NmhZbTRsVWFwMjduSE90M041a1diaVBKNWh0c3JORnA5aHJhdnZKRUdPU0syOTNtRTNMQnFndw?oc=5",
+          "pointsTo": "no",
+          "why": "The required gain from the latest level is far beyond normal two-day moves."
+        }
+      ],
+      "priceAtRun": 0.003,
+      "endDate": "2027-01-01T04:59:00Z"
+    },
+    {
+      "marketId": "676937",
+      "eventSlug": "richest-person-on-december-31-2026",
+      "eventTitle": "Richest person on December 31, 2026?",
+      "label": "Elon Musk",
+      "watchlist": "musk",
+      "probability": 0.97,
+      "confidence": "medium",
+      "rationale": "Musk is reported at about $962.5B, far ahead of the next-largest fortunes in the top five, so he is very likely still #1 on Dec 31. The main risk is a sharp SpaceX drop or a Bloomberg methodology change.",
+      "keyRisk": "A large single-day fall in SpaceX shares combined with a rally in a rival's stock could in theory change the top spot.",
+      "evidence": [
+        {
+          "title": "Elon Musk loses $6.5 billion, slips to $962.5 billion (Billionaires.Africa)",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNOXFlY1I3aUxsRW1EUjMtUDN3SDYyNmtDRG5xRlVmbHJVMGNHaVktelY2MDdGTVRjTVRRRDU0N3BmN1FxYndTY3FGNjZPNUtIckhsUEFtanZDMHVoYnZqMVEwaWsxRGJicU03VU5XTkJCRjlfRGNyTmVNQWY4NmhZbTRsVWFwMjduSE90M041a1diaVBKNWh0c3JORnA5aHJhdnZKRUdPU0syOTNtRTNMQnFndw?oc=5",
+          "pointsTo": "yes",
+          "why": "Musk's reported level leaves a large margin over the other billionaires."
+        }
+      ],
+      "priceAtRun": 0.9975,
+      "endDate": "2027-01-03T04:59:00Z"
+    },
+    {
+      "marketId": "6977214",
+      "eventSlug": "will-jensen-huang-join-spacex-by-december-31-2026",
+      "eventTitle": "Will Jensen Huang join SpaceX by...?",
+      "label": "December 31, 2026",
+      "watchlist": "spacex",
+      "probability": 0.01,
+      "confidence": "high",
+      "rationale": "No matched headlines suggest Jensen Huang is moving into any formal SpaceX role, and the Nvidia-related SpaceX coverage is about chip pricing and commercial dealings, which the rules explicitly exclude. With two days left, a formal appointment is very unlikely.",
+      "keyRisk": "An unreported governance or board appointment announced at year-end would flip this quickly.",
+      "evidence": [
+        {
+          "title": "SpaceX Stock $154: Musk Says No Special Nvidia Chip Price (FinanceFeeds)",
+          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQZmk0QTktUF9mLXk2NmtfcF94TTBVRldoaUdZalRVS3RpYWVCWFZfZllhOVpHenpDbFZtZ1hJOHlHcmFBc1Fub2dqQjJ3QjNtWjhDTUlfZDRDcjZlZnZXNVFiOTJENHZFVldlWFVXYkUydTZmU213Sk9VbEpKM0ZldjFhZDVDN21XWVpKQWRLYUhzb2x1Z241WA?oc=5",
+          "pointsTo": "no",
+          "why": "Coverage is about commercial chip pricing, which the rules say does not qualify."
+        }
+      ],
+      "priceAtRun": 0.0005,
+      "endDate": "2027-01-01T04:59:00Z"
+    },
+    {
+      "marketId": "1131459",
+      "eventSlug": "how-many-spacex-launches-in-2026",
+      "eventTitle": "How many SpaceX launches in 2026?",
+      "label": "180-199",
+      "watchlist": "spacex",
+      "probability": 0.01,
+      "confidence": "high",
+      "rationale": "Reported 2026 SpaceX launch total is about 140 with two days left, so reaching 180 is impossible. The 180-199 bracket is effectively ruled out.",
+      "keyRisk": "A miscount or a different counting source (for example, one that includes non-Falcon flights) would be the only path, and it is far from the reported figure.",
+      "evidence": [
+        {
+          "title": "Year-Ender 2026: India completes three orbital Missions in 2026 as SpaceX Reaches 140 Launches (prameyanews.com)",
+          "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQWDRyejFOQUlsUzNUaXFhdTZuSHFfZElhcVlQSERvSEwwc1BjUzNRcVMxVzdxQ0xnWGFpOWYyNEZyZHpzWXJ5ZEJqempVTzUzZTFPNWtENWdsVzloUE13Z0gxUmc5MWl2QllPdldJVDh3cE54dEpHNndlN1ZXWm91d09QWFFiTTBGTTl0cE5yaVhLd1FINkxiOXRKMmdBX25aWml6dFJrdlVWeC1RMTZBX2NIUHRPSGtFMmZOMl9CdVF6Z1RMNElUSkNGQlQyb3BoTm1YeXd6SnRId3M?oc=5",
+          "pointsTo": "no",
+          "why": "Year-end total of about 140 launches sits well below the 180-199 bracket."
         }
       ],
       "priceAtRun": 0.0015,
       "endDate": "2027-01-01T04:59:00Z"
     },
     {
-      "marketId": "1321561",
-      "eventSlug": "largest-ipo-by-market-cap-in-2026-287",
-      "eventTitle": "Largest IPO by market cap in 2026?",
-      "label": "SpaceX",
-      "watchlist": "musk",
-      "probability": 0.97,
+      "marketId": "1131457",
+      "eventSlug": "how-many-spacex-launches-in-2026",
+      "eventTitle": "How many SpaceX launches in 2026?",
+      "label": "140-159",
+      "watchlist": "spacex",
+      "probability": 0.96,
       "confidence": "high",
-      "rationale": "SpaceX went public in June 2026 and is the dominant listed name by market value, with the other 2026 IPO candidates far smaller. The only risk is a resolution quirk around the first-trading-day close.",
-      "keyRisk": "A resolution quirk tied to the first-trading-day close or a different listing source.",
+      "rationale": "The year-end reporting puts SpaceX at about 140 launches, which falls inside the 140-159 bracket, and the tie rule favors the higher bracket at exact boundaries. Only a source count below 140 or a surprise jump past 159 would change this, and both look unlikely in two days.",
+      "keyRisk": "If spacex.com shows 139 or fewer (different counting of launches), the outcome falls into the 120-139 bracket.",
       "evidence": [
         {
-          "title": "Musk Reaches $961 Billion... / Litefinance Richest Person guide: SpaceX went public June 12, 2026",
-          "url": "https://www.litefinance.org/blog/for-beginners/richest-man-in-the-world/",
+          "title": "Year-Ender 2026: India completes three orbital Missions in 2026 as SpaceX Reaches 140 Launches (prameyanews.com)",
+          "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQWDRyejFOQUlsUzNUaXFhdTZuSHFfZElhcVlQSERvSEwwc1BjUzNRcVMxVzdxQ0xnWGFpOWYyNEZyZHpzWXJ5ZEJqempVTzUzZTFPNWtENWdsVzloUE13Z0gxUmc5MWl2QllPdldJVDh3cE54dEpHNndlN1ZXWm91d09QWFFiTTBGTTl0cE5yaVhLd1FINkxiOXRKMmdBX25aWml6dFJrdlVWeC1RMTZBX2NIUHRPSGtFMmZOMl9CdVF6Z1RMNElUSkNGQlQyb3BoTm1YeXd6SnRId3M?oc=5",
           "pointsTo": "yes",
-          "why": "Confirms SpaceX listed in June 2026, so it is a 2026 IPO candidate with a large market cap."
+          "why": "Reported total of 140 launches lands in this bracket."
         },
         {
-          "title": "Anthropic and SpaceX Set Records, and Stock Prices Soar 460% (Oninvest)",
-          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOaF9iNl9ZZmJaalV4ck1FYS1sSWRYWDBBbHVZNWFBeGY0NkJlU1psTkk2Wi1Vc085TjhQM3dFd1hORnF4eWJ5N3BuMkdJVVFKd3pHSlB2VVVYMWx3N0dsSV95OUtiMlpTNm82RWhBWjZxbjdzeDJLYWVLanlydWRNcThweHRULXlZSGtJU1BteEQxQjdZZEM4bmFsVlk4c095NWg5eV9DRU1mbkVxa0pMUGdqQmRiTzVvRGkwbjNsMWlsRk54TFNBbGtmS2lHRGRnREE?oc=5",
+          "title": "SpaceX Launches Falcon 9 From Vandenberg Three Days After Aircraft Entered Launch TFR (Avi-Go)",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5KRktvUGQzNFRRMU9JSmhOMF90QXZUcWtnU192VXd1SlpvbXBxMTAybnJkNzEzTHEwTlVkaHp1bnZwYXUzT1BESkttSHh1ZDl1QVFHZnhqUjZzZV80NUJBS1lnUkE5V1lEb0psZzRadWdHaFk?oc=5",
           "pointsTo": "yes",
-          "why": "Describes SpaceX's record 2026 IPO performance, supporting its status as the largest 2026 listing."
+          "why": "Launches continued up to Dec 28, so the count is still climbing within the bracket."
         }
       ],
-      "priceAtRun": 0.9985,
-      "endDate": "2027-01-02T04:59:00Z"
+      "priceAtRun": 0.997,
+      "endDate": "2027-01-01T04:59:00Z"
     },
     {
-      "marketId": "1321562",
-      "eventSlug": "largest-ipo-by-market-cap-in-2026-287",
-      "eventTitle": "Largest IPO by market cap in 2026?",
-      "label": "OpenAI",
-      "watchlist": "musk",
-      "probability": 0.01,
+      "marketId": "1131150",
+      "eventSlug": "will-the-doge-1-lunar-mission-launch-before-2027",
+      "eventTitle": "Will the Doge-1 Lunar Mission launch by...?",
+      "label": "December 31, 2026",
+      "watchlist": "spacex",
+      "probability": 0.02,
       "confidence": "medium",
-      "rationale": "OpenAI has no evident 2026 IPO that would rank above SpaceX on market cap, and the headlines point to Anthropic and OpenAI financial problems rather than a listing. The market's 0.1% is fair and I go to 1%.",
-      "keyRisk": "An OpenAI listing with a higher first-day market cap, which I found no evidence of.",
+      "rationale": "No matched headline shows a Doge-1 launch date or a rideshare slot imminent before year-end, and with two days left a launch would need to already be scheduled. The price is low for that reason.",
+      "keyRisk": "A rideshare launch carrying Doge-1 could be scheduled on short notice; I did not confirm a manifest.",
       "evidence": [
         {
-          "title": "Anthropic stock has been soaring, while OpenAI has a $20 billion problem (Yahoo Finance)",
-          "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNYjRRbm5aVVVlck5HbWI4SFh0MmRNdnliR2RQSWNLNHEtLUtwbUhmaXctYWJaaEp5UzVERzNmTkNaRExJY0lwWXFST2toQjRlTzNNamNYYV9EcTNILW1aNlFQQXYwdWFhaTVOVHBXY3k0TWtaR09QSENTSVlEQlk5V24xbEJKMExLVGM3dWQ2WmxrZS1VM3ZFVy1IYlFNU09UaVpBdnJQR1dSN2dOSnZlRnkyQ25Ob2F0ZlhYRUJDN1BGZnZuVElKU3JR?oc=5",
-          "pointsTo": "no",
-          "why": "Frames OpenAI as struggling, not as a 2026 listing that would top SpaceX."
+          "title": "Starlink Mini Deal: $99 Price, Roam Plans and End Date (Tesla North)",
+          "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE91a19UY3N5blpkME9NLTRsQk9JMUh3X1I2d2lOOWdiYzVkYVdRMWdSY1p1ZVFaUWdoTDY5VHEwOFpTYUY2Nnd4UDN1eHpIVVBYY1IwZHN0OFZuZlBQTHhManhYa1k3WW1WMG9MZWhSN3lOaFE1UnNkUktiel9FZw?oc=5",
+          "pointsTo": "context",
+          "why": "Only general SpaceX launch-related coverage; nothing ties Doge-1 to a year-end flight."
         }
       ],
-      "priceAtRun": 0.0005,
-      "endDate": "2026-12-31T00:00:00Z"
-    },
-    {
-      "marketId": "665482",
-      "eventSlug": "will-elon-musk-announce-presidential-run-before-2027",
-      "eventTitle": "Will Elon Musk announce Presidential run before 2027?",
-      "label": "Will Elon Musk announce Presidential run before 2027?",
-      "watchlist": "musk",
-      "probability": 0.01,
-      "confidence": "high",
-      "rationale": "Musk has not announced a presidential run, and the only matched item is a Manchester United investment story. The 0.4% price is fair, and I go slightly lower given the three-day window.",
-      "keyRisk": "A surprise political announcement on X, which would count without a filing.",
-      "evidence": [
-        {
-          "title": "Elon Musk has unparalleled net worth he could launch Man Utd takeover with (Daily Express)",
-          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQdGh6bDBYdnZXeWFIMlB5cUVzSjNTdU9qMkZrWGc1eHoxZVZRMmVBbnVKTDNnMUZieVBfSzFqcEtIZWV6aHZjaTNYTUZ0ZmpsNThzTUI1NEVXU3RGa1lMY1JxQklETm5hRXRaX3llREFrajFlRUJxSXkySVhjcHRUaThCRDFUOEVGcmV0WFFR?oc=5",
-          "pointsTo": "no",
-          "why": "Business and football-investment coverage, with nothing on a presidential campaign."
-        }
-      ],
-      "priceAtRun": 0.0045,
+      "priceAtRun": 0.0025,
       "endDate": "2027-01-01T04:59:00Z"
     },
     {
@@ -1252,29 +1163,44 @@
       "watchlist": "spacex",
       "probability": 0.95,
       "confidence": "medium",
-      "rationale": "Wikipedia's Starship launch list shows 2026 flights 12 through 16 (May, July, Sept, Nov, Dec 21), which is five flights that reached space, so the 5-6 bracket is currently at 5. Only a Flight 17 before Dec 31 would move it to 6, and the next listed Starship mission is dated January 2027, so the bracket should hold.",
-      "keyRisk": "If one of the 2026 flights is not counted as reaching 62 miles, the total falls to 4 and the bracket resolves No; the Dec 29 SpaceX page also lists a 'USSF-494' entry whose vehicle is unclear.",
+      "rationale": "The 5-6 bracket is priced as essentially settled, which suggests the 2026 Starship flight count to date is in that range. Starship flew only three times through October per a tracker, so the total depends on later flights that the price implies have happened; I could not verify the final count.",
+      "keyRisk": "If the tracked count is 4 or 7+, this bracket is wrong; my search tool was limited so I could not confirm December flights.",
       "evidence": [
         {
-          "title": "List of Starship launches (Wikipedia)",
-          "url": "https://en.wikipedia.org/wiki/List_of_Starship_launches",
-          "pointsTo": "yes",
-          "why": "Lists the 2026 flights and the Dec 21 Flight 16 as the latest, so the 2026 count is about five."
-        },
-        {
-          "title": "List of Starship vehicles (Wikipedia)",
-          "url": "https://en.wikipedia.org/wiki/List_of_Starship_vehicles",
-          "pointsTo": "yes",
-          "why": "Dates the 2026 ship flights (May 21, July 24, Sept 28, Nov 13, Dec 21), each with a controlled or successful landing, which implies they reached space."
-        },
-        {
-          "title": "SpaceX Starship (Wikipedia)",
-          "url": "https://en.wikipedia.org/wiki/SpaceX_Starship",
+          "title": "Next Starship Launch 2026, Flight 15 Date and Flight Log (KeepTrack)",
+          "url": "https://news.google.com/read/CBMiaEFVX3lxTE1XbVh5LVE5VkZnR2VfUlFRd1dtQndkMEROZDh2Sk1OZnNqaU1HRVBqdVlnSXVTeS1hbVZ4M21hQXVWZDF2YXMwQmI1LUdRd1JKUWttOGJPNmN0RmpvNE1oZFE3RnczbUlx?hl=en-US&gl=US&ceid=US%3Aen",
           "pointsTo": "context",
-          "why": "Reports Flight 16 on Dec 21-22 as the last flight, with Flight 15 earlier in November."
+          "why": "Tracker counted three 2026 Starship flights through October, so the count depends on flights after that."
+        },
+        {
+          "title": "SpaceX Starship Achieves First Dual-Stage Catch; Musk Says It Will Outpace Global Annual Payload (VOCO News)",
+          "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5veWRmN05QV1hQR1BsOXNDTFNZZDhPczV2UVpPaV9UUEhhbm9VYTFPdy1DTnItZFdQa3hlM0Y5UFNLcldqekRlcWl0ZU5QMTBucF9YdjhOUFdRN1lmOEFhNXM3S0dxOUo5NVcwY1RONkh1dmtDYWwtRUg0Zw?oc=5",
+          "pointsTo": "context",
+          "why": "Recent dual-stage catch coverage implies later 2026 flights occurred, consistent with a total near 5-6."
         }
       ],
       "priceAtRun": 0.9985,
+      "endDate": "2027-01-01T04:59:00Z"
+    },
+    {
+      "marketId": "2584973",
+      "eventSlug": "spacex-starship-florida-launch-by-20260617154757803",
+      "eventTitle": "SpaceX Starship Florida Launch by…?",
+      "label": "December 31, 2026",
+      "watchlist": "spacex",
+      "probability": 0.01,
+      "confidence": "high",
+      "rationale": "Coverage asks whether Florida is next but does not report a Florida Starship launch date or pad readiness, and two days remain. A first Florida launch in this window is very unlikely.",
+      "keyRisk": "A surprise early Florida flight would resolve YES, but nothing in the feeds points to one.",
+      "evidence": [
+        {
+          "title": "SpaceX Caught Both Starship Stages. Is Florida Next? (WEEX)",
+          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOTVRLTUVqMUNhbXNsd2tjaGdhQlZwQWRKOWZUS0tQb09fNDdsVUFFeHptZWNlaXpZTi12MlE0VGRSUFJ0T0xVX3JNU3UwZm5yT1ZOZ0lNWGpWVVdDR2FQTTFrall3SlUwNGxidjRxRGxCUm4wc3JVTllPNWpTRzNKT21jUGZ1Vlc1Zml3Vmx1XzRjc251QWszVFJoQTNvWlBKdDZ0ZEExbTV3U3JTWjRqZQ?oc=5",
+          "pointsTo": "no",
+          "why": "Headline frames Florida as a future question, not an imminent launch."
+        }
+      ],
+      "priceAtRun": 0.0015,
       "endDate": "2027-01-01T04:59:00Z"
     },
     {
@@ -1285,17 +1211,59 @@
       "watchlist": "spacex",
       "probability": 0.01,
       "confidence": "medium",
-      "rationale": "The count of 2026 Starship flights reaching space is about five, and a 7-8 total would need two or three more flights in the last few days of December, which the flight cadence rules out. The bracket is priced correctly at 0.1%.",
-      "keyRisk": "A sudden extra flight on Dec 29-31 would still leave the total at 6, not 7, so the risk is limited to an error in the count.",
+      "rationale": "The 7-8 bracket is priced at the floor, implying the current 2026 Starship count is already outside it. A single flight in the last two days cannot move it to the 7-8 range from the level implied by the 5-6 bracket.",
+      "keyRisk": "Depends on the exact current count, which I could not verify.",
       "evidence": [
         {
-          "title": "List of Starship launches (Wikipedia)",
-          "url": "https://en.wikipedia.org/wiki/List_of_Starship_launches",
+          "title": "Year-Ender 2026: India completes three orbital Missions in 2026 as SpaceX Reaches 140 Launches (prameyanews.com)",
+          "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQWDRyejFOQUlsUzNUaXFhdTZuSHFfZElhcVlQSERvSEwwc1BjUzNRcVMxVzdxQ0xnWGFpOWYyNEZyZHpzWXJ5ZEJqempVTzUzZTFPNWtENWdsVzloUE13Z0gxUmc5MWl2QllPdldJVDh3cE54dEpHNndlN1ZXWm91d09QWFFiTTBGTTl0cE5yaVhLd1FINkxiOXRKMmdBX25aWml6dFJrdlVWeC1RMTZBX2NIUHRPSGtFMmZOMl9CdVF6Z1RMNElUSkNGQlQyb3BoTm1YeXd6SnRId3M?oc=5",
           "pointsTo": "no",
-          "why": "Shows about five 2026 flights, well short of seven."
+          "why": "Year-end coverage does not indicate a Starship count in the 7-8 range."
         }
       ],
       "priceAtRun": 0.0015,
+      "endDate": "2027-01-01T04:59:00Z"
+    },
+    {
+      "marketId": "1131460",
+      "eventSlug": "how-many-spacex-launches-in-2026",
+      "eventTitle": "How many SpaceX launches in 2026?",
+      "label": "200 or more",
+      "watchlist": "spacex",
+      "probability": 0.01,
+      "confidence": "high",
+      "rationale": "Reported year-end SpaceX launch total is about 140, far below 200. Reaching 200 would require about 60 more launches in two days.",
+      "keyRisk": "Only a different counting basis would matter, and none is indicated.",
+      "evidence": [
+        {
+          "title": "Year-Ender 2026: India completes three orbital Missions in 2026 as SpaceX Reaches 140 Launches (prameyanews.com)",
+          "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQWDRyejFOQUlsUzNUaXFhdTZuSHFfZElhcVlQSERvSEwwc1BjUzNRcVMxVzdxQ0xnWGFpOWYyNEZyZHpzWXJ5ZEJqempVTzUzZTFPNWtENWdsVzloUE13Z0gxUmc5MWl2QllPdldJVDh3cE54dEpHNndlN1ZXWm91d09QWFFiTTBGTTl0cE5yaVhLd1FINkxiOXRKMmdBX25aWml6dFJrdlVWeC1RMTZBX2NIUHRPSGtFMmZOMl9CdVF6Z1RMNElUSkNGQlQyb3BoTm1YeXd6SnRId3M?oc=5",
+          "pointsTo": "no",
+          "why": "A total of about 140 is far below the 200-or-more threshold."
+        }
+      ],
+      "priceAtRun": 0.0015,
+      "endDate": "2027-01-01T04:59:00Z"
+    },
+    {
+      "marketId": "2507002",
+      "eventSlug": "two-spacex-starships-dock-together-by",
+      "eventTitle": "Two SpaceX Starships dock together by…?",
+      "label": "December 31, 2026",
+      "watchlist": "spacex",
+      "probability": 0.01,
+      "confidence": "high",
+      "rationale": "No matched headline reports an orbital Starship docking or two Starships in orbit together. Starship's first orbital flight with Starlink deployment was only in late September, so a docking in the last two days is very unlikely.",
+      "keyRisk": "A docking demonstration could be announced quickly, but nothing in the feeds suggests one is pending.",
+      "evidence": [
+        {
+          "title": "Next Starship Launch 2026, Flight 15 Date and Flight Log (KeepTrack)",
+          "url": "https://news.google.com/read/CBMiaEFVX3lxTE1XbVh5LVE5VkZnR2VfUlFRd1dtQndkMEROZDh2Sk1OZnNqaU1HRVBqdVlnSXVTeS1hbVZ4M21hQXVWZDF2YXMwQmI1LUdRd1JKUWttOGJPNmN0RmpvNE1oZFE3RnczbUlx?hl=en-US&gl=US&ceid=US%3Aen",
+          "pointsTo": "no",
+          "why": "Tracker notes the first orbital Starship flight was recent and no next flight date had been set as of October."
+        }
+      ],
+      "priceAtRun": 0.0065,
       "endDate": "2027-01-01T04:59:00Z"
     },
     {
@@ -1306,14 +1274,35 @@
       "watchlist": "spacex",
       "probability": 0.01,
       "confidence": "medium",
-      "rationale": "At about five flights reaching space in 2026, the 11-12 bracket is out of reach. Flight cadence since May 2026 is roughly one flight every six to eight weeks.",
-      "keyRisk": "Only a counting error would change this.",
+      "rationale": "The 11-12 bracket sits well above the 5-6 range the market implies is current. Reaching it would need several more flights in two days.",
+      "keyRisk": "Depends on the exact current count, which I could not verify.",
       "evidence": [
         {
-          "title": "List of Starship launches (Wikipedia)",
-          "url": "https://en.wikipedia.org/wiki/List_of_Starship_launches",
+          "title": "Year-Ender 2026: India completes three orbital Missions in 2026 as SpaceX Reaches 140 Launches (prameyanews.com)",
+          "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQWDRyejFOQUlsUzNUaXFhdTZuSHFfZElhcVlQSERvSEwwc1BjUzNRcVMxVzdxQ0xnWGFpOWYyNEZyZHpzWXJ5ZEJqempVTzUzZTFPNWtENWdsVzloUE13Z0gxUmc5MWl2QllPdldJVDh3cE54dEpHNndlN1ZXWm91d09QWFFiTTBGTTl0cE5yaVhLd1FINkxiOXRKMmdBX25aWml6dFJrdlVWeC1RMTZBX2NIUHRPSGtFMmZOMl9CdVF6Z1RMNElUSkNGQlQyb3BoTm1YeXd6SnRId3M?oc=5",
           "pointsTo": "no",
-          "why": "Indicates about five 2026 flights, far below the 11-12 bracket."
+          "why": "Year-end coverage gives no sign of a double-digit Starship count."
+        }
+      ],
+      "priceAtRun": 0.0005,
+      "endDate": "2027-01-01T04:59:00Z"
+    },
+    {
+      "marketId": "916718",
+      "eventSlug": "how-many-spacex-starship-launches-reach-space-in-2026",
+      "eventTitle": "How many SpaceX Starship launches reach space in 2026?",
+      "label": "9-10",
+      "watchlist": "spacex",
+      "probability": 0.01,
+      "confidence": "medium",
+      "rationale": "The 9-10 bracket is priced at the floor, implying the current Starship count is not in that range. Two days cannot add enough flights to reach it from the level the 5-6 bracket implies.",
+      "keyRisk": "Depends on the exact current count, which I could not verify.",
+      "evidence": [
+        {
+          "title": "Year-Ender 2026: India completes three orbital Missions in 2026 as SpaceX Reaches 140 Launches (prameyanews.com)",
+          "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQWDRyejFOQUlsUzNUaXFhdTZuSHFfZElhcVlQSERvSEwwc1BjUzNRcVMxVzdxQ0xnWGFpOWYyNEZyZHpzWXJ5ZEJqempVTzUzZTFPNWtENWdsVzloUE13Z0gxUmc5MWl2QllPdldJVDh3cE54dEpHNndlN1ZXWm91d09QWFFiTTBGTTl0cE5yaVhLd1FINkxiOXRKMmdBX25aWml6dFJrdlVWeC1RMTZBX2NIUHRPSGtFMmZOMl9CdVF6Z1RMNElUSkNGQlQyb3BoTm1YeXd6SnRId3M?oc=5",
+          "pointsTo": "no",
+          "why": "Year-end coverage gives no sign of a Starship count near 9-10."
         }
       ],
       "priceAtRun": 0.0005,
@@ -1327,80 +1316,17 @@
       "watchlist": "spacex",
       "probability": 0.01,
       "confidence": "medium",
-      "rationale": "Starship's 2026 suborbital and orbital flight cadence produced about five flights reaching space, so more than 16 is effectively impossible. The 16 figure is the cumulative total since 2023, not the 2026 count.",
-      "keyRisk": "If the market counted cumulative flights, the answer would already be near 16, but the rules specify 2026 only.",
+      "rationale": "Starship's 2026 count is far below 16 by all available evidence, and only two days remain. The >16 bracket is effectively out of reach.",
+      "keyRisk": "Depends on the exact current count, which I could not verify.",
       "evidence": [
         {
-          "title": "SpaceX Starship (Wikipedia)",
-          "url": "https://en.wikipedia.org/wiki/SpaceX_Starship",
+          "title": "Next Starship Launch 2026, Flight 15 Date and Flight Log (KeepTrack)",
+          "url": "https://news.google.com/read/CBMiaEFVX3lxTE1XbVh5LVE5VkZnR2VfUlFRd1dtQndkMEROZDh2Sk1OZnNqaU1HRVBqdVlnSXVTeS1hbVZ4M21hQXVWZDF2YXMwQmI1LUdRd1JKUWttOGJPNmN0RmpvNE1oZFE3RnczbUlx?hl=en-US&gl=US&ceid=US%3Aen",
           "pointsTo": "no",
-          "why": "Gives 16 as the cumulative total since 2023, which does not match the 2026-only count the rules require."
+          "why": "Tracker showed only three 2026 flights through October, far below 16."
         }
       ],
       "priceAtRun": 0.0005,
-      "endDate": "2027-01-01T04:59:00Z"
-    },
-    {
-      "marketId": "1131457",
-      "eventSlug": "how-many-spacex-launches-in-2026",
-      "eventTitle": "How many SpaceX launches in 2026?",
-      "label": "140-159",
-      "watchlist": "spacex",
-      "probability": 0.96,
-      "confidence": "low",
-      "rationale": "The market is priced at 99.7% for 140-159 and no headline contradicts that range, so I am anchoring to the price. I could not verify the running SpaceX total on spacex.com.",
-      "keyRisk": "I could not confirm the live count, so a total just outside 159 would flip the market; the 180-199 bracket would then matter.",
-      "evidence": [
-        {
-          "title": "SpaceX launches (spacex.com)",
-          "url": "https://www.spacex.com/launches",
-          "pointsTo": "context",
-          "why": "Official resolution source for the total; not retrieved in this session."
-        }
-      ],
-      "priceAtRun": 0.997,
-      "endDate": "2027-01-01T04:59:00Z"
-    },
-    {
-      "marketId": "1131459",
-      "eventSlug": "how-many-spacex-launches-in-2026",
-      "eventTitle": "How many SpaceX launches in 2026?",
-      "label": "180-199",
-      "watchlist": "spacex",
-      "probability": 0.01,
-      "confidence": "low",
-      "rationale": "The 180-199 bracket is priced at 0.1% and the 140-159 bracket is near 99.7%, which implies the running total sits well below 180. I see no evidence of an unusually high launch pace.",
-      "keyRisk": "A higher-than-priced 2026 total would move this bracket; I could not verify the count directly.",
-      "evidence": [
-        {
-          "title": "SpaceX launches (spacex.com)",
-          "url": "https://www.spacex.com/launches",
-          "pointsTo": "no",
-          "why": "Official source for the annual count; not retrieved in this session."
-        }
-      ],
-      "priceAtRun": 0.0015,
-      "endDate": "2027-01-01T04:59:00Z"
-    },
-    {
-      "marketId": "1131460",
-      "eventSlug": "how-many-spacex-launches-in-2026",
-      "eventTitle": "How many SpaceX launches in 2026?",
-      "label": "200 or more",
-      "watchlist": "spacex",
-      "probability": 0.01,
-      "confidence": "low",
-      "rationale": "Pricing at 0.1% for 200 or more, combined with the 140-159 bracket near certainty, puts the total below 200. I have no evidence of a surge in launches.",
-      "keyRisk": "Unverified live count; the rules resolve ties to the higher bracket, so a total exactly at a boundary matters.",
-      "evidence": [
-        {
-          "title": "SpaceX launches (spacex.com)",
-          "url": "https://www.spacex.com/launches",
-          "pointsTo": "no",
-          "why": "Official source for the annual count; not retrieved in this session."
-        }
-      ],
-      "priceAtRun": 0.0015,
       "endDate": "2027-01-01T04:59:00Z"
     },
     {
@@ -1409,61 +1335,19 @@
       "eventTitle": "SpaceX IPO: Officially added to S&P 500 by...?",
       "label": "December 31, 2026",
       "watchlist": "spacex",
-      "probability": 0.01,
+      "probability": 0.02,
       "confidence": "medium",
-      "rationale": "Nothing in the feeds shows an S&P Global announcement adding SpaceX; the regular December rebalance has already been announced, and an off-cycle add would be rare. The price of 0.5% is slightly high for that.",
-      "keyRisk": "An unscheduled S&P announcement could come without much warning, and SpaceX is newly public.",
+      "rationale": "No matched headline reports an S&P Global announcement adding SpaceX, and the quarterly reconstitution timing and seasoning rules make a late-December addition announcement unlikely. Coverage is about the stock and its valuation.",
+      "keyRisk": "An ad hoc S&P announcement is possible but I found no sign of one.",
       "evidence": [
         {
-          "title": "S&P Global press releases",
-          "url": "https://www.spglobal.com/en/press/press-release",
+          "title": "SpaceX Is Worth $2.1 Trillion. Here's What Has to Go Right in 2027 (The Motley Fool)",
+          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNblBVYUJjU3NKTDh0aHAxaTJpbDV4Z240Z05TM1ZlOWUyOG9Qd3RpTmE2QmJETE4tMVFpYkg0bUV0bkQ1R0dWeFF5RHJUaDZqRGJ2QU1HdXBpaHhBbmE3OWFSQ0hlaWtxejZkV1ZmTFVsSks2YVptVU5MTUVyV2lhY29lWjVTMlNCRVBfYVJEUGkwS0hweWVTMEhoUHNKT2FlcnNIU1VZZEhSN1g4Y2pqajdRQ05sdkZQSDktQ0tvV1lXTHBu?oc=5",
           "pointsTo": "no",
-          "why": "Official source for any index announcement; no SpaceX addition appeared in matched news."
+          "why": "Coverage of valuation and 2027 expectations, with no index-inclusion announcement."
         }
       ],
       "priceAtRun": 0.005,
-      "endDate": "2027-01-01T04:59:00Z"
-    },
-    {
-      "marketId": "2761579",
-      "eventSlug": "t-mobile-us-spacex-mergeracquisition-announced-in-2026-20260701221224490",
-      "eventTitle": "T-Mobile US & SpaceX merger/acquisition announced in 2026?",
-      "label": "T-Mobile US & SpaceX merger/acquisition announced in 2026?",
-      "watchlist": "spacex",
-      "probability": 0.01,
-      "confidence": "medium",
-      "rationale": "No headline mentions a T-Mobile and SpaceX merger or acquisition, and a control-level deal would be major news. The price of 0.5% reflects only a tail.",
-      "keyRisk": "A surprise deal announcement would resolve Yes quickly.",
-      "evidence": [
-        {
-          "title": "Ericsson CEO calls for European telecom consolidation to counter SpaceX direct-to-device push",
-          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNRU9RREtMQ3ZSZDlPQXRHVFBrYUpTNHo5NzdiRGRuU2RiWjllbW9Jajg4bTV1c3FGZXhwVFQ2R21pU1RNTDlpQ0gyNUNYUUJYWlVlZjk5ZXhHR010clMyN0U2V1F1MW83c08xQXAyTmZmUDhTZW5rcjlVTV91S0xMOEhhSGdBdGd2R01BOGJzVGM3Y2lMcVdNU1ZKMFM0TkNiaXNtSWRTNUh1NVY4YVhwNEw1ckNPaTBRWGMtemJaQzBqT0k?oc=5",
-          "pointsTo": "context",
-          "why": "Shows competition pressure from SpaceX's direct-to-device push, not a merger."
-        }
-      ],
-      "priceAtRun": 0.0055,
-      "endDate": "2027-01-01T04:59:00Z"
-    },
-    {
-      "marketId": "1131150",
-      "eventSlug": "will-the-doge-1-lunar-mission-launch-before-2027",
-      "eventTitle": "Will the Doge-1 Lunar Mission launch by...?",
-      "label": "December 31, 2026",
-      "watchlist": "spacex",
-      "probability": 0.01,
-      "confidence": "medium",
-      "rationale": "No Doge-1 launch date or manifest mention appears in the matched news, and the market prices it at 0.3%. With only weeks left in 2026, a launch in that window is very unlikely.",
-      "keyRisk": "A rideshare slot could be announced late; I could not search for the Doge-1 manifest this session.",
-      "evidence": [
-        {
-          "title": "Florida Space Coast launches 2027: Starship, New Glenn, Artemis III (Florida Today)",
-          "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPNUVvM3ZWOG0ydUZnUy14cmUyZklPeUEzNFltVDB3NXc3LWNCdnlPSnN0SmhsSkNzWkxZeFhSUlp3R21oT1ZnQnZwRVNKQkhUTXYxSy1vcW5odlZHc1Q2QWk1cWRkdGp4WkV6VElrRkktMk9sa1ZNamJ0ekFsYW9yX0tTakltNHNKUnRSdWhzZnlFOTl4anVSNk9UZXJUNHlFLTFJLXEzY2ViQjNZQWRIRy1RSXN2dlhfT2tIN0RrNVNxRmRSdzRRQUJzaXZabGIzb08tRmFPN2I1LUo0UXNOLVFR?oc=5",
-          "pointsTo": "no",
-          "why": "Schedules for the Space Coast point to 2027 launches, with no Doge-1 entry in the matched coverage."
-        }
-      ],
-      "priceAtRun": 0.003,
       "endDate": "2027-01-01T04:59:00Z"
     },
     {
@@ -1474,86 +1358,71 @@
       "watchlist": "spacex",
       "probability": 0.01,
       "confidence": "medium",
-      "rationale": "The resolution window closed June 30, 2026, and no Google-SpaceX orbital data-center agreement appears in any matched news. A Yes now would require a late announcement covering an earlier date, which is unlikely.",
-      "keyRisk": "Ambiguity in the window (the close date is Jan 1, 2027) could let a later announcement count.",
+      "rationale": "No matched headline reports a Google and SpaceX orbital data center agreement, and the market's own text is inconsistent on its deadline (June 30 versus December 31). Non-binding talks do not qualify, so the bar is high.",
+      "keyRisk": "A surprise joint announcement could come at any time; the deadline ambiguity could also matter for how it resolves.",
       "evidence": [
         {
-          "title": "Musk: Starship will lift rivals' entire year of payload 'in a day' within 3 or 4 years (Yahoo Finance)",
-          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQdU5OT2Zsb05mSk02TExsNGRmRHVJSmhPWXpIR3E5SjhMMTRRVXFpb2Y3c1FPUGtENU5XM2JRVC10WE5WYkVmb05xOUVvanp4OWFYSHVmTEpmd2FpNzNEbmI5ZVNpNkpwM0VSY2dxTEJYaHU4VEZVcFM0WDhVRmNBQXlXRHgtNjVDNjVZcHJDU3V1SXlzRnpubEwtMm82QQ?oc=5",
+          "title": "Elon Musk says SpaceX pays 'same price as everyone else' for Nvidia chips (Yahoo Finance)",
+          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPR3hkNG1kZHdIZHlrd3NXZEpnNm5HWVlSQXZzMjhDUHRXcThDZldDdXZYZUsxc0lHaTlYcUl3cTlBczJQZHlsN3RWUTRtVW5mdEpseGxMZEFZdjJOemszbmhhVExIOS1RZFNMQmdMU1JRSGhIb2ltWTIxVnFrczlLNEtJbXhEeDZIcXkwR3R1NHNRbFZMa2VlSVFleE9VZWhqeGdqSjIzOVVac0tlMXFTOTFaWjI0TXBrTGNoSHhWMWg4X3RlU09RUm9teGxoQXhq?oc=5",
           "pointsTo": "no",
-          "why": "Forward-looking Musk statements, not a signed Google agreement."
+          "why": "Recent SpaceX headlines focus on chips and finances, not a Google data center deal."
         }
       ],
-      "priceAtRun": 0.0095,
+      "priceAtRun": 0.0085,
       "endDate": "2027-01-01T04:59:00Z"
     },
     {
-      "marketId": "6977214",
-      "eventSlug": "will-jensen-huang-join-spacex-by-december-31-2026",
-      "eventTitle": "Will Jensen Huang join SpaceX by...?",
-      "label": "December 31, 2026",
-      "watchlist": "spacex",
-      "probability": 0.01,
-      "confidence": "medium",
-      "rationale": "The only related item is a Dec 27 piece calling Nvidia a rival to SpaceX, which cuts against a formal role for Jensen Huang. The qualifying bar is a formal corporate or governance role, not investment or partnership.",
-      "keyRisk": "A surprise board appointment would resolve Yes; SpaceX's merged structure (including the xAI arm) makes role announcements possible.",
+      "marketId": "2870601",
+      "eventSlug": "gpu-rental-prices-h200-end-of-2026-20260709164949059",
+      "eventTitle": "GPU rental prices (H200) end of 2026?",
+      "label": "$4.00-$4.50",
+      "watchlist": "jensen",
+      "probability": 0.25,
+      "confidence": "low",
+      "rationale": "Ornn's H200 level was about $4.98 on Dec 27 and the recent trend is down across tiers, which puts the $4.00-4.50 bracket below its current price. I haven't verified the dashboard.ornnai.com series separately, and its 24h move suggests the two H200 sources may differ, so I hold closer to the market than the data alone would justify.",
+      "keyRisk": "The ornnai.com H200 series may print lower than data.ornn.com; a further sharp drop in the last 4 days would make this bracket hit.",
       "evidence": [
         {
-          "title": "Jensen Huang: Nvidia is going to be a 'frontier AI model company.' Its reported biggest customer, SpaceX, becomes a rival (TIKR.com)",
-          "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPNjRGWVpYSnJKUV9fNGpFZWUwT1lTYmhlODZpMEhWVEgxZFJYbWZJWndmeEl0X2hIU19lUFpzVmxUTjlmaHc4LUR0TENURi1SYzE2aURxRnhzYkV6dHVkekFNZzRRUHVHRkNSUGNpRm9fUFJ1ZEx5a2JtM3pYWWVXTVdObTQwRFhtd2Q4WXFJVXlhekJFYVF1QXFRcm1LUmF5VkFNdGZIY0tDYjRyMkZTSHZCaHdRSTh1LUt4bTZ5eFJjNmVmd01GU2dIVENjenRpc24yZkdCS0g?oc=5",
-          "pointsTo": "no",
-          "why": "Frames Nvidia and SpaceX as rivals, not as a planned executive or board appointment."
-        }
-      ],
-      "priceAtRun": 0.0015,
-      "endDate": "2027-01-01T04:59:00Z"
-    },
-    {
-      "marketId": "2584973",
-      "eventSlug": "spacex-starship-florida-launch-by-20260617154757803",
-      "eventTitle": "SpaceX Starship Florida Launch by…?",
-      "label": "December 31, 2026",
-      "watchlist": "spacex",
-      "probability": 0.01,
-      "confidence": "medium",
-      "rationale": "A Florida Starship launch in 2026 is not on the schedule; the Florida Space Coast coverage points to Starship launches in 2027, and the Florida gas pipeline is still in the approval stage. With days left, a Florida launch by Dec 31 is essentially impossible.",
-      "keyRisk": "Low; the only risk is a surprise launch from a Florida pad, which the schedules do not show.",
-      "evidence": [
-        {
-          "title": "Florida Space Coast launches 2027: Starship, New Glenn, Artemis III (Florida Today)",
-          "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPNUVvM3ZWOG0ydUZnUy14cmUyZklPeUEzNFltVDB3NXc3LWNCdnlPSnN0SmhsSkNzWkxZeFhSUlp3R21oT1ZnQnZwRVNKQkhUTXYxSy1vcW5odlZHc1Q2QWk1cWRkdGp4WkV6VElrRkktMk9sa1ZNamJ0ekFsYW9yX0tTakltNHNKUnRSdWhzZnlFOTl4anVSNk9UZXJUNHlFLTFJLXEzY2ViQjNZQWRIRy1RSXN2dlhfT2tIN0RrNVNxRmRSdzRRQUJzaXZabGIzb08tRmFPN2I1LUo0UXNOLVFR?oc=5",
-          "pointsTo": "no",
-          "why": "Florida Starship launches are listed under 2027, not 2026."
+          "title": "GPU Cloud Price Comparison 2026: H100, H200, B200 & A100 (Ornn)",
+          "url": "https://data.ornn.com/gpu-cloud-price-comparison",
+          "pointsTo": "context",
+          "why": "Ornn shows H200 at $4.98/GPU-hour as of Dec 27, the anchor for the $4.50-5.00 bracket."
         },
         {
-          "title": "SpaceX Seeks Approval for Florida Gas Pipeline to Support Cape Canaveral Launches (EnergyNow.com)",
-          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNa2ZCYnlEWVVhMXkwTmdJaWY2eHVGYlNBVDU5TlFIYnVmbVRzRVNXMVNCeG5TdzZXVFltM3JscXZlWERKVVg4UlNBSjgwanZ6aU1fT0JraFpEaUpEQWFSNnp6eGxrNW5FWkNyNng1NXpUWkdFMVRNWUQ0WktUNmc5T01FbmRHbnk3SUVLbExHNnJKRTc2MGp1cXdWVWVJNTZnV3REVTg5N2RBMEd3TER2UFB3?oc=5",
-          "pointsTo": "no",
-          "why": "Infrastructure is still pending approval, so a Florida Starship launch in 2026 is not plausible."
+          "title": "GPU rental prices fall across every tier (Traders Union)",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPZ3JuLUdVUUgzcW9sOVl1RWdsUlkwZE1LWkpnOVI3cEduVUVpZkExR1F6U0trQTIwV0FyZ2J2YmZtTUN1b05lOWQ4QndITmx2cWpFZDJGR291YzdtUlJlZmNSaVo0VkhaNGp2QXRtWVJvNVFqaEppc1Ytb2RRS0tibmVWX011Y28?oc=5",
+          "pointsTo": "yes",
+          "why": "Reported falling rental prices across tiers support further downside toward the lower bracket."
         }
       ],
-      "priceAtRun": 0.0015,
+      "priceAtRun": 0.3345,
       "endDate": "2027-01-01T04:59:00Z"
     },
     {
-      "marketId": "2507002",
-      "eventSlug": "two-spacex-starships-dock-together-by",
-      "eventTitle": "Two SpaceX Starships dock together by…?",
-      "label": "December 31, 2026",
-      "watchlist": "spacex",
-      "probability": 0.01,
+      "marketId": "2870571",
+      "eventSlug": "gpu-rental-prices-h100-end-of-2026-20260709164334623",
+      "eventTitle": "GPU rental prices (H100) end of 2026?",
+      "label": "$2.00-$2.50",
+      "watchlist": "jensen",
+      "probability": 0.27,
       "confidence": "medium",
-      "rationale": "No docking or rendezvous activity between two Starships appears in the news, and the only orbital Starship so far (Flight 14) deployed Starlink satellites rather than docking. The 0.7% price is a tail I would not pay for.",
-      "keyRisk": "Starship orbital capabilities are advancing, so a surprise demonstration is possible but unscheduled.",
+      "rationale": "Ornn's H100 settled at $2.66 on Dec 27 after a 19.5% fall in December, with a 7-day change of about +1%. Dec 31 falling below $2.50 requires a further ~6% drop, plausible but not the central case.",
+      "keyRisk": "Continued December selling could push H100 into the $2.00-2.50 bracket quickly, as the index already hit $2.46 in September.",
       "evidence": [
         {
-          "title": "Starship Flight 14 (Wikipedia)",
-          "url": "https://en.wikipedia.org/wiki/Starship_flight_14",
-          "pointsTo": "no",
-          "why": "Flight 14's orbital mission deployed payloads; no docking was part of it."
+          "title": "GPU Cloud Price Comparison 2026 (Ornn)",
+          "url": "https://data.ornn.com/gpu-cloud-price-comparison",
+          "pointsTo": "context",
+          "why": "Shows H100 SXM at $2.66 as of Dec 27 with a -13.4% 30-day change."
+        },
+        {
+          "title": "H100 at $2.52 or $3.19? Two GPU Rental Price Indexes Split in December",
+          "url": "https://blog.barrack.ai/gpu-rental-price-indexes-ornn-silicon-data-december-2026/",
+          "pointsTo": "yes",
+          "why": "Ornn's H100 fell 19.5% in December and reached $2.52 on Dec 18, so a sub-$2.50 print is within recent range."
         }
       ],
-      "priceAtRun": 0.0065,
+      "priceAtRun": 0.2805,
       "endDate": "2027-01-01T04:59:00Z"
     },
     {
@@ -1562,68 +1431,26 @@
       "eventTitle": "How many Jensen Huang affairs will be reported by December 31?",
       "label": "4",
       "watchlist": "jensen",
-      "probability": 0.3,
-      "confidence": "low",
-      "rationale": "The count starts at three, so YES on exactly four needs one new qualifying report from NYT, Reuters or another listed outlet by Dec 31. The matched headlines add no new named person: the Megaspeed stories concern the already-counted spy-lover story and the Hwasa item is a promoter-fee dispute. The 77.5% price looks high against that, so the outcome label or a report I could not see may explain it, and I could not run searches to check.",
-      "keyRisk": "A fourth named person may already have been reported in a qualifying outlet, or the market may count 4 or more, which would make the current price right.",
+      "probability": 0.72,
+      "confidence": "medium",
+      "rationale": "The count starts at three and only needs one more qualifying report to reach four. The Dec 28 Mashable headline and the ongoing investigations point to further reporting, though I could not confirm whether any new named person was reported by a qualifying outlet.",
+      "keyRisk": "The bracket may be exact: a fifth reported person by Dec 31 would resolve NO, and the Mashable report may come from a non-qualifying outlet.",
       "evidence": [
         {
-          "title": "Singapore Files Charges Against Megaspeed, the Company at the Heart of Jensen Huang's China Spy Scandal (Breitbart)",
-          "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOTGNWdk5zcjBHQ2lDRmlDd1E1VTBPWlFNenVtc002eFhqcVZESHpQT1N6THM3cWxiM21VcUJrNlhCX3VmdkhhYnd2dDZTRlVZamQ4SVFIYUpocTZsaU5HNHZOMnBQZTE1ODNPTlhkdlAyRl9CdDM3OExPQXRqYk9GVGlzT2xxR0ZuUmRPaUxKMW45WDRBLXVnMk9jMDZwZTA3M0Uwd2ZEWlpxSW1McFJfR2EzRGlhZUdSSHc0aG1Lbmt0bXN1U3BhcUUxQXN6dDEwTURNOGg3WU1NZTFx?oc=5",
-          "pointsTo": "context",
-          "why": "Coverage of the Megaspeed charges mainly revisits the existing spy-lover story, not a new affair."
+          "title": "Nvidia CEO Jensen Huang reportedly admits to even more affairs (Mashable)",
+          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5hTDdSRDRIaGtQQ1Z2Uk9OZW5sV2FTVnVjeXZES3dILTduZjBya3FfZW1TV2dDODJQMEhDaDU2c1hnNllTOHVua3E0ZVVQYU95ZmFHZHpscm5TMDBEMVRfLTZua2lEWHY0NVE?oc=5",
+          "pointsTo": "yes",
+          "why": "Reports of additional affairs suggest the count may already be climbing toward four."
         },
         {
-          "title": "'Jensen Huang's Pick' Hwasa Reportedly Earned 400 Million Won for Taiwan Event (매일경제)",
-          "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE82MGtFcDNYNHZiWnRKQk5xYU5XaFlwLTFqVmVMc2VwS1lic1d1Mlh5SUpCSUR1N1VfVkppMnl2RXFsTG9zOXVUaENDSzJOYkpwcm9jV0ZR?oc=5",
-          "pointsTo": "no",
-          "why": "A promoter fee story with a denial, not a new affair report, so it does not add to the count."
+          "title": "Investigations deepen around Nvidia and Jensen Huang (The Verge)",
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOU2llVFEzTzBjQ2VGVjBFbTFScmR1NjVfbFY1MHc3eHFEc3NMWHIySnZZVEUtb2xKc0p5UmRoYkFSbWpuVldIMHNRVFJhc2tlaHUzVDNfZ3p6MkprcDZ4MTI5V2JrTDhXSG9Ja211enlHd201SmFxemZvbHF5ZTVMNHpYTmlRVDZMQmR1dG1fWGhXWnFqU1NLcy11WENrV3haVWc?oc=5",
+          "pointsTo": "yes",
+          "why": "Deepening investigations raise the chance of further qualifying reports before year-end."
         }
       ],
-      "priceAtRun": 0.775,
+      "priceAtRun": 0.765,
       "endDate": "2027-01-01T04:59:00Z"
-    },
-    {
-      "marketId": "7988670",
-      "eventSlug": "what-will-jensen-huang-say-during-his-ces-2027-keynote",
-      "eventTitle": "What will Jensen Huang say during his CES 2027 keynote?",
-      "label": "Nemotron (3+ times)",
-      "watchlist": "jensen",
-      "probability": 0.55,
-      "confidence": "low",
-      "rationale": "Nemotron is a current NVIDIA model-family brand, so a CES keynote covering open models could plausibly repeat it three or more times. The price already jumped 15.5 points in 24 hours with no matched headline, which I could not verify. The 3+ threshold is a moderate bar for a roughly 90-minute keynote.",
-      "keyRisk": "The keynote could focus on Rubin, data centres or physical AI and say Nemotron fewer than three times.",
-      "evidence": [
-        {
-          "title": "What will Jensen Huang say during his CES 2027 keynote? (market headlines)",
-          "url": "https://finance.biggo.com/news/db118d57-f81a-4f4f-9067-ea4b2f9152aa",
-          "pointsTo": "context",
-          "why": "Confirms the keynote is scheduled for January 5, 2027 at 12:00 PM PT, so the event itself is not in doubt."
-        }
-      ],
-      "priceAtRun": 0.625,
-      "endDate": "2027-01-06T04:59:00Z"
-    },
-    {
-      "marketId": "7988674",
-      "eventSlug": "what-will-jensen-huang-say-during-his-ces-2027-keynote",
-      "eventTitle": "What will Jensen Huang say during his CES 2027 keynote?",
-      "label": "Mercedes-Benz",
-      "watchlist": "jensen",
-      "probability": 0.25,
-      "confidence": "low",
-      "rationale": "A named automaker partner is a niche mention; Mercedes-Benz comes up in Nvidia autonomous-driving talk but not reliably in the keynote. The 27% price looks slightly rich without a matched headline.",
-      "keyRisk": "A Mercedes-Benz vehicle or autonomy partnership could be showcased on stage.",
-      "evidence": [
-        {
-          "title": "What will Jensen Huang say during his CES 2027 keynote? (market headlines)",
-          "url": "https://finance.biggo.com/news/db118d57-f81a-4f4f-9067-ea4b2f9152aa",
-          "pointsTo": "context",
-          "why": "Only confirms the event date; no mention-specific news was matched."
-        }
-      ],
-      "priceAtRun": 0.27,
-      "endDate": "2027-01-06T04:59:00Z"
     },
     {
       "marketId": "2870572",
@@ -1631,25 +1458,79 @@
       "eventTitle": "GPU rental prices (H100) end of 2026?",
       "label": "$2.50-$3.00",
       "watchlist": "jensen",
-      "probability": 0.62,
+      "probability": 0.66,
       "confidence": "medium",
-      "rationale": "Headlines report H100 rental prices falling across every tier and a roughly 10% overnight H100 drop, which pushes the index down from its current level. The $2.50–$3.00 bracket is the current favourite at about 70%, so I trim it modestly for downside momentum.",
-      "keyRisk": "Prices could stabilise or rebound after the decline, keeping the index in the bracket.",
+      "rationale": "Ornn's H100 at $2.66 on Dec 27 sits inside the $2.50-3.00 bracket, and a modest drift either way leaves most of the probability mass in range. The downtrend is the main reason to stay below a very high number.",
+      "keyRisk": "A continued slide of more than ~6% by Dec 31 would move the index below $2.50 and resolve NO.",
       "evidence": [
         {
-          "title": "James E. Thorne: GPU rental prices fall across every tier (Traders Union)",
-          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPZ3JuLUdVUUgzcW9sOVl1RWdsUlkwZE1LWkpnOVI3cEduVUVpZkExR1F6U0trQTIwV0FyZ2J2YmZtTUN1b05lOWQ4QndITmx2cWpFZDJGR291YzdtUlJlZmNSaVo0VkhaNGp2QXRtWVJvNVFqaEppc1Ytb2RRS0tibmVWX011Y28?oc=5",
-          "pointsTo": "no",
-          "why": "Broad declines across tiers suggest the H100 index could drift below $2.50."
+          "title": "GPU Cloud Price Comparison 2026 (Ornn)",
+          "url": "https://data.ornn.com/gpu-cloud-price-comparison",
+          "pointsTo": "yes",
+          "why": "Latest H100 print of $2.66 on Dec 27 lies inside this bracket."
         },
         {
-          "title": "Rental prices for four NVIDIA GPU models have generally declined (富途牛牛)",
-          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPb3MwcWdpMEFuU1NqSlIxS3JXcHNJdVRWYUwwVUsxVTByaHVQcW8zWWFYTDY1RzdkWjlLTkVPbFpfSE5qaHBvS0ZlRjJQQlFwdkZabk85YXh2NVpEOGtjdU5TNmkwQjZxR0dnM1Y3UHFXam1TOUhqYlRjV0JYejZ2eFVfazVhczk5cHZqLTZLUFpxYjJNZEp1SlNUM1E5cHF5QWFuaUV4RGZOYVE?oc=5",
+          "title": "H100 at $2.52 or $3.19? Two GPU Rental Price Indexes Split in December",
+          "url": "https://blog.barrack.ai/gpu-rental-price-indexes-ornn-silicon-data-december-2026/",
           "pointsTo": "no",
-          "why": "The H100 dropped about 10.3% overnight, a sharp move that favours a lower bracket."
+          "why": "Ornn's H100 dropped to $2.52 in mid-December, showing the index can fall below $2.50 quickly."
         }
       ],
-      "priceAtRun": 0.6965,
+      "priceAtRun": 0.6485,
+      "endDate": "2027-01-01T04:59:00Z"
+    },
+    {
+      "marketId": "6656714",
+      "eventSlug": "gpu-rental-prices-h100-end-of-december-2026",
+      "eventTitle": "GPU rental prices (H100) end of December 2026?",
+      "label": "$2.25-$2.50",
+      "watchlist": "jensen",
+      "probability": 0.22,
+      "confidence": "medium",
+      "rationale": "The $2.25-2.50 bracket needs a further drop of about 6-15% from the Dec 27 level, against a flat seven-day trend. Given the December decline, it keeps some tail probability.",
+      "keyRisk": "A continued December-style slide would put the index in this bracket.",
+      "evidence": [
+        {
+          "title": "GPU Cloud Price Comparison 2026 (Ornn)",
+          "url": "https://data.ornn.com/gpu-cloud-price-comparison",
+          "pointsTo": "context",
+          "why": "Dec 27 H100 print of $2.66 is above this bracket."
+        },
+        {
+          "title": "H100 Price: $24,400 to Own, $2.73 an Hour to Rent (cenetcapital)",
+          "url": "https://www.cenetcapital.com/blog/h100-price",
+          "pointsTo": "yes",
+          "why": "Ornn's H100 recorded a 30-day range of $2.71-$3.20 in mid-December, so the index has been drifting lower."
+        }
+      ],
+      "priceAtRun": 0.288,
+      "endDate": "2027-01-01T04:59:00Z"
+    },
+    {
+      "marketId": "6656716",
+      "eventSlug": "gpu-rental-prices-h100-end-of-december-2026",
+      "eventTitle": "GPU rental prices (H100) end of December 2026?",
+      "label": "$2.75-$3.00",
+      "watchlist": "jensen",
+      "probability": 0.2,
+      "confidence": "medium",
+      "rationale": "The $2.75-3.00 bracket needs H100 to rise about 3-13% from $2.66 in four days. That is possible given the recent +1% weekly move but is not the base case.",
+      "keyRisk": "A rebound in spare-capacity pricing could lift the index into this bracket.",
+      "evidence": [
+        {
+          "title": "GPU Cloud Price Comparison 2026 (Ornn)",
+          "url": "https://data.ornn.com/gpu-cloud-price-comparison",
+          "pointsTo": "context",
+          "why": "Dec 27 H100 print of $2.66 sits below this bracket's floor."
+        },
+        {
+          "title": "H100 at $2.52 or $3.19? Two GPU Rental Price Indexes Split in December",
+          "url": "https://blog.barrack.ai/gpu-rental-price-indexes-ornn-silicon-data-december-2026/",
+          "pointsTo": "no",
+          "why": "Ornn's H100 has been falling in December, which argues against a jump into the $2.75+ range."
+        }
+      ],
+      "priceAtRun": 0.225,
       "endDate": "2027-01-01T04:59:00Z"
     },
     {
@@ -1658,220 +1539,134 @@
       "eventTitle": "GPU rental prices (H200) end of 2026?",
       "label": "$4.50-$5.00",
       "watchlist": "jensen",
-      "probability": 0.27,
-      "confidence": "medium",
-      "rationale": "The H200 price trend is down across tiers, which shifts probability toward brackets below $4.50 and away from $4.50–$5.00. This bracket is held back by the lack of a precise current level, so I keep it at a modest 27%.",
-      "keyRisk": "If the H200 index is already well above $5, the bracket could still be unlikely; if it is near $4.75, it could be likely.",
+      "probability": 0.42,
+      "confidence": "low",
+      "rationale": "H200 at about $4.98 on Dec 27 sits in the middle of the $4.50-5.00 bracket, but the sharp downtrend and possible source differences could move it lower. I put this modestly below the market's price.",
+      "keyRisk": "A continued drop below $4.50 would resolve NO; a stabilising index would resolve YES.",
       "evidence": [
         {
-          "title": "James E. Thorne: GPU rental prices fall across every tier (Traders Union)",
-          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPZ3JuLUdVUUgzcW9sOVl1RWdsUlkwZE1LWkpnOVI3cEduVUVpZkExR1F6U0trQTIwV0FyZ2J2YmZtTUN1b05lOWQ4QndITmx2cWpFZDJGR291YzdtUlJlZmNSaVo0VkhaNGp2QXRtWVJvNVFqaEppc1Ytb2RRS0tibmVWX011Y28?oc=5",
-          "pointsTo": "no",
-          "why": "Falling prices across every tier argue against the index holding above $4.50."
+          "title": "GPU Cloud Price Comparison 2026 (Ornn)",
+          "url": "https://data.ornn.com/gpu-cloud-price-comparison",
+          "pointsTo": "yes",
+          "why": "H200 at $4.98 on Dec 27 is inside this bracket."
         },
         {
-          "title": "Nvidia upgraded to strong buy as 576-GPU rental deal signals business model shift (Crypto Briefing)",
-          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPaTYwaVFnb3hDNVVHQnBxS0VPdXMyenZfUlczMG1ub1NydUtjdFRiVTJKQ21EWGJiVmJvNGdEajdjQk5Nb3JKR2RtNEhOR2RoU1F0b3IxbE5LdG9EVjFXeVp4UTlHY25yZU53UEl1X0dXNktpaFVob0xYNXlBUWZsdEtnNnRpTFhjTmdHakF3VmZRWkYtdFJJOXZUM0psaEFJT2NON0hn?oc=5",
-          "pointsTo": "context",
-          "why": "A large GPU rental deal is a bullish demand signal that could slow the decline."
-        }
-      ],
-      "priceAtRun": 0.29,
-      "endDate": "2027-01-01T04:59:00Z"
-    },
-    {
-      "marketId": "6656720",
-      "eventSlug": "gpu-rental-prices-h200-end-of-december-2026",
-      "eventTitle": "GPU rental prices (H200) end of December 2026?",
-      "label": "$4.50-$5.00",
-      "watchlist": "jensen",
-      "probability": 0.28,
-      "confidence": "medium",
-      "rationale": "Same H200 bracket as the Ornn dashboard market, on the data.ornn.com source; the price is slightly higher than its sibling, so I keep it close. The falling-price headlines argue for a small downward tilt.",
-      "keyRisk": "The two Ornn sources may differ, and the rental decline may reverse.",
-      "evidence": [
-        {
-          "title": "James E. Thorne: GPU rental prices fall across every tier (Traders Union)",
+          "title": "GPU rental prices fall across every tier (Traders Union)",
           "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPZ3JuLUdVUUgzcW9sOVl1RWdsUlkwZE1LWkpnOVI3cEduVUVpZkExR1F6U0trQTIwV0FyZ2J2YmZtTUN1b05lOWQ4QndITmx2cWpFZDJGR291YzdtUlJlZmNSaVo0VkhaNGp2QXRtWVJvNVFqaEppc1Ytb2RRS0tibmVWX011Y28?oc=5",
           "pointsTo": "no",
-          "why": "Broad price declines argue against holding the $4.50–$5.00 range."
+          "why": "Falling rental prices across tiers point toward the H200 index drifting below $4.50."
         }
       ],
-      "priceAtRun": 0.296,
+      "priceAtRun": 0.3965,
       "endDate": "2027-01-01T04:59:00Z"
     },
     {
-      "marketId": "7988678",
-      "eventSlug": "what-will-jensen-huang-say-during-his-ces-2027-keynote",
-      "eventTitle": "What will Jensen Huang say during his CES 2027 keynote?",
-      "label": "Quantum",
+      "marketId": "6658648",
+      "eventSlug": "gpu-rental-prices-b200-end-of-2026-higher-strikes",
+      "eventTitle": "GPU rental prices (B200) end of 2026? (Higher Strikes)",
+      "label": "<$8.00",
       "watchlist": "jensen",
-      "probability": 0.25,
-      "confidence": "low",
-      "rationale": "Quantum is a recurring Nvidia theme, but a keynote mention threshold for this term is uncertain. The price moved little in 24 hours and no matched headlines bear on it.",
-      "keyRisk": "A quantum partnership segment could make the term appear several times.",
+      "probability": 0.86,
+      "confidence": "medium",
+      "rationale": "Ornn's B200 settled at $7.74 on Dec 27, about 3% under the $8.00 threshold. The sector trend is down, so staying under $8 by Dec 31 is more likely than not.",
+      "keyRisk": "A sharp rebound of more than 3% in B200 rental prices would resolve NO.",
       "evidence": [
         {
-          "title": "What will Jensen Huang say during his CES 2027 keynote? (market headlines)",
-          "url": "https://finance.biggo.com/news/db118d57-f81a-4f4f-9067-ea4b2f9152aa",
-          "pointsTo": "context",
-          "why": "Confirms the keynote date only."
-        }
-      ],
-      "priceAtRun": 0.25,
-      "endDate": "2027-01-06T04:59:00Z"
-    },
-    {
-      "marketId": "7518813",
-      "eventSlug": "jensen-huang-net-worth-on-december-31-2026",
-      "eventTitle": "Jensen Huang Net Worth on December 31, 2026?",
-      "label": "$120-$125B",
-      "watchlist": "jensen",
-      "probability": 0.2,
-      "confidence": "low",
-      "rationale": "Net worth tracks Nvidia's share price, which has fallen sharply from its peak, and the price already fell 17.5 points in a day. Without a current Bloomberg figure I hold near the market level, shaded lower for downside momentum.",
-      "keyRisk": "A sharp NVDA rebound before Dec 31 would move the value into the $120–125B bracket.",
-      "evidence": [
+          "title": "GPU Cloud Price Comparison 2026 (Ornn)",
+          "url": "https://data.ornn.com/gpu-cloud-price-comparison",
+          "pointsTo": "yes",
+          "why": "B200 at $7.74 on Dec 27 sits below the $8.00 threshold."
+        },
         {
-          "title": "Nvidia Stock Is Down 41% From Its Peak. Here's the Price I'd Start Buying More. (Yahoo Finance)",
-          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOWEN1d2RleWI0YVRmRFgtTVFJQWo3NWFhNExualA5allVU3h6bEJWaHdST2tpMlhJa2ZVaDFpVUFuNVR5WW5vbWFENG5tdGRzQ0pZMU4zTDFRQUtGYjhGelk5OUdRcDZfWkROVnpRd1RrZ0xHR0tsSVgwZmRPcW1RZlRJbTlSN2NzNXQ0OWYyTW9NZTNJ?oc=5",
-          "pointsTo": "context",
-          "why": "A deep drawdown in the stock weighs on Huang's net worth, supporting a value below the bracket."
+          "title": "GPU rental prices fall across every tier (Traders Union)",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPZ3JuLUdVUUgzcW9sOVl1RWdsUlkwZE1LWkpnOVI3cEduVUVpZkExR1F6U0trQTIwV0FyZ2J2YmZtTUN1b05lOWQ4QndITmx2cWpFZDJGR291YzdtUlJlZmNSaVo0VkhaNGp2QXRtWVJvNVFqaEppc1Ytb2RRS0tibmVWX011Y28?oc=5",
+          "pointsTo": "yes",
+          "why": "Reports of falling prices across tiers support B200 staying under $8."
         }
       ],
-      "priceAtRun": 0.235,
+      "priceAtRun": 0.8355,
       "endDate": "2027-01-01T04:59:00Z"
     },
     {
-      "marketId": "6658645",
+      "marketId": "6658644",
       "eventSlug": "gpu-rental-prices-rtx-6000-end-of-december-2026",
       "eventTitle": "GPU rental prices (RTX 6000) end of December 2026?",
-      "label": "$1.50-$1.75",
+      "label": "$1.25-$1.50",
       "watchlist": "jensen",
-      "probability": 0.37,
-      "confidence": "low",
-      "rationale": "Falling GPU rental prices across tiers, including RTX-class cards, make a move into the lower $1.50–$1.75 band somewhat more likely. I have no current index level, so the move is modest from the 36% price.",
-      "keyRisk": "The RTX 6000 index could be well above or below this bracket, and the trend could reverse.",
+      "probability": 0.66,
+      "confidence": "medium",
+      "rationale": "RTX PRO 6000 settled at $1.48 on Dec 27, inside the $1.25-1.50 bracket, with a flat-to-down trend. The bracket boundary at $1.50 is the main risk.",
+      "keyRisk": "A small rise above $1.50 by Dec 31 would move the value into the next bracket.",
       "evidence": [
         {
-          "title": "James E. Thorne: GPU rental prices fall across every tier (Traders Union)",
+          "title": "GPU Cloud Price Comparison 2026 (Ornn)",
+          "url": "https://data.ornn.com/gpu-cloud-price-comparison",
+          "pointsTo": "yes",
+          "why": "RTX PRO 6000 at $1.48 on Dec 27 is just inside this bracket."
+        },
+        {
+          "title": "GPU rental prices fall across every tier (Traders Union)",
           "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPZ3JuLUdVUUgzcW9sOVl1RWdsUlkwZE1LWkpnOVI3cEduVUVpZkExR1F6U0trQTIwV0FyZ2J2YmZtTUN1b05lOWQ4QndITmx2cWpFZDJGR291YzdtUlJlZmNSaVo0VkhaNGp2QXRtWVJvNVFqaEppc1Ytb2RRS0tibmVWX011Y28?oc=5",
           "pointsTo": "yes",
-          "why": "Declines across every tier support a lower reading for the RTX 6000 index."
+          "why": "Falling rental prices across tiers support staying below $1.50."
         }
       ],
-      "priceAtRun": 0.36,
+      "priceAtRun": 0.655,
       "endDate": "2027-01-01T04:59:00Z"
     },
     {
-      "marketId": "7988677",
-      "eventSlug": "what-will-jensen-huang-say-during-his-ces-2027-keynote",
-      "eventTitle": "What will Jensen Huang say during his CES 2027 keynote?",
-      "label": "Trump",
+      "marketId": "6656719",
+      "eventSlug": "gpu-rental-prices-h200-end-of-december-2026",
+      "eventTitle": "GPU rental prices (H200) end of December 2026?",
+      "label": "<$4.50",
       "watchlist": "jensen",
-      "probability": 0.2,
+      "probability": 0.3,
       "confidence": "low",
-      "rationale": "Trump is an unlikely keynote term for a product keynote, though the matched headlines link Trump to Huang's position and export politics. The 23.5% price with a 3-point rise seems reasonable but slightly high.",
-      "keyRisk": "Huang could publicly thank Trump or reference export policy on stage, which would count.",
+      "rationale": "H200 at about $4.98 on Dec 27 means a sub-$4.50 close needs a drop of roughly 10%, which is less likely but possible given the falling trend. I set this near the lower end of the market's range.",
+      "keyRisk": "A continued December-style decline would push H200 below $4.50 and resolve YES.",
       "evidence": [
         {
-          "title": "Trump Ties Jensen Huang's Job to Avoiding a Depression as Nvidia Confronts Export Curbs (BigGo Finance)",
-          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1WVHhBN2hpNTFaakwzQ1h6bHkyelRBbnlJVm9mMFhsWW5xcmUwN1VSWngzeGg0VEQ0eWR3NDlDTUYzMTFzY2QyYWtiQndtRkdqanAwNlgtc0FqT3VSN0doY2loZ21hTDhZUlowM3p4UFZaNUNvQVE?oc=5",
-          "pointsTo": "context",
-          "why": "Political attention on Huang raises the chance of a Trump reference, though a keynote is unlikely to dwell on it."
-        }
-      ],
-      "priceAtRun": 0.235,
-      "endDate": "2027-01-06T04:59:00Z"
-    },
-    {
-      "marketId": "2875110",
-      "eventSlug": "gpu-rental-prices-h200-hit-in-2026-20260709171105503",
-      "eventTitle": "GPU rental prices (H200) hit___ in 2026?",
-      "label": "↓ $4.00",
-      "watchlist": "jensen",
-      "probability": 0.25,
-      "confidence": "low",
-      "rationale": "The H200 trend is down, so touching $4.00 at any finalized daily value before year-end is more plausible than the 21% price implies. The touch requirement is still a meaningful distance away.",
-      "keyRisk": "If the index is already well above $4.00 with a rebound, the touch may not happen.",
-      "evidence": [
+          "title": "GPU Cloud Price Comparison 2026 (Ornn)",
+          "url": "https://data.ornn.com/gpu-cloud-price-comparison",
+          "pointsTo": "no",
+          "why": "H200 at $4.98 on Dec 27 is above the $4.50 threshold."
+        },
         {
-          "title": "James E. Thorne: GPU rental prices fall across every tier (Traders Union)",
+          "title": "GPU rental prices fall across every tier (Traders Union)",
           "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPZ3JuLUdVUUgzcW9sOVl1RWdsUlkwZE1LWkpnOVI3cEduVUVpZkExR1F6U0trQTIwV0FyZ2J2YmZtTUN1b05lOWQ4QndITmx2cWpFZDJGR291YzdtUlJlZmNSaVo0VkhaNGp2QXRtWVJvNVFqaEppc1Ytb2RRS0tibmVWX011Y28?oc=5",
           "pointsTo": "yes",
-          "why": "Broad declines raise the chance of a finalized print at or below $4.00."
+          "why": "Broad price declines are the mechanism that would push H200 under $4.50."
         }
       ],
-      "priceAtRun": 0.2115,
+      "priceAtRun": 0.3155,
       "endDate": "2027-01-01T04:59:00Z"
-    },
-    {
-      "marketId": "7988676",
-      "eventSlug": "what-will-jensen-huang-say-during-his-ces-2027-keynote",
-      "eventTitle": "What will Jensen Huang say during his CES 2027 keynote?",
-      "label": "China / Chinese",
-      "watchlist": "jensen",
-      "probability": 0.3,
-      "confidence": "low",
-      "rationale": "China and Chinese come up often in Nvidia's export-control and supply-chain narrative, so a keynote mention is plausible but not routine. The matched headlines on Megaspeed and China spy issues are not about the keynote itself.",
-      "keyRisk": "Huang may address China market access or the Chinese supply chain on stage.",
-      "evidence": [
-        {
-          "title": "Singapore charges Megaspeed over Nvidia server shipments (SiliconANGLE)",
-          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOS2Z4VmtCY1Z5OWRmVXhvemVKTTlvdGhpaWdka3JqcDMzSVhlakRORmx6Z3RyTjJYc1gzQnpvTU0waXVFbGZxQVJfQWtBaGc2SUQ3MWx0M1NkdS1DM0dUS1JISE80QUZJODBEU1JwaDB1clBLbXVkSmJBY20yNHc0amViNUl3NklmTjRmWE93UUgxNjRoRGktYg?oc=5",
-          "pointsTo": "context",
-          "why": "China-linked export scrutiny is in the news, but it does not show what the keynote will say."
-        }
-      ],
-      "priceAtRun": 0.27,
-      "endDate": "2027-01-06T04:59:00Z"
-    },
-    {
-      "marketId": "7988667",
-      "eventSlug": "what-will-jensen-huang-say-during-his-ces-2027-keynote",
-      "eventTitle": "What will Jensen Huang say during his CES 2027 keynote?",
-      "label": "Data Center (5+ times)",
-      "watchlist": "jensen",
-      "probability": 0.3,
-      "confidence": "low",
-      "rationale": "Data Center is central to Nvidia's keynotes, but five or more uses in one keynote is a high bar. The 31.5% price seems about right, shaded slightly lower for the high threshold.",
-      "keyRisk": "A data-centre-focused keynote could easily say it five or more times.",
-      "evidence": [
-        {
-          "title": "What will Jensen Huang say during his CES 2027 keynote? (market headlines)",
-          "url": "https://finance.biggo.com/news/db118d57-f81a-4f4f-9067-ea4b2f9152aa",
-          "pointsTo": "context",
-          "why": "Confirms the keynote date only; the mention threshold is the key uncertainty."
-        }
-      ],
-      "priceAtRun": 0.315,
-      "endDate": "2027-01-06T04:59:00Z"
     }
   ],
   "analysts": [
     {
       "watchlist": "best-model",
-      "summary": "The key fact is that OpenAI's GPT-6.3 Astra has led the LMArena text board since mid-December, which anchors the best-model and text-lab markets. The most important uncertainties are whether a Gemini or Grok release lands before the Dec 31 check, and whether the conflicting aggregator scores can be trusted on the 1550 threshold market. Several lab-rank prices (Meta third, Chinese-lab slots) rest on little verified evidence, so they are low confidence.",
-      "ok": true,
+      "summary": "The biggest driver is OpenAI's GPT-6.3 Astra, which has led the Arena text board since about Dec 15 by roughly 20 points over Google's Gemini 4 Carbon, so the lab and best-company markets hinge on whether Google ships something that passes it before the Dec 31 and Jan 15 checks. Several sources conflict on the early-December leader, and the Chinese-lab and Meta/Anthropic third-place markets rest on thin evidence, so I have kept those close to the market and at low confidence. Watch for Gemini, Grok 4.8, or Claude releases and Arena rating updates in the final days of December.",
+      "ok": false,
+      "error": "1 market(s) not estimated",
       "forecast": {
-        "question": "Which company will hold #1 on the LMArena text leaderboard (style control on) at end of January 2027?",
-        "reasoning": "OpenAI's GPT-6.3 Astra has led the text board since mid-December, with Google's Gemini 4 Carbon and Argon the closest rivals. Google has the strongest release cadence to close the gap, while Anthropic and xAI have less evidence of text-board strength.",
+        "question": "Which company will hold #1 on the LMArena text leaderboard (style control on) at the end of January 2027?",
+        "reasoning": "OpenAI's GPT-6.3 Astra currently leads, but Google's Gemini 4 line (Carbon, Argon) has been within about 20 points and has led earlier in December, so the top spot is contested. Anthropic is a plausible third contender with Opus 5.6, and xAI's Grok 4.8 is tipped but not yet proven on the Arena text board.",
         "picks": [
           {
             "name": "OpenAI",
-            "probability": 0.6
+            "probability": 0.58
           },
           {
             "name": "Google",
-            "probability": 0.27
+            "probability": 0.26
           },
           {
             "name": "Anthropic",
-            "probability": 0.08
+            "probability": 0.1
           },
           {
             "name": "xAI",
-            "probability": 0.03
+            "probability": 0.04
           }
         ]
       },
@@ -1879,67 +1674,72 @@
     },
     {
       "watchlist": "releases",
-      "summary": "Grok 4.8 is the dominant item: a Dec 29 launch is widely expected after Musk posted a first benchmark score, but xAI has slipped several Grok 4.8 dates since November, so the ET-day split across Dec 29 to Dec 31 is the key judgment. The Gemini and GPT Image markets have little matched news, so their prices are mostly unchallenged by evidence. The Dec 28 ET window is effectively closed.",
-      "ok": true,
+      "summary": "Grok 4.8 dominates the watchlist: Musk said on Dec 28 that it is in private beta inside SpaceX, Tesla and partners, so the public-release markets for Dec 29 to Dec 31 are much less likely than the recent headline-driven price jumps imply. Those short-dated Grok markets are the most volatile names here and the ones to watch for an official xAI announcement or a public rollout. Other markets (GPT Sol, Terra, Image, Gemini, Claude Haiku) have no fresh launch evidence in the feeds, so I'm leaning on the prices and the short window.",
+      "ok": false,
+      "error": "8 market(s) not estimated",
       "marketsSent": 14
     },
     {
       "watchlist": "openai",
-      "summary": "The biggest live question is OpenAI's private valuation: the NPM mark and the Hyperliquid-implied $1.59T price pull in opposite directions, while Q4 misses, a 2027 IPO target and investor doubts argue against a higher re-mark. Codex holiday reset counts and Codex/ChatGPT outage markets are the other active items, with OpenAI teasing daily holiday resets. The product, AGI, rename and IPO markets are near zero, and I found no fresh news that moves them.",
+      "summary": "The most active cluster is the Codex weekly-reset count for Dec 28 to Jan 3, driven by the Dec 27 report of teased daily holiday resets, which makes the 4+ bracket the most consistent with that programme but leaves it low confidence. The OpenAI valuation brackets hinge on the NPM price at month-end, with recent headlines on slowing growth and a Q4 miss adding downside risk. IPO and AGI markets look very unlikely to resolve YES in the few days left.",
       "ok": true,
       "marketsSent": 14
     },
     {
       "watchlist": "musk",
-      "summary": "The Musk net-worth brackets are the live question: recent Bloomberg and Forbes readings of about $942B to $967B sit just under the $1.00T line, so the $900B-$1T bracket is the likely outcome for Dec 31. The #3 richest race is open between Page and Zuckerberg around $250B, with the other names' figures unverified. Tesla-SpaceX merger talks have failed and been shelved, which keeps the merger market near zero.",
-      "ok": true,
+      "summary": "The Musk watchlist is dominated by his net worth, which was reported near $962.5B on Dec 29 and makes the $900B-$1.00T bracket and the #1 Bloomberg ranking very likely, so the key risk is a SpaceX share swing in the last two sessions. Project Meridian's 120-day study runs to January 28, 2027, which makes an early exit by Musk unlikely absent an announcement. The SpaceX IPO has already set the largest-IPO market, and the Tesla-SpaceX merger and Grok web outage markets remain low-probability.",
+      "ok": false,
+      "error": "3 market(s) not estimated",
       "marketsSent": 14
     },
     {
       "watchlist": "spacex",
-      "summary": "The Starship count is the live question: about five 2026 flights have reached space, which fits the 5-6 bracket, while Flight 16 flew on Dec 21 and the next listed missions fall in January 2027. Almost every other SpaceX market (Florida Starship launch, docking, Doge-1, S&P 500 add, T-Mobile deal, Jensen Huang role, Google data centers) has no supporting news and is well priced near zero. I could not verify the running SpaceX Falcon launch total on spacex.com, so the 140-159 call rests on the market price.",
+      "summary": "The most decided items are the 2026 SpaceX launch-count brackets: the reported total of about 140 launches sits in the 140-159 bracket, and the Starship count-to-date markets are effectively settled by their live prices. The few open-ended items (Doge-1 launch, first Florida Starship launch, a Starship orbital docking, an S&P 500 addition, a Google orbital data center deal) have no matched evidence of an imminent event with two days left. My search budget ran out, so I could not verify the exact 2026 Starship flight total; the Starship brackets rest on the market prices and the one tracker I could read.",
       "ok": true,
       "marketsSent": 14
     },
     {
       "watchlist": "jensen",
-      "summary": "The biggest open question is the Huang affair-count market, where the 77.5% price looks inconsistent with the matched headlines, which add no new named person beyond the three already counted; the outcome label should be checked before acting. GPU rental indices (H100, H200, RTX 6000) are all trending down after reports of falling prices across every tier, which favours lower brackets. The CES 2027 keynote on January 5 is the next catalyst for the mention markets, but there is no matched coverage yet; web search was unavailable during this run, so several estimates rest on the headlines and prices alone.",
+      "summary": "Ornn GPU rental indices are drifting down (H100 about $2.66, H200 about $4.98, B200 about $7.74, RTX PRO 6000 about $1.48 as of Dec 27), so most rental brackets hinge on whether the December slide continues. The Jensen Huang affair-count market is driven by fresh reporting, with the count starting at three and one more qualifying report needed to reach four. The CES 2027 mention market has no matched news and rests mostly on base rates.",
       "ok": false,
-      "error": "1 market(s) not estimated",
+      "error": "4 market(s) not estimated",
       "marketsSent": 14
     }
   ],
   "brief": {
-    "headline": "Desk is mostly flat: most estimates sit within a few points of price, and the few large gaps rest on thin or unverified evidence. Four markets have enough edge and liquidity to consider, all as small sizes; none of the ultra-short-dated markets look worth acting on.",
-    "watchOut": "Resolution risk, not the news flow, is the main threat. The LMArena check is Dec 31 at 12:00 PM ET, so any new top model in the next two days flips the OpenAI and lab-rank markets. The 1550-threshold market depends on the exact-score reading. Jensen Huang '4 affairs' (6999516) is priced at 77.5% against a PolyWatch 30% with no new qualifying report visible; treat it as a possible outcome-label or unseen-report issue and do not act. Several markets (Codex resets, Grok Web outage, Dec 28 Grok) have liquidity under $2.5k and should not be traded on these estimates.",
+    "headline": "Most of the desk is at the floor or pinned near 0% or 100% with two days left, so there is little to act on. The few real gaps are in Musk and Grok markets, where the market price looks out of line with the analysts' estimates, and most of those books are thin.",
+    "watchOut": "Thin liquidity (most books under $10k) and a Dec 31 snapshot mean prices can gap on little volume. The Grok public-release call is the most event-driven: a surprise beta launch or an unexpected Musk announcement would move several Grok brackets at once. The Musk net-worth brackets also depend on the Bloomberg snapshot time and on SpaceX share moves over the next two days.",
     "picks": [
       {
-        "marketId": "1370614",
-        "why": "Largest gap on the desk: 'None in 2026' at 86% vs PolyWatch 10%, because several December sources put GPT-6.3 Astra at 1549-1552 on the text board. Medium confidence and $11.3k liquidity. Confirm the resolver's exact-score rule and the aggregator conflict before acting. Closes Jan 1."
+        "marketId": "5194283",
+        "why": "Fade: 'Musk out as Project Meridian co-lead by Jan 27' is priced at 35.5% against our 8% (edge -27.5 pts). Musk's removal or departure would need a formal announcement, and none appears in the matched news. Medium confidence; liquidity is only about $3.9k and the window runs to Jan 28."
       },
       {
-        "marketId": "7346341",
-        "why": "Google 'best AI lab on Jan 15' at 39% vs PolyWatch 30% (edge -9). Astra has led the Labs view since mid-December, and Google is a strong #2 but not clearly ahead. $11.2k liquidity; the trade is a lean against Google, sized small. Closes Jan 16, so a new OpenAI or Google release is the main risk."
+        "marketId": "7518574",
+        "why": "Lean yes on 'No Grok 4.8+ public release by Dec 31' at 70% against our 77% (edge +7.1). Musk's Dec 28 post describes only private beta inside SpaceX, Tesla and partners, and the date has slipped several times. Medium confidence; liquidity about $4k."
       },
       {
-        "marketId": "7578195",
-        "why": "Grok 4.8+ released by Jan 15 at 92.3% vs PolyWatch 88% (edge -4.3). Musk has said a beta comes shortly after Christmas and an AA score is out, so the market may be right; the trim is modest. Best liquidity of the group at $25.2k, and the outcome is less tied to the Dec 31 date cluster."
+        "marketId": "7498979",
+        "why": "Fade the $900B-$1.00T Musk net worth bracket at 94.5% against our 80% (edge -14.5 pts). The reported $962.5B sits inside the bracket, but a roughly 4% gain pushes him over $1T in two days, and SpaceX-linked volatility makes that plausible. Medium confidence; liquidity about $2.7k."
       },
       {
-        "marketId": "7498980",
-        "why": "Musk net worth $1.00-1.10T on Dec 31 at 6.1% vs PolyWatch 10% (edge +3.9). With Musk near $942-967B, the bracket needs a gain of roughly 3-5%. Medium confidence and $5.4k liquidity. Depends on which Dec 31 datapoint the resolver uses; the size should stay small."
+        "marketId": "8087275",
+        "why": "Lean '4+' Codex resets at 41.5% against our 50% (edge +8.5). The Dec 27 report of daily holiday resets would give 4+ if it runs across Dec 28 to Jan 3. Low confidence: the source is a tease, search was unavailable, and the rules exclude some resets. Size small; liquidity about $2.6k."
       }
     ]
   },
   "usage": {
-    "inputTokens": 294120,
-    "outputTokens": 55866,
-    "cacheReadTokens": 94457,
-    "webSearches": 4,
-    "estCostUsd": 0.1
+    "inputTokens": 328109,
+    "outputTokens": 56157,
+    "cacheReadTokens": 119262,
+    "webSearches": 5,
+    "estCostUsd": 0.11
   },
   "complete": false,
   "problems": [
-    "jensen: 1 market(s) not estimated"
+    "best-model: 1 market(s) not estimated",
+    "releases: 8 market(s) not estimated",
+    "musk: 3 market(s) not estimated",
+    "jensen: 4 market(s) not estimated"
   ]
 }

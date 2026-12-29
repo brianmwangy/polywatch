@@ -18,12 +18,17 @@
   "maxDays": 30,
   "maxOpen": 3,
   "sideInBand": true,
-  "maxSpread": 0.04
+  "maxSpread": 0.04,
+  "freshOnly": true
  },
  "rulesLog": [
   {
    "at": "2026-12-29T10:14:20.266Z",
    "change": "v1 rules set before the first trade"
+  },
+  {
+   "at": "2026-12-29T13:28:58.966Z",
+   "change": "freshOnly: trade only on current estimates (not stale, not invalidated by a 15+ pt price move, not pending review); owner approved 2026-12-29"
   }
  ],
  "startedAt": "2026-12-29T10:14:20.266Z",
@@ -47,8 +52,8 @@
    "confidence": "medium",
    "rationale": "OpenAI's GPT-6.3 Astra has led the LMArena text board since mid-December, with reported leads of roughly 22 points over Google's Gemini 4 Carbon. The check is Dec 31 at 12:00 PM ET, so a ranking change would need a new top model in under two days.",
    "endDate": "2027-01-01T04:59:00Z",
-   "mark": 0.8335,
-   "markedAt": "2026-12-29T10:14:20.266Z"
+   "mark": 0.8595,
+   "markedAt": "2026-12-29T13:28:58.966Z"
   }
  ],
  "closed": [],
@@ -58,6 +63,12 @@
    "cash": 469.13,
    "value": 30.85,
    "equity": 499.98
+  },
+  {
+   "at": "2026-12-29T13:28:58.966Z",
+   "cash": 469.13,
+   "value": 31.81,
+   "equity": 500.94
   }
  ],
  "runs": [
@@ -77,9 +88,26 @@
     "edge too small": 93
    },
    "unpriced": 0
+  },
+  {
+   "at": "2026-12-29T13:28:58.966Z",
+   "runId": "2026-12-29T13-27-58-774Z",
+   "opened": [],
+   "closed": [],
+   "skipped": {
+    "price out of range": 6,
+    "estimate not current": 24,
+    "low confidence or unstable": 9,
+    "closed": 2,
+    "thin liquidity": 2,
+    "edge too small": 79,
+    "already held": 1
+   },
+   "unpriced": 0
   }
  ],
  "seenRuns": [
-  "2026-12-29T01-05-23-926Z"
+  "2026-12-29T01-05-23-926Z",
+  "2026-12-29T13-27-58-774Z"
  ]
 }

@@ -5,6 +5,7 @@
 import type { Confidence, Estimate, NewsItem, PwEvent, PwMarket } from './types.ts';
 import { inBand, rankMarket, READ_BAND } from './rank.ts';
 import { matchNews } from './signals.ts';
+import { cardsFor, cardText, type DataSnapshot } from './dataCards.ts';
 import { MIN_VOLUME_24H } from './breaking.ts';
 import { watchlist as watchlistDef, type WatchlistId } from './watchlists.ts';
 
@@ -147,7 +148,7 @@ export function marketsFor(events: PwEvent[], wl: WatchlistId, now: number, days
 
 const pct = (p: number) => `${(p * 100).toFixed(1)}%`;
 
-function marketBlock(e: PwEvent, m: PwMarket, news: NewsItem[], now: number, used: Set<string>): string {
+function marketBlock(e: PwEvent, m: PwMarket, news: NewsItem[], now: number, used: Set<string>, data: DataSnapshot | null): string {
   const rules = (e.description || '').replace(/\s+/g, ' ').trim().slice(0, 1200);
   const matched = matchNews(news, e, m, now, NEWS_PER_MARKET);
   for (const x of matched) used.add(x.item.id);
@@ -165,9 +166,17 @@ function marketBlock(e: PwEvent, m: PwMarket, news: NewsItem[], now: number, use
     `  closes: ${m.endDate ?? 'unknown'}`,
     `  liquidity_usd: ${Math.round(m.liquidity)}`,
     `  resolution: ${rules || 'not given'}${e.resolutionSource ? ` [source: ${e.resolutionSource}]` : ''}`,
+    ...dataLines(e, m, news, now, data),
     `  news matched to this market:`,
     ...newsLines,
   ].join('\n');
+}
+
+/** Source data for the market (Step 5, dataCards.ts), and any feed that couldn't be read. */
+function dataLines(e: PwEvent, m: PwMarket, news: NewsItem[], now: number, data: DataSnapshot | null): string[] {
+  if (!data) return [];
+  const { cards, failed } = cardsFor(e, m, data, news, now);
+  return [...cards.map(c => `  source data: ${cardText(c)}`), ...failed.map(f => `  source data: ${f} could not be read; check it yourself`)];
 }
 
 /** "; tier reporting; 5 reports, 2 independent sources" for the prompt. */
@@ -193,12 +202,13 @@ How to work:
 - Prefer few, targeted searches. Do not search for markets where nothing could plausibly have changed.
 - Confidence: high = strong, recent, citable evidence; medium = reasonable inference; low = little information beyond the price.
 - Probabilities between 0.01 and 0.99. Keep rationale to at most three sentences. Evidence must be real URLs you saw.
+- "source data" lines are read straight from the source a market settles on (the Arena leaderboard dataset, the Launch Library 2 schedule) or from model catalogues and code: prefer them to news about the same thing, and say in the rationale when they decide it.
 - Don't quote the market's current price or say your estimate is "close to the price" in the rationale: prices move after you write, and the app shows the live price beside it. Explain the evidence and the reasoning instead.
 - Each market comes with the headlines matched to it. Their "keyword hint" is a rough guess from wording; judge each yourself against the resolution rules. In evidence, cite the one to three items that most move the market, each with points_to (yes, no or context for this market's YES) and why: one line on what it implies for the outcome (a launch already out, a delay, a leaderboard lead, a schedule). Prefer first-party and dated sources; skip items that do not bear on the outcome.
 
 When you are done, call submit_estimates exactly once with one estimate for every market_id you were given.`;
 
-export function analystPrompt(wl: WatchlistId, picks: { event: PwEvent; market: PwMarket }[], news: NewsItem[], now: Date): string {
+export function analystPrompt(wl: WatchlistId, picks: { event: PwEvent; market: PwMarket }[], news: NewsItem[], now: Date, data: DataSnapshot | null = null): string {
   const def = watchlistDef(wl);
   const used = new Set<string>();
   const nextMonth = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1)).toLocaleString('en-US', {
@@ -213,7 +223,7 @@ export function analystPrompt(wl: WatchlistId, picks: { event: PwEvent; market: 
   return `Today is ${now.toISOString()}. Watchlist: ${def?.label ?? wl} (${def?.blurb ?? ''}).
 
 Markets (${picks.length}):
-${picks.map(p => marketBlock(p.event, p.market, news, now.getTime(), used)).join('\n')}
+${picks.map(p => marketBlock(p.event, p.market, news, now.getTime(), used, data)).join('\n')}
 
 Other recent headlines for this watchlist:
 ${newsBlock(news.filter(n => !used.has(n.id)).slice(0, GENERAL_NEWS))}

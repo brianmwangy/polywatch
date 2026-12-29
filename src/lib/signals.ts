@@ -95,12 +95,13 @@ const OUTAGE = /\b(outages?|down|downtime|degraded|disruption|incidents?|status 
 const STATUS_MARKET = /\b(status\.|statuspage|outages?|downtime|go(es)? down)\b/i;
 const PRICE_WORDS = /\b(price|prices|pricing|cost|costs|rent\w*|per hour|\/hr|index|spot|cheaper|expensive)\b|\$\d/i;
 
-const FAMILIES = 'gpt|grok|claude|opus|sonnet|haiku|gemini|gemma|llama|deepseek|qwen|kimi|glm|mistral|sora|veo';
+const FAMILIES = 'gpt|grok|claude|fable|mythos|opus|sonnet|haiku|gemini|gemma|llama|deepseek|qwen|kimi|glm|mistral|sora|veo';
 const VERSION_RE = new RegExp(`\\b(${FAMILIES})[\\s-]{0,2}v?(\\d+(?:\\.\\d+)?)(\\+)?`, 'gi');
 
 /** Model (or product) versions named in a text, e.g. "Claude Opus (5.6+)" -> opus 5.6 plus. Pure. */
 export function versionsIn(text: string): ModelVersion[] {
-  const t = text.replace(/\(\s*(\d+(?:\.\d+)?\+?)\s*\)/g, ' $1');
+  // "Next Grok Model (4.8+)" -> "Grok 4.8+": drop the brackets, then a "Model" word before the number.
+  const t = text.replace(/\(\s*(\d+(?:\.\d+)?\+?)\s*\)/g, ' $1').replace(/\s+models?\s+(?=\d)/gi, ' ');
   const out: ModelVersion[] = [];
   for (const m of t.matchAll(VERSION_RE)) out.push({ family: m[1].toLowerCase(), version: m[2].split('.').map(Number), plus: Boolean(m[3]) });
   return out;

@@ -154,6 +154,8 @@ export interface Band {
   hi: number;
 }
 export const PICK_BAND: Band = { lo: 0.6, hi: 0.8 };
+/** Markets the analysts read first: the Top-picks band widened to the advisor's 60-84¢ (owner, 2026-12-29). */
+export const READ_BAND: Band = { lo: 0.6, hi: 0.84 };
 export const BANDS: { id: string; label: string; band: Band }[] = [
   { id: '60-80', label: 'Favourite 60–80¢', band: { lo: 0.6, hi: 0.8 } },
   { id: '70-90', label: 'Favourite 70–90¢', band: { lo: 0.7, hi: 0.9 } },

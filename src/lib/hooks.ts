@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
+import { DEFAULT_SETTINGS, SETTINGS_KEY, type AdvisorSettings } from './advisor';
 import { parsePositions, STORAGE_KEY, type Position } from './portfolio';
 
 interface FeedState<T> {
@@ -242,4 +243,51 @@ export function usePickMemory(band: string) {
     [band],
   );
   return { memory, save };
+}
+
+// ---- Advisor settings (principal, currency, rate; localStorage) ----
+
+const advisorListeners = new Set<() => void>();
+let advisorRaw: string | null | undefined;
+let advisorCache: AdvisorSettings = DEFAULT_SETTINGS;
+
+function readAdvisor(): AdvisorSettings {
+  const raw = typeof window === 'undefined' ? null : window.localStorage.getItem(SETTINGS_KEY);
+  if (raw !== advisorRaw) {
+    advisorRaw = raw;
+    try {
+      const v = JSON.parse(raw ?? 'null');
+      advisorCache =
+        v && Number(v.principal) > 0 && Number(v.kesPerUsd) > 0 && (v.currency === 'KES' || v.currency === 'USD')
+          ? { principal: Number(v.principal), currency: v.currency, kesPerUsd: Number(v.kesPerUsd) }
+          : DEFAULT_SETTINGS;
+    } catch {
+      advisorCache = DEFAULT_SETTINGS;
+    }
+  }
+  return advisorCache;
+}
+
+function subscribeAdvisor(fn: () => void) {
+  advisorListeners.add(fn);
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === SETTINGS_KEY) fn();
+  };
+  window.addEventListener('storage', onStorage);
+  return () => {
+    advisorListeners.delete(fn);
+    window.removeEventListener('storage', onStorage);
+  };
+}
+
+/** The owner's principal (default KSh 50,000 at 130 per dollar), kept in this browser. */
+export function useAdvisorSettings() {
+  const settings = useSyncExternalStore(subscribeAdvisor, readAdvisor, () => DEFAULT_SETTINGS);
+  return {
+    settings,
+    save: (next: AdvisorSettings) => {
+      window.localStorage.setItem(SETTINGS_KEY, JSON.stringify(next));
+      advisorListeners.forEach(fn => fn());
+    },
+  };
 }

@@ -34,6 +34,7 @@ Advisory dashboard for Polymarket tech/AI markets closing within a month (watchl
 - Breaking (`src/lib/breaking.ts`, pure; route `api/breaking`; page `/breaking`, owner asked 2026-12-24): biggest 24h movers in tech and culture only (`SHOWN`; owner dropped politics, world, sports, crypto, finance on 2026-12-24) closing within 30 days. Gamma has no breaking list, so the route scans 6 pages of `/events` by 24h volume in the window. Noise rules: `NOISE_TAGS` (up/down, temperature, `games`, exact score), recurring markets closing within `RECURRING_MIN_DAYS`, `MIN_VOLUME_24H` / `MIN_MOVE`, one market per event. "Why it moved" is a per-card `/api/news?q=` search matched with `matchNews`; `moveRead` = leak / news (<36h) / no news, and a failed search says so. `marketsFor` puts watchlist markets that moved `BREAKING_READ_MOVE`+ right after the band.
 - Paper trade (`src/lib/paper.ts`, pure; `scripts/paper.ts` = `npm run paper`, run by `insights.yml` after the analysts; route `api/paper`; page `/paper`): owner's one-month trial 2026-12-24 to 2027-01-24, $1,000 virtual, trades on `blended` estimates only. Rules in `PAPER`, fixed for the trial: a change needs the owner's yes and a `rulesLog` entry. Each run id trades once (`seenRuns`); unpriced positions stay out of value, never zero. `lessons()` rewrites `published/paper/LESSONS.md` every run; its refinements are drafts, never applied automatically. Paper money only.
 - Scheduling: Vercel Cron (`vercel.json`) hits `api/cron/insights` (Bearer `CRON_SECRET`), which dispatches `insights.yml` with `GH_DISPATCH_TOKEN` (fine-grained, Actions read/write, this repo only), both Vercel env vars. GitHub's own cron is the fallback and skips itself if a run finished <6h ago.
+- Advisor (`src/lib/advisor.ts`, pure; route `api/advisor`; `AdvisorPanel` on Portfolio and Paper; owner asked 2026-12-29: protect a KSh 50,000 principal, patient, 2-3 picks at 60-84¢): `ADVISOR` rules (edge >= 3 pts vs ask on `blended`, medium/high and not unstable, liquidity $10K, spread <= 4¢, 12h-30d, quarter Kelly, max 10% of principal per market, max 50% deployed, 3 picks, one per event, one best-model bet). Settings in `localStorage` `polywatch-advisor-v1` (`useAdvisorSettings`; default KSh 50,000 at 130/$). Never promise the principal is safe: every position can go to zero, protection is sizing and cash. `ADVISOR_PAPER` is a second paper book (`published/paper/advisor.json`, `ADVISOR-LESSONS.md`, `api/paper?book=advisor`) stepped by `npm run paper`; its rules change like the trial's. Analysts read `READ_BAND` (60-84¢) markets first.
 - Rankings (`src/lib/rank.ts`) use Polymarket's numbers only and must say they are not a forecast; PolyWatch's own probability/edge is a separate, later ranking.
 
 ## Commands
@@ -49,16 +50,16 @@ npm run typecheck # tsc 7 (@typescript/native); `typescript` is aliased to @type
 
 ## Structure
 ```
-src/app/            pages (/ markets, /breaking, /insights, /rankings, /track, /paper, /news, /portfolio) and api/ (markets, breaking, prices, history, news, insights, track, alerts, paper, cron/insights)
+src/app/            pages (/ markets, /breaking, /insights, /rankings, /track, /paper, /news, /portfolio) and api/ (markets, advisor, breaking, prices, history, news, insights, track, alerts, paper, cron/insights)
 docs/X.md           X news: accounts, costs, setup
 docs/DEPLOY.md      Vercel + GitHub Actions setup
 published/insights/ analyst runs published by Actions for the hosted site (committed)
 published/x/         X feed published hourly by Actions (committed)
-published/paper/    paper-trade ledger + LESSONS.md, stepped after each analyst run (committed)
+published/paper/    paper-trade ledger + LESSONS.md, advisor book (advisor.json, ADVISOR-LESSONS.md), stepped after each analyst run (committed)
 .github/workflows/  ci.yml, insights.yml (twice-daily hosted run + paper step; started by Vercel Cron), x-news.yml (hourly X read)
 vercel.json         Vercel Cron for api/cron/insights
-src/components/     Header, AlertBell, Logo, StarButton, LogForm, AddPosition, PriceTrend, FocusPanel, TopPicks, MarketNews, EventCard, EventDrawer, EstimateBadge, NewsList, ModeToggle
-src/lib/            breaking.ts, breakingScan.ts (server), paper.ts, polymarket.ts (Gamma client + pure helpers), watchlists.ts, rank.ts, insights.ts, insightsRun.ts, shortlist.ts, signals.ts, leaks.ts, xFeed.ts, alerts.ts, track.ts, history.ts, sources.ts, news.ts, newsCache.ts, query.ts, portfolio.ts, types.ts, hooks.ts, format.ts
+src/components/     Header, AdvisorPanel, AlertBell, Logo, StarButton, LogForm, AddPosition, PriceTrend, FocusPanel, TopPicks, MarketNews, EventCard, EventDrawer, EstimateBadge, NewsList, ModeToggle
+src/lib/            advisor.ts, breaking.ts, breakingScan.ts (server), paper.ts, polymarket.ts (Gamma client + pure helpers), watchlists.ts, rank.ts, insights.ts, insightsRun.ts, shortlist.ts, signals.ts, leaks.ts, xFeed.ts, alerts.ts, track.ts, history.ts, sources.ts, news.ts, newsCache.ts, query.ts, portfolio.ts, types.ts, hooks.ts, format.ts
 tests/              node:test suites
 scripts/insights.ts `npm run insights`; scripts/xnews.ts `npm run xnews`; scripts/paper.ts `npm run paper`
 data/               run output (git-ignored)

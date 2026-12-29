@@ -8,12 +8,12 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { STALE_AFTER_MS } from '../src/lib/insights.ts';
 import { blendedEstimates, latestRun } from '../src/lib/insightsRun.ts';
-import { lessons, newLedger, paperStats, stepLedger, type Ledger } from '../src/lib/paper.ts';
+import { ADVISOR_PAPER } from '../src/lib/advisor.ts';
+import { lessons, newLedger, PAPER, paperStats, stepLedger, type Ledger } from '../src/lib/paper.ts';
 import { fetchMarketsById } from '../src/lib/polymarket.ts';
 import type { PwMarket } from '../src/lib/types.ts';
 
 const dir = path.resolve(process.env.PAPER_DIR || 'published/paper');
-const file = path.join(dir, 'ledger.json');
 const now = Date.now();
 
 const run = await latestRun();
@@ -25,19 +25,30 @@ const stale = now - Date.parse(run.finishedAt) > STALE_AFTER_MS;
 const estimates = stale ? [] : await blendedEstimates(run);
 if (stale) console.warn(`Latest run ${run.id} is stale: marking and settling only, no new trades.`);
 
-const ledger: Ledger = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : newLedger(now);
-const ids = [...new Set([...ledger.open.map(p => p.marketId), ...estimates.map(e => e.marketId)])];
+// Two books: the trial (src/lib/paper.ts PAPER, from 2026-12-24) and the
+// advisor book (ADVISOR_PAPER: the owner's 60-84¢ capital-first plan on a
+// KSh 50,000-equivalent bankroll, from 2026-12-29).
+const books = [
+  { file: 'ledger.json', lessons: 'LESSONS.md', rules: PAPER, title: 'PolyWatch paper trade' },
+  { file: 'advisor.json', lessons: 'ADVISOR-LESSONS.md', rules: ADVISOR_PAPER, title: 'Advisor book (60-84¢, capital first)' },
+];
+const ledgers = books.map(b => {
+  const f = path.join(dir, b.file);
+  return existsSync(f) ? (JSON.parse(readFileSync(f, 'utf8')) as Ledger) : newLedger(now, b.rules);
+});
+const ids = [...new Set([...ledgers.flatMap(l => l.open.map(p => p.marketId)), ...estimates.map(e => e.marketId)])];
 const markets: PwMarket[] = [];
 for (let i = 0; i < ids.length; i += 40) markets.push(...(await fetchMarketsById(ids.slice(i, i + 40))));
 console.log(`${estimates.length} estimates, ${ids.length} markets asked, ${markets.length} priced.`);
 
-const next = stepLedger(ledger, { id: run.id, estimates }, markets, now);
-const log = next.runs.at(-1);
-const s = paperStats(next);
-console.log(`Opened ${log?.opened.length ?? 0}, closed ${log?.closed.length ?? 0}. Equity $${s.equity} (${(s.returnPct * 100).toFixed(1)}%), ${next.open.length} open.`);
-if (log && Object.keys(log.skipped).length) console.log(`Skipped: ${Object.entries(log.skipped).map(([k, v]) => `${k} ${v}`).join(', ')}`);
-
 mkdirSync(dir, { recursive: true });
-writeFileSync(file, `${JSON.stringify(next, null, 1)}\n`);
-writeFileSync(path.join(dir, 'LESSONS.md'), lessons(next, now));
-console.log(`Wrote ${path.relative(process.cwd(), file)} and LESSONS.md.`);
+books.forEach((b, i) => {
+  const next = stepLedger(ledgers[i], { id: run.id, estimates }, markets, now);
+  const log = next.runs.at(-1);
+  const s = paperStats(next);
+  console.log(`[${b.title}] Opened ${log?.opened.length ?? 0}, closed ${log?.closed.length ?? 0}. Equity $${s.equity} (${(s.returnPct * 100).toFixed(1)}%), ${next.open.length} open.`);
+  if (log && Object.keys(log.skipped).length) console.log(`  Skipped: ${Object.entries(log.skipped).map(([k, v]) => `${k} ${v}`).join(', ')}`);
+  writeFileSync(path.join(dir, b.file), `${JSON.stringify(next, null, 1)}\n`);
+  writeFileSync(path.join(dir, b.lessons), lessons(next, now, b.title));
+});
+console.log(`Wrote ${books.map(b => b.file).join(', ')} in ${path.relative(process.cwd(), dir) || '.'}.`);

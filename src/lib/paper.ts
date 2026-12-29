@@ -17,6 +17,7 @@
 //   price reaches TAKE_PROFIT; mark everything to market at the end date.
 
 import type { Confidence, Estimate, PwMarket } from './types.ts';
+import { freshnessOf } from './insights.ts';
 import type { WatchlistId } from './watchlists.ts';
 
 export const PAPER = {
@@ -39,6 +40,8 @@ export const PAPER = {
   maxDays: 31,
 };
 export type PaperRules = typeof PAPER & {
+  /** Only trade on estimates that are still current (see freshnessOf in insights.ts): added 2026-12-29 with the owner's yes. */
+  freshOnly?: boolean;
   /** At most this many open positions (the advisor book: 3). Unset = no limit. */
   maxOpen?: number;
   /** Judge the side priced inside minPrice..maxPrice (the advisor book), not only the side with the bigger edge. */
@@ -240,6 +243,7 @@ export function stepLedger(prev: Ledger, run: { id: string; estimates: Estimate[
       if (m.closed) skip('closed');
       else if (L.open.some(p => p.marketId === m.id)) skip('already held');
       else if (log.closed.some(x => x.id.endsWith(`:${m.id}`))) skip('exited this run');
+      else if (rules.freshOnly && freshnessOf(e, m.yes, now).status !== 'current') skip('estimate not current');
       else if (c.edge < rules.minEdge) skip('edge too small');
       else if (e.confidence === 'low' || e.unstable) skip('low confidence or unstable');
       else if (c.price < rules.minPrice || c.price > rules.maxPrice) skip('price out of range');

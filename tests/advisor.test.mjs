@@ -5,6 +5,12 @@ import { newLedger, stepLedger } from '../src/lib/paper.ts';
 
 const S = { principal: 65_000, currency: 'KES', kesPerUsd: 130 };
 const NOW = Date.parse('2026-12-29T09:00:00Z');
+// Estimates as a fresh run would write them: analysed an hour ago at today's price (freshness is tested in freshness.test.mjs).
+const freshFor = (events, ests) => {
+  const yes = new Map(events.flatMap(e => e.markets.map(m => [m.id, m.yes])));
+  return new Map([...ests].map(([id, e]) => [id, { ...e, analysedAt: new Date(NOW - 3_600_000).toISOString(), priceAtRun: yes.get(id) ?? e.priceAtRun }]));
+};
+
 const DAY = 86_400_000;
 
 const mkt = (id, yes, o = {}) => ({
@@ -41,7 +47,7 @@ test('rankCandidates keeps only band markets with edge and says why others fail'
     ['1', est('1', 0.82)], ['2', est('2', 0.6)], ['3', est('3', 0.9)], ['4', est('4', 0.85)],
     ['5', est('5', 0.85)], ['6', est('6', 0.12)], ['8', est('8', 0.9, { confidence: 'low' })],
   ]);
-  const { candidates, rejected } = rankCandidates(events, m, NOW);
+  const { candidates, rejected } = rankCandidates(events, freshFor(events, m), NOW);
   assert.deepEqual(candidates.map(c => `${c.marketId}:${c.side}`).sort(), ['1:yes', '6:no']);
   const why = Object.fromEntries(rejected.map(r => [r.marketId, r.why]));
   assert.match(why['2'], /below the price/);
@@ -65,7 +71,7 @@ test('suggest sizes on the principal, caps at 10%, one per event, one best-model
     ev('5', [mkt('5', 0.7)]),
   ];
   const m = new Map(['1', '9', '2', '3', '4', '5'].map(id => [id, est(id, 0.95, { confidence: 'high' })]));
-  const { candidates } = rankCandidates(events, m, NOW);
+  const { candidates } = rankCandidates(events, freshFor(events, m), NOW);
   const s = S;
   const { picks } = suggest(candidates, [], s);
   assert.equal(picks.length, 3);
@@ -105,7 +111,8 @@ test('advisor paper book: band side only, max 3 open, spread and event limits', 
   const L0 = newLedger(NOW, ADVISOR_PAPER);
   const markets = [mkt('1', 0.7), mkt('2', 0.7), mkt('3', 0.7), mkt('4', 0.7), mkt('5', 0.7, { bestBid: 0.6, bestAsk: 0.75 }), mkt('6', 0.5)];
   const ests = ['1', '2', '3', '4', '5'].map(id => est(id, 0.9)).concat(est('6', 0.95));
-  const L1 = stepLedger(L0, { id: 'r1', estimates: ests }, markets, NOW);
+  const yesOf = new Map(markets.map(x => [x.id, x.yes]));
+  const L1 = stepLedger(L0, { id: 'r1', estimates: ests.map(e => ({ ...e, analysedAt: new Date(NOW - 3_600_000).toISOString(), priceAtRun: yesOf.get(e.marketId) })) }, markets, NOW);
   assert.equal(L1.open.length, 3);
   assert.ok(L1.open.every(p => p.entry >= 0.6 && p.entry <= 0.84));
   const sk = L1.runs.at(-1).skipped;

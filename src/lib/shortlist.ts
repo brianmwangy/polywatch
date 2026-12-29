@@ -6,13 +6,17 @@
 // already says it is likely. A pick is worth acting on only when PolyWatch's
 // read of the news puts the favourite's chance clearly ABOVE its price.
 //
-// Tiers, best first:
-//   backed   PolyWatch gives the favourite >= 5 points more than its price,
-//            with medium or high confidence (a LEAN on the favourite).
-//   agrees   PolyWatch is at or above the price, but by less, or with low confidence.
-//   unread   No PolyWatch read for this market yet (market numbers only).
-// Markets where PolyWatch puts the favourite BELOW its price are left out
-// and counted, never shown as picks.
+// Classes (refinements Step 2, 2026-12-29): a band price is a filter, not
+// evidence, so only `backed` markets are opportunities and the list can be empty.
+//   backed         a CURRENT read (see freshnessOf) giving the favourite >= 3
+//                  points more than its price, medium or high confidence,
+//                  consistent with related markets.
+//   watch          current and consistent, PolyWatch at or above the price but
+//                  by less than 3 points.
+//   insufficient   no read yet, or low confidence / unstable runs.
+//   contradictory  PolyWatch below the price, or its estimate contradicts a
+//                  related market (see consistency.ts).
+//   stale          the read is stale, invalidated or pending review.
 // At most one pick per event and two per watchlist, so five picks are five
 // different bets, not five outcomes of one question.
 //
@@ -21,13 +25,16 @@
 // their place ahead of newcomers in the same tier. Each one that leaves is
 // reported in `dropped` with the reason, so a change is never silent.
 
-import { CONF_WEIGHT, MIN_EDGE } from './insights.ts';
+import { CONF_WEIGHT } from './insights.ts';
+import { inconsistencies } from './consistency.ts';
 import { favourite, inBand, PICK_BAND, rankMarket, type Band } from './rank.ts';
 import type { Confidence, Estimate, PwEvent, PwMarket } from './types.ts';
+import { freshnessOf, type FreshnessInfo } from './insights.ts';
 
-export type PickTier = 'backed' | 'agrees' | 'unread';
-/** `against` rows are listed in the full band table, never picked. */
-export type RowTier = PickTier | 'against';
+/** Only `backed` markets are picks; the other classes are listed in the band table with why. */
+export type RowTier = 'backed' | 'watch' | 'insufficient' | 'contradictory' | 'stale';
+/** Edge needed for an evidence-backed opportunity (the Advisor's bar). */
+export const OPPORTUNITY_EDGE = 0.03;
 
 export const MIN_PICK_LIQUIDITY = 5_000;
 /** Extra price room for a current pick before it leaves the band (3¢ each side). */
@@ -44,12 +51,16 @@ export interface Pick {
   /** Return on $1 if the favourite wins: (1 - p) / p. */
   payoff: number;
   tier: RowTier;
+  /** Why this market is in its class, in one line. */
+  reason: string;
   /** PolyWatch's chance for the favourite side, its edge over the price, and expected return per $1. */
   pwChance: number | null;
   edge: number | null;
   ev: number | null;
   confidence: Confidence | null;
   rationale: string | null;
+  /** Freshness of PolyWatch's read (null when unread). */
+  fresh: FreshnessInfo | null;
   daysLeft: number;
   priority: number;
   score: number;
@@ -68,7 +79,7 @@ export interface Shortlist {
   dropped: { marketId: string; reason: string }[];
 }
 
-const TIER_RANK: Record<RowTier, number> = { backed: 3, agrees: 2, unread: 1, against: 0 };
+const TIER_RANK: Record<RowTier, number> = { backed: 4, watch: 3, insufficient: 2, stale: 1, contradictory: 0 };
 
 export function shortlist(
   events: PwEvent[],
@@ -84,6 +95,7 @@ export function shortlist(
   let candidates = 0;
   let against = 0;
   const all: Pick[] = [];
+  const clashes = inconsistencies(events, estimates);
 
   for (const event of events) {
     for (const market of event.markets) {
@@ -98,16 +110,35 @@ export function shortlist(
       const yesLabel = (market.outcomes.find(o => o.label.toLowerCase() === 'yes') ?? market.outcomes[0]).label;
       const favIsYes = fav.label === yesLabel;
       const pwChance = est ? (favIsYes ? est.probability : 1 - est.probability) : null;
-      let tier: RowTier = 'unread';
+      let tier: RowTier = 'insufficient';
+      let reason = 'PolyWatch has not read this market yet';
       let edge: number | null = null;
       let ev: number | null = null;
-      if (est && pwChance !== null) {
+      const fresh = est ? freshnessOf(est, market.yes, now) : null;
+      if (est && pwChance !== null && fresh) {
         edge = pwChance - fav.price;
         ev = pwChance / fav.price - 1;
-        if (edge < 0) {
+        const clash = clashes.get(market.id);
+        if (fresh.status !== 'current') {
+          tier = 'stale';
+          reason = `PolyWatch's read is ${fresh.status === 'review' ? 'pending review' : fresh.status}: ${fresh.reason}`;
+        } else if (edge < 0) {
           against++;
-          tier = 'against';
-        } else tier = edge >= MIN_EDGE && est.confidence !== 'low' ? 'backed' : 'agrees';
+          tier = 'contradictory';
+          reason = `PolyWatch puts ${fav.label} at ${Math.round(pwChance * 100)}%, below its ${Math.round(fav.price * 100)}¢ price`;
+        } else if (clash) {
+          tier = 'contradictory';
+          reason = clash;
+        } else if (est.confidence === 'low' || est.unstable) {
+          tier = 'insufficient';
+          reason = est.unstable ? 'the last runs disagree by more than 20 points' : 'low confidence: little evidence beyond the price';
+        } else if (edge >= OPPORTUNITY_EDGE) {
+          tier = 'backed';
+          reason = `PolyWatch ${Math.round(pwChance * 100)}% vs ${Math.round(fav.price * 100)}¢: +${Math.round(edge * 100)} pts, ${est.confidence} confidence`;
+        } else {
+          tier = 'watch';
+          reason = `PolyWatch agrees with the price, but by only ${Math.round(edge * 100)} pt(s): not enough edge`;
+        }
       }
       // Within a tier: expected return weighted by confidence; unread ones by market priority.
       const score = ev !== null && est ? ev * CONF_WEIGHT[est.confidence] : r.priority / 1000;
@@ -118,11 +149,13 @@ export function shortlist(
         price: fav.price,
         payoff: r.payoff,
         tier,
+        reason,
         pwChance,
         edge,
         ev,
         confidence: est?.confidence ?? null,
         rationale: est?.rationale || null,
+        fresh,
         daysLeft: r.daysLeft,
         priority: r.priority,
         score,
@@ -135,7 +168,7 @@ export function shortlist(
   const perEvent = new Set<string>();
   const perList = new Map<string, number>();
   const take = (p: Pick) => {
-    if (picks.length >= n || p.tier === 'against' || picks.includes(p)) return;
+    if (picks.length >= n || p.tier !== 'backed' || picks.includes(p)) return;
     if (perEvent.has(p.event.id)) return;
     if ((perList.get(p.event.watchlist) ?? 0) >= MAX_PER_WATCHLIST) return;
     picks.push(p);
@@ -143,7 +176,7 @@ export function shortlist(
     perList.set(p.event.watchlist, (perList.get(p.event.watchlist) ?? 0) + 1);
   };
   // A current pick keeps its seat while it still qualifies, unless a newcomer is in a higher tier.
-  for (const tier of ['backed', 'agrees', 'unread'] as const) {
+  for (const tier of ['backed'] as const) {
     for (const p of all) if (p.tier === tier && incumbents.has(p.market.id)) take(p);
     for (const p of all) if (p.tier === tier) take(p);
   }
@@ -160,10 +193,8 @@ export function shortlist(
 
 function dropReason(id: string, all: Pick[], events: PwEvent[], minLiq: number): string {
   const row = all.find(p => p.market.id === id);
-  if (row?.tier === 'against') {
-    return `PolyWatch now puts ${row.side} at ${Math.round((row.pwChance ?? 0) * 100)}%, below its ${Math.round(row.price * 100)}¢ price`;
-  }
-  if (row) return 'outranked: a market in a higher tier took its place';
+  if (row && row.tier !== 'backed') return `now ${row.tier}: ${row.reason}`;
+  if (row) return 'outranked: a stronger opportunity took its place';
   for (const e of events)
     for (const m of e.markets) {
       if (m.id !== id) continue;

@@ -19,6 +19,62 @@ export const STALE_AFTER_MS = 14 * 3_600_000;
 
 export type Signal = 'LEAN YES' | 'LEAN NO' | 'PASS';
 
+// ---- Freshness: is an estimate still a read of the market as it is now? ----
+//
+// Live prices move between the twice-daily runs. An estimate is only acted on
+// (picks, Advisor, paper trades, pick alerts) while it is `current`; otherwise
+// it stays visible, labelled, with the reason. Owner approved 2026-12-29 (Step 1
+// of the refinements plan).
+
+export type Freshness = 'current' | 'stale' | 'invalidated' | 'review';
+export const FRESHNESS = {
+  /** Older than this = stale (same as the run-level STALE_AFTER_MS). */
+  staleH: 14,
+  /** Price moved this far from the price at analysis = invalidated. */
+  invalidateMove: 0.15,
+  /** Price moved this far = pending review. */
+  reviewMove: 0.1,
+  /** Closing within this many hours, with an analysis older than reviewAgeH = pending review. */
+  reviewCloseH: 24,
+  reviewAgeH: 6,
+};
+export const FRESHNESS_LABEL: Record<Freshness, string> = { current: 'CURRENT', stale: 'STALE', invalidated: 'INVALIDATED', review: 'PENDING REVIEW' };
+
+export interface FreshnessInfo {
+  status: Freshness;
+  /** Why it is not current (empty when current). */
+  reason: string;
+  analysedAt: string | null;
+  ageH: number | null;
+  priceAtRun: number;
+  live: number | null;
+  /** live - priceAtRun (Yes price), when there is a live price. */
+  move: number | null;
+  /** High-low range of the blended runs (stability), when blended over 2+. */
+  spread: number | null;
+  runs: number;
+}
+
+/** Freshness of one estimate against the live Yes price (null = not priced now). Pure. */
+export function freshnessOf(est: Pick<Estimate, 'analysedAt' | 'priceAtRun' | 'endDate' | 'spread' | 'runs'>, live: number | null, now: number, rules = FRESHNESS): FreshnessInfo {
+  const at = est.analysedAt ? Date.parse(est.analysedAt) : NaN;
+  const ageH = Number.isFinite(at) ? (now - at) / 3_600_000 : null;
+  const move = live === null ? null : live - est.priceAtRun;
+  const base = { analysedAt: est.analysedAt ?? null, ageH, priceAtRun: est.priceAtRun, live, move, spread: (est.runs ?? 1) > 1 ? (est.spread ?? null) : null, runs: est.runs ?? 1 };
+  const pts = (v: number) => `${Math.round(Math.abs(v) * 100)} pts`;
+  if (ageH === null) return { ...base, status: 'stale', reason: 'analysis time unknown' };
+  if (ageH > rules.staleH) return { ...base, status: 'stale', reason: `analysed ${Math.round(ageH)}h ago` };
+  if (move !== null && Math.abs(move) >= rules.invalidateMove) return { ...base, status: 'invalidated', reason: `the price moved ${pts(move)} ${move > 0 ? 'up' : 'down'} since the analysis` };
+  if (move !== null && Math.abs(move) >= rules.reviewMove) return { ...base, status: 'review', reason: `the price moved ${pts(move)} since the analysis` };
+  const end = est.endDate ? Date.parse(est.endDate) : NaN;
+  if (Number.isFinite(end) && end > now && end - now < rules.reviewCloseH * 3_600_000 && ageH > rules.reviewAgeH)
+    return { ...base, status: 'review', reason: `closes within ${rules.reviewCloseH}h and the analysis is ${Math.round(ageH)}h old` };
+  return { ...base, status: 'current', reason: '' };
+}
+
+/** True when an estimate may be acted on (picks, Advisor, paper trades). */
+export const isCurrent = (est: Pick<Estimate, 'analysedAt' | 'priceAtRun' | 'endDate' | 'spread' | 'runs'>, live: number | null, now: number) => freshnessOf(est, live, now).status === 'current';
+
 /** Edge needed before PolyWatch leans either way: smaller gaps are noise at these spreads. */
 export const MIN_EDGE = 0.05;
 /**
@@ -114,6 +170,7 @@ How to work:
 - Prefer few, targeted searches. Do not search for markets where nothing could plausibly have changed.
 - Confidence: high = strong, recent, citable evidence; medium = reasonable inference; low = little information beyond the price.
 - Probabilities between 0.01 and 0.99. Keep rationale to at most three sentences. Evidence must be real URLs you saw.
+- Don't quote the market's current price or say your estimate is "close to the price" in the rationale: prices move after you write, and the app shows the live price beside it. Explain the evidence and the reasoning instead.
 - Each market comes with the headlines matched to it. Their "keyword hint" is a rough guess from wording; judge each yourself against the resolution rules. In evidence, cite the one to three items that most move the market, each with points_to (yes, no or context for this market's YES) and why: one line on what it implies for the outcome (a launch already out, a delay, a leaderboard lead, a schedule). Prefer first-party and dated sources; skip items that do not bear on the outcome.
 
 When you are done, call submit_estimates exactly once with one estimate for every market_id you were given.`;
@@ -334,7 +391,7 @@ export function blendEstimates(runs: { finishedAt: string; estimates: Estimate[]
       const list = byMarket.get(est.marketId) ?? [];
       // A market estimated twice in one run (should not happen) counts once.
       if (list.length && list[list.length - 1].w === BLEND_WEIGHTS[i]) continue;
-      list.push({ est, w: BLEND_WEIGHTS[i] });
+      list.push({ est: { ...est, analysedAt: est.analysedAt ?? run.finishedAt }, w: BLEND_WEIGHTS[i] });
       byMarket.set(est.marketId, list);
     }
   });

@@ -10,6 +10,8 @@
 // cost more than a small slice, a bet is only suggested where PolyWatch's own
 // estimate beats the price you would pay, and correlated bets are not stacked.
 
+import { freshnessOf } from './insights.ts';
+import { inconsistencies } from './consistency.ts';
 import { sidePrices, type PaperRules, type Side, PAPER } from './paper.ts';
 import type { Valued } from './portfolio.ts';
 import type { Confidence, Estimate, PwEvent, PwMarket } from './types.ts';
@@ -100,6 +102,7 @@ export function riskOf(lossChance: number): Risk {
 export function rankCandidates(events: PwEvent[], estimates: Map<string, Estimate>, now: number, rules = ADVISOR): { candidates: Candidate[]; rejected: Rejection[] } {
   const candidates: Candidate[] = [];
   const rejected: Rejection[] = [];
+  const clashes = inconsistencies(events, estimates);
   for (const e of events) {
     for (const m of e.markets) {
       if (m.closed) continue;
@@ -115,7 +118,10 @@ export function rankCandidates(events: PwEvent[], estimates: Map<string, Estimat
         }
         const p = side === 'yes' ? est.probability : 1 - est.probability;
         const edge = p - ask;
-        if (est.confidence === 'low' || est.unstable) reject('low confidence, or the analysts disagree between runs');
+        const fresh = freshnessOf(est, m.yes, now);
+        if (fresh.status !== 'current') reject(`PolyWatch's read is not current: ${fresh.reason}`);
+        else if (clashes.has(m.id)) reject(`contradicts a related market: ${clashes.get(m.id)}`);
+        else if (est.confidence === 'low' || est.unstable) reject('low confidence, or the analysts disagree between runs');
         else if (edge < rules.minEdge) reject(edge < 0 ? `PolyWatch (${Math.round(p * 100)}%) is below the price` : `edge only ${Math.round(edge * 100)} point(s)`);
         else if (m.liquidity < rules.minLiquidity) reject('thin market');
         else if (ask - bid > rules.maxSpread) reject('wide bid/ask spread');
@@ -315,6 +321,7 @@ export const ADVISOR_PAPER: PaperRules = {
   minStake: ADVISOR.minStakeUsd,
   maxExposurePct: ADVISOR.maxDeployedPct,
   maxPerEvent: 1,
+  freshOnly: true,
   maxOpen: ADVISOR.maxPicks,
   sideInBand: true,
   maxSpread: ADVISOR.maxSpread,

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { ADVISOR_PAPER, DEFAULT_SETTINGS, bookStats, principalUsd, rankCandidates, riskOf, suggest } from '../src/lib/advisor.ts';
 import { newLedger, stepLedger } from '../src/lib/paper.ts';
 
+const S = { principal: 65_000, currency: 'KES', kesPerUsd: 130 };
 const NOW = Date.parse('2026-12-29T09:00:00Z');
 const DAY = 86_400_000;
 
@@ -18,7 +19,8 @@ const est = (marketId, probability, o = {}) => ({
 });
 
 test('principal in dollars and risk levels', () => {
-  assert.ok(Math.abs(principalUsd(DEFAULT_SETTINGS) - 384.615) < 0.01);
+  assert.equal(DEFAULT_SETTINGS.principal, 0);
+  assert.ok(Math.abs(principalUsd(S) - 500) < 1e-9);
   assert.equal(riskOf(0.1), 'low');
   assert.equal(riskOf(0.25), 'medium');
   assert.equal(riskOf(0.4), 'high');
@@ -64,7 +66,7 @@ test('suggest sizes on the principal, caps at 10%, one per event, one best-model
   ];
   const m = new Map(['1', '9', '2', '3', '4', '5'].map(id => [id, est(id, 0.95, { confidence: 'high' })]));
   const { candidates } = rankCandidates(events, m, NOW);
-  const s = DEFAULT_SETTINGS;
+  const s = S;
   const { picks } = suggest(candidates, [], s);
   assert.equal(picks.length, 3);
   assert.equal(new Set(picks.map(p => p.eventSlug)).size, 3);
@@ -78,20 +80,20 @@ test('suggest sizes on the principal, caps at 10%, one per event, one best-model
   assert.ok(again.every(p => p.eventSlug !== 'ev1' && p.watchlist !== 'best-model'));
 
   // The deployable half is used up: picks are listed with no stake.
-  const full = suggest(candidates, [{ marketId: 'y', eventSlug: 'evz', cost: 200 }], s);
+  const full = suggest(candidates, [{ marketId: 'y', eventSlug: 'evz', cost: 250 }], s);
   assert.equal(full.deployable, 0);
   assert.ok(full.picks.every(p => p.stakeUsd === 0 && p.note));
 });
 
 test('bookStats: worst case, cash and warnings for an oversized position', () => {
-  const s = DEFAULT_SETTINGS;
+  const s = S;
   const position = { id: 'p', marketId: '1', eventSlug: 'ev1', title: 'Best model · OpenAI', outcome: 'Yes', entryPrice: 0.835, shares: 100 / 0.835, openedAt: '2026-12-28T00:00:00Z' };
   const rows = [{ position, cost: 100, price: 0.837, value: 100.24, pnl: 0.24, pnlPct: 0.0024, closed: false, status: 'open', realized: false }];
   const b = bookStats(rows, new Map([['1', est('1', 0.84, { endDate: new Date(NOW + 2 * DAY).toISOString() })]]), s, NOW);
   assert.ok(Math.abs(b.cash - (principalUsd(s) - 100)) < 1e-9);
   assert.equal(b.worstCase, b.cash);
   assert.ok(Math.abs(b.anyLossChance - 0.16) < 1e-9);
-  assert.ok(b.largestPct > 0.25);
+  assert.ok(b.largestPct > 0.1);
   assert.ok(b.notes.some(n => n.level === 'warn' && /cap is 10%/.test(n.text)));
   assert.ok(b.notes.some(n => /thesis holds/.test(n.text)));
   assert.ok(b.notes.some(n => /within 3 days/.test(n.text)));

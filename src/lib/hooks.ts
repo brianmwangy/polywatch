@@ -280,7 +280,7 @@ function subscribeAdvisor(fn: () => void) {
   };
 }
 
-/** The owner's principal (default KSh 50,000 at 130 per dollar), kept in this browser. */
+/** The owner's principal, currency and rate, kept in this browser only (none until entered). */
 export function useAdvisorSettings() {
   const settings = useSyncExternalStore(subscribeAdvisor, readAdvisor, () => DEFAULT_SETTINGS);
   return {

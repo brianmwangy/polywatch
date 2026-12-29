@@ -1,5 +1,5 @@
 // The advisor: capital-first suggestions for the owner's real stake (owner's
-// brief, 2026-12-29: KSh 50,000 principal, protect it first, be patient, odds
+// brief, 2026-12-29: protect the principal first, be patient, odds
 // mostly 60-84¢, 2-3 markets at a time). Pure and client-safe: /api/advisor
 // ranks the markets, the Portfolio and Paper pages size them on the owner's
 // principal, and the paper "advisor book" (scripts/paper.ts) tests the same
@@ -41,7 +41,8 @@ export interface AdvisorSettings {
   /** Kenyan shillings per US dollar. */
   kesPerUsd: number;
 }
-export const DEFAULT_SETTINGS: AdvisorSettings = { principal: 50_000, currency: 'KES', kesPerUsd: 130 };
+/** No principal until the owner enters one (it stays in their browser, never in the repo). */
+export const DEFAULT_SETTINGS: AdvisorSettings = { principal: 0, currency: 'KES', kesPerUsd: 130 };
 export const SETTINGS_KEY = 'polywatch-advisor-v1';
 
 export const principalUsd = (s: AdvisorSettings) => (s.currency === 'USD' ? s.principal : s.principal / s.kesPerUsd);
@@ -299,12 +300,12 @@ export function bookStats(rows: Valued[], estimates: Map<string, Estimate>, s: A
   };
 }
 
-/** The paper "advisor book": the same plan, with pretend money equal to the owner's principal, so it is tested before it is trusted. */
+/** The paper "advisor book": the same plan on a round $500 of pretend money, so it is tested before it is trusted. */
 export const ADVISOR_PAPER: PaperRules = {
   ...PAPER,
   start: '2026-12-29T00:00:00Z',
   end: '2027-01-29T00:00:00Z',
-  bankroll: Math.round((DEFAULT_SETTINGS.principal / DEFAULT_SETTINGS.kesPerUsd) * 100) / 100,
+  bankroll: 500,
   minEdge: ADVISOR.minEdge,
   minPrice: ADVISOR.lo,
   maxPrice: ADVISOR.hi,

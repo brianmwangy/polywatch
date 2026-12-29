@@ -2,7 +2,7 @@
  "rules": {
   "start": "2026-12-29T00:00:00Z",
   "end": "2027-01-29T00:00:00Z",
-  "bankroll": 384.62,
+  "bankroll": 500,
   "minEdge": 0.03,
   "minPrice": 0.6,
   "maxPrice": 0.84,
@@ -22,12 +22,12 @@
  },
  "rulesLog": [
   {
-   "at": "2026-12-29T09:49:01.859Z",
+   "at": "2026-12-29T10:14:20.266Z",
    "change": "v1 rules set before the first trade"
   }
  ],
- "startedAt": "2026-12-29T09:49:01.859Z",
- "cash": 362.2,
+ "startedAt": "2026-12-29T10:14:20.266Z",
+ "cash": 469.13,
  "open": [
   {
    "id": "2026-12-29T01-05-23-926Z:2431414",
@@ -37,32 +37,32 @@
    "label": "OpenAI",
    "watchlist": "best-model",
    "side": "yes",
-   "shares": 26.7861,
-   "entry": 0.837,
-   "cost": 22.42,
-   "openedAt": "2026-12-29T09:49:01.859Z",
+   "shares": 37.0144,
+   "entry": 0.834,
+   "cost": 30.87,
+   "openedAt": "2026-12-29T10:14:20.266Z",
    "runId": "2026-12-29T01-05-23-926Z",
    "p": 0.875,
-   "edge": 0.038,
+   "edge": 0.041,
    "confidence": "medium",
    "rationale": "OpenAI's GPT-6.3 Astra has led the LMArena text board since mid-December, with reported leads of roughly 22 points over Google's Gemini 4 Carbon. The check is Dec 31 at 12:00 PM ET, so a ranking change would need a new top model in under two days.",
    "endDate": "2027-01-01T04:59:00Z",
-   "mark": 0.8365,
-   "markedAt": "2026-12-29T09:49:01.859Z"
+   "mark": 0.8335,
+   "markedAt": "2026-12-29T10:14:20.266Z"
   }
  ],
  "closed": [],
  "equity": [
   {
-   "at": "2026-12-29T09:49:01.859Z",
-   "cash": 362.2,
-   "value": 22.41,
-   "equity": 384.61
+   "at": "2026-12-29T10:14:20.266Z",
+   "cash": 469.13,
+   "value": 30.85,
+   "equity": 499.98
   }
  ],
  "runs": [
   {
-   "at": "2026-12-29T09:49:01.859Z",
+   "at": "2026-12-29T10:14:20.266Z",
    "runId": "2026-12-29T01-05-23-926Z",
    "opened": [
     "2026-12-29T01-05-23-926Z:2431414"
@@ -70,9 +70,10 @@
    "closed": [],
    "skipped": {
     "price out of range": 8,
-    "low confidence or unstable": 25,
+    "low confidence or unstable": 23,
     "closed": 10,
     "wide spread": 1,
+    "thin liquidity": 2,
     "edge too small": 93
    },
    "unpriced": 0

@@ -84,6 +84,6 @@ Working list for PolyWatch. Check items off with a date; add follow-ups as they 
 - [ ] Check the noise rules on a few days of real lists (are any sports futures or daily markets still crowding it?).
 
 ## Advisor (2026-12-29, 0.14.0)
-- [x] 2026-12-29 Capital-first advisor for the owner's KSh 50,000: up to 3 sized 60-84¢ suggestions with KSh/$ stakes, payoff, break-even and risk; book analytics and warnings on Portfolio; top 3 on Paper; advisor paper book from 2026-12-29.
+- [x] 2026-12-29 Capital-first advisor for the owner's principal: up to 3 sized 60-84¢ suggestions with KSh/$ stakes, payoff, break-even and risk; book analytics and warnings on Portfolio; top 3 on Paper; advisor paper book from 2026-12-29.
 - [ ] Review the advisor book weekly with the owner; if it stays empty, discuss a 2-pt edge bar or more analyst coverage of the band (analysts read 60-84¢ first since 0.14.0).
 - [ ] Optional: an exit plan per position (target / stop) once the owner holds 2-3 positions.

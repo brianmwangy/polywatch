@@ -31,8 +31,8 @@ function Stat({ label, value, hint, tone }: { label: string; value: string; hint
 }
 
 function Settings({ s, save }: { s: AdvisorSettings; save: (n: AdvisorSettings) => void }) {
-  const [open, setOpen] = useState(false);
-  const [principal, setPrincipal] = useState(String(s.principal));
+  const [open, setOpen] = useState(s.principal <= 0);
+  const [principal, setPrincipal] = useState(s.principal > 0 ? String(s.principal) : '');
   const [rate, setRate] = useState(String(s.kesPerUsd));
   const [currency, setCurrency] = useState(s.currency);
   if (!open)
@@ -140,13 +140,18 @@ export default function AdvisorPanel({ rows, title = 'ADVISOR' }: { rows?: Value
         </span>
       </div>
       <div className="p-3 flex flex-col gap-3">
-        {(error || data?.sourceOk === false) && (
+        {principal <= 0 && (
+          <div className="text-[13px]" role="status">
+            Enter your principal above (it stays in this browser only) to get sized suggestions and your book analytics.
+          </div>
+        )}
+        {principal > 0 && (error || data?.sourceOk === false) && (
           <div role="alert" className="text-[13px]" style={{ color: 'var(--red)' }}>
             FEED PROBLEM: {data?.error ?? error}
           </div>
         )}
 
-        {book && (
+        {principal > 0 && book && (
           <>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
               <Stat label="PRINCIPAL" value={money(principal, s)} />
@@ -169,7 +174,7 @@ export default function AdvisorPanel({ rows, title = 'ADVISOR' }: { rows?: Value
           </>
         )}
 
-        <div>
+        {principal > 0 && <div>
           <div className="text-[12px] tracking-[1.5px] text-(--text-secondary) mb-1">
             TOP {ADVISOR.maxPicks} PRIORITY MARKETS · room to deploy {money(deployable, s)}
           </div>
@@ -186,7 +191,7 @@ export default function AdvisorPanel({ rows, title = 'ADVISOR' }: { rows?: Value
               ))}
             </div>
           )}
-        </div>
+        </div>}
 
         {data && data.rejected.length > 0 && (
           <details className="text-[12px]">

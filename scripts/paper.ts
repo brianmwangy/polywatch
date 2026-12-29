@@ -27,7 +27,7 @@ if (stale) console.warn(`Latest run ${run.id} is stale: marking and settling onl
 
 // Two books: the trial (src/lib/paper.ts PAPER, from 2026-12-24) and the
 // advisor book (ADVISOR_PAPER: the owner's 60-84¢ capital-first plan on a
-// KSh 50,000-equivalent bankroll, from 2026-12-29).
+// $500 paper bankroll, from 2026-12-29).
 const books = [
   { file: 'ledger.json', lessons: 'LESSONS.md', rules: PAPER, title: 'PolyWatch paper trade' },
   { file: 'advisor.json', lessons: 'ADVISOR-LESSONS.md', rules: ADVISOR_PAPER, title: 'Advisor book (60-84¢, capital first)' },

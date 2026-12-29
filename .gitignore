@@ -37,4 +37,4 @@ graphify-out/
 .local-ci-cache.json
 
 # PolyWatch run data (insights, track record)
-data/
+/data/

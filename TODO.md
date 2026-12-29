@@ -106,7 +106,8 @@ Working list for PolyWatch. Check items off with a date; add follow-ups as they 
 - [x] 2026-12-29 Step 6 (0.20.0): forecast validator in code at the end of each run (`validator.ts`; failed reads never picks or Advisor suggestions), specialist analyst roles in the same six prompts, hash-chained shown-forecast log (`npm run forecasts`, `published/forecasts/`), report card on `/track` by horizon / tier / confidence / watchlist / checks, official settlement (Gamma `umaResolutionStatus`).
 - [x] 2026-12-29 Paper books skip reads that fail the validator (`checkedOnly`) and settle only on Polymarket's official result (`officialSettle`); owner approved, logged in both `rulesLog`s.
 - [x] 2026-12-29 Database (0.22.0): Supabase mirror of runs, estimates, the shown-forecast log (insert-only) and paper books, copied by `npm run db:sync` after each run (`docs/DATABASE.md`).
-- [ ] Owner: create the Supabase project, run the migration, add `SUPABASE_URL` + `SUPABASE_SECRET_KEY` as Actions secrets (`docs/DATABASE.md`).
+- [x] 2026-12-29 Supabase project set up (Frankfurt) with both migrations applied; security advisor clean apart from the intended RLS-without-policies notice.
+- [ ] Owner: add `SUPABASE_URL` + `SUPABASE_SECRET_KEY` as Actions secrets, then run the workflow once (`docs/DATABASE.md`).
 - [ ] The shown-forecast log grows about 70 KB a run (about 4 MB a month): once the database copy has run for a while, read the report card from it on the site and stop committing the log.
 - [ ] Order-book depth history in the database (a snapshot per logged market per run).
 - [ ] The log is written twice a day, after each run; horizons use the newest entry in the 48h before them. Log more often (an hourly job) if the 24h horizon needs it.

@@ -106,6 +106,9 @@ test('versions: "5.6+" means that or later; "Grok 5" refuses Grok 4.8', () => {
   assert.equal(versionMismatch(grok, 'Grok 5.1 is out'), false);
   assert.equal(versionMismatch(grok, 'xAI teases Grok'), false, 'no version named: still fits');
   assert.equal(versionMismatch(versionsIn('Gemini 3.5 released by...?'), 'Gemini 3 tops LMArena'), true);
+  // Polymarket's own titles: "Next Grok Model (4.8+)".
+  assert.deepEqual(versionsIn('Next Grok Model (4.8+) released by...?'), [{ family: 'grok', version: [4, 8], plus: true }]);
+  assert.deepEqual(versionsIn('Next Fable Model (5.3+) released by...?'), [{ family: 'fable', version: [5, 3], plus: true }]);
 });
 
 test('context checks: crypto talk, model version and resolution source (review case: a Grok crypto price post read as a release signal)', () => {

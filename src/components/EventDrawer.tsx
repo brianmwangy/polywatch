@@ -14,6 +14,7 @@ import EstimateBadge from './EstimateBadge';
 import FreshnessNote from './FreshnessNote';
 import LogForm from './LogForm';
 import PriceTrend from './PriceTrend';
+import DataCards from './DataCards';
 
 export default function EventDrawer({
   event,
@@ -161,6 +162,8 @@ export default function EventDrawer({
             <PriceTrend market={market} matches={matches} est={estimates?.get(market.id)} />
           </div>
         )}
+
+        {market && <DataCards event={event} market={market} news={[...(news.data?.items ?? []), ...(wlNews.data?.items ?? [])]} now={now} />}
 
         <div className="panel">
           <div className="panel-header justify-between gap-2">

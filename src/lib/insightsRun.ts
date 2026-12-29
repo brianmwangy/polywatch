@@ -24,6 +24,8 @@ import { eventQuery } from './query.ts';
 import { allTagIds, WATCHLISTS, type WatchlistId } from './watchlists.ts';
 import type { AnalystReport, Estimate, InsightsResponse, InsightsRun, PwEvent } from './types.ts';
 import { flaggedMarkets, withTriggers } from './triggers.ts';
+import { dataSnapshot } from './dataFeeds.ts';
+import type { DataSnapshot } from './dataCards.ts';
 
 const WINDOW_DAYS = 30;
 /** Targeted news searches per analyst (Google News + HN, cached 15 min). */
@@ -339,6 +341,7 @@ async function runAnalyst(
   usage: Usage,
   now: Date,
   flagged: Set<string> = new Set(),
+  data: DataSnapshot | null = null,
 ): Promise<{ report: AnalystReport; estimates: Estimate[] }> {
   const picks = marketsFor(events, wl, now.getTime(), WINDOW_DAYS, undefined, flagged);
   if (!picks.length) return { report: { watchlist: wl, summary: 'No markets closing in the window.', ok: true, marketsSent: 0 }, estimates: [] };
@@ -367,7 +370,7 @@ async function runAnalyst(
       client,
       {
         system: ANALYST_SYSTEM,
-        prompt: analystPrompt(wl, picks, pool, now) + (searchAvailable() ? '' : NO_SEARCH_NOTE),
+        prompt: analystPrompt(wl, picks, pool, now, data) + (searchAvailable() ? '' : NO_SEARCH_NOTE),
         toolName: 'submit_estimates',
         toolDescription: 'Submit one probability estimate per market, plus the watchlist summary and (best model only) the next-month forecast.',
         schema: SUBMIT_SCHEMA,
@@ -430,12 +433,15 @@ async function doRun(trigger: InsightsRun['trigger']): Promise<InsightsRun> {
   const events = buildEvents(raw, started.getTime(), WINDOW_DAYS);
   // Step 4: reads overturned since the last run (price moves, deadlines, news) go first in their analyst's list.
   const flagged = await flaggedSinceLastRun(events, started.getTime()).catch(() => new Set<string>());
+  // Step 5: source data (Arena leaderboards, launch schedule) for the prompts; a failed feed is named in the prompt.
+  const data = await dataSnapshot();
+  if (!data.sourceOk) problems.push(data.error ?? 'data feeds failed');
 
   const wls = WATCHLISTS.map(w => w.id).filter(id => id !== 'other');
   // A local model serves one request at a time well; Claude takes the six at once.
   const results: Awaited<ReturnType<typeof runAnalyst>>[] = [];
-  if (local) for (const wl of wls) results.push(await runAnalyst(client, wl, events, usage, started, flagged));
-  else results.push(...(await Promise.all(wls.map(wl => runAnalyst(client, wl, events, usage, started, flagged)))));
+  if (local) for (const wl of wls) results.push(await runAnalyst(client, wl, events, usage, started, flagged, data));
+  else results.push(...(await Promise.all(wls.map(wl => runAnalyst(client, wl, events, usage, started, flagged, data)))));
   const estimates = results.flatMap(r => r.estimates);
   const analysts = results.map(r => r.report);
   for (const a of analysts) if (a.error) problems.push(`${a.watchlist}: ${a.error}`);

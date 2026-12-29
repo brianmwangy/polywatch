@@ -98,5 +98,7 @@ Working list for PolyWatch. Check items off with a date; add follow-ups as they 
 - [x] 2026-12-29 Step 4 (0.18.0): news triggers on every read (official news or hard leak after the analysis = invalidated; strong news against it = review), checked on /api/insights and /api/advisor (unchecked says so); invalidated / review reads go first in the next run (`flaggedMarkets`, `marketsFor`).
 - [ ] Optional paid single-market re-read between runs (`REREAD` in `triggers.ts`, about $0.005-0.01 each, cap 5 a day): off; needs the owner's yes.
 - [ ] Triggered reads have no alert of their own: hard leaks, strong news on starred / held / pick markets and price moves already alert. Add a "read overturned" alert kind if the owner wants one.
-- [ ] Step 5 (0.19): authoritative data cards (leaderboards, GPU indices, catalogues, launch schedules), free sources only.
+- [x] 2026-12-29 Step 5 (0.19.0): data cards from free sources: Arena leaderboard dataset (Hugging Face datasets-server), Launch Library 2 (SpaceX), releases from catalogue / code items; in the drawer and the analyst prompt; `/api/data`.
+- [ ] Data cards still missing (no free feed we may read): GPU rental index (Ornn / Silicon Data are paid), LiveBench (no published table), Arena categories other than overall / math, FAA notices. Revisit if a free source appears.
+- [ ] Data feeds were built against fixtures from the sources' published formats (the cloud sandbox can't reach Hugging Face or The Space Devs); check the drawer's SOURCE DATA panel on the live site.
 - [ ] Step 6 (0.20): code forecast validator, immutable shown-forecast log, scoring vs market at the same timestamp by horizon / tier / confidence.

@@ -1,6 +1,7 @@
-// The site's navigation, grouped (homepage redesign, 0.23.0): four top-level
-// sections instead of eight links, each with its pages as a second row. Pure, so
-// tests/nav.test.mjs can check that every page has exactly one home.
+// The site's navigation (0.23.1): one row of tabs, as before 0.23.0 (owner's
+// choice), ordered by section with a divider between sections so related pages
+// sit together. Pure, so tests/nav.test.mjs can check that every page has
+// exactly one tab.
 
 export interface NavPage {
   href: string;
@@ -20,7 +21,7 @@ export const NAV_GROUPS: NavGroup[] = [
     id: 'markets',
     label: 'MARKETS',
     pages: [
-      { href: '/', label: 'TODAY', help: 'What needs attention now, then every market closing within 30 days' },
+      { href: '/', label: 'MARKETS', help: 'What needs attention now, then every market closing within 30 days' },
       { href: '/breaking', label: 'BREAKING', help: 'Biggest 24h movers in tech and culture, with why they moved' },
       { href: '/rankings', label: 'RANKINGS', help: "Markets ranked by Polymarket's own numbers (not a forecast)" },
     ],
@@ -37,8 +38,8 @@ export const NAV_GROUPS: NavGroup[] = [
     id: 'results',
     label: 'RESULTS',
     pages: [
-      { href: '/track', label: 'TRACK RECORD', help: 'How the reads scored once markets settled, and the report card' },
-      { href: '/paper', label: 'PAPER TRADE', help: 'The paper books that follow the reads with pretend money' },
+      { href: '/track', label: 'TRACK', help: 'How the reads scored once markets settled, and the report card' },
+      { href: '/paper', label: 'PAPER', help: 'The paper books that follow the reads with pretend money' },
     ],
   },
   {

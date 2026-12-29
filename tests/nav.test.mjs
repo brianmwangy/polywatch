@@ -1,4 +1,4 @@
-// 0.23.0: grouped navigation and the homepage status line.
+// 0.23.1: navigation tabs (by section) and the homepage status line.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, existsSync } from 'node:fs';
@@ -16,8 +16,8 @@ test('every page in src/app has exactly one place in the menu, and every menu li
 });
 
 test('pageFor / groupFor: "/" only matches itself, sub-paths and queries find their page', () => {
-  assert.equal(pageFor('/').label, 'TODAY');
-  assert.equal(pageFor('/?open=123').label, 'TODAY');
+  assert.equal(pageFor('/').label, 'MARKETS');
+  assert.equal(pageFor('/?open=123').label, 'MARKETS');
   assert.equal(groupFor('/breaking').id, 'markets');
   assert.equal(groupFor('/track').id, 'results');
   assert.equal(groupFor('/insights/anything').id, 'research');

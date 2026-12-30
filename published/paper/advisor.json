@@ -42,7 +42,7 @@
   }
  ],
  "startedAt": "2026-12-29T10:14:20.266Z",
- "cash": 437.34,
+ "cash": 423.12,
  "open": [
   {
    "id": "2026-12-29T01-05-23-926Z:2431414",
@@ -62,8 +62,8 @@
    "confidence": "medium",
    "rationale": "OpenAI's GPT-6.3 Astra has led the LMArena text board since mid-December, with reported leads of roughly 22 points over Google's Gemini 4 Carbon. The check is Dec 31 at 12:00 PM ET, so a ranking change would need a new top model in under two days.",
    "endDate": "2027-01-01T04:59:00Z",
-   "mark": 0.9225,
-   "markedAt": "2026-12-30T12:47:27.382Z"
+   "mark": 0.875,
+   "markedAt": "2026-12-30T23:02:08.347Z"
   },
   {
    "id": "2026-12-29T22-42-51-184Z:6999517",
@@ -83,8 +83,29 @@
    "confidence": "medium",
    "rationale": "The count starts at three and the 5-bracket needs two additional new qualifying reports by Dec 31, including the Dec 28 Mashable item on additional affairs and recent coverage that adds detail. Each new qualifying report beyond the one already counted is less likely, so 5 sits below the 4-bracket.",
    "endDate": "2027-01-01T04:59:00Z",
-   "mark": 0.8055,
-   "markedAt": "2026-12-30T12:47:27.382Z"
+   "mark": 0.8065,
+   "markedAt": "2026-12-30T23:02:08.347Z"
+  },
+  {
+   "id": "2026-12-30T23-00-48-731Z:7346348",
+   "marketId": "7346348",
+   "eventSlug": "best-ai-lab-on-january-15-2027",
+   "eventTitle": "Best AI Lab on January 15?",
+   "label": "OpenAI",
+   "watchlist": "best-model",
+   "side": "yes",
+   "shares": 23.3498,
+   "entry": 0.609,
+   "cost": 14.22,
+   "openedAt": "2026-12-30T23:02:08.347Z",
+   "runId": "2026-12-30T23-00-48-731Z",
+   "p": 0.6533,
+   "edge": 0.0443,
+   "confidence": "medium",
+   "rationale": "OpenAI's top model leads the Text Arena overall and OpenAI has held #1 at every recent check, so its lab ranking should stay ahead of Google's three models in the top five. The gap is small, so a new Gemini release is the main path to losing the top lab spot.",
+   "endDate": "2027-01-16T04:59:00Z",
+   "mark": 0.6,
+   "markedAt": "2026-12-30T23:02:08.347Z"
   }
  ],
  "closed": [],
@@ -112,6 +133,12 @@
    "cash": 437.34,
    "value": 66.19,
    "equity": 503.53
+  },
+  {
+   "at": "2026-12-30T23:02:08.347Z",
+   "cash": 423.12,
+   "value": 78.49,
+   "equity": 501.61
   }
  ],
  "runs": [
@@ -183,12 +210,32 @@
     "failed forecast checks": 2
    },
    "unpriced": 0
+  },
+  {
+   "at": "2026-12-30T23:02:08.347Z",
+   "runId": "2026-12-30T23-00-48-731Z",
+   "opened": [
+    "2026-12-30T23-00-48-731Z:7346348"
+   ],
+   "closed": [],
+   "skipped": {
+    "price out of range": 4,
+    "failed forecast checks": 21,
+    "low confidence or unstable": 6,
+    "thin liquidity": 1,
+    "estimate not current": 13,
+    "edge too small": 71,
+    "closed": 1,
+    "already held": 2
+   },
+   "unpriced": 0
   }
  ],
  "seenRuns": [
   "2026-12-29T01-05-23-926Z",
   "2026-12-29T13-27-58-774Z",
   "2026-12-29T22-42-51-184Z",
-  "2026-12-30T12-46-20-398Z"
+  "2026-12-30T12-46-20-398Z",
+  "2026-12-30T23-00-48-731Z"
  ]
 }

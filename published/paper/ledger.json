@@ -39,29 +39,8 @@
   }
  ],
  "startedAt": "2026-12-24T05:38:21.064Z",
- "cash": 746.31,
+ "cash": 810.08,
  "open": [
-  {
-   "id": "2026-12-23T21-56-18-404Z:7182935",
-   "marketId": "7182935",
-   "eventSlug": "next-gpt-sol-6pt3-released-byptptpt",
-   "eventTitle": "Next GPT Sol (6.3+) released by...?",
-   "label": "December 31",
-   "watchlist": "releases",
-   "side": "no",
-   "shares": 64.9351,
-   "entry": 0.77,
-   "cost": 50,
-   "openedAt": "2026-12-24T05:38:21.064Z",
-   "runId": "2026-12-23T21-56-18-404Z",
-   "p": 0.9,
-   "edge": 0.13,
-   "confidence": "medium",
-   "rationale": "Sol-line coverage this week is about GPT-6.2 Sol and retirements, with no leak of a 6.3 Sol. A 6.3 Sol by Dec 31 is possible given the cadence (6.2 Sol on Nov 17), but there is no concrete signal.",
-   "endDate": "2027-01-01T04:59:00Z",
-   "mark": 0.955,
-   "markedAt": "2026-12-30T12:47:27.382Z"
-  },
   {
    "id": "2026-12-23T21-56-18-404Z:6530777",
    "marketId": "6530777",
@@ -80,8 +59,8 @@
    "confidence": "medium",
    "rationale": "OpenAI's price jumped 26 points on the new GPT launches, and it leads the LiveBench coding market at 82%. I trim it slightly because Claude Opus 5.6 posted a strong 73% coding score, so Anthropic is a real contender.",
    "endDate": "2027-01-01T04:59:00Z",
-   "mark": 0.085,
-   "markedAt": "2026-12-30T12:47:27.382Z"
+   "mark": 0.036,
+   "markedAt": "2026-12-30T23:02:08.347Z"
   },
   {
    "id": "2026-12-24T21-58-16-600Z:6999516",
@@ -101,8 +80,8 @@
    "confidence": "medium",
    "rationale": "Fresh reports on Dec 24 (Mashable, Bloomberg) describe further affairs beyond the initial three, so the count may already be at four. The exact-4 bracket can still fail if the count rises to five or more by Dec 31.",
    "endDate": "2027-01-01T04:59:00Z",
-   "mark": 0.225,
-   "markedAt": "2026-12-30T12:47:27.382Z"
+   "mark": 0.22,
+   "markedAt": "2026-12-30T23:02:08.347Z"
   },
   {
    "id": "2026-12-24T21-58-16-600Z:5176871",
@@ -122,8 +101,8 @@
    "confidence": "medium",
    "rationale": "Xiaomi's price rose 17.5 points to 83%, which suggests a Xiaomi model now leads the Chinese models on the overall board. I trim a few points for the risk that a rival Chinese lab overtakes by the check.",
    "endDate": "2027-01-01T04:59:00Z",
-   "mark": 0.06,
-   "markedAt": "2026-12-30T12:47:27.382Z"
+   "mark": 0.045,
+   "markedAt": "2026-12-30T23:02:08.347Z"
   },
   {
    "id": "2026-12-25T12-07-51-851Z:7394331",
@@ -143,8 +122,8 @@
    "confidence": "medium",
    "rationale": "The matched headlines report GLM-5.4 weights and availability on Dec 23-24, which is the already-released model the rules exclude. A GLM 5.5+ public launch within about a week of 5.4 is unlikely, and no model-ID leak for 5.5 appears in the headlines, so I move well below the 28% price.",
    "endDate": "2027-01-01T04:59:00Z",
-   "mark": 0.725,
-   "markedAt": "2026-12-30T12:47:27.382Z"
+   "mark": 0.862,
+   "markedAt": "2026-12-30T23:02:08.347Z"
   },
   {
    "id": "2026-12-25T21-57-03-095Z:1370609",
@@ -164,8 +143,8 @@
    "confidence": "medium",
    "rationale": "OpenAI's GPT-6.3 Astra appears to be the first model at about 1550 on the Text board (reported Dec 15 to 21), so OpenAI is the likely first-to-1550 company. The low crowd price (21.8%) implies the official figure may not have cleared 1550, so I shade toward it rather than the aggregators.",
    "endDate": "2027-01-01T04:59:00Z",
-   "mark": 0.018,
-   "markedAt": "2026-12-30T12:47:27.382Z"
+   "mark": 0.014,
+   "markedAt": "2026-12-30T23:02:08.347Z"
   },
   {
    "id": "2026-12-27T11-44-28-180Z:7988664",
@@ -185,8 +164,8 @@
    "confidence": "medium",
    "rationale": "Jensen's CES keynotes are AI-centric and the Dec 2026 coverage shows him pushing Nvidia as a frontier AI model company, which makes AI heavy repetition likely. The 30+ threshold is high, so I stay below the 63.5% market level only slightly.",
    "endDate": "2027-01-06T04:59:00Z",
-   "mark": 0.705,
-   "markedAt": "2026-12-30T12:47:27.382Z"
+   "mark": 0.7,
+   "markedAt": "2026-12-30T23:02:08.347Z"
   },
   {
    "id": "2026-12-27T11-44-28-180Z:7988672",
@@ -206,8 +185,8 @@
    "confidence": "medium",
    "rationale": "Blackwell remains Nvidia's current-generation product in many contexts, and Huang has repeated it in past keynotes; the market at 68% looks reasonable. I shade slightly lower given Rubin-era messaging may take more airtime.",
    "endDate": "2027-01-06T04:59:00Z",
-   "mark": 0.595,
-   "markedAt": "2026-12-30T12:47:27.382Z"
+   "mark": 0.765,
+   "markedAt": "2026-12-30T23:02:08.347Z"
   },
   {
    "id": "2026-12-27T21-26-57-378Z:7346341",
@@ -227,8 +206,8 @@
    "confidence": "medium",
    "rationale": "The Labs view ranks each lab by its best model, and OpenAI's 22.6-point lead on Dec 18 suggests OpenAI is the top lab, with Google second. The 36% price looks high against that lead, so I shade it down, though the Jan 15 date leaves room for a new Gemini release.",
    "endDate": "2027-01-16T04:59:00Z",
-   "mark": 0.71,
-   "markedAt": "2026-12-30T12:47:27.382Z"
+   "mark": 0.73,
+   "markedAt": "2026-12-30T23:02:08.347Z"
   },
   {
    "id": "2026-12-27T21-26-57-378Z:7987138",
@@ -249,7 +228,7 @@
    "rationale": "Trump said on Dec 24 he will sign S. 6088 and the bill was reportedly delivered that day, but no signing date was given. The 'December 25-28' window is only three days, and Trump has been at Mar-a-Lago, so I shade below the 20.6% market price.",
    "endDate": "2027-01-09T04:59:00Z",
    "mark": 0.0015,
-   "markedAt": "2026-12-30T12:47:27.382Z"
+   "markedAt": "2026-12-30T23:02:08.347Z"
   },
   {
    "id": "2026-12-28T14-08-51-622Z:1370614",
@@ -269,8 +248,8 @@
    "confidence": "medium",
    "rationale": "Reported text board scores put GPT-6.3 Astra at 1550 to 1552 by Dec 17–21, which would satisfy the 1550 threshold before Dec 31, so 'None in 2026' should be low. The 87% price looks inconsistent with those reports, which may reflect a different board or data gap.",
    "endDate": "2027-01-01T04:59:00Z",
-   "mark": 0.08,
-   "markedAt": "2026-12-30T12:47:27.382Z"
+   "mark": 0.055,
+   "markedAt": "2026-12-30T23:02:08.347Z"
   }
  ],
  "closed": [
@@ -423,6 +402,31 @@
    "closedAt": "2026-12-29T01:06:35.322Z",
    "reason": "thesis broke",
    "pnl": 90.91
+  },
+  {
+   "id": "2026-12-23T21-56-18-404Z:7182935",
+   "marketId": "7182935",
+   "eventSlug": "next-gpt-sol-6pt3-released-byptptpt",
+   "eventTitle": "Next GPT Sol (6.3+) released by...?",
+   "label": "December 31",
+   "watchlist": "releases",
+   "side": "no",
+   "shares": 64.9351,
+   "entry": 0.77,
+   "cost": 50,
+   "openedAt": "2026-12-24T05:38:21.064Z",
+   "runId": "2026-12-23T21-56-18-404Z",
+   "p": 0.9,
+   "edge": 0.13,
+   "confidence": "medium",
+   "rationale": "Sol-line coverage this week is about GPT-6.2 Sol and retirements, with no leak of a 6.3 Sol. A 6.3 Sol by Dec 31 is possible given the cadence (6.2 Sol on Nov 17), but there is no concrete signal.",
+   "endDate": "2027-01-01T04:59:00Z",
+   "mark": 0.986,
+   "markedAt": "2026-12-30T23:02:08.347Z",
+   "exit": 0.982,
+   "closedAt": "2026-12-30T23:02:08.347Z",
+   "reason": "take profit",
+   "pnl": 13.77
   }
  ],
  "equity": [
@@ -509,6 +513,12 @@
    "cash": 746.31,
    "value": 421.89,
    "equity": 1168.2
+  },
+  {
+   "at": "2026-12-30T23:02:08.347Z",
+   "cash": 810.08,
+   "value": 367.54,
+   "equity": 1177.62
   }
  ],
  "runs": [
@@ -780,6 +790,28 @@
     "failed forecast checks": 2
    },
    "unpriced": 0
+  },
+  {
+   "at": "2026-12-30T23:02:08.347Z",
+   "runId": "2026-12-30T23-00-48-731Z",
+   "opened": [],
+   "closed": [
+    {
+     "id": "2026-12-23T21-56-18-404Z:7182935",
+     "reason": "take profit",
+     "pnl": 13.77
+    }
+   ],
+   "skipped": {
+    "thin liquidity": 1,
+    "failed forecast checks": 21,
+    "low confidence or unstable": 1,
+    "already held": 5,
+    "edge too small": 78,
+    "estimate not current": 13,
+    "closed": 1
+   },
+   "unpriced": 0
   }
  ],
  "seenRuns": [
@@ -796,6 +828,7 @@
   "2026-12-29T01-05-23-926Z",
   "2026-12-29T13-27-58-774Z",
   "2026-12-29T22-42-51-184Z",
-  "2026-12-30T12-46-20-398Z"
+  "2026-12-30T12-46-20-398Z",
+  "2026-12-30T23-00-48-731Z"
  ]
 }

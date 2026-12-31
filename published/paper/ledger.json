@@ -42,27 +42,6 @@
  "cash": 752.11,
  "open": [
   {
-   "id": "2026-12-23T21-56-18-404Z:6530777",
-   "marketId": "6530777",
-   "eventSlug": "which-company-has-the-best-ai-model-on-livebench-coding-end-of-december-2026",
-   "eventTitle": "Which company has the best AI model on LiveBench (Coding) end of December?",
-   "label": "OpenAI",
-   "watchlist": "best-model",
-   "side": "no",
-   "shares": 118.5556,
-   "entry": 0.18,
-   "cost": 21.34,
-   "openedAt": "2026-12-24T05:38:21.064Z",
-   "runId": "2026-12-23T21-56-18-404Z",
-   "p": 0.25,
-   "edge": 0.07,
-   "confidence": "medium",
-   "rationale": "OpenAI's price jumped 26 points on the new GPT launches, and it leads the LiveBench coding market at 82%. I trim it slightly because Claude Opus 5.6 posted a strong 73% coding score, so Anthropic is a real contender.",
-   "endDate": "2027-01-01T04:59:00Z",
-   "mark": 0.013,
-   "markedAt": "2026-12-31T13:01:37.937Z"
-  },
-  {
    "id": "2026-12-24T21-58-16-600Z:6999516",
    "marketId": "6999516",
    "eventSlug": "how-many-jensen-huang-affairs-will-be-reported-by-december-31",
@@ -80,29 +59,8 @@
    "confidence": "medium",
    "rationale": "Fresh reports on Dec 24 (Mashable, Bloomberg) describe further affairs beyond the initial three, so the count may already be at four. The exact-4 bracket can still fail if the count rises to five or more by Dec 31.",
    "endDate": "2027-01-01T04:59:00Z",
-   "mark": 0.34,
-   "markedAt": "2026-12-31T13:01:37.937Z"
-  },
-  {
-   "id": "2026-12-24T21-58-16-600Z:5176871",
-   "marketId": "5176871",
-   "eventSlug": "best-chinese-ai-company-end-of-december-2026",
-   "eventTitle": "Best Chinese AI Company end of December?",
-   "label": "Xiaomi",
-   "watchlist": "best-model",
-   "side": "no",
-   "shares": 172.7692,
-   "entry": 0.13,
-   "cost": 22.46,
-   "openedAt": "2026-12-24T21:59:26.095Z",
-   "runId": "2026-12-24T21-58-16-600Z",
-   "p": 0.2,
-   "edge": 0.07,
-   "confidence": "medium",
-   "rationale": "Xiaomi's price rose 17.5 points to 83%, which suggests a Xiaomi model now leads the Chinese models on the overall board. I trim a few points for the risk that a rival Chinese lab overtakes by the check.",
-   "endDate": "2027-01-01T04:59:00Z",
-   "mark": 0.017,
-   "markedAt": "2026-12-31T13:01:37.937Z"
+   "mark": 0.3485,
+   "markedAt": "2026-12-31T22:40:43.208Z"
   },
   {
    "id": "2026-12-25T12-07-51-851Z:7394331",
@@ -122,8 +80,8 @@
    "confidence": "medium",
    "rationale": "The matched headlines report GLM-5.4 weights and availability on Dec 23-24, which is the already-released model the rules exclude. A GLM 5.5+ public launch within about a week of 5.4 is unlikely, and no model-ID leak for 5.5 appears in the headlines, so I move well below the 28% price.",
    "endDate": "2027-01-01T04:59:00Z",
-   "mark": 0.9385,
-   "markedAt": "2026-12-31T13:01:37.937Z"
+   "mark": 0.965,
+   "markedAt": "2026-12-31T22:40:43.208Z"
   },
   {
    "id": "2026-12-25T21-57-03-095Z:1370609",
@@ -144,7 +102,7 @@
    "rationale": "OpenAI's GPT-6.3 Astra appears to be the first model at about 1550 on the Text board (reported Dec 15 to 21), so OpenAI is the likely first-to-1550 company. The low crowd price (21.8%) implies the official figure may not have cleared 1550, so I shade toward it rather than the aggregators.",
    "endDate": "2027-01-01T04:59:00Z",
    "mark": 0.0075,
-   "markedAt": "2026-12-31T13:01:37.937Z"
+   "markedAt": "2026-12-31T22:40:43.208Z"
   },
   {
    "id": "2026-12-27T11-44-28-180Z:7988664",
@@ -164,8 +122,8 @@
    "confidence": "medium",
    "rationale": "Jensen's CES keynotes are AI-centric and the Dec 2026 coverage shows him pushing Nvidia as a frontier AI model company, which makes AI heavy repetition likely. The 30+ threshold is high, so I stay below the 63.5% market level only slightly.",
    "endDate": "2027-01-06T04:59:00Z",
-   "mark": 0.69,
-   "markedAt": "2026-12-31T13:01:37.937Z"
+   "mark": 0.685,
+   "markedAt": "2026-12-31T22:40:43.208Z"
   },
   {
    "id": "2026-12-27T11-44-28-180Z:7988672",
@@ -185,8 +143,8 @@
    "confidence": "medium",
    "rationale": "Blackwell remains Nvidia's current-generation product in many contexts, and Huang has repeated it in past keynotes; the market at 68% looks reasonable. I shade slightly lower given Rubin-era messaging may take more airtime.",
    "endDate": "2027-01-06T04:59:00Z",
-   "mark": 0.61,
-   "markedAt": "2026-12-31T13:01:37.937Z"
+   "mark": 0.595,
+   "markedAt": "2026-12-31T22:40:43.208Z"
   },
   {
    "id": "2026-12-27T21-26-57-378Z:7346341",
@@ -206,8 +164,8 @@
    "confidence": "medium",
    "rationale": "The Labs view ranks each lab by its best model, and OpenAI's 22.6-point lead on Dec 18 suggests OpenAI is the top lab, with Google second. The 36% price looks high against that lead, so I shade it down, though the Jan 15 date leaves room for a new Gemini release.",
    "endDate": "2027-01-16T04:59:00Z",
-   "mark": 0.645,
-   "markedAt": "2026-12-31T13:01:37.937Z"
+   "mark": 0.665,
+   "markedAt": "2026-12-31T22:40:43.208Z"
   },
   {
    "id": "2026-12-27T21-26-57-378Z:7987138",
@@ -227,8 +185,8 @@
    "confidence": "medium",
    "rationale": "Trump said on Dec 24 he will sign S. 6088 and the bill was reportedly delivered that day, but no signing date was given. The 'December 25-28' window is only three days, and Trump has been at Mar-a-Lago, so I shade below the 20.6% market price.",
    "endDate": "2027-01-09T04:59:00Z",
-   "mark": 0.0015,
-   "markedAt": "2026-12-31T13:01:37.937Z"
+   "mark": 0.0005,
+   "markedAt": "2026-12-31T22:40:43.208Z"
   },
   {
    "id": "2026-12-28T14-08-51-622Z:1370614",
@@ -248,8 +206,8 @@
    "confidence": "medium",
    "rationale": "Reported text board scores put GPT-6.3 Astra at 1550 to 1552 by Dec 17–21, which would satisfy the 1550 threshold before Dec 31, so 'None in 2026' should be low. The 87% price looks inconsistent with those reports, which may reflect a different board or data gap.",
    "endDate": "2027-01-01T04:59:00Z",
-   "mark": 0.026,
-   "markedAt": "2026-12-31T13:01:37.937Z"
+   "mark": 0.0125,
+   "markedAt": "2026-12-31T22:40:43.208Z"
   },
   {
    "id": "2026-12-31T13-00-15-232Z:7346348",
@@ -269,8 +227,8 @@
    "confidence": "medium",
    "rationale": "OpenAI's top model leads the Text Arena overall and OpenAI has held #1 at every recent check, so its lab ranking should stay ahead of Google's three models in the top five. The gap is small, so a new Gemini release is the main path to losing the top lab spot.",
    "endDate": "2027-01-16T04:59:00Z",
-   "mark": 0.5325,
-   "markedAt": "2026-12-31T13:01:37.937Z"
+   "mark": 0.4875,
+   "markedAt": "2026-12-31T22:40:43.208Z"
   }
  ],
  "closed": [
@@ -448,6 +406,56 @@
    "closedAt": "2026-12-30T23:02:08.347Z",
    "reason": "take profit",
    "pnl": 13.77
+  },
+  {
+   "id": "2026-12-23T21-56-18-404Z:6530777",
+   "marketId": "6530777",
+   "eventSlug": "which-company-has-the-best-ai-model-on-livebench-coding-end-of-december-2026",
+   "eventTitle": "Which company has the best AI model on LiveBench (Coding) end of December?",
+   "label": "OpenAI",
+   "watchlist": "best-model",
+   "side": "no",
+   "shares": 118.5556,
+   "entry": 0.18,
+   "cost": 21.34,
+   "openedAt": "2026-12-24T05:38:21.064Z",
+   "runId": "2026-12-23T21-56-18-404Z",
+   "p": 0.25,
+   "edge": 0.07,
+   "confidence": "medium",
+   "rationale": "OpenAI's price jumped 26 points on the new GPT launches, and it leads the LiveBench coding market at 82%. I trim it slightly because Claude Opus 5.6 posted a strong 73% coding score, so Anthropic is a real contender.",
+   "endDate": "2027-01-01T04:59:00Z",
+   "mark": 0.013,
+   "markedAt": "2026-12-31T13:01:37.937Z",
+   "exit": 0,
+   "closedAt": "2026-12-31T22:40:43.208Z",
+   "reason": "lost",
+   "pnl": -21.34
+  },
+  {
+   "id": "2026-12-24T21-58-16-600Z:5176871",
+   "marketId": "5176871",
+   "eventSlug": "best-chinese-ai-company-end-of-december-2026",
+   "eventTitle": "Best Chinese AI Company end of December?",
+   "label": "Xiaomi",
+   "watchlist": "best-model",
+   "side": "no",
+   "shares": 172.7692,
+   "entry": 0.13,
+   "cost": 22.46,
+   "openedAt": "2026-12-24T21:59:26.095Z",
+   "runId": "2026-12-24T21-58-16-600Z",
+   "p": 0.2,
+   "edge": 0.07,
+   "confidence": "medium",
+   "rationale": "Xiaomi's price rose 17.5 points to 83%, which suggests a Xiaomi model now leads the Chinese models on the overall board. I trim a few points for the risk that a rival Chinese lab overtakes by the check.",
+   "endDate": "2027-01-01T04:59:00Z",
+   "mark": 0.017,
+   "markedAt": "2026-12-31T13:01:37.937Z",
+   "exit": 0,
+   "closedAt": "2026-12-31T22:40:43.208Z",
+   "reason": "lost",
+   "pnl": -22.46
   }
  ],
  "equity": [
@@ -546,6 +554,12 @@
    "cash": 752.11,
    "value": 404.77,
    "equity": 1156.88
+  },
+  {
+   "at": "2026-12-31T22:40:43.208Z",
+   "cash": 752.11,
+   "value": 392.68,
+   "equity": 1144.79
   }
  ],
  "runs": [
@@ -857,6 +871,33 @@
     "edge too small": 55
    },
    "unpriced": 0
+  },
+  {
+   "at": "2026-12-31T22:40:43.208Z",
+   "runId": "2026-12-31T22-39-29-914Z",
+   "opened": [],
+   "closed": [
+    {
+     "id": "2026-12-23T21-56-18-404Z:6530777",
+     "reason": "lost",
+     "pnl": -21.34
+    },
+    {
+     "id": "2026-12-24T21-58-16-600Z:5176871",
+     "reason": "lost",
+     "pnl": -22.46
+    }
+   ],
+   "skipped": {
+    "failed forecast checks": 14,
+    "estimate not current": 15,
+    "low confidence or unstable": 10,
+    "already held": 6,
+    "closed": 10,
+    "price out of range": 1,
+    "edge too small": 65
+   },
+   "unpriced": 0
   }
  ],
  "seenRuns": [
@@ -875,6 +916,7 @@
   "2026-12-29T22-42-51-184Z",
   "2026-12-30T12-46-20-398Z",
   "2026-12-30T23-00-48-731Z",
-  "2026-12-31T13-00-15-232Z"
+  "2026-12-31T13-00-15-232Z",
+  "2026-12-31T22-39-29-914Z"
  ]
 }

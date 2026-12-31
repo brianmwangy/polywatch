@@ -62,8 +62,8 @@
    "confidence": "medium",
    "rationale": "The count starts at three and the 5-bracket needs two additional new qualifying reports by Dec 31, including the Dec 28 Mashable item on additional affairs and recent coverage that adds detail. Each new qualifying report beyond the one already counted is less likely, so 5 sits below the 4-bracket.",
    "endDate": "2027-01-01T04:59:00Z",
-   "mark": 0.7005,
-   "markedAt": "2026-12-31T13:01:37.937Z"
+   "mark": 0.716,
+   "markedAt": "2026-12-31T22:40:43.208Z"
   },
   {
    "id": "2026-12-30T23-00-48-731Z:7346348",
@@ -83,8 +83,8 @@
    "confidence": "medium",
    "rationale": "OpenAI's top model leads the Text Arena overall and OpenAI has held #1 at every recent check, so its lab ranking should stay ahead of Google's three models in the top five. The gap is small, so a new Gemini release is the main path to losing the top lab spot.",
    "endDate": "2027-01-16T04:59:00Z",
-   "mark": 0.5325,
-   "markedAt": "2026-12-31T13:01:37.937Z"
+   "mark": 0.4875,
+   "markedAt": "2026-12-31T22:40:43.208Z"
   }
  ],
  "closed": [
@@ -150,6 +150,12 @@
    "cash": 459.76,
    "value": 40.3,
    "equity": 500.06
+  },
+  {
+   "at": "2026-12-31T22:40:43.208Z",
+   "cash": 459.76,
+   "value": 39.87,
+   "equity": 499.63
   }
  ],
  "runs": [
@@ -263,6 +269,22 @@
     "edge too small": 54
    },
    "unpriced": 0
+  },
+  {
+   "at": "2026-12-31T22:40:43.208Z",
+   "runId": "2026-12-31T22-39-29-914Z",
+   "opened": [],
+   "closed": [],
+   "skipped": {
+    "estimate not current": 16,
+    "low confidence or unstable": 14,
+    "closed": 10,
+    "already held": 2,
+    "price out of range": 7,
+    "edge too small": 58,
+    "failed forecast checks": 14
+   },
+   "unpriced": 0
   }
  ],
  "seenRuns": [
@@ -271,6 +293,7 @@
   "2026-12-29T22-42-51-184Z",
   "2026-12-30T12-46-20-398Z",
   "2026-12-30T23-00-48-731Z",
-  "2026-12-31T13-00-15-232Z"
+  "2026-12-31T13-00-15-232Z",
+  "2026-12-31T22-39-29-914Z"
  ]
 }

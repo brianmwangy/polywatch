@@ -1,15 +1,15 @@
 # Advisor book (60-84¢, capital first): lessons draft
 
-Day 3 of 31 (2026-12-29 to 2027-01-29). Updated 2026-12-31 13:01 UTC. Paper money only.
+Day 3 of 31 (2026-12-29 to 2027-01-29). Updated 2026-12-31 22:40 UTC. Paper money only.
 
 ## Where it stands
-- Equity $500.06 from $500.00 (+0.0%); cash $459.76, 2 open ($46.01 staked, marked $40.30).
-- Realized $5.77 on 1 closed trade(s), 100.0% won; unrealized -$5.71; worst drawdown 0.7%.
+- Equity $499.63 from $500.00 (-0.1%); cash $459.76, 2 open ($46.01 staked, marked $39.87).
+- Realized $5.77 on 1 closed trade(s), 100.0% won; unrealized -$6.14; worst drawdown 0.8%.
 
 ## What the trades say
 - Too few closed trades (1) to judge the rules yet: the findings below are early signs, not proof.
 - Best watchlist so far: best-model (1 trade, $5.77).
-- 55 candidates were skipped as low confidence or unstable: the analysts often lack evidence; more news per market may help.
+- 69 candidates were skipped as low confidence or unstable: the analysts often lack evidence; more news per market may help.
 
 ## Refinements to consider
 - None yet: keep the rules fixed until there are enough settled trades to judge them.

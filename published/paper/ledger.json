@@ -39,7 +39,7 @@
   }
  ],
  "startedAt": "2026-12-24T05:38:21.064Z",
- "cash": 965.79,
+ "cash": 984.87,
  "open": [
   {
    "id": "2026-12-27T21-26-57-378Z:7346341",
@@ -59,8 +59,8 @@
    "confidence": "medium",
    "rationale": "The Labs view ranks each lab by its best model, and OpenAI's 22.6-point lead on Dec 18 suggests OpenAI is the top lab, with Google second. The 36% price looks high against that lead, so I shade it down, though the Jan 15 date leaves room for a new Gemini release.",
    "endDate": "2027-01-16T04:59:00Z",
-   "mark": 0.745,
-   "markedAt": "2027-01-01T13:36:28.859Z"
+   "mark": 0.79,
+   "markedAt": "2027-01-01T22:44:59.580Z"
   },
   {
    "id": "2026-12-27T21-26-57-378Z:7987138",
@@ -80,29 +80,29 @@
    "confidence": "medium",
    "rationale": "Trump said on Dec 24 he will sign S. 6088 and the bill was reportedly delivered that day, but no signing date was given. The 'December 25-28' window is only three days, and Trump has been at Mar-a-Lago, so I shade below the 20.6% market price.",
    "endDate": "2027-01-09T04:59:00Z",
-   "mark": 0.0005,
-   "markedAt": "2027-01-01T13:36:28.859Z"
+   "mark": 0.0015,
+   "markedAt": "2027-01-01T22:44:59.580Z"
   },
   {
-   "id": "2026-12-31T13-00-15-232Z:7346348",
-   "marketId": "7346348",
-   "eventSlug": "best-ai-lab-on-january-15-2027",
-   "eventTitle": "Best AI Lab on January 15?",
-   "label": "OpenAI",
-   "watchlist": "best-model",
+   "id": "2027-01-01T22-43-49-579Z:7988671",
+   "marketId": "7988671",
+   "eventSlug": "what-will-jensen-huang-say-during-his-ces-2027-keynote",
+   "eventTitle": "What will Jensen Huang say during his CES 2027 keynote?",
+   "label": "Vera Rubin (3+ times)",
+   "watchlist": "jensen",
    "side": "yes",
-   "shares": 104.0754,
-   "entry": 0.557,
-   "cost": 57.97,
-   "openedAt": "2026-12-31T13:01:37.937Z",
-   "runId": "2026-12-31T13-00-15-232Z",
-   "p": 0.65,
-   "edge": 0.093,
+   "shares": 89.4194,
+   "entry": 0.62,
+   "cost": 55.44,
+   "openedAt": "2027-01-01T22:44:59.580Z",
+   "runId": "2027-01-01T22-43-49-579Z",
+   "p": 0.7,
+   "edge": 0.08,
    "confidence": "medium",
-   "rationale": "OpenAI's top model leads the Text Arena overall and OpenAI has held #1 at every recent check, so its lab ranking should stay ahead of Google's three models in the top five. The gap is small, so a new Gemini release is the main path to losing the top lab spot.",
-   "endDate": "2027-01-16T04:59:00Z",
-   "mark": 0.659,
-   "markedAt": "2027-01-01T13:36:28.859Z"
+   "rationale": "Vera Rubin is Nvidia's next-generation platform and is likely to be a headline product in 2027, making 3+ mentions a likely outcome. No schedule detail confirmed this.",
+   "endDate": "2027-01-06T04:59:00Z",
+   "mark": 0.605,
+   "markedAt": "2027-01-01T22:44:59.580Z"
   }
  ],
  "closed": [
@@ -480,6 +480,31 @@
    "closedAt": "2027-01-01T13:36:28.859Z",
    "reason": "lost",
    "pnl": -55.61
+  },
+  {
+   "id": "2026-12-31T13-00-15-232Z:7346348",
+   "marketId": "7346348",
+   "eventSlug": "best-ai-lab-on-january-15-2027",
+   "eventTitle": "Best AI Lab on January 15?",
+   "label": "OpenAI",
+   "watchlist": "best-model",
+   "side": "yes",
+   "shares": 104.0754,
+   "entry": 0.557,
+   "cost": 57.97,
+   "openedAt": "2026-12-31T13:01:37.937Z",
+   "runId": "2026-12-31T13-00-15-232Z",
+   "p": 0.65,
+   "edge": 0.093,
+   "confidence": "medium",
+   "rationale": "OpenAI's top model leads the Text Arena overall and OpenAI has held #1 at every recent check, so its lab ranking should stay ahead of Google's three models in the top five. The gap is small, so a new Gemini release is the main path to losing the top lab spot.",
+   "endDate": "2027-01-16T04:59:00Z",
+   "mark": 0.731,
+   "markedAt": "2027-01-01T22:44:59.580Z",
+   "exit": 0.716,
+   "closedAt": "2027-01-01T22:44:59.580Z",
+   "reason": "thesis broke",
+   "pnl": 16.55
   }
  ],
  "equity": [
@@ -590,6 +615,12 @@
    "cash": 965.79,
    "value": 132.79,
    "equity": 1098.58
+  },
+  {
+   "at": "2027-01-01T22:44:59.580Z",
+   "cash": 984.87,
+   "value": 122.61,
+   "equity": 1107.48
   }
  ],
  "runs": [
@@ -975,6 +1006,30 @@
     "already held": 2
    },
    "unpriced": 0
+  },
+  {
+   "at": "2027-01-01T22:44:59.580Z",
+   "runId": "2027-01-01T22-43-49-579Z",
+   "opened": [
+    "2027-01-01T22-43-49-579Z:7988671"
+   ],
+   "closed": [
+    {
+     "id": "2026-12-31T13-00-15-232Z:7346348",
+     "reason": "thesis broke",
+     "pnl": 16.55
+    }
+   ],
+   "skipped": {
+    "closed": 58,
+    "estimate not current": 13,
+    "low confidence or unstable": 6,
+    "failed forecast checks": 8,
+    "edge too small": 50,
+    "exited this run": 1,
+    "already held": 1
+   },
+   "unpriced": 0
   }
  ],
  "seenRuns": [
@@ -995,6 +1050,7 @@
   "2026-12-30T23-00-48-731Z",
   "2026-12-31T13-00-15-232Z",
   "2026-12-31T22-39-29-914Z",
-  "2027-01-01T13-35-23-706Z"
+  "2027-01-01T13-35-23-706Z",
+  "2027-01-01T22-43-49-579Z"
  ]
 }

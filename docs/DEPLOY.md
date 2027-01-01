@@ -78,7 +78,8 @@ To change the times, edit the two `cron` lines (they are in UTC: Nairobi is UTC+
 
 ## X on the hosted site (optional, paid, off)
 
-Not needed: the free leak channels work on Vercel with no setup. X is a paid
+Not needed: the free leak channels work on Vercel with no setup (the xAI code
+watch runs by itself in `.github/workflows/xai-code.yml`, hourly, no secret). X is a paid
 add-on; without the `X_BEARER_TOKEN` secret the job below skips and costs nothing.
 
 X is read by its own GitHub Actions job, `.github/workflows/x-news.yml`, every

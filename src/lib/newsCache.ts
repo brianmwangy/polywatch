@@ -7,6 +7,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fetchSource, mergeNews, mergeX, newestXId } from './news.ts';
 import { parseXFeed, publishedXState, X_FEED_PATH, type XFeed } from './xFeed.ts';
+import { parseXaiCode, XAI_CODE_PATH, xaiCodeState, type XaiCode } from './xaiCode.ts';
 import { KEYED_KINDS, SOURCES, xSources, type Source } from './sources.ts';
 import type { RedditCreds } from './news.ts';
 import type { NewsItem, NewsResponse, SourceStatus } from './types.ts';
@@ -60,6 +61,20 @@ export function publishedXFeed(): XFeed | null {
   return feed;
 }
 
+/** The xAI code watch, published by GitHub Actions; missing or unreadable is an error, never "nothing new". */
+let xaiCodeCache: { at: number; file: XaiCode | null } | null = null;
+function publishedXaiCode(): XaiCode | null {
+  if (xaiCodeCache && Date.now() - xaiCodeCache.at < 60_000) return xaiCodeCache.file;
+  let file: XaiCode | null = null;
+  try {
+    file = parseXaiCode(JSON.parse(readFileSync(path.join(/* turbopackIgnore: true */ process.cwd(), XAI_CODE_PATH), 'utf8')));
+  } catch {
+    file = null;
+  }
+  xaiCodeCache = { at: Date.now(), file };
+  return file;
+}
+
 function configured(src: Source): boolean {
   if (src.kind === 'x') return Boolean(xToken()) || Boolean(publishedXFeed());
   if (src.kind === 'reddit') return Boolean(redditCreds());
@@ -107,6 +122,11 @@ async function collect(pairs: { key: string; src: Source; query?: string }[]): P
       if (!configured(src)) {
         const status: SourceStatus = { id: src.id, name: src.name, kind: src.kind, state: 'off', error: KEYED_KINDS[src.kind], count: 0, fetchedAt: null };
         return { items: [] as NewsItem[], status };
+      }
+      if (src.kind === 'xai-code') {
+        const { items, error, note, fetchedAt } = xaiCodeState(publishedXaiCode(), Date.now());
+        const status: SourceStatus = { id: src.id, name: src.name, kind: src.kind, state: error ? 'error' : 'ok', ...(error ? { error } : {}), ...(note ? { note } : {}), count: items.length, fetchedAt };
+        return { items, status };
       }
       const feed = src.kind === 'x' && !xToken() ? publishedXFeed() : null;
       if (feed) {

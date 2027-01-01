@@ -115,6 +115,8 @@ export interface SourceStatus {
   /** off = not configured (X without a key); never counted as a failure. */
   state: 'ok' | 'error' | 'off';
   error?: string;
+  /** Works, but worth knowing: e.g. the code it watches has not changed for weeks. */
+  note?: string;
   count: number;
   fetchedAt: string | null;
 }

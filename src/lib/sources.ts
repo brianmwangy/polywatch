@@ -11,7 +11,7 @@ import { CREDIBLE_OUTLETS, LEAKER_NAMES, leakerHandles, type LeakSource } from '
 import type { SourceTier } from './types.ts';
 import type { WatchlistId } from './watchlists.ts';
 
-export type SourceKind = 'rss' | 'google-news' | 'hn' | 'reddit' | 'huggingface' | 'x' | 'telegram' | 'openrouter';
+export type SourceKind = 'rss' | 'google-news' | 'hn' | 'reddit' | 'huggingface' | 'x' | 'telegram' | 'openrouter' | 'xai-code';
 
 export interface Source {
   id: string;
@@ -209,6 +209,8 @@ export const SOURCES: Source[] = [
   { id: 'gh-openai-sdk', name: 'GitHub · openai-python commits', kind: 'rss', target: 'https://github.com/openai/openai-python/commits/main.atom', watchlists: ['releases', 'openai'], leaks: 'code', ttlMin: 30 },
   { id: 'gh-anthropic-sdk', name: 'GitHub · anthropic-sdk-python commits', kind: 'rss', target: 'https://github.com/anthropics/anthropic-sdk-python/commits/main.atom', watchlists: ['releases'], leaks: 'code', ttlMin: 30 },
   { id: 'gh-google-genai', name: 'GitHub · google-genai commits', kind: 'rss', target: 'https://github.com/googleapis/python-genai/commits/main.atom', watchlists: ['releases'], leaks: 'code', ttlMin: 30 },
+  // xAI's public repositories, by the Grok names inside the files (commit titles there say nothing). Served from published/xai/code.json: see xaiCode.ts.
+  { id: 'xai-code', name: 'GitHub · xAI code', kind: 'xai-code', target: 'published/xai/code.json', watchlists: ['releases', 'musk'], leaks: 'code', ttlMin: 1 },
   // Press scoops and filings for every watchlist: leaks are not only about models.
   gn('gn-scoops', 'Google News · scoops & filings', '(exclusive OR "people familiar" OR "internal memo" OR trademark OR "FAA license" OR NOTAM) (OpenAI OR Anthropic OR Gemini OR xAI OR SpaceX OR Starship OR Nvidia OR Musk)', []),
 

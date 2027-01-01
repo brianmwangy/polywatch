@@ -36,6 +36,8 @@ Working list for PolyWatch. Check items off with a date; add follow-ups as they 
 - [x] 2026-12-21 Hard vs weak leak grading, HARD LEAK badge, LEAK WATCH alerts on every open release market, `x-leaks` query, X on the hosted site via the hourly X news Action (0.10.0). Owner: add the `X_BEARER_TOKEN` Actions secret and run the workflow once.
 - [x] 2026-12-21 Free leak channels (TestingCatalog RSS + Telegram, OpenRouter, SDK commits, Google News scoops & filings) and leak grading/alerts for every market. X stays an optional paid add-on (owner: no spend for now).
 - [x] 2026-12-27 Price-jump watch (move alerts, 0.13.0): a market moving 10+ points in an hour with no matching headline is often a leak trading ahead of the news (Polymarket data API, free).
+- [x] 2027-01-01 xAI code watch (0.24.0, owner asked after the Grok 4.8 / Grok 5 leaks): reads Grok names inside xAI's public repositories, hourly on Actions. Replayed on xAI's history it reports Grok 4.8 on 2026-09-29 and nothing for 4.5-4.7, which were already out. Also: "SpaceXAI" outcomes now match Grok / xAI news.
+- [ ] xAI has not updated `grok-build` since 2026-09-29. If it stays quiet, try a tracker of Grok's web and app code (Tech Dev Notes, ArtificialWatch) if one has a free feed. Checked and left out: the `@xai-official/grok` npm program, where Grok 4.7 only appeared after its launch.
 - [ ] More free channels to try: Bluesky public search (no key), more leak-tracker Telegram channels, LMArena's model list for anonymous models, app-store / changelog pages.
 - [ ] Later, if worth paying: X (`docs/X.md`), extra leak accounts via `X_LEAKERS`.
 - [ ] Check after a week whether hard-leak alerts fire too often on busy watchlists (Musk, NVIDIA).

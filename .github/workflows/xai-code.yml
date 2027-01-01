@@ -1,0 +1,47 @@
+name: PolyWatch xAI code watch
+
+# New Grok versions in xAI's public code, often there before a launch. Every
+# hour at :23 (GitHub may start it late), `npm run xaicode` compares the newest
+# commit of each repository (XAI_REPOS in src/lib/xaiCode.ts) with the last one
+# read, and commits published/xai/code.json to main when something changed, or
+# once a day as a sign of life. Free: no key, no paid service, no AI.
+
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: xai-code
+  cancel-in-progress: false
+
+jobs:
+  read:
+    name: Read xAI code
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      # No install step: the script uses only Node and git.
+      - name: Read
+        run: npm run xaicode
+
+      - name: Publish
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add published/xai
+          if git diff --cached --quiet; then echo "Nothing new to publish."; exit 0; fi
+          git commit -m "xai: code watch $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase --autostash origin main
+          git push origin HEAD:main

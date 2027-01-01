@@ -35,12 +35,12 @@ const nextConfig: NextConfig = {
   output: "standalone",
   // The hosted copy reads published analyst runs, the shown-forecast log and the published X feed from disk: ship them with the routes that read them.
   outputFileTracingIncludes: {
-    "/api/insights": ["./published/insights/**/*"],
+    "/api/insights": ["./published/insights/**/*", "./published/xai/**/*"],
     "/api/track": ["./published/insights/**/*", "./published/forecasts/**/*"],
-    "/api/alerts": ["./published/insights/**/*", "./published/x/**/*"],
-    "/api/news": ["./published/x/**/*"],
+    "/api/alerts": ["./published/insights/**/*", "./published/x/**/*", "./published/xai/**/*"],
+    "/api/news": ["./published/x/**/*", "./published/xai/**/*"],
     "/api/paper": ["./published/paper/**/*"],
-    "/api/advisor": ["./published/insights/**/*"],
+    "/api/advisor": ["./published/insights/**/*", "./published/xai/**/*"],
     "/api/revisions": ["./published/insights/**/*"],
   },
   async headers() {

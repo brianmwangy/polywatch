@@ -76,7 +76,7 @@ export default function NewsPage() {
                 />
                 <span className="flex-1 truncate">{s.name}</span>
                 <span className="text-(--text-secondary) truncate max-w-[50%]">
-                  {s.state === 'ok' ? `${s.count} items · ${ago(s.fetchedAt, now)}` : s.error}
+                  {s.state === 'ok' ? `${s.count} items · ${s.note ?? ago(s.fetchedAt, now)}` : s.error}
                 </span>
               </div>
             ))}

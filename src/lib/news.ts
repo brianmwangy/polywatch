@@ -466,6 +466,8 @@ export async function fetchSource(src: Source, opts: FetchOpts = {}): Promise<Ne
       return parseTelegram(await (await get(`https://t.me/s/${encodeURIComponent(src.target)}`)).text(), src);
     case 'openrouter':
       return parseOpenRouter(await (await get('https://openrouter.ai/api/v1/models')).json(), src, now);
+    case 'xai-code':
+      throw new Error('read from published/xai/code.json (newsCache.ts)');
     case 'x': {
       if (!opts.xToken) throw new Error('X_BEARER_TOKEN not set');
       const url =

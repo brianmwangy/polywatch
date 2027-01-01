@@ -58,7 +58,7 @@ const ALIASES: Record<string, string[]> = {
   openai: ['openai', 'chatgpt', 'gpt', 'sam altman', 'sora', 'codex'],
   google: ['google', 'gemini', 'deepmind'],
   anthropic: ['anthropic', 'claude'],
-  xai: ['xai', 'grok'],
+  xai: ['xai', 'grok', 'spacexai', 'spacexsi'],
   meta: ['meta', 'llama'],
   alibaba: ['alibaba', 'qwen'],
   moonshot: ['moonshot', 'kimi'],
@@ -70,6 +70,9 @@ const ALIASES: Record<string, string[]> = {
   spacex: ['spacex', 'starship', 'falcon'],
   tesla: ['tesla'],
 };
+// Polymarket labels xAI's outcome "SpaceXAI" (seen 2027-01-01); news also writes "SpaceXSI".
+ALIASES.spacexai = ALIASES.xai;
+ALIASES.spacexsi = ALIASES.xai;
 const ALL_LABS = ['openai', 'google', 'anthropic', 'xai', 'meta', 'alibaba', 'moonshot', 'z.ai', 'deepseek', 'mistral', 'microsoft'];
 
 const MONTH = /\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b/i;

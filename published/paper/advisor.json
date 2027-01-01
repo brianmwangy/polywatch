@@ -42,29 +42,8 @@
   }
  ],
  "startedAt": "2026-12-29T10:14:20.266Z",
- "cash": 459.76,
+ "cash": 499.55,
  "open": [
-  {
-   "id": "2026-12-29T22-42-51-184Z:6999517",
-   "marketId": "6999517",
-   "eventSlug": "how-many-jensen-huang-affairs-will-be-reported-by-december-31",
-   "eventTitle": "How many Jensen Huang affairs will be reported by December 31?",
-   "label": "5",
-   "watchlist": "jensen",
-   "side": "no",
-   "shares": 39.7872,
-   "entry": 0.799,
-   "cost": 31.79,
-   "openedAt": "2026-12-29T22:44:10.783Z",
-   "runId": "2026-12-29T22-42-51-184Z",
-   "p": 0.85,
-   "edge": 0.051,
-   "confidence": "medium",
-   "rationale": "The count starts at three and the 5-bracket needs two additional new qualifying reports by Dec 31, including the Dec 28 Mashable item on additional affairs and recent coverage that adds detail. Each new qualifying report beyond the one already counted is less likely, so 5 sits below the 4-bracket.",
-   "endDate": "2027-01-01T04:59:00Z",
-   "mark": 0.716,
-   "markedAt": "2026-12-31T22:40:43.208Z"
-  },
   {
    "id": "2026-12-30T23-00-48-731Z:7346348",
    "marketId": "7346348",
@@ -83,8 +62,8 @@
    "confidence": "medium",
    "rationale": "OpenAI's top model leads the Text Arena overall and OpenAI has held #1 at every recent check, so its lab ranking should stay ahead of Google's three models in the top five. The gap is small, so a new Gemini release is the main path to losing the top lab spot.",
    "endDate": "2027-01-16T04:59:00Z",
-   "mark": 0.4875,
-   "markedAt": "2026-12-31T22:40:43.208Z"
+   "mark": 0.659,
+   "markedAt": "2027-01-01T13:36:28.859Z"
   }
  ],
  "closed": [
@@ -112,6 +91,31 @@
    "closedAt": "2026-12-31T13:01:37.937Z",
    "reason": "take profit",
    "pnl": 5.77
+  },
+  {
+   "id": "2026-12-29T22-42-51-184Z:6999517",
+   "marketId": "6999517",
+   "eventSlug": "how-many-jensen-huang-affairs-will-be-reported-by-december-31",
+   "eventTitle": "How many Jensen Huang affairs will be reported by December 31?",
+   "label": "5",
+   "watchlist": "jensen",
+   "side": "no",
+   "shares": 39.7872,
+   "entry": 0.799,
+   "cost": 31.79,
+   "openedAt": "2026-12-29T22:44:10.783Z",
+   "runId": "2026-12-29T22-42-51-184Z",
+   "p": 0.85,
+   "edge": 0.051,
+   "confidence": "medium",
+   "rationale": "The count starts at three and the 5-bracket needs two additional new qualifying reports by Dec 31, including the Dec 28 Mashable item on additional affairs and recent coverage that adds detail. Each new qualifying report beyond the one already counted is less likely, so 5 sits below the 4-bracket.",
+   "endDate": "2027-01-01T04:59:00Z",
+   "mark": 0.716,
+   "markedAt": "2026-12-31T22:40:43.208Z",
+   "exit": 1,
+   "closedAt": "2027-01-01T13:36:28.859Z",
+   "reason": "won",
+   "pnl": 8
   }
  ],
  "equity": [
@@ -156,6 +160,12 @@
    "cash": 459.76,
    "value": 39.87,
    "equity": 499.63
+  },
+  {
+   "at": "2027-01-01T13:36:28.859Z",
+   "cash": 499.55,
+   "value": 15.39,
+   "equity": 514.94
   }
  ],
  "runs": [
@@ -285,6 +295,27 @@
     "failed forecast checks": 14
    },
    "unpriced": 0
+  },
+  {
+   "at": "2027-01-01T13:36:28.859Z",
+   "runId": "2027-01-01T13-35-23-706Z",
+   "opened": [],
+   "closed": [
+    {
+     "id": "2026-12-29T22-42-51-184Z:6999517",
+     "reason": "won",
+     "pnl": 8
+    }
+   ],
+   "skipped": {
+    "closed": 78,
+    "estimate not current": 19,
+    "failed forecast checks": 8,
+    "low confidence or unstable": 5,
+    "edge too small": 43,
+    "already held": 1
+   },
+   "unpriced": 0
   }
  ],
  "seenRuns": [
@@ -294,6 +325,7 @@
   "2026-12-30T12-46-20-398Z",
   "2026-12-30T23-00-48-731Z",
   "2026-12-31T13-00-15-232Z",
-  "2026-12-31T22-39-29-914Z"
+  "2026-12-31T22-39-29-914Z",
+  "2027-01-01T13-35-23-706Z"
  ]
 }

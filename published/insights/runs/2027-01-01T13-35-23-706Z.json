@@ -1,0 +1,1740 @@
+{
+  "id": "2027-01-01T13-35-23-706Z",
+  "startedAt": "2027-01-01T13:35:23.706Z",
+  "finishedAt": "2027-01-01T13:36:28.383Z",
+  "trigger": "cli",
+  "model": "claude-haiku-5-5",
+  "estimates": [
+    {
+      "marketId": "7346348",
+      "eventSlug": "best-ai-lab-on-january-15-2027",
+      "eventTitle": "Best AI Lab on January 15?",
+      "label": "OpenAI",
+      "watchlist": "best-model",
+      "probability": 0.7,
+      "confidence": "medium",
+      "rationale": "The Arena source data from the 2026-12-28 snapshot has OpenAI's GPT-6.3 Astra (Max) at #1 with a 5-point lead over Google, and OpenAI has held #1 on the recent weekly snapshots listed. The lead is small relative to confidence intervals and the check is about 18 days after that snapshot, so I move only modestly above the price.",
+      "keyRisk": "A new Gemini 4 variant, or Grok 5 reaching the Text Arena board, could overtake OpenAI's 5-point lead before the January 15 check; the snapshot is also stale and the Lab Ranking column may differ from the model table.",
+      "evidence": [
+        {
+          "title": "Text Arena Overall leaderboard (Labs view)",
+          "url": "https://arena.ai/leaderboard/chat/text?rankBy=labs",
+          "pointsTo": "yes",
+          "why": "The Labs view is the resolution source; the latest snapshot in the source data shows OpenAI first, with Google second by 5 points.",
+          "tier": "general"
+        },
+        {
+          "title": "SpaceXSI launches Grok 5 in beta narrowing the gap with OpenAI and Anthropic",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNZTJGM3FXOG1YTWVKTGl2LXE3NnplbTdRMnFMTnFpMXA1blJyN0ZRV19KLUFoaWprcWd4cjhrZmpTb00xal9QT25Xemloa1k5X2Z1V2JZaEZVN0E1MldYTjRFd1RLSXFiRkxET0ItelZSV0pfUksyVXZFV0tKeloyX1pMT2FkSjFVRC1ha1JVc1MtX1p2TzZGbVEwZWlUN3VfTlNV?oc=5",
+          "pointsTo": "context",
+          "why": "A beta Grok 5 launch is reported as closing the gap with OpenAI, but no Arena placement is shown yet.",
+          "publishedAt": "2027-01-01T13:23:51.000Z",
+          "tier": "general"
+        },
+        {
+          "title": "Grok 5 beta ranks fourth in AI tests, behind Anthropic and OpenAI",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPRlZSWmlMbVF1TnRPNzlNNTBoWHU3SDl5SVZrd3ZETTVDcURDV2VyT1dNNS1ZVGF6SE1fM2IwR0E0S0FORzV2Rkk1V2ZoRTRpbGFDU0o4TExkSTRzd1owb2llVGFsVWxtVGtFb2NyLXZRbHY1QUJ5VXVSX0g3ekxjc2ZZN08xaVN2dEFnVw?oc=5",
+          "pointsTo": "yes",
+          "why": "Independent tests place Grok 5 behind OpenAI, so it is unlikely to displace OpenAI at #1 on the Arena Labs view.",
+          "publishedAt": "2027-01-01T11:23:48.000Z",
+          "tier": "general"
+        }
+      ],
+      "priceAtRun": 0.659,
+      "endDate": "2027-01-16T04:59:00Z",
+      "validation": {
+        "ok": true,
+        "at": "2027-01-01T13:36:15.268Z",
+        "failed": [],
+        "unchecked": []
+      }
+    },
+    {
+      "marketId": "7346341",
+      "eventSlug": "best-ai-lab-on-january-15-2027",
+      "eventTitle": "Best AI Lab on January 15?",
+      "label": "Google",
+      "watchlist": "best-model",
+      "probability": 0.22,
+      "confidence": "medium",
+      "rationale": "Google's best model, Gemini 4 Carbon (High), sits second in the latest source-data snapshot, 5 points behind OpenAI, and Google has several Gemini 4 variants in the top five. A Google lead needs a score gain over about two weeks, which is plausible but less likely than not.",
+      "keyRisk": "A Gemini 4 update or a newly added Google model could add enough points to pass OpenAI before the January 15 check.",
+      "evidence": [
+        {
+          "title": "Text Arena Overall leaderboard (Labs view)",
+          "url": "https://arena.ai/leaderboard/chat/text?rankBy=labs",
+          "pointsTo": "context",
+          "why": "Google holds several of the top-five slots, with its best entry 5 points behind OpenAI in the latest snapshot.",
+          "tier": "general"
+        },
+        {
+          "title": "Google Labs Team Tries to Turn Gemini into Hit AI Products",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-29/google-labs-team-tries-to-turn-gemini-into-hit-ai-products",
+          "pointsTo": "context",
+          "why": "Coverage of Gemini product work does not indicate a new Arena-ranked model before the check.",
+          "publishedAt": "2027-01-01T00:11:03.000Z",
+          "tier": "general"
+        }
+      ],
+      "priceAtRun": 0.255,
+      "endDate": "2027-01-16T04:59:00Z",
+      "validation": {
+        "ok": true,
+        "at": "2027-01-01T13:36:15.268Z",
+        "failed": [],
+        "unchecked": []
+      }
+    },
+    {
+      "marketId": "7346336",
+      "eventSlug": "best-ai-lab-on-january-15-2027",
+      "eventTitle": "Best AI Lab on January 15?",
+      "label": "Anthropic",
+      "watchlist": "best-model",
+      "probability": 0.02,
+      "confidence": "medium",
+      "rationale": "Anthropic's best entry, Claude Fable 5.1 (Max), is fifth in the latest Arena snapshot, about 37 points behind OpenAI's lead model. Closing that gap in about two weeks would require a major new release, and none appears in the headlines.",
+      "keyRisk": "A surprise Claude release that debuts far above its current score would change this quickly.",
+      "evidence": [
+        {
+          "title": "Text Arena Overall leaderboard (Labs view)",
+          "url": "https://arena.ai/leaderboard/chat/text?rankBy=labs",
+          "pointsTo": "no",
+          "why": "Anthropic's best model sits well below the top of the Labs ranking in the source data.",
+          "tier": "general"
+        },
+        {
+          "title": "Anthropic pledges to make cybersecurity 'top priority' in 2027 following AI lab breaches",
+          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQRW9DZ0ZfRVFwa0lKaUw3RXc4cGZ2SHR0WTVCQnJTRGRSSHFhNnhmNVdCNTg0bEk5UFdpQkREZ1BILXo2OFlkRmowdjRVSkIxM0VoY3VIck9PVk85Z3RDckVJNWZDYTJpVmQyS0tNajdQVmQ0OVFXRGdoa3dINWVQYl93dVZqbm5DVUU2eFB3bEw3MGh4VmF3QmFHU0ZvMDN1bUpyNkZYMms3WkphcVYtc3pXeXV5WS1lZ2hfMml0Q1Y?oc=5",
+          "pointsTo": "no",
+          "why": "Security pledges do not signal a new Arena-ranked model before the check.",
+          "publishedAt": "2026-12-31T21:09:00.000Z",
+          "tier": "general"
+        }
+      ],
+      "priceAtRun": 0.0205,
+      "endDate": "2027-01-16T04:59:00Z",
+      "validation": {
+        "ok": true,
+        "at": "2027-01-01T13:36:15.268Z",
+        "failed": [],
+        "unchecked": []
+      }
+    },
+    {
+      "marketId": "7346359",
+      "eventSlug": "best-ai-lab-on-january-15-2027",
+      "eventTitle": "Best AI Lab on January 15?",
+      "label": "SpaceXAI",
+      "watchlist": "best-model",
+      "probability": 0.03,
+      "confidence": "medium",
+      "rationale": "SpaceXAI's Grok 5 launched in beta on January 1, but the source data shows SpaceXAI with no model near the top of the Labs table. Independent tests put Grok 5 fourth, behind Anthropic and OpenAI, so reaching #1 on Arena by January 15 is unlikely.",
+      "keyRisk": "Grok 5 could post a strong early Arena score after a quick listing, and the lab view is sensitive to how many votes a new model gets.",
+      "evidence": [
+        {
+          "title": "SpaceXSI launches Grok 5 in beta, says it beats rival models on SpaceX and Tesla engineering tests",
+          "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxOWF9mNGY1Z1doeG4tZmVhdmdHcXpuQ1N6cDROVmRSVjcyc0dGOWVzT3F3MTVyanZ1eUEtaXY3V1N4UEFLNVBtZHkzaHVrT2dZZHA2RlMyVWJTS0wxY3NJZlFYQlhjNzRnMFN6TkRZVU5URkYwemNhRmVNZGxxVEgtNUd0TEpEYmRqcnh0MWhhVjg0eURQM0o1RzVrQmVHWk1Zalg2WmVBV052TWtOclRSUk51a01lMTVsX3JGcHNsSVN5aHVqSnR0UmhUaUExcjVIU1I1aTJrUldHNEZmT3VoRHJIejJ4RlRqR1ZqNHVVeUdmQWlyUUZUSUZHUdIBgAJBVV95cUxON0xZajdxU2pDVXFUVlJIV1dkTlZUQm1VWGoyZWRKaVdVZVRMaldQaUVnZHhNdkZISGk5a0JiVW5IZ0FFbHdmaHBJZEZhbGtDbHltdmNONEs2S1ZlWm5JRVlZcXVNaHJSdHFzV29kb2Jkb1JhNHZ6Q1ExWVBDRnYzWllTTWRRelROajJERnUwb2hHTnVxdG43ZTNHajlHOTRXN0VhV05rQnlRc3lqQjZxNXRkeHJySmFLZV9PWUp1SWVIb2hwdTNtQUlaNzdjUVN5aEN3UlB6SDFvNDRPWGlwS2txdXN0TkNhY3NidW4tRjBDTllMVFloN21aUFdVQWZQ?oc=5",
+          "pointsTo": "context",
+          "why": "Company claims of benchmark wins are self-reported and not an Arena placement.",
+          "publishedAt": "2027-01-01T04:04:01.000Z",
+          "tier": "general"
+        },
+        {
+          "title": "Grok 5 beta ranks fourth in AI tests, behind Anthropic and OpenAI",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPRlZSWmlMbVF1TnRPNzlNNTBoWHU3SDl5SVZrd3ZETTVDcURDV2VyT1dNNS1ZVGF6SE1fM2IwR0E0S0FORzV2Rkk1V2ZoRTRpbGFDU0o4TExkSTRzd1owb2llVGFsVWxtVGtFb2NyLXZRbHY1QUJ5VXVSX0g3ekxjc2ZZN08xaVN2dEFnVw?oc=5",
+          "pointsTo": "no",
+          "why": "Independent testing puts Grok 5 behind OpenAI and Anthropic.",
+          "publishedAt": "2027-01-01T11:23:48.000Z",
+          "tier": "general"
+        }
+      ],
+      "priceAtRun": 0.0265,
+      "endDate": "2027-01-16T04:59:00Z",
+      "validation": {
+        "ok": true,
+        "at": "2027-01-01T13:36:15.268Z",
+        "failed": [],
+        "unchecked": []
+      }
+    },
+    {
+      "marketId": "7346339",
+      "eventSlug": "best-ai-lab-on-january-15-2027",
+      "eventTitle": "Best AI Lab on January 15?",
+      "label": "Meta",
+      "watchlist": "best-model",
+      "probability": 0.01,
+      "confidence": "medium",
+      "rationale": "Meta's best model, Muse Wonder (Max), is ninth in the latest source-data snapshot, 41 points behind the leader. The recent headlines concern leaked remarks by a Meta executive and do not bear on the Arena ranking.",
+      "keyRisk": "A sudden Meta frontier model release that debuts at the top of the Arena would be needed; this is unlikely within two weeks.",
+      "evidence": [
+        {
+          "title": "Text Arena Overall leaderboard (Labs view)",
+          "url": "https://arena.ai/leaderboard/chat/text?rankBy=labs",
+          "pointsTo": "no",
+          "why": "Meta's best entry sits ninth, well behind the leading lab in the source data.",
+          "tier": "general"
+        }
+      ],
+      "priceAtRun": 0.002,
+      "endDate": "2027-01-16T04:59:00Z",
+      "validation": {
+        "ok": true,
+        "at": "2027-01-01T13:36:15.268Z",
+        "failed": [],
+        "unchecked": []
+      }
+    },
+    {
+      "marketId": "8091520",
+      "eventSlug": "openrouter-token-usage-week-of-december-28",
+      "eventTitle": "OpenRouter token usage week of December 28?",
+      "label": "270-280T",
+      "watchlist": "best-model",
+      "probability": 0.15,
+      "confidence": "low",
+      "rationale": "No OpenRouter chart data or news for this week was available to me, so this rests on the market's own bracket prices, normalized because they sum to more than 100%. The 270–280T bracket is the fourth-highest weight of the five.",
+      "keyRisk": "The bracket prices are unreliable and the displayed weekly total may have been revised; holiday-week usage could move the total outside the expected range.",
+      "evidence": [
+        {
+          "title": "OpenRouter AI Model Rankings",
+          "url": "https://openrouter.ai/rankings",
+          "pointsTo": "context",
+          "why": "This is the resolution source for the weekly total, but I could not read its current figure.",
+          "tier": "data"
+        }
+      ],
+      "priceAtRun": 0.18,
+      "endDate": "2027-01-04T04:59:00Z",
+      "validation": {
+        "ok": true,
+        "at": "2027-01-01T13:36:15.268Z",
+        "failed": [],
+        "unchecked": []
+      }
+    },
+    {
+      "marketId": "8091522",
+      "eventSlug": "openrouter-token-usage-week-of-december-28",
+      "eventTitle": "OpenRouter token usage week of December 28?",
+      "label": "290T+",
+      "watchlist": "best-model",
+      "probability": 0.41,
+      "confidence": "low",
+      "rationale": "No OpenRouter chart data or news was available, so the estimate rests on normalized bracket prices, which put most weight on the 290T-and-up bracket. The 24-hour swing in that bracket is large and suggests a data update.",
+      "keyRisk": "The displayed total may have been revised or the market may have repriced after a new figure appeared.",
+      "evidence": [
+        {
+          "title": "OpenRouter AI Model Rankings",
+          "url": "https://openrouter.ai/rankings",
+          "pointsTo": "context",
+          "why": "This is the resolution source for the weekly total, but I could not read its current figure.",
+          "tier": "data"
+        }
+      ],
+      "priceAtRun": 0.455,
+      "endDate": "2027-01-04T04:59:00Z",
+      "validation": {
+        "ok": true,
+        "at": "2027-01-01T13:36:15.268Z",
+        "failed": [],
+        "unchecked": []
+      }
+    },
+    {
+      "marketId": "8091521",
+      "eventSlug": "openrouter-token-usage-week-of-december-28",
+      "eventTitle": "OpenRouter token usage week of December 28?",
+      "label": "280-290T",
+      "watchlist": "best-model",
+      "probability": 0.38,
+      "confidence": "low",
+      "rationale": "Without chart data, this uses the normalized bracket prices for 280–290T, which are the second-highest weight. It is close to the neighbouring bracket and hinges on where the weekly total lands.",
+      "keyRisk": "The weekly total may already be displayed, making the bracket price stale; the 24-hour price move is large.",
+      "evidence": [
+        {
+          "title": "OpenRouter AI Model Rankings",
+          "url": "https://openrouter.ai/rankings",
+          "pointsTo": "context",
+          "why": "This is the resolution source for the weekly total, but I could not read its current figure.",
+          "tier": "data"
+        }
+      ],
+      "priceAtRun": 0.425,
+      "endDate": "2027-01-04T04:59:00Z",
+      "validation": {
+        "ok": true,
+        "at": "2027-01-01T13:36:15.268Z",
+        "failed": [],
+        "unchecked": []
+      }
+    },
+    {
+      "marketId": "8091519",
+      "eventSlug": "openrouter-token-usage-week-of-december-28",
+      "eventTitle": "OpenRouter token usage week of December 28?",
+      "label": "260-270T",
+      "watchlist": "best-model",
+      "probability": 0.02,
+      "confidence": "low",
+      "rationale": "The 260–270T bracket has a low price and no supporting data, so I set it near the floor after normalization.",
+      "keyRisk": "An unseen weekly total could land in this bracket.",
+      "evidence": [
+        {
+          "title": "OpenRouter AI Model Rankings",
+          "url": "https://openrouter.ai/rankings",
+          "pointsTo": "context",
+          "why": "This is the resolution source; no figure was available to me.",
+          "tier": "data"
+        }
+      ],
+      "priceAtRun": 0.011,
+      "endDate": "2027-01-04T04:59:00Z",
+      "validation": {
+        "ok": true,
+        "at": "2027-01-01T13:36:15.268Z",
+        "failed": [],
+        "unchecked": []
+      }
+    },
+    {
+      "marketId": "8091518",
+      "eventSlug": "openrouter-token-usage-week-of-december-28",
+      "eventTitle": "OpenRouter token usage week of December 28?",
+      "label": "<260T",
+      "watchlist": "best-model",
+      "probability": 0.03,
+      "confidence": "low",
+      "rationale": "The below-260T bracket is the tail; with no chart data I keep it near the normalized price.",
+      "keyRisk": "A lower-than-expected holiday week total would land here.",
+      "evidence": [
+        {
+          "title": "OpenRouter AI Model Rankings",
+          "url": "https://openrouter.ai/rankings",
+          "pointsTo": "context",
+          "why": "This is the resolution source; no figure was available to me.",
+          "tier": "data"
+        }
+      ],
+      "priceAtRun": 0.033,
+      "endDate": "2027-01-04T04:59:00Z",
+      "validation": {
+        "ok": true,
+        "at": "2027-01-01T13:36:15.268Z",
+        "failed": [],
+        "unchecked": []
+      }
+    },
+    {
+      "marketId": "8087278",
+      "eventSlug": "2nd-ai-lab-by-openrouter-market-share-week-of-december-28",
+      "eventTitle": "#2 AI lab by OpenRouter market share week of December 28?",
+      "label": "OpenAI",
+      "watchlist": "best-model",
+      "probability": 0.95,
+      "confidence": "low",
+      "rationale": "OpenAI's second-place status on OpenRouter is not confirmed by any data I could access; the price is high and no news challenges it. I keep it high but below the price-implied level given the lack of confirmation.",
+      "keyRisk": "Another lab or the stealth group could take the second slot, or the displayed share could change on resolution.",
+      "evidence": [
+        {
+          "title": "OpenRouter AI Model Rankings",
+          "url": "https://openrouter.ai/rankings",
+          "pointsTo": "context",
+          "why": "This is the resolution source for the market-share chart; I could not read the current shares.",
+          "tier": "data"
+        }
+      ],
+      "priceAtRun": 0.971,
+      "endDate": "2027-01-05T17:00:00Z",
+      "validation": {
+        "ok": true,
+        "at": "2027-01-01T13:36:15.268Z",
+        "failed": [],
+        "unchecked": []
+      }
+    },
+    {
+      "marketId": "8087298",
+      "eventSlug": "3rd-ai-lab-by-openrouter-market-share-week-of-december-28",
+      "eventTitle": "#3 AI lab by OpenRouter market share week of December 28?",
+      "label": "Google",
+      "watchlist": "best-model",
+      "probability": 0.93,
+      "confidence": "low",
+      "rationale": "Google's third-place status on OpenRouter is not confirmed by any data I could access; the price is high and no headline contradicts it.",
+      "keyRisk": "Another lab could take the third slot, or a data revision could reorder it.",
+      "evidence": [
+        {
+          "title": "OpenRouter AI Model Rankings",
+          "url": "https://openrouter.ai/rankings",
+          "pointsTo": "context",
+          "why": "This is the resolution source for the market-share chart; I could not read the current shares.",
+          "tier": "data"
+        }
+      ],
+      "priceAtRun": 0.953,
+      "endDate": "2027-01-05T17:00:00Z",
+      "validation": {
+        "ok": true,
+        "at": "2027-01-01T13:36:15.268Z",
+        "failed": [],
+        "unchecked": []
+      }
+    },
+    {
+      "marketId": "8087308",
+      "eventSlug": "top-ai-lab-by-openrouter-market-share-week-of-december-28",
+      "eventTitle": "#1 AI lab by OpenRouter market share week of December 28?",
+      "label": "MiniMax",
+      "watchlist": "best-model",
+      "probability": 0.01,
+      "confidence": "low",
+      "rationale": "MiniMax holding the top OpenRouter share is not supported by any item I found, and the price is at the floor.",
+      "keyRisk": "A large MiniMax usage spike could lift it to first.",
+      "evidence": [
+        {
+          "title": "OpenRouter AI Model Rankings",
+          "url": "https://openrouter.ai/rankings",
+          "pointsTo": "no",
+          "why": "No data showed MiniMax near the top of the market-share chart.",
+          "tier": "data"
+        }
+      ],
+      "priceAtRun": 0.0005,
+      "endDate": "2027-01-05T17:00:00Z",
+      "validation": {
+        "ok": true,
+        "at": "2027-01-01T13:36:15.268Z",
+        "failed": [],
+        "unchecked": []
+      }
+    },
+    {
+      "marketId": "8087307",
+      "eventSlug": "top-ai-lab-by-openrouter-market-share-week-of-december-28",
+      "eventTitle": "#1 AI lab by OpenRouter market share week of December 28?",
+      "label": "Anthropic",
+      "watchlist": "best-model",
+      "probability": 0.02,
+      "confidence": "low",
+      "rationale": "Anthropic holding the top OpenRouter share is not supported by a figure I could read, and the price is near the floor; I allow a small premium because Claude models often have high usage on that platform.",
+      "keyRisk": "If Anthropic's token share leads the chart, this would be badly underpriced.",
+      "evidence": [
+        {
+          "title": "Anthropic pledges to make cybersecurity 'top priority' in 2027 following AI lab breaches",
+          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQRW9DZ0ZfRVFwa0lKaUw3RXc4cGZ2SHR0WTVCQnJTRGRSSHFhNnhmNVdCNTg0bEk5UFdpQkREZ1BILXo2OFlkRmowdjRVSkIxM0VoY3VIck9PVk85Z3RDckVJNWZDYTJpVmQyS0tNajdQVmQ0OVFXRGdoa3dINWVQYl93dVZqbm5DVUU2eFB3bEw3MGh4VmF3QmFHU0ZvMDN1bUpyNkZYMms3WkphcVYtc3pXeXV5WS1lZ2hfMml0Q1Y?oc=5",
+          "pointsTo": "context",
+          "why": "Security headlines do not address OpenRouter share.",
+          "publishedAt": "2026-12-31T21:09:00.000Z",
+          "tier": "general"
+        }
+      ],
+      "priceAtRun": 0.0005,
+      "endDate": "2027-01-05T17:00:00Z",
+      "validation": {
+        "ok": true,
+        "at": "2027-01-01T13:36:15.268Z",
+        "failed": [],
+        "unchecked": []
+      }
+    },
+    {
+      "marketId": "7929933",
+      "eventSlug": "next-general-purpose-gemini-model-released-by-20261219",
+      "eventTitle": "Next general-purpose Gemini model released by...?",
+      "label": "January 15",
+      "watchlist": "releases",
+      "probability": 0.75,
+      "confidence": "low",
+      "rationale": "No Gemini headline matched these markets and I could not run searches, so the estimate stays near the market-implied cumulative curve, smoothed to be monotone across dates. No official Gemini launch, model ID or schedule was found in the feeds.",
+      "keyRisk": "A Gemini launch or model ID leak that the headline feeds did not capture could move the date sharply in either direction.",
+      "evidence": [],
+      "priceAtRun": 0.76,
+      "endDate": "2027-01-16T04:59:00Z",
+      "validation": {
+        "ok": true,
+        "at": "2027-01-01T13:36:15.268Z",
+        "failed": [],
+        "unchecked": []
+      }
+    },
+    {
+      "marketId": "8157433",
+      "eventSlug": "next-general-purpose-gemini-model-released-by-20261219",
+      "eventTitle": "Next general-purpose Gemini model released by...?",
+      "label": "January 5",
+      "watchlist": "releases",
+      "probability": 0.28,
+      "confidence": "low",
+      "rationale": "No Gemini headline matched, so this early-January date rests on the cumulative curve without new evidence. Early-January Gemini release is possible but unconfirmed.",
+      "keyRisk": "A surprise early launch would resolve YES; a later launch resolves NO.",
+      "evidence": [],
+      "priceAtRun": 0.285,
+      "endDate": "2027-01-06T04:59:00Z",
+      "validation": {
+        "ok": true,
+        "at": "2027-01-01T13:36:15.268Z",
+        "failed": [],
+        "unchecked": []
+      }
+    },
+    {
+      "marketId": "8157438",
+      "eventSlug": "next-general-purpose-gemini-model-released-by-20261219",
+      "eventTitle": "Next general-purpose Gemini model released by...?",
+      "label": "January 7",
+      "watchlist": "releases",
+      "probability": 0.26,
+      "confidence": "low",
+      "rationale": "No Gemini headline matched, so the estimate follows the cumulative curve without new evidence. The date is early in the window with no official signal.",
+      "keyRisk": "Unseen launch signals or a model-ID leak in code or catalogues could shift the odds.",
+      "evidence": [],
+      "priceAtRun": 0.255,
+      "endDate": "2027-01-08T04:59:00Z",
+      "validation": {
+        "ok": true,
+        "at": "2027-01-01T13:36:15.268Z",
+        "failed": [],
+        "unchecked": []
+      }
+    },
+    {
+      "marketId": "8157435",
+      "eventSlug": "next-general-purpose-gemini-model-released-by-20261219",
+      "eventTitle": "Next general-purpose Gemini model released by...?",
+      "label": "January 8",
+      "watchlist": "releases",
+      "probability": 0.32,
+      "confidence": "low",
+      "rationale": "No Gemini headline matched, so the estimate stays with the cumulative curve. No first-party schedule or leak was available to move it.",
+      "keyRisk": "A launch announcement or model-catalogue leak could quickly move this date.",
+      "evidence": [],
+      "priceAtRun": 0.325,
+      "endDate": "2027-01-09T04:59:00Z",
+      "validation": {
+        "ok": true,
+        "at": "2027-01-01T13:36:15.268Z",
+        "failed": [],
+        "unchecked": []
+      }
+    },
+    {
+      "marketId": "8157434",
+      "eventSlug": "next-general-purpose-gemini-model-released-by-20261219",
+      "eventTitle": "Next general-purpose Gemini model released by...?",
+      "label": "January 6",
+      "watchlist": "releases",
+      "probability": 0.27,
+      "confidence": "low",
+      "rationale": "No Gemini headline matched; the estimate follows the cumulative curve with no new evidence. It is kept monotone with the neighbouring dates.",
+      "keyRisk": "A sudden official launch or catalogue leak would invalidate this.",
+      "evidence": [],
+      "priceAtRun": 0.27,
+      "endDate": "2027-01-07T04:59:00Z",
+      "validation": {
+        "ok": true,
+        "at": "2027-01-01T13:36:15.268Z",
+        "failed": [],
+        "unchecked": []
+      }
+    },
+    {
+      "marketId": "8157442",
+      "eventSlug": "next-gpt-sol-6pt3-released-byptptpt",
+      "eventTitle": "Next GPT Sol (6.3+) released by...?",
+      "label": "January 15",
+      "watchlist": "releases",
+      "probability": 0.45,
+      "confidence": "low",
+      "rationale": "The only GPT-6.x generation-6.3 reference in the feeds is a GPT-6.3 Astra model, which does not qualify under the Sol-name rule, suggesting the 6.3 step shipped under another name. No official Sol 6.3 announcement was found, so I sit well below the market-implied level but not at the extreme.",
+      "keyRisk": "OpenAI could ship a GPT-6.3 Sol or GPT-7 Sol quickly and publicly, which would resolve YES; the Sol naming evidence is indirect.",
+      "evidence": [
+        {
+          "title": "Grok 5 beta unveiled (GIGAZINE)",
+          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5McjdWNmE2RVM0VFJMMDFrVEwyUDFQTzNRb1FISVR1SUk0enhhbEVHYXQweE0wTkYyMGN5bWl5WUpJeDNzNEZ3T1JNYm40T2tCcktYM0wyVEdWbTNmZFhFSU5KUDQ?oc=5",
+          "pointsTo": "no",
+          "why": "Compares Grok 5 with GPT-6.3 Astra, implying the 6.3 generation is named Astra rather than Sol.",
+          "publishedAt": "2027-01-01T06:54:00.000Z",
+          "tier": "general"
+        },
+        {
+          "title": "Claude Sonnet 5.6 Costs Seven Times More Than GPT-6.2 Sol (Demokratis.co.id)",
+          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9NS3J4QkVBZUtOUk9KRlJTRHFfUnVJaHcwbDczYjdyVjlfMGZaMU1PemRodDZvamRHSWc0TjMzSnlWTkdMRXB3d09ubnI1R2dQQ3laaFlVRUpDeV9wTGxsM2I1TEhLRDRURWZvaGlR?oc=5",
+          "pointsTo": "context",
+          "why": "The latest Sol model cited is GPT-6.2 Sol, so no newer Sol version is visible in the feeds.",
+          "publishedAt": "2026-12-31T15:46:44.000Z",
+          "tier": "general"
+        }
+      ],
+      "priceAtRun": 0.61,
+      "endDate": "2027-01-16T04:59:00Z",
+      "validation": {
+        "ok": true,
+        "at": "2027-01-01T13:36:15.268Z",
+        "failed": [],
+        "unchecked": []
+      }
+    },
+    {
+      "marketId": "8157441",
+      "eventSlug": "next-zptai-glm-5pt5-released-byptptpt",
+      "eventTitle": "Next Z.ai GLM (5.5+) released by...?",
+      "label": "January 15",
+      "watchlist": "releases",
+      "probability": 0.82,
+      "confidence": "low",
+      "rationale": "No GLM headline matched and no searches were available, so the estimate stays near the market-implied level for a GLM 5.5+ release by mid-January. The feeds show no GLM release or delay either way.",
+      "keyRisk": "A delay in Z.ai's release cadence, or a release under a non-GLM or derivative name, would resolve NO.",
+      "evidence": [],
+      "priceAtRun": 0.84,
+      "endDate": "2027-01-16T04:59:00Z",
+      "validation": {
+        "ok": true,
+        "at": "2027-01-01T13:36:15.268Z",
+        "failed": [],
+        "unchecked": []
+      }
+    },
+    {
+      "marketId": "8124033",
+      "eventSlug": "next-deepseek-pro-released-byptptpt",
+      "eventTitle": "Next DeepSeek Pro released by...?",
+      "label": "January 15, 2027",
+      "watchlist": "releases",
+      "probability": 0.22,
+      "confidence": "low",
+      "rationale": "A headline describes DeepSeek V4.1 Pro as already in comparison, which would mean a V4.1 Pro predates creation and cannot count, so a qualifying newer Pro model needs V4.2 or V5 naming within about two weeks. No official successor announcement was found.",
+      "keyRisk": "If the V4.1 Pro mention is a loose reference rather than a release, a V4.1 Pro launch in the window would resolve YES.",
+      "evidence": [
+        {
+          "title": "Muse Spark Open vs DeepSeek V4.1 Pro: Real Models Only (OrcaRouter)",
+          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1IX0hLanRqTTJQTlRVc0g2b0dUSDBQalljNkF1RzNFcHlFZURxTWlDTUptV1BWSnc4aXBrUkVMUDNZdjNDOUlSUjBFRW5rejNhMDNjUmp4OUxDbmJncXp2LVN6MjItcWk2cDFhWHdpek1FZXppYlctTFR3?oc=5",
+          "pointsTo": "no",
+          "why": "Treats DeepSeek V4.1 Pro as an existing model, so a newer Pro release would be needed to qualify.",
+          "publishedAt": "2026-12-31T04:13:53.000Z",
+          "tier": "general"
+        }
+      ],
+      "priceAtRun": 0.265,
+      "endDate": "2027-01-16T04:59:00Z",
+      "validation": {
+        "ok": true,
+        "at": "2027-01-01T13:36:15.268Z",
+        "failed": [],
+        "unchecked": []
+      }
+    },
+    {
+      "marketId": "8157436",
+      "eventSlug": "next-general-purpose-gemini-model-released-by-20261219",
+      "eventTitle": "Next general-purpose Gemini model released by...?",
+      "label": "January 13",
+      "watchlist": "releases",
+      "probability": 0.52,
+      "confidence": "low",
+      "rationale": "No Gemini headline matched, so the estimate follows the cumulative curve for a mid-January Gemini release. Kept monotone with the surrounding dates.",
+      "keyRisk": "An official launch or a model-ID leak could shift the date sharply.",
+      "evidence": [],
+      "priceAtRun": 0.525,
+      "endDate": "2027-01-14T04:59:00Z",
+      "validation": {
+        "ok": true,
+        "at": "2027-01-01T13:36:15.268Z",
+        "failed": [],
+        "unchecked": []
+      }
+    },
+    {
+      "marketId": "8157443",
+      "eventSlug": "next-fable-model-5pt3-released-byptptpt",
+      "eventTitle": "Next Fable Model (5.3+) released by...?",
+      "label": "January 15",
+      "watchlist": "releases",
+      "probability": 0.1,
+      "confidence": "medium",
+      "rationale": "Headlines show a Claude Fable model already launched before creation, and the rule's examples put the current Fable at 5.2 or below. A 5.3+ Fable release within about two weeks has no announced signal in the feeds.",
+      "keyRisk": "Anthropic could ship Fable 5.3 quickly with little warning, and the launch headlines are about an earlier Fable.",
+      "evidence": [
+        {
+          "title": "Fable Launches Without French, Italian or Castilian Spanish Audio (Windows Forum)",
+          "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPanZkNWVYbC1fOVU0MU5oZ0RnX0I2elh4ZUlVUF9lTUVUc1ZlRXJXMzl3cHBNNUFTaWxjS2RmRE02LXpSREJXUW9uQUp3YjluV08zX09Rb016MzhVSDZRTTZWRk92TVRDTTZmYkM3ejR0cS0yN1VuS2dtQktFZzU5SnFyVU9YT1F4Vy1KZnAtVFl3VGV3S3J1UFVzVkF1NHNoS05Pb2ZrV3RhRU84aUhWeVJPZEJvNEpPUFRyeTdsWWNUeG9RUk12cA?oc=5",
+          "pointsTo": "no",
+          "why": "Describes an existing Fable launch, which does not itself meet the 5.3+ threshold.",
+          "publishedAt": "2026-12-31T19:37:25.000Z",
+          "tier": "general"
+        }
+      ],
+      "priceAtRun": 0.155,
+      "endDate": "2027-01-16T04:59:00Z",
+      "validation": {
+        "ok": true,
+        "at": "2027-01-01T13:36:15.268Z",
+        "failed": [],
+        "unchecked": []
+      }
+    },
+    {
+      "marketId": "8157437",
+      "eventSlug": "next-general-purpose-gemini-model-released-by-20261219",
+      "eventTitle": "Next general-purpose Gemini model released by...?",
+      "label": "January 12",
+      "watchlist": "releases",
+      "probability": 0.47,
+      "confidence": "low",
+      "rationale": "No Gemini headline matched, so the estimate follows the cumulative curve for a January 12 cutoff. Kept monotone with the surrounding dates.",
+      "keyRisk": "An official launch or a model-ID leak could move the date sharply.",
+      "evidence": [],
+      "priceAtRun": 0.485,
+      "endDate": "2027-01-13T04:59:00Z",
+      "validation": {
+        "ok": true,
+        "at": "2027-01-01T13:36:15.268Z",
+        "failed": [],
+        "unchecked": []
+      }
+    },
+    {
+      "marketId": "8157432",
+      "eventSlug": "next-general-purpose-gemini-model-released-by-20261219",
+      "eventTitle": "Next general-purpose Gemini model released by...?",
+      "label": "January 11",
+      "watchlist": "releases",
+      "probability": 0.41,
+      "confidence": "low",
+      "rationale": "No Gemini headline matched, so the estimate follows the cumulative curve for a January 11 cutoff. No official schedule was found.",
+      "keyRisk": "An unseen launch signal or catalogue leak could shift the date in either direction.",
+      "evidence": [],
+      "priceAtRun": 0.42,
+      "endDate": "2027-01-12T04:59:00Z",
+      "validation": {
+        "ok": true,
+        "at": "2027-01-01T13:36:15.268Z",
+        "failed": [],
+        "unchecked": []
+      }
+    },
+    {
+      "marketId": "8157439",
+      "eventSlug": "next-general-purpose-gemini-model-released-by-20261219",
+      "eventTitle": "Next general-purpose Gemini model released by...?",
+      "label": "January 4",
+      "watchlist": "releases",
+      "probability": 0.29,
+      "confidence": "low",
+      "rationale": "No Gemini headline matched, so the estimate follows the cumulative curve for a January 4 cutoff. No new evidence was found.",
+      "keyRisk": "A surprise early-January launch would resolve YES.",
+      "evidence": [],
+      "priceAtRun": 0.295,
+      "endDate": "2027-01-05T04:59:00Z",
+      "validation": {
+        "ok": true,
+        "at": "2027-01-01T13:36:15.268Z",
+        "failed": [],
+        "unchecked": []
+      }
+    },
+    {
+      "marketId": "8157440",
+      "eventSlug": "next-general-purpose-gemini-model-released-by-20261219",
+      "eventTitle": "Next general-purpose Gemini model released by...?",
+      "label": "January 14",
+      "watchlist": "releases",
+      "probability": 0.61,
+      "confidence": "low",
+      "rationale": "No Gemini headline matched, so the estimate follows the cumulative curve for a January 14 cutoff. No official schedule or leak was available.",
+      "keyRisk": "An official launch or leak could move this sharply.",
+      "evidence": [],
+      "priceAtRun": 0.62,
+      "endDate": "2027-01-15T04:59:00Z",
+      "validation": {
+        "ok": true,
+        "at": "2027-01-01T13:36:15.268Z",
+        "failed": [],
+        "unchecked": []
+      }
+    },
+    {
+      "marketId": "8087275",
+      "eventSlug": "how-many-codex-resets-week-of-december-28",
+      "eventTitle": "How many Codex resets week of December 28?",
+      "label": "4+",
+      "watchlist": "openai",
+      "probability": 0.33,
+      "confidence": "medium",
+      "rationale": "Reporting says OpenAI's Codex lead announced a sixth allowance reset at 8:10 p.m. ET on Dec. 31, and the earlier holiday resets were counted by date, so the window likely already holds about three resets (Dec 28, Dec 29 and Dec 31). Reaching 4+ needs one more reset dated Dec 30 to Jan 3, which the lead's 'last one for a bit' framing makes less likely, though he has reversed such statements before.",
+      "keyRisk": "A reset on Jan 1-3 ET, or a Dec 28/29 reset being counted on a different ET date, would push the count to 4+; the count is also ambiguous because reporters use Beijing and Pacific dates.",
+      "evidence": [
+        {
+          "title": "OpenAI Announces Full Codex Usage Reset After Five Daily Rounds",
+          "url": "https://www.tokenpost.com/news/technology/84983",
+          "pointsTo": "context",
+          "why": "Reports a full reset announced at 8:10 p.m. ET on Dec. 31 as the sixth allowance reset, which is the key count input for this window.",
+          "tier": "general"
+        },
+        {
+          "title": "OpenAI's Tibo says another Codex usage-limit reset is already scheduled for 'tomorrow', December 31 Pacific time",
+          "url": "https://sysnote.net/news/openai-s-tibo-says-another-codex-usage-limit-reset-is-already-scheduled-for-tomo",
+          "pointsTo": "context",
+          "why": "Shows the Dec 31 reset was scheduled in advance after the lead called the fifth the last, so resets are discretionary and can come back quickly.",
+          "tier": "general"
+        },
+        {
+          "title": "Codex Reset Tracker — Live Status & History",
+          "url": "https://codex-resets.com/",
+          "pointsTo": "context",
+          "why": "Logs a Dec 29 12:00 AM UTC reset, which falls on Dec 28 ET and would count toward the window.",
+          "tier": "general"
+        }
+      ],
+      "priceAtRun": 0.36,
+      "endDate": "2027-01-04T04:59:00Z",
+      "validation": {
+        "ok": true,
+        "at": "2027-01-01T13:36:15.268Z",
+        "failed": [],
+        "unchecked": []
+      }
+    },
+    {
+      "marketId": "2299992",
+      "eventSlug": "will-openais-valuation-hit-by-december-31",
+      "eventTitle": "Will OpenAI's valuation hit __ by December 31?",
+      "label": "↓$800B",
+      "watchlist": "openai",
+      "probability": 0.01,
+      "confidence": "low",
+      "rationale": "No NPM price data or news surfaced that suggests OpenAI's private valuation fell to $800B or below during 2026, and the listed price of 0.1% is consistent with that. The ↓ contracts are nested, so the ↓$800B contract must be at least as likely as the lower thresholds.",
+      "keyRisk": "A secondary-market markdown on NPM that I could not observe could move the price sharply, since the NPM series is thinly traded.",
+      "evidence": [
+        {
+          "title": "OpenAI Faces a $90 Billion Compute Bill in 2027: Can Its IPO Cover the Cost?",
+          "url": "https://www.coinpaper.com/",
+          "pointsTo": "context",
+          "why": "Compute obligations are a pressure point, but no report in the feed gives a markdown to an NPM level near $800B.",
+          "tier": "general"
+        }
+      ],
+      "priceAtRun": 0.0015,
+      "endDate": "2027-01-05T04:59:00Z",
+      "validation": {
+        "ok": true,
+        "at": "2027-01-01T13:36:15.268Z",
+        "failed": [],
+        "unchecked": []
+      }
+    },
+    {
+      "marketId": "8087274",
+      "eventSlug": "how-many-codex-resets-week-of-december-28",
+      "eventTitle": "How many Codex resets week of December 28?",
+      "label": "3",
+      "watchlist": "openai",
+      "probability": 0.52,
+      "confidence": "medium",
+      "rationale": "The count of three seems the most likely outcome given the sixth reset announced Dec 31 ET and the earlier holiday resets falling inside the window. It is slightly below a straight read of the evidence because the count depends on date attribution and whether a reset lands on Jan 1-3.",
+      "keyRisk": "If the Dec 28 or Dec 29 reset is dated outside the ET window, or if two resets share the Dec 31 ET date, the count would shift to 2 or 4.",
+      "evidence": [
+        {
+          "title": "OpenAI Announces Full Codex Usage Reset After Five Daily Rounds",
+          "url": "https://www.tokenpost.com/news/technology/84983",
+          "pointsTo": "context",
+          "why": "Dates the sixth reset at 8:10 p.m. ET on Dec. 31 and ties it to the five earlier daily resets.",
+          "tier": "general"
+        },
+        {
+          "title": "Codex Reset Tracker — Live Status & History",
+          "url": "https://codex-resets.com/",
+          "pointsTo": "context",
+          "why": "Shows a Dec 29 00:00 UTC reset that falls on Dec 28 ET inside the window.",
+          "tier": "general"
+        }
+      ],
+      "priceAtRun": 0.545,
+      "endDate": "2027-01-04T04:59:00Z",
+      "validation": {
+        "ok": true,
+        "at": "2027-01-01T13:36:15.268Z",
+        "failed": [],
+        "unchecked": []
+      }
+    },
+    {
+      "marketId": "8161301",
+      "eventSlug": "chatgpt-outage-byptptpt-20261201",
+      "eventTitle": "ChatGPT Outage by...?",
+      "label": "January 15, 2027",
+      "watchlist": "openai",
+      "probability": 0.78,
+      "confidence": "medium",
+      "rationale": "The market resolves on a window of days, and ChatGPT status-page incidents have been frequent, including a reported Dec 31 error spike across multiple outlets. A partial-outage red day within roughly two weeks is more likely than not, which justifies moving above the listed price.",
+      "keyRisk": "The status page may classify incidents as degraded performance (yellow) rather than partial or full outage, so a quiet stretch would resolve No.",
+      "evidence": [
+        {
+          "title": "ChatGPT outage: users report errors across OpenAI | Internet News",
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNby1CSWVrTkdKTUFLZEFzY3RIU2ZOQ3B0REpoSjRuek9UMHNDYzIyMTFXTkV3NnI3Sk1uVGpaakNSRmJ0MGRhZE9KSjhPQnN0ZHJTejhSckxlVmV1RWt6WmR6cGxkNnRtLUdCajdhRDU1SkVBSnlUZmdlRWVmMTVVM3UteFNWSzl0RTRWRExVeUkwZmVrNlU4?oc=5",
+          "pointsTo": "yes",
+          "why": "Reports a recent ChatGPT outage with errors from three independent sources, which shows incidents are still occurring near the window.",
+          "publishedAt": "2026-12-31T21:36:21.000Z",
+          "tier": "general"
+        }
+      ],
+      "priceAtRun": 0.705,
+      "endDate": "2027-01-16T04:59:00Z",
+      "validation": {
+        "ok": true,
+        "at": "2027-01-01T13:36:15.268Z",
+        "failed": [],
+        "unchecked": []
+      }
+    },
+    {
+      "marketId": "7909980",
+      "eventSlug": "openais-valuation-end-of-january-2027",
+      "eventTitle": "OpenAI’s valuation end of January 2027?",
+      "label": "$1.05-$1.15T",
+      "watchlist": "openai",
+      "probability": 0.19,
+      "confidence": "low",
+      "rationale": "No NPM series or headline surfaced for the end-January valuation, so the estimate stays close to the market's view of the bracket. The $1.05-1.15T bracket sits in the middle of the plausible range for a private-market mark.",
+      "keyRisk": "A new primary or secondary round, or an NPM repricing, could move the January print into a different bracket.",
+      "evidence": [
+        {
+          "title": "OpenAI Faces a $90 Billion Compute Bill in 2027: Can Its IPO Cover the Cost?",
+          "url": "https://www.coinpaper.com/",
+          "pointsTo": "context",
+          "why": "Frames the IPO and valuation debate without giving a reading that pins the January NPM figure.",
+          "tier": "general"
+        }
+      ],
+      "priceAtRun": 0.195,
+      "endDate": "2027-01-30T04:59:00Z",
+      "validation": {
+        "ok": true,
+        "at": "2027-01-01T13:36:15.268Z",
+        "failed": [],
+        "unchecked": []
+      }
+    },
+    {
+      "marketId": "7909982",
+      "eventSlug": "openais-valuation-end-of-january-2027",
+      "eventTitle": "OpenAI’s valuation end of January 2027?",
+      "label": "$1.25-$1.35T",
+      "watchlist": "openai",
+      "probability": 0.16,
+      "confidence": "low",
+      "rationale": "No report in the feed sets the January NPM valuation above $1.25T, and the Dec 31 upper-threshold markets point to a mark below that level. This estimate leaves room for a valuation step-up.",
+      "keyRisk": "A primary round or an NPM step-up would put the mark in the $1.25-1.35T bracket, making this too low.",
+      "evidence": [
+        {
+          "title": "OpenAI Faces a $90 Billion Compute Bill in 2027: Can Its IPO Cover the Cost?",
+          "url": "https://www.coinpaper.com/",
+          "pointsTo": "context",
+          "why": "Compute costs and IPO expectations are in play, but nothing cited sets a mark at $1.25T or above.",
+          "tier": "general"
+        }
+      ],
+      "priceAtRun": 0.179,
+      "endDate": "2027-01-30T04:59:00Z",
+      "validation": {
+        "ok": true,
+        "at": "2027-01-01T13:36:15.268Z",
+        "failed": [],
+        "unchecked": []
+      }
+    },
+    {
+      "marketId": "2304204",
+      "eventSlug": "anthropic-openai-vs-microsoft-higher-valuation-on-december-31",
+      "eventTitle": "Anthropic + OpenAI vs Microsoft - higher valuation on December 31?",
+      "label": "Anthropic + OpenAI vs Microsoft - higher valuation on December 31?",
+      "watchlist": "openai",
+      "probability": 0.02,
+      "confidence": "medium",
+      "rationale": "Microsoft's public market capitalization is far larger than the combined private valuations of Anthropic and OpenAI, judging from the NPM levels implied by the OpenAI threshold markets. Headlines about Anthropic gaining value do not change that ordering.",
+      "keyRisk": "A sharp Microsoft selloff or a large Anthropic and OpenAI NPM step-up could flip the result, though both would need to happen together.",
+      "evidence": [
+        {
+          "title": "Opinion: Anthropic 'Is Going to Be Worth More' Than OpenAI, per Scott Galloway. Microsoft Holds the Weaker Stake",
+          "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOTWsyM0hlQk1LOERab0Z5U2hLNjBUNDNESFZHSUQ0V2NDdnRPVTRiYlFreUhWbndjbG10SWFSTHlSU2w5eExiT3pEcTlxSl9WRXdzZVI1am1Rd0lneFZQbE96Yi1IcWpOekEzVEQ4Zjg0Y250RFA3T2N0NHBOb2RzQjU1dXU3c0xOTzZmelhrM05iTzlCdHFjYnc5VGZpakEwQVg2d2tKSkdzLXZwaTQ5WjFaQWdZa2pLSkphaDNUYUZhbWQ1d2NMSmsyY2NkSFZQWS1rbGVMT3A0cjJKYmJR?oc=5",
+          "pointsTo": "no",
+          "why": "Opinion piece on relative stakes; it does not imply the combined private valuations would exceed Microsoft's market cap.",
+          "publishedAt": "2026-12-31T06:56:15.000Z",
+          "tier": "general"
+        }
+      ],
+      "priceAtRun": 0.0145,
+      "endDate": "2027-01-05T04:59:00Z",
+      "validation": {
+        "ok": true,
+        "at": "2027-01-01T13:36:15.268Z",
+        "failed": [],
+        "unchecked": []
+      }
+    },
+    {
+      "marketId": "2299988",
+      "eventSlug": "will-openais-valuation-hit-by-december-31",
+      "eventTitle": "Will OpenAI's valuation hit __ by December 31?",
+      "label": "↑$1.5T",
+      "watchlist": "openai",
+      "probability": 0.01,
+      "confidence": "low",
+      "rationale": "No NPM reading or news suggests OpenAI's private valuation reached $1.5T during 2026, and the price of 0.1% matches that. The contract is a high threshold that would need a step-up well beyond the current mark.",
+      "keyRisk": "An unobserved primary round or NPM repricing above $1.5T before Dec 31 would resolve Yes.",
+      "evidence": [],
+      "priceAtRun": 0.001,
+      "endDate": "2027-01-05T04:59:00Z",
+      "validation": {
+        "ok": true,
+        "at": "2027-01-01T13:36:15.268Z",
+        "failed": [],
+        "unchecked": []
+      }
+    },
+    {
+      "marketId": "2299994",
+      "eventSlug": "will-openais-valuation-hit-by-december-31",
+      "eventTitle": "Will OpenAI's valuation hit __ by December 31?",
+      "label": "↓$700B",
+      "watchlist": "openai",
+      "probability": 0.01,
+      "confidence": "low",
+      "rationale": "No news or NPM reading indicates OpenAI's valuation dropped to $700B, so this low threshold is unlikely to have been reached. The nested ↓ contracts also mean this one should not exceed the ↓$800B contract.",
+      "keyRisk": "A thinly traded NPM print could show a markdown, which is the main route to Yes here.",
+      "evidence": [],
+      "priceAtRun": 0.0195,
+      "endDate": "2027-01-05T04:59:00Z",
+      "validation": {
+        "ok": true,
+        "at": "2027-01-01T13:36:15.268Z",
+        "failed": [],
+        "unchecked": []
+      }
+    },
+    {
+      "marketId": "2304478",
+      "eventSlug": "openai-vs-meta-higher-valuation-on-december-31",
+      "eventTitle": "OpenAI vs Meta — higher valuation on December 31?",
+      "label": "OpenAI vs Meta — higher valuation on December 31?",
+      "watchlist": "openai",
+      "probability": 0.01,
+      "confidence": "medium",
+      "rationale": "The market is about whether OpenAI's NPM valuation beats Meta's combined NPM-and-public market value on Dec 31, and Meta's public market cap is far larger than OpenAI's private mark. Headlines on Meta's AI partnerships do not change that ordering.",
+      "keyRisk": "A large Meta drawdown combined with an OpenAI repricing would be needed to flip it.",
+      "evidence": [
+        {
+          "title": "OpenAI and Meta Launch AI Agents as Apple Rolls Out Siri",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOZ19PdTJnZURockFjVFV6MWh6eEFILUd5dm1BeWdEVlA0aTBiSWlROVBxVmJPMnRnSnVvZnlLcjRBOF83RlZ6MU9tSXhOSW1PbG0tc2tELWgyYW0yd3JWME9DQ0pvcXRmZEpsNHhKTFpVdkpCT2NjZ1d0VXRNaF9lTFZzeGczODA?oc=5",
+          "pointsTo": "no",
+          "why": "Product partnership news with no bearing on the valuation gap, so it does not lift OpenAI's odds.",
+          "publishedAt": "2026-12-31T12:27:53.000Z",
+          "tier": "general"
+        }
+      ],
+      "priceAtRun": 0.0005,
+      "endDate": "2027-01-05T04:59:00Z",
+      "validation": {
+        "ok": true,
+        "at": "2027-01-01T13:36:15.268Z",
+        "failed": [],
+        "unchecked": []
+      }
+    },
+    {
+      "marketId": "2299987",
+      "eventSlug": "will-openais-valuation-hit-by-december-31",
+      "eventTitle": "Will OpenAI's valuation hit __ by December 31?",
+      "label": "↑$1.75T",
+      "watchlist": "openai",
+      "probability": 0.01,
+      "confidence": "low",
+      "rationale": "No NPM reading or news suggests OpenAI's private valuation reached $1.75T, so this high threshold is very unlikely to be met.",
+      "keyRisk": "An unobserved primary round or NPM repricing above $1.75T would resolve Yes.",
+      "evidence": [],
+      "priceAtRun": 0.001,
+      "endDate": "2027-01-05T04:59:00Z",
+      "validation": {
+        "ok": true,
+        "at": "2027-01-01T13:36:15.268Z",
+        "failed": [],
+        "unchecked": []
+      }
+    },
+    {
+      "marketId": "6072076",
+      "eventSlug": "will-openais-valuation-hit-by-december-31",
+      "eventTitle": "Will OpenAI's valuation hit __ by December 31?",
+      "label": "↑$1.3T",
+      "watchlist": "openai",
+      "probability": 0.01,
+      "confidence": "low",
+      "rationale": "No NPM reading or news suggests OpenAI's private valuation reached $1.3T during 2026, and the price of 0.1% matches that. The contract would need a large step-up from the current mark.",
+      "keyRisk": "An unobserved primary round or NPM repricing above $1.3T before Dec 31 would resolve Yes.",
+      "evidence": [],
+      "priceAtRun": 0.0005,
+      "endDate": "2027-01-05T04:59:00Z",
+      "validation": {
+        "ok": true,
+        "at": "2027-01-01T13:36:15.268Z",
+        "failed": [],
+        "unchecked": []
+      }
+    },
+    {
+      "marketId": "2299995",
+      "eventSlug": "will-openais-valuation-hit-by-december-31",
+      "eventTitle": "Will OpenAI's valuation hit __ by December 31?",
+      "label": "↓$600B",
+      "watchlist": "openai",
+      "probability": 0.01,
+      "confidence": "low",
+      "rationale": "No news or NPM reading indicates OpenAI's valuation dropped to $600B, and this threshold is far below the range where the market is trading. The nested ↓ contracts mean it cannot exceed the higher thresholds.",
+      "keyRisk": "A large NPM markdown on a thinly traded series is the only route to Yes.",
+      "evidence": [],
+      "priceAtRun": 0.001,
+      "endDate": "2027-01-05T04:59:00Z",
+      "validation": {
+        "ok": true,
+        "at": "2027-01-01T13:36:15.268Z",
+        "failed": [],
+        "unchecked": []
+      }
+    },
+    {
+      "marketId": "2299993",
+      "eventSlug": "will-openais-valuation-hit-by-december-31",
+      "eventTitle": "Will OpenAI's valuation hit __ by December 31?",
+      "label": "↓$750B",
+      "watchlist": "openai",
+      "probability": 0.01,
+      "confidence": "low",
+      "rationale": "No news or NPM reading indicates OpenAI's valuation dropped to $750B, so this ↓ threshold is unlikely to be reached. It should sit at or below the ↓$800B contract.",
+      "keyRisk": "A thinly traded NPM print could show a markdown, which is the main route to Yes here.",
+      "evidence": [],
+      "priceAtRun": 0.0015,
+      "endDate": "2027-01-05T04:59:00Z",
+      "validation": {
+        "ok": true,
+        "at": "2027-01-01T13:36:15.268Z",
+        "failed": [],
+        "unchecked": []
+      }
+    },
+    {
+      "marketId": "5194283",
+      "eventSlug": "elon-musk-out-as-project-meridian-co-lead-by-january-27",
+      "eventTitle": "Elon Musk out as Project Meridian co-lead by January 27?",
+      "label": "Elon Musk out as Project Meridian co-lead by January 27?",
+      "watchlist": "musk",
+      "probability": 0.08,
+      "confidence": "medium",
+      "rationale": "The official War Department release says Musk is co-directing Project Meridian, a 120-day study commissioned on September 30, 2026, so it runs to roughly late January and its conclusion alone would not resolve YES. The only YES path is Musk being announced out or removed before January 27, and I found no official or credible report of that. The $2B SpaceX contract story, which says the award came a week before his director appointment, is a conflict-of-interest angle but is only general-tier reporting with no sign of a departure.",
+      "keyRisk": "A conflict-of-interest review over the SpaceX contract could force a fast removal or resignation announcement, and the 9-point drop in the last 24 hours may reflect a report I could not verify in this search window.",
+      "evidence": [
+        {
+          "title": "Secretary Hegseth Announces Six Major Initiatives at Quantico Speech",
+          "url": "https://www.war.gov/News/Releases/Release/Article/4615424/secretary-hegseth-announces-six-major-initiatives-at-quantico-speech/",
+          "pointsTo": "no",
+          "why": "The official release names Musk as a co-director, and a departure would need a new announcement that I did not find.",
+          "tier": "general"
+        },
+        {
+          "title": "Elon Musk to run the Department of War",
+          "url": "https://garymarklevin.substack.com/p/elon-musk-to-run-the-department-of",
+          "pointsTo": "context",
+          "why": "Confirms the 120-day study was commissioned September 30, 2026, which means it ends around the market's January 27 close, so natural conclusion does not count.",
+          "tier": "general"
+        },
+        {
+          "title": "SpaceX Awarded $2 Billion Contract from DoD a Week Before Elon Musk Was Made Director of Military Project",
+          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOazVFOTFtUHA1ZXNCbmFzbTQ3Rndtd1ByOG9rZ3FZRHRfMVR6X01YY2pmS1VHYXpHRkoyRkJCckxWQ3k0dFFReEFvOEF6Mm4yNWw4TE9WX1hwMUpNN3kxRXhWWDZ5Vm0xVUVnRVVlLTNIRDE4TEZHRXl6cjhPSDY4M2pBOXFfd1RZVmh6enNwZjhyY09yNVREWg?oc=5",
+          "pointsTo": "context",
+          "why": "A conflict-of-interest angle that could raise pressure for removal, but it is general-tier reporting with no announced action.",
+          "publishedAt": "2026-12-31T19:43:37.000Z",
+          "tier": "general"
+        }
+      ],
+      "priceAtRun": 0.23,
+      "endDate": "2027-01-28T04:59:00Z",
+      "validation": {
+        "ok": false,
+        "at": "2027-01-01T13:36:15.268Z",
+        "failed": [
+          {
+            "check": "evidence",
+            "why": "15 pts from the price with no cited non-general evidence pointing no"
+          }
+        ],
+        "unchecked": []
+      }
+    },
+    {
+      "marketId": "7988665",
+      "eventSlug": "what-will-jensen-huang-say-during-his-ces-2027-keynote",
+      "eventTitle": "What will Jensen Huang say during his CES 2027 keynote?",
+      "label": "Agent / Agentic (8+ times)",
+      "watchlist": "jensen",
+      "probability": 0.4,
+      "confidence": "medium",
+      "rationale": "Reporting says Huang will hold a closed-door session with analysts and media on January 5, and the official CES keynote list and Nvidia's CES page do not show him, so a publicly recorded keynote is uncertain. If he does speak at length, agentic AI is a likely theme for the physical-AI and local-agent focus, but 8+ mentions is a meaningful threshold.",
+      "keyRisk": "A full public keynote with heavy agent language would resolve YES, while a closed-door session with no public audio or transcript could resolve NO regardless of content.",
+      "evidence": [
+        {
+          "title": "Jensen Huang to Return to CES 2027 on Jan. 5, First Public Remarks on Open-Source AI and Physical AI",
+          "url": "https://finance.biggo.com/news/db118d57-f81a-4f4f-9067-ea4b2f9152aa",
+          "pointsTo": "context",
+          "why": "Reported noon keynote on Jan 5 focused on open-source and physical AI, which supports agent talk but not a public recording.",
+          "tier": "general"
+        },
+        {
+          "title": "Jensen Huang to Take Questions at Closed-Door CES Session",
+          "url": "https://news.vocofm.com/en/%E8%B2%A1%E7%B6%93%E6%96%B0%E8%81%9E/237576",
+          "pointsTo": "no",
+          "why": "Describes a closed-door media and analyst session and notes Huang is absent from the official CES keynote and Nvidia event lists.",
+          "tier": "general"
+        }
+      ],
+      "priceAtRun": 0.625,
+      "endDate": "2027-01-06T04:59:00Z",
+      "validation": {
+        "ok": false,
+        "at": "2027-01-01T13:36:15.268Z",
+        "failed": [
+          {
+            "check": "evidence",
+            "why": "22 pts from the price with no cited non-general evidence pointing no"
+          }
+        ],
+        "unchecked": []
+      }
+    },
+    {
+      "marketId": "7988676",
+      "eventSlug": "what-will-jensen-huang-say-during-his-ces-2027-keynote",
+      "eventTitle": "What will Jensen Huang say during his CES 2027 keynote?",
+      "label": "China / Chinese",
+      "watchlist": "jensen",
+      "probability": 0.2,
+      "confidence": "medium",
+      "rationale": "The China/Chinese term is plausible given the chip-export and China-smuggling questions that surround the closed-door analyst Q&A, but a company keynote on open models and physical AI gives little reason to say it often. Reported Q&A content would have to be public for this to resolve YES.",
+      "keyRisk": "If the Q&A is widely reported or aired and China export questions come up, a single mention could resolve YES.",
+      "evidence": [
+        {
+          "title": "Jensen Huang to Take Questions at Closed-Door CES Session",
+          "url": "https://news.vocofm.com/en/%E8%B2%A1%E7%B6%93%E6%96%B0%E8%81%9E/237576",
+          "pointsTo": "context",
+          "why": "Notes the session will cover AI, chip exports and a personal scandal, so China questions are plausible.",
+          "tier": "general"
+        }
+      ],
+      "priceAtRun": 0.2,
+      "endDate": "2027-01-06T04:59:00Z",
+      "validation": {
+        "ok": true,
+        "at": "2027-01-01T13:36:15.268Z",
+        "failed": [],
+        "unchecked": []
+      }
+    },
+    {
+      "marketId": "7988664",
+      "eventSlug": "what-will-jensen-huang-say-during-his-ces-2027-keynote",
+      "eventTitle": "What will Jensen Huang say during his CES 2027 keynote?",
+      "label": "AI / Artificial Intelligence (30+ times)",
+      "watchlist": "jensen",
+      "probability": 0.45,
+      "confidence": "medium",
+      "rationale": "AI is the most generic term in a Nvidia keynote, so 30+ mentions would be likely in a full public talk, but the attendance and recording uncertainty is large. The closed-door reporting means I discount the conditional chance heavily.",
+      "keyRisk": "A public, long keynote would almost certainly clear 30 uses of AI, so the discount depends mostly on whether audio or video of the session is published.",
+      "evidence": [
+        {
+          "title": "Jensen Huang set to return to public stage at CES 2027 after affair scandal",
+          "url": "https://mbiz.heraldcorp.com/article/10970793",
+          "pointsTo": "context",
+          "why": "Reports Huang will deliver a keynote and analyst briefing at CES, but this is secondhand from The Information via Yonhap.",
+          "tier": "general"
+        },
+        {
+          "title": "CES 2027: Dates, Keynotes, Tickets, and What to Expect",
+          "url": "https://techresearchonline.com/news/ces-dates-keynotes-what-to-expect/",
+          "pointsTo": "no",
+          "why": "As of late December Huang was not on the official keynote list, so appearance is not confirmed.",
+          "tier": "general"
+        }
+      ],
+      "priceAtRun": 0.71,
+      "endDate": "2027-01-06T04:59:00Z",
+      "validation": {
+        "ok": false,
+        "at": "2027-01-01T13:36:15.268Z",
+        "failed": [
+          {
+            "check": "evidence",
+            "why": "26 pts from the price with no cited non-general evidence pointing no"
+          }
+        ],
+        "unchecked": []
+      }
+    },
+    {
+      "marketId": "7988667",
+      "eventSlug": "what-will-jensen-huang-say-during-his-ces-2027-keynote",
+      "eventTitle": "What will Jensen Huang say during his CES 2027 keynote?",
+      "label": "Data Center (5+ times)",
+      "watchlist": "jensen",
+      "probability": 0.35,
+      "confidence": "medium",
+      "rationale": "Data center is a core Nvidia theme, but the reported CES focus is open-source models and physical AI and robotics rather than data-center infrastructure. Five mentions in a closed or partly recorded session is a meaningful threshold.",
+      "keyRisk": "A full keynote that reviews Nvidia's platforms could easily reach 5 data-center references, so a public recording would push this higher.",
+      "evidence": [
+        {
+          "title": "Jensen Huang to Return to CES 2027 on Jan. 5, First Public Remarks on Open-Source AI and Physical AI",
+          "url": "https://finance.biggo.com/news/db118d57-f81a-4f4f-9067-ea4b2f9152aa",
+          "pointsTo": "no",
+          "why": "Reported topics centre on open-source AI and physical AI, not data centres, which lowers the mention count.",
+          "tier": "general"
+        }
+      ],
+      "priceAtRun": 0.385,
+      "endDate": "2027-01-06T04:59:00Z",
+      "validation": {
+        "ok": true,
+        "at": "2027-01-01T13:36:15.268Z",
+        "failed": [],
+        "unchecked": []
+      }
+    },
+    {
+      "marketId": "7988677",
+      "eventSlug": "what-will-jensen-huang-say-during-his-ces-2027-keynote",
+      "eventTitle": "What will Jensen Huang say during his CES 2027 keynote?",
+      "label": "Trump",
+      "watchlist": "jensen",
+      "probability": 0.1,
+      "confidence": "medium",
+      "rationale": "Trump is not a natural topic for a CES product and AI talk, and the China-related policy context is the only route in. Several mentions would be needed, so the chance is low.",
+      "keyRisk": "A policy question in the Q&A about export rules with Trump named could produce a single mention.",
+      "evidence": [
+        {
+          "title": "Trump Reportedly Dismissed Jensen Huang China Spy Affair as 'Trivial Sex Scandal' When First Warned",
+          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNZm4xam5lZUllMHdycnhOT2NMWXk4SzFvbHZleGFnVkdHaWZveTJQMU4xYmNUWnQxeENnOVJPU1FId0pGM2szUFk0ZWR4UURyU0QyMzZSNDJ0eVkxaWFKZVM5LWl6WG1pTlZ0SmkxZnR2bHlhQVJJa3ExSTFESU1iMHVYekhRVnRaWGc?oc=5",
+          "pointsTo": "no",
+          "why": "Trump-related headlines concern the affair story rather than the keynote, so they give no reason to expect Trump to be named on stage.",
+          "publishedAt": "2026-12-30T19:48:24.000Z",
+          "tier": "general"
+        }
+      ],
+      "priceAtRun": 0.16,
+      "endDate": "2027-01-06T04:59:00Z",
+      "validation": {
+        "ok": true,
+        "at": "2027-01-01T13:36:15.268Z",
+        "failed": [],
+        "unchecked": []
+      }
+    },
+    {
+      "marketId": "7988675",
+      "eventSlug": "what-will-jensen-huang-say-during-his-ces-2027-keynote",
+      "eventTitle": "What will Jensen Huang say during his CES 2027 keynote?",
+      "label": "Elon / Musk",
+      "watchlist": "jensen",
+      "probability": 0.22,
+      "confidence": "low",
+      "rationale": "Musk could come up in an xAI or data-centre customer reference, but none of the reporting on the CES plans mentions him. With uncertain attendance and recording, a YES needs a full public keynote that names him.",
+      "keyRisk": "Customer or partner shout-outs to xAI in a full keynote would resolve YES.",
+      "evidence": [
+        {
+          "title": "Jensen Huang to Return to CES 2027 on Jan. 5, First Public Remarks on Open-Source AI and Physical AI",
+          "url": "https://finance.biggo.com/news/db118d57-f81a-4f4f-9067-ea4b2f9152aa",
+          "pointsTo": "no",
+          "why": "Reported agenda focuses on open-source and physical AI with no mention of Musk-linked companies.",
+          "tier": "general"
+        }
+      ],
+      "priceAtRun": 0.32,
+      "endDate": "2027-01-06T04:59:00Z",
+      "validation": {
+        "ok": true,
+        "at": "2027-01-01T13:36:15.268Z",
+        "failed": [],
+        "unchecked": []
+      }
+    },
+    {
+      "marketId": "7988668",
+      "eventSlug": "what-will-jensen-huang-say-during-his-ces-2027-keynote",
+      "eventTitle": "What will Jensen Huang say during his CES 2027 keynote?",
+      "label": "Robot / Robotic / Robotics (10+ times)",
+      "watchlist": "jensen",
+      "probability": 0.5,
+      "confidence": "medium",
+      "rationale": "Robotics and physical AI are named as central to the reported CES talk, and Nvidia's showcase is heavy on robots, so 10+ mentions is plausible in a full keynote. Attendance and recording uncertainty keep it near even.",
+      "keyRisk": "A closed-door session with no public audio would resolve NO even if robots dominate the talk.",
+      "evidence": [
+        {
+          "title": "NVIDIA at CES 2027: Huang, Robots and Physical AI Plans",
+          "url": "https://techorcoffee.com/blog/nvidia-at-ces-2027-huang-robots-and-physical-ai-plans",
+          "pointsTo": "yes",
+          "why": "Describes Nvidia's CES presence as centred heavily on physical AI and robotics, which supports frequent robot references.",
+          "tier": "general"
+        },
+        {
+          "title": "Jensen Huang to Return to CES 2027 on Jan. 5, First Public Remarks on Open-Source AI and Physical AI",
+          "url": "https://finance.biggo.com/news/db118d57-f81a-4f4f-9067-ea4b2f9152aa",
+          "pointsTo": "context",
+          "why": "Reported talk covers physical AI including robotics, but the session may not be publicly recorded.",
+          "tier": "general"
+        }
+      ],
+      "priceAtRun": 0.615,
+      "endDate": "2027-01-06T04:59:00Z",
+      "validation": {
+        "ok": false,
+        "at": "2027-01-01T13:36:15.268Z",
+        "failed": [
+          {
+            "check": "evidence",
+            "why": "12 pts from the price with no cited non-general evidence pointing no"
+          }
+        ],
+        "unchecked": []
+      }
+    },
+    {
+      "marketId": "7988674",
+      "eventSlug": "what-will-jensen-huang-say-during-his-ces-2027-keynote",
+      "eventTitle": "What will Jensen Huang say during his CES 2027 keynote?",
+      "label": "Mercedes-Benz",
+      "watchlist": "jensen",
+      "probability": 0.17,
+      "confidence": "low",
+      "rationale": "Mercedes-Benz could appear in an autonomous-driving partner reference, but it is a specific named partner and would need to come up at least once in the session. I see no reporting that ties Mercedes to the CES plans.",
+      "keyRisk": "A partner slide on autonomous driving featuring Mercedes in a public recording would resolve YES.",
+      "evidence": [
+        {
+          "title": "Jensen Huang set to return to public stage at CES 2027 after affair scandal",
+          "url": "https://mbiz.heraldcorp.com/article/10970793",
+          "pointsTo": "context",
+          "why": "Mentions autonomous driving vehicles as a reported CES topic, which is the only plausible route to a Mercedes mention.",
+          "tier": "general"
+        }
+      ],
+      "priceAtRun": 0.265,
+      "endDate": "2027-01-06T04:59:00Z",
+      "validation": {
+        "ok": true,
+        "at": "2027-01-01T13:36:15.268Z",
+        "failed": [],
+        "unchecked": []
+      }
+    },
+    {
+      "marketId": "7988672",
+      "eventSlug": "what-will-jensen-huang-say-during-his-ces-2027-keynote",
+      "eventTitle": "What will Jensen Huang say during his CES 2027 keynote?",
+      "label": "Blackwell",
+      "watchlist": "jensen",
+      "probability": 0.35,
+      "confidence": "medium",
+      "rationale": "Blackwell is a frequent Nvidia reference, but the reported CES focus is open-source models and physical AI, and Rubin was the platform Huang opened with at CES 2026. Mentions would still likely come as a comparison, so the count is uncertain.",
+      "keyRisk": "A product recap that names Blackwell in a full recorded keynote could clear the threshold easily.",
+      "evidence": [
+        {
+          "title": "Jensen Huang set to return to public stage at CES 2027 after affair scandal",
+          "url": "https://mbiz.heraldcorp.com/article/10970793",
+          "pointsTo": "context",
+          "why": "Reports Huang is expected to present open-source models and physical-AI use cases, with Rubin as the recent CES platform.",
+          "tier": "general"
+        }
+      ],
+      "priceAtRun": 0.605,
+      "endDate": "2027-01-06T04:59:00Z",
+      "validation": {
+        "ok": false,
+        "at": "2027-01-01T13:36:15.268Z",
+        "failed": [
+          {
+            "check": "evidence",
+            "why": "26 pts from the price with no cited non-general evidence pointing no"
+          }
+        ],
+        "unchecked": []
+      }
+    },
+    {
+      "marketId": "7988669",
+      "eventSlug": "what-will-jensen-huang-say-during-his-ces-2027-keynote",
+      "eventTitle": "What will Jensen Huang say during his CES 2027 keynote?",
+      "label": "Open Source / Open Model / Open Weight (5+ times)",
+      "watchlist": "jensen",
+      "probability": 0.5,
+      "confidence": "medium",
+      "rationale": "Reporting repeatedly says Huang is expected to present Nvidia's open-source AI models at CES, so open source is likely central to any talk. Five mentions is a modest threshold if the talk happens and is recorded.",
+      "keyRisk": "If the session is closed-door and unrecorded, or the open-model segment is short, the count could fall below five.",
+      "evidence": [
+        {
+          "title": "Jensen Huang set to return to public stage at CES 2027 after affair scandal",
+          "url": "https://mbiz.heraldcorp.com/article/10970793",
+          "pointsTo": "yes",
+          "why": "Reports that Huang is expected to present Nvidia's open-source AI models, which supports repeated open-source language.",
+          "tier": "general"
+        },
+        {
+          "title": "Jensen Huang to Take Questions at Closed-Door CES Session",
+          "url": "https://news.vocofm.com/en/%E8%B2%A1%E7%B6%93%E6%96%B0%E8%81%9E/237576",
+          "pointsTo": "no",
+          "why": "Describes a closed-door session, which may not produce public audio or video for resolution.",
+          "tier": "general"
+        }
+      ],
+      "priceAtRun": 0.635,
+      "endDate": "2027-01-06T04:59:00Z",
+      "validation": {
+        "ok": false,
+        "at": "2027-01-01T13:36:15.268Z",
+        "failed": [
+          {
+            "check": "evidence",
+            "why": "14 pts from the price with no cited non-general evidence pointing no"
+          }
+        ],
+        "unchecked": []
+      }
+    },
+    {
+      "marketId": "7988678",
+      "eventSlug": "what-will-jensen-huang-say-during-his-ces-2027-keynote",
+      "eventTitle": "What will Jensen Huang say during his CES 2027 keynote?",
+      "label": "Quantum",
+      "watchlist": "jensen",
+      "probability": 0.17,
+      "confidence": "low",
+      "rationale": "Quantum is not a stated topic for the reported CES session, which centres on open-source and physical AI. A single mention is possible in a wide-ranging talk, but it is not a likely focus.",
+      "keyRisk": "A broad Q&A on future computing could yield a quantum mention in a recorded session.",
+      "evidence": [
+        {
+          "title": "Jensen Huang to Return to CES 2027 on Jan. 5, First Public Remarks on Open-Source AI and Physical AI",
+          "url": "https://finance.biggo.com/news/db118d57-f81a-4f4f-9067-ea4b2f9152aa",
+          "pointsTo": "no",
+          "why": "Reported topics are open-source AI and physical AI, with no quantum focus.",
+          "tier": "general"
+        }
+      ],
+      "priceAtRun": 0.255,
+      "endDate": "2027-01-06T04:59:00Z",
+      "validation": {
+        "ok": true,
+        "at": "2027-01-01T13:36:15.268Z",
+        "failed": [],
+        "unchecked": []
+      }
+    },
+    {
+      "marketId": "7988666",
+      "eventSlug": "what-will-jensen-huang-say-during-his-ces-2027-keynote",
+      "eventTitle": "What will Jensen Huang say during his CES 2027 keynote?",
+      "label": "Token (20+ times)",
+      "watchlist": "jensen",
+      "probability": 0.1,
+      "confidence": "low",
+      "rationale": "Token at 20+ mentions is a high bar for a talk about open models and physical AI, and the term is not a stated theme. The chance stays low even with a full public recording.",
+      "keyRisk": "Inference-cost or tokens-per-second framing in a long recorded keynote could push the count up.",
+      "evidence": [
+        {
+          "title": "CES 2027 Preview: AI Moves From Showing Off to Cutting Costs, With Jensen Huang Set to Speak",
+          "url": "https://news.aibase.com/flash/39393658447624463",
+          "pointsTo": "context",
+          "why": "Previews note model competition focuses on inference cost and efficiency, which could bring up tokens but not necessarily 20 times.",
+          "tier": "general"
+        }
+      ],
+      "priceAtRun": 0.16,
+      "endDate": "2027-01-06T04:59:00Z",
+      "validation": {
+        "ok": true,
+        "at": "2027-01-01T13:36:15.268Z",
+        "failed": [],
+        "unchecked": []
+      }
+    },
+    {
+      "marketId": "7988670",
+      "eventSlug": "what-will-jensen-huang-say-during-his-ces-2027-keynote",
+      "eventTitle": "What will Jensen Huang say during his CES 2027 keynote?",
+      "label": "Nemotron (3+ times)",
+      "watchlist": "jensen",
+      "probability": 0.45,
+      "confidence": "medium",
+      "rationale": "Nvidia's open model family is the Nemotron line, and reporting says Huang is expected to present open-source models at CES, so a Nemotron mention is likely in a full talk. Three mentions is a low threshold, but attendance and recording uncertainty limit the estimate.",
+      "keyRisk": "If the session is closed-door without public recording, or Nvidia uses other model names, the term may not be said.",
+      "evidence": [
+        {
+          "title": "Jensen Huang set to return to public stage at CES 2027 after affair scandal",
+          "url": "https://mbiz.heraldcorp.com/article/10970793",
+          "pointsTo": "yes",
+          "why": "Reports that Huang is expected to present Nvidia's open-source AI models, the family where Nemotron sits.",
+          "tier": "general"
+        },
+        {
+          "title": "Jensen Huang to Take Questions at Closed-Door CES Session",
+          "url": "https://news.vocofm.com/en/%E8%B2%A1%E7%B6%93%E6%96%B0%E8%81%9E/237576",
+          "pointsTo": "no",
+          "why": "Describes a closed-door session, so public audio or video may not exist.",
+          "tier": "general"
+        }
+      ],
+      "priceAtRun": 0.615,
+      "endDate": "2027-01-06T04:59:00Z",
+      "validation": {
+        "ok": false,
+        "at": "2027-01-01T13:36:15.268Z",
+        "failed": [
+          {
+            "check": "evidence",
+            "why": "16 pts from the price with no cited non-general evidence pointing no"
+          }
+        ],
+        "unchecked": []
+      }
+    },
+    {
+      "marketId": "7871854",
+      "eventSlug": "nvidia-above-jensen-return-close-by",
+      "eventTitle": "NVIDIA above Jensen-return close ($165.05) by...?",
+      "label": "January 29, 2027",
+      "watchlist": "jensen",
+      "probability": 0.06,
+      "confidence": "medium",
+      "rationale": "NVDA needs an official close above $165.05 on a day in the window, which is well above the last levels cited in the reporting, including a $123.62 close in mid-December. The stock also finished 2026 with its first annual decline since 2022, so a rally of roughly a third in four weeks would be needed.",
+      "keyRisk": "A sharp rally on a major catalyst, such as a strong CES reception or an AI deal, could produce a close above $165.05 by late January.",
+      "evidence": [
+        {
+          "title": "Jensen Huang set to return to public stage at CES 2027 after affair scandal",
+          "url": "https://mbiz.heraldcorp.com/article/10970793",
+          "pointsTo": "no",
+          "why": "Its cited report says Nvidia shares closed at $123.62 in mid-December, well below the $165.05 threshold.",
+          "tier": "general"
+        },
+        {
+          "title": "Nvidia Ends 2026 With Its First Annual Stock Decline Since 2022 (Cointribune)",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOZXI5NThrUEJpS1RLcHY4Q0txcFBZSTFQY1NMdFV6bmstQy1PMWFqakdpemctVUpfcE4wYW9aajVlLU1sY29hWHNiTHRVYmJyT1dyN19QQzhEZHo5MnJfUnFDRlBJd0dqQWxnTXY2Mm1yR3ZPTVktRlMxVi1sSmFIMEs1MXFHcHZDdGdHaFNrV1ZHdVJ0aU1LOWhFbw?oc=5",
+          "pointsTo": "no",
+          "why": "Reports the stock ended 2026 with its first annual decline since 2022, which argues against a fast rally to the threshold.",
+          "publishedAt": "2027-01-01T11:05:00.000Z",
+          "tier": "general"
+        }
+      ],
+      "priceAtRun": 0.195,
+      "endDate": "2027-01-30T04:59:00Z",
+      "validation": {
+        "ok": false,
+        "at": "2027-01-01T13:36:15.268Z",
+        "failed": [
+          {
+            "check": "evidence",
+            "why": "14 pts from the price with no cited non-general evidence pointing no"
+          },
+          {
+            "check": "source",
+            "why": "cited \"Jensen Huang set to return to public stage at CES 2027 after affair scandal\" (doesn't fit the resolution source)"
+          }
+        ],
+        "unchecked": []
+      }
+    }
+  ],
+  "analysts": [
+    {
+      "watchlist": "best-model",
+      "summary": "The Arena Labs race is the most important item: OpenAI holds #1 by 5 points in the latest source snapshot, and Google's Gemini 4 variants are the only realistic challenger before the January 15 check, while Grok 5's beta launch is a new entrant that independent tests place behind OpenAI and Anthropic. The OpenRouter weekly-token and share markets have no chart data or matched news in my feeds, so those estimates rest on market prices and should be rechecked against the live chart before acting. The next-month forecast assumes the leaderboard's current order holds and that a new Gemini or Grok model is the main source of change.",
+      "ok": true,
+      "forecast": {
+        "question": "Which company holds #1 on the LMArena text leaderboard (style control on) at the end of February 2027?",
+        "reasoning": "OpenAI leads the latest Arena snapshot, and Google's Gemini 4 variants sit just behind, so those two are the most likely holders. Grok 5 and Anthropic could move up with new releases, but neither is currently close on the Arena board.",
+        "picks": [
+          {
+            "name": "OpenAI",
+            "probability": 0.6
+          },
+          {
+            "name": "Google",
+            "probability": 0.25
+          },
+          {
+            "name": "Anthropic",
+            "probability": 0.08
+          },
+          {
+            "name": "SpaceXAI",
+            "probability": 0.05
+          }
+        ]
+      },
+      "marketsSent": 14
+    },
+    {
+      "watchlist": "releases",
+      "summary": "The Gemini ladder (January 4 to 15 cutoffs) has no matched headlines, so those estimates rest on the market-implied curve and need a first-party launch or model-ID signal to move. The most informative item is the Grok 5 beta report, which names GPT-6.3 Astra, suggesting the 6.3 step ships under a name that does not qualify for the GPT Sol market. Claude Fable and DeepSeek Pro both appear to have current versions already out, so qualifying newer versions within two weeks look unlikely absent an announcement.",
+      "ok": true,
+      "marketsSent": 14
+    },
+    {
+      "watchlist": "openai",
+      "summary": "The Codex reset count is the most active item: the Dec 31 reset and Tibo's admission that he had scheduled it in advance mean more discretionary resets are possible, so the count depends on exact ET dating. The private-valuation markets have no fresh NPM reading or news in these feeds, so they rest mainly on the current price and should be rechecked against the NPM page before acting. The ChatGPT outage market is the other live item, with recent incidents supporting a higher chance of a partial-outage day in the window.",
+      "ok": true,
+      "marketsSent": 14
+    },
+    {
+      "watchlist": "musk",
+      "summary": "The Project Meridian co-lead question is the only market here; the official War Department release still lists Musk as co-director, and no departure has been reported. The main live risk is the SpaceX $2B contract conflict-of-interest story, which could prompt a sudden removal. Musk's xAI/Grok launches (Grok 5 beta, pricing, rival-use policy) and Tesla Cybercab items are heavy on headlines but none of them is a market on this desk.",
+      "ok": true,
+      "marketsSent": 1
+    },
+    {
+      "watchlist": "spacex",
+      "summary": "No markets closing in the window.",
+      "ok": true,
+      "marketsSent": 0
+    },
+    {
+      "watchlist": "jensen",
+      "summary": "The biggest driver across the CES 2027 mention markets is whether Jensen Huang speaks publicly at all: reporting says he will hold a noon session on January 5, but it is closed-door and absent from the official CES keynote list, so resolution via audio or video is uncertain. The scandal headlines (affair reports, a possible board ouster) add further risk that the appearance changes or is cancelled. The NVDA $165.05 market looks unlikely to resolve YES, since the stock ended 2026 down and was last cited near $124 in mid-December.",
+      "ok": true,
+      "marketsSent": 14
+    }
+  ],
+  "brief": {
+    "headline": "Most of the desk is priced close to our estimates, with no strong edges on liquid markets. The clearest gaps are on the NO side of NVDA and Musk-departure contracts, where the market looks rich relative to the evidence, plus a modest lean toward OpenAI at #1 on Arena.",
+    "watchOut": "The ten Jensen Huang CES keynote markets (close Jan 6) hinge on whether he gives a publicly recorded keynote at all. Reporting points to a closed-door analyst session on Jan 5, and the official CES keynote list does not show him. If there is no public recording, the large negative edges on AI, Blackwell and Agent could be overstated or simply resolve NO, so do not size these without confirming the format. Also, the OpenRouter and Gemini-release estimates lack fresh data, and the Arena snapshot is from Dec 28.",
+    "picks": [
+      {
+        "marketId": "7871854",
+        "why": "NO side. Market has 19.5% for NVDA closing above $165.05 by Jan 29, against our 6%. That needs roughly a one-third rally in four weeks from the last levels cited (about $124 in mid-December), and NVDA ended 2026 with its first annual decline since 2022. Edge -13.5pts, medium confidence, $6.3k liquidity. Check for a more recent price before acting."
+      },
+      {
+        "marketId": "5194283",
+        "why": "NO side. Market has 23% for Musk being out as Project Meridian co-lead by Jan 27, against our 8%. The official release shows him co-directing a 120-day study, and we found no report of a departure or removal. Edge -15pts, medium confidence, $4.1k liquidity. The $2B SpaceX contract conflict story is a tail risk."
+      },
+      {
+        "marketId": "7346348",
+        "why": "YES side, modest. OpenAI's GPT-6.3 Astra (Max) led the Dec 28 Arena snapshot by about 5 points, and OpenAI has held #1 on recent snapshots. Market 65.9% vs our 70%, edge +4.1pts, medium confidence, $12.9k liquidity, closes Jan 16. The lead is small and the snapshot is several days old, so refresh the leaderboard before sizing."
+      },
+      {
+        "marketId": "8157442",
+        "why": "NO side, low confidence. Market 61% for a GPT Sol 6.3+ release by Jan 15, against our 45%. The only 6.3 reference in the feeds is GPT-6.3 Astra, which does not meet the Sol-name rule, so the 6.3 step may ship under another name. Edge -16pts, but it rests on naming interpretation and liquidity is $8.2k, so treat it as a lower-conviction idea."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 194568,
+    "outputTokens": 37676,
+    "cacheReadTokens": 68823,
+    "webSearches": 4,
+    "estCostUsd": 0.08
+  },
+  "complete": true,
+  "problems": []
+}

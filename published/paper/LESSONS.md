@@ -1,24 +1,26 @@
 # PolyWatch paper trade: lessons draft
 
-Day 8 of 31 (2026-12-24 to 2027-01-24). Updated 2026-12-31 22:40 UTC. Paper money only.
+Day 9 of 31 (2026-12-24 to 2027-01-24). Updated 2027-01-01 13:36 UTC. Paper money only.
 
 ## Where it stands
-- Equity $1144.79 from $1000.00 (+14.5%); cash $752.11, 9 open ($470.91 staked, marked $392.68).
-- Realized $223.02 on 9 closed trade(s), 77.8% won; unrealized -$78.23; worst drawdown 5.5%.
-- Brier score on settled trades: 0.051 (0.25 is a coin flip; lower is better).
+- Equity $1098.58 from $1000.00 (+9.9%); cash $965.79, 3 open ($140.51 staked, marked $132.79).
+- Realized $106.30 on 15 closed trade(s), 66.7% won; unrealized -$7.72; worst drawdown 9.3%.
+- Brier score on settled trades: 0.243 (0.25 is a coin flip; lower is better).
 
 ## What the trades say
-- Best watchlist so far: jensen (2 trades, $141.15).
-- Worst watchlist so far: best-model (2 trades, -$43.80).
-- 6 trades were cut when the estimate fell below the price ($253.05).
-- 167 candidates were skipped as low confidence or unstable: the analysts often lack evidence; more news per market may help.
+- Best watchlist so far: releases (6 trades, $135.50).
+- Worst watchlist so far: best-model (4 trades, -$155.73).
+- 8 trades were cut when the estimate fell below the price ($294.26).
+- 169 candidates were skipped as low confidence or unstable: the analysts often lack evidence; more news per market may help.
 
 ## Biggest losses, and the reasoning behind them
-- Best Chinese AI Company end of December? · Xiaomi: NO at 13¢, PolyWatch 20%, lost, -$22.46. Thesis: "Xiaomi's price rose 17.5 points to 83%, which suggests a Xiaomi model now leads the Chinese models on the overall board. I trim a few points for the risk that a rival Chinese lab overtakes by the check."
-- Which company has the best AI model on LiveBench (Coding) end of December? · OpenAI: NO at 18¢, PolyWatch 25%, lost, -$21.34. Thesis: "OpenAI's price jumped 26 points on the new GPT launches, and it leads the LiveBench coding market at 82%. I trim it slightly because Claude Opus 5.6 posted a strong 73% coding score, so Anthropic is a real contender."
+- Which company's AI will first hit 1550 on Chatbot Arena in 2026? · OpenAI: YES at 17¢, PolyWatch 55%, lost, -$56.32. Thesis: "OpenAI's GPT-6.3 Astra appears to be the first model at about 1550 on the Text board (reported Dec 15 to 21), so OpenAI is the likely first-to-1550 company. The low crowd price (21.8%) implies the official figure may not"
+- How many Jensen Huang affairs will be reported by December 31? · 4: NO at 29¢, PolyWatch 45%, lost, -$55.83. Thesis: "Fresh reports on Dec 24 (Mashable, Bloomberg) describe further affairs beyond the initial three, so the count may already be at four. The exact-4 bracket can still fail if the count rises to five or more by Dec 31."
+- Which company's AI will first hit 1550 on Chatbot Arena in 2026? · None in 2026: NO at 14¢, PolyWatch 92%, lost, -$55.61. Thesis: "Reported text board scores put GPT-6.3 Astra at 1550 to 1552 by Dec 17–21, which would satisfy the 1550 threshold before Dec 31, so 'None in 2026' should be low. The 87% price looks inconsistent with those reports, which"
 
 ## Refinements to consider
-- None yet: keep the rules fixed until there are enough settled trades to judge them.
+- Pause or raise the edge bar for best-model: 0 of 4 won.
+- The biggest edges are losing (edge 15+ pts (5 trades, -$126.55)): the analysts may be overconfident when they disagree most with the market. Cap stakes on 15+ point edges, or require two runs agreeing.
 
 ## Rule changes
 - 2026-12-24: v1 rules set before the first trade

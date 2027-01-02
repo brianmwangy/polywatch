@@ -39,29 +39,8 @@
   }
  ],
  "startedAt": "2026-12-24T05:38:21.064Z",
- "cash": 984.87,
+ "cash": 1000.6,
  "open": [
-  {
-   "id": "2026-12-27T21-26-57-378Z:7346341",
-   "marketId": "7346341",
-   "eventSlug": "best-ai-lab-on-january-15-2027",
-   "eventTitle": "Best AI Lab on January 15?",
-   "label": "Google",
-   "watchlist": "best-model",
-   "side": "no",
-   "shares": 85.8769,
-   "entry": 0.65,
-   "cost": 55.82,
-   "openedAt": "2026-12-27T21:28:12.997Z",
-   "runId": "2026-12-27T21-26-57-378Z",
-   "p": 0.7533,
-   "edge": 0.1033,
-   "confidence": "medium",
-   "rationale": "The Labs view ranks each lab by its best model, and OpenAI's 22.6-point lead on Dec 18 suggests OpenAI is the top lab, with Google second. The 36% price looks high against that lead, so I shade it down, though the Jan 15 date leaves room for a new Gemini release.",
-   "endDate": "2027-01-16T04:59:00Z",
-   "mark": 0.79,
-   "markedAt": "2027-01-01T22:44:59.580Z"
-  },
   {
    "id": "2026-12-27T21-26-57-378Z:7987138",
    "marketId": "7987138",
@@ -80,8 +59,8 @@
    "confidence": "medium",
    "rationale": "Trump said on Dec 24 he will sign S. 6088 and the bill was reportedly delivered that day, but no signing date was given. The 'December 25-28' window is only three days, and Trump has been at Mar-a-Lago, so I shade below the 20.6% market price.",
    "endDate": "2027-01-09T04:59:00Z",
-   "mark": 0.0015,
-   "markedAt": "2027-01-01T22:44:59.580Z"
+   "mark": 0.0005,
+   "markedAt": "2027-01-02T12:09:26.839Z"
   },
   {
    "id": "2027-01-01T22-43-49-579Z:7988671",
@@ -101,8 +80,29 @@
    "confidence": "medium",
    "rationale": "Vera Rubin is Nvidia's next-generation platform and is likely to be a headline product in 2027, making 3+ mentions a likely outcome. No schedule detail confirmed this.",
    "endDate": "2027-01-06T04:59:00Z",
-   "mark": 0.605,
-   "markedAt": "2027-01-01T22:44:59.580Z"
+   "mark": 0.61,
+   "markedAt": "2027-01-02T12:09:26.839Z"
+  },
+  {
+   "id": "2027-01-02T12-08-05-616Z:6530730",
+   "marketId": "6530730",
+   "eventSlug": "which-company-has-the-best-text-arena-math-ai-model-end-of-january-2027",
+   "eventTitle": "Which company has the best Text Arena Math AI model end of January?",
+   "label": "OpenAI",
+   "watchlist": "best-model",
+   "side": "yes",
+   "shares": 72.2367,
+   "entry": 0.769,
+   "cost": 55.55,
+   "openedAt": "2027-01-02T12:09:26.839Z",
+   "runId": "2027-01-02T12-08-05-616Z",
+   "p": 0.84,
+   "edge": 0.071,
+   "confidence": "medium",
+   "rationale": "The Dec 28 Text Arena Math source data has GPT-6.3 Astra (Max) first at 1576 with a 35-point lead over the next company, a margin that is large for a single month. Only a major Google release would plausibly close it before Jan 31.",
+   "endDate": "2027-02-01T04:59:00Z",
+   "mark": 0.763,
+   "markedAt": "2027-01-02T12:09:26.839Z"
   }
  ],
  "closed": [
@@ -505,6 +505,31 @@
    "closedAt": "2027-01-01T22:44:59.580Z",
    "reason": "thesis broke",
    "pnl": 16.55
+  },
+  {
+   "id": "2026-12-27T21-26-57-378Z:7346341",
+   "marketId": "7346341",
+   "eventSlug": "best-ai-lab-on-january-15-2027",
+   "eventTitle": "Best AI Lab on January 15?",
+   "label": "Google",
+   "watchlist": "best-model",
+   "side": "no",
+   "shares": 85.8769,
+   "entry": 0.65,
+   "cost": 55.82,
+   "openedAt": "2026-12-27T21:28:12.997Z",
+   "runId": "2026-12-27T21-26-57-378Z",
+   "p": 0.7533,
+   "edge": 0.1033,
+   "confidence": "medium",
+   "rationale": "The Labs view ranks each lab by its best model, and OpenAI's 22.6-point lead on Dec 18 suggests OpenAI is the top lab, with Google second. The 36% price looks high against that lead, so I shade it down, though the Jan 15 date leaves room for a new Gemini release.",
+   "endDate": "2027-01-16T04:59:00Z",
+   "mark": 0.855,
+   "markedAt": "2027-01-02T12:09:26.839Z",
+   "exit": 0.83,
+   "closedAt": "2027-01-02T12:09:26.839Z",
+   "reason": "thesis broke",
+   "pnl": 15.46
   }
  ],
  "equity": [
@@ -621,6 +646,12 @@
    "cash": 984.87,
    "value": 122.61,
    "equity": 1107.48
+  },
+  {
+   "at": "2027-01-02T12:09:26.839Z",
+   "cash": 1000.6,
+   "value": 109.89,
+   "equity": 1110.49
   }
  ],
  "runs": [
@@ -1030,6 +1061,30 @@
     "already held": 1
    },
    "unpriced": 0
+  },
+  {
+   "at": "2027-01-02T12:09:26.839Z",
+   "runId": "2027-01-02T12-08-05-616Z",
+   "opened": [
+    "2027-01-02T12-08-05-616Z:6530730"
+   ],
+   "closed": [
+    {
+     "id": "2026-12-27T21-26-57-378Z:7346341",
+     "reason": "thesis broke",
+     "pnl": 15.46
+    }
+   ],
+   "skipped": {
+    "thin liquidity": 4,
+    "estimate not current": 10,
+    "low confidence or unstable": 5,
+    "edge too small": 81,
+    "exited this run": 1,
+    "failed forecast checks": 6,
+    "already held": 1
+   },
+   "unpriced": 0
   }
  ],
  "seenRuns": [
@@ -1051,6 +1106,7 @@
   "2026-12-31T13-00-15-232Z",
   "2026-12-31T22-39-29-914Z",
   "2027-01-01T13-35-23-706Z",
-  "2027-01-01T22-43-49-579Z"
+  "2027-01-01T22-43-49-579Z",
+  "2027-01-02T12-08-05-616Z"
  ]
 }
